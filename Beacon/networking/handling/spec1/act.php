@@ -1,0 +1,235 @@
+<?php
+//##################
+///GWebCache Spec. 1 Procedure:
+//##################
+if ($cache_spec == "1") {
+save_client($client, $version);
+if ($g1_callout == "gnutella") {
+///Decide Whether To Accept Ping Or Do A Pong...
+	if ($do_ping == true) {
+stats_write_update();	//Update Stats
+//////////////////////////////////////PING
+////////////////////Gnutella Updates:
+$timer_gnutella_host3 = time();
+if ($ip_inprocessing == true) {
+/////IP Duplicate Check:
+if (file_exists("gnutella/hosts/store.dat") == false) {
+	$creation5 = fopen("gnutella/hosts/store.dat", "x");
+}
+list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
+if ($ip_check_port[0] == false) {	//Checking For Port Number
+	$o_count++;
+	$ip_inprocessing = false;
+	$ip_bad = true;
+}
+$double_checker = file("gnutella/hosts/store.dat");
+for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
+	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
+	if ($double_chek_ipper[$double_check22] == $ip_inprocessing) {
+		$o_count++;
+		$ip_inprocessing = false;
+		$ip_bad = true;
+	}
+	else {
+	}
+}
+if ($ip_inprocessing == false) {	//Error
+			$o_count++;
+			$skip_blank5 = "1";
+}
+if ($o_count == false) {
+	host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num);
+	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
+}
+elseif ($skip_blank5 != "1" || $ip_bad == true) {
+	echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
+	save_warning();
+}
+}
+if ($cache_url_inprocessing == true) {
+/////URL Check:
+//URL Duplicate Check:
+if (file_exists("gnutella/caches/good/store.dat") == false) {
+	$creation6 = fopen("gnutella/caches/good/store.dat", "x");
+}
+$double_checker = file("gnutella/caches/good/store.dat");
+$this_cache_detect2 = "http://".$this_cache_detect;
+for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
+	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
+	if ($double_chek_ipper[$double_check22] == $cache_url_inprocessing || $cache_url_inprocessing == $this_cache_detect2) {
+		$s_count++;
+		$cache_url_inprocessing = false;
+		$already_updated = true;
+	}
+	else {
+	}
+}
+//URL Connection Test:
+if (strstr($cache_url_inprocessing, "nyud.net") == true) {
+	$cache_url_inprocessing = false;
+}
+if (strstr($cache_url_inprocessing, "http://") == true) {
+	$cache_url_arr = explode("://", $cache_url_inprocessing);
+}
+else {
+	$cache_url_arr[0] = "http";
+	$cache_url_arr[1] = $cache_url_inprocessing;
+}
+if (strstr($cache_url_arr[1], "/") == true) {
+	$folder_slash_num = strpos($cache_url_arr[1], "/");						//Where The Folder Begins...
+	$url_final = substr($cache_url_arr[1], 0, $folder_slash_num);			//Getting The Main Site Address
+	$folder_carry_later = substr($cache_url_arr[1], $folder_slash_num);		//Getting The Main Site Folder Address
+}
+else {
+	$url_final = $cache_url_arr[1];
+}
+if (strpos($url_final, ":") == true) {
+	$url_final_check = explode(":", $url_final);
+	$url_final = $url_final_check[0];
+}
+if ($url_final_check[1] == false) {
+	$cache_check_port = 80;
+}
+else {
+	//$url_final_check_porter = strpos($url_final_check[1], "/");
+	//$url_final_check[1] = substr($url_final_check_porter, "/");
+	$cache_check_port = $url_final_check[1];
+}
+$url_final = "".$url_final;
+$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
+if ($connecting == false) { 
+	$cache_url_inprocessing = false;
+	$s_count++;
+	$existed_alittle = true;
+}
+else {	//If Connected, Will Try To See If It's A Cache Or Not	
+	$folder_carry_later = $folder_carry_later."?ping=1&client=TEST&version=".$very_short_name."&net=gnutella";	//Adding The Ping Command
+	$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
+	$cacheping .= "Host: ".$url_final."\r\n";
+	$cacheping .= "Connection: Close"."\r\n\r\n";
+	fwrite($connecting, $cacheping);		//Sending The Data
+	while(!feof($connecting)) {
+		$conngets .= fgets($connecting);	//Getting The Data
+	}
+	$success_q = strstr($conngets, "PONG");
+	$success_q2 = stristr($conngets, "I|pong");
+	$success_q3 = stristr($conngets, "|gnutella2");
+	if ($success_q == false && $success_q2 == false) {
+		$cache_url_inprocessing = false;
+		$s_count++;
+		$existed_alittle = true;
+	}
+	elseif ($success_q3 == true) {
+		$cache_url_inprocessing = false;
+		$s_count++;
+		$existed_alittle = true;
+	}
+	else {
+	}
+	fclose($connecting);
+}
+//Wrap-Up
+if ($cache_url_inprocessing == false) {
+		$s_count++;
+		$skip_blank6 = "1";
+		
+}
+if ($s_count == false && $cache_url_inprocessing == true) {
+	good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num);
+	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
+}
+elseif ($already_updated == true) {
+	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));	
+	//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "already"));	Disabled for retarded clients that don't connect ever again after failure :P
+	save_warning();
+}
+elseif ($skip_blank6 != "1" || $existed_alittle == true) {
+	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
+	//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));		Disabled for retarded clients that don't connect ever again after failure :P
+	save_warning();
+}
+else {
+	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
+	//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));		Disabled for retarded clients that don't connect ever again after failure :P
+	save_warning();
+}
+	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
+}
+/////////////END PINGS
+	}
+/////////////////////////////////////////////////
+elseif ($hostfile == true || $urlfile == true || $bffile == true || $statfile == true) {
+stats_write_request();	//Requests Stats
+//////////////////////////////////////PONG
+////////////////////Gnutella Updates:
+//die("I|nothing");	//Incomplete Area!!!!-------------------------------------------------------------------------------------------------------------
+$time_rd1 = time();
+$getting_hosts_g1 = file("gnutella/hosts/store.dat");
+$getting_caches_g1 = file("gnutella/caches/good/store.dat");
+$k = count($getting_hosts_g1);
+$k_k = count($getting_caches_g1);
+while ($k >= 0) {
+	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k]) = explode("|", $getting_hosts_g1[$k]);
+	$g1_age_hosts_diff[$k] = $time_rd1 - $g1_age_hosts_read[$k];
+	$k--;
+}
+while ($k_k >= 0) {
+	list($g1_url_caches_read[$k_k], $g1_age_caches_read[$k_k]) = explode("|", $getting_caches_g1[$k_k]);
+	$g1_age_caches_diff[$k_k] = $time_rd1 - $g1_age_caches_read[$k_k];
+	$k_k--;
+}
+//Outputting Hosts:
+if ($hostfile == true) {	//Seeing if the hostfile request was given
+for ($g = 0; $g <= $limit_g1_hosts_num;) {
+		if ($g1_ip_hosts_read[0] == null) {
+			//echo ("ERROR: No "."gnutella"." hosts detected\r\n");	//No gnutella hosts exist!
+		}
+		if ($g1_ip_hosts_read[$g] == null) {
+			$g = $limit_g1_hosts_num;	//To prevent CPU wastage! :P
+		}
+		if ($g1_ip_hosts_read[$g] != null) {
+			$pong_g1_output .= output_host_old($g1_ip_hosts_read[$g]);	//No Age Added In Spec. 1
+			$pong_g1_output .= "\r\n";
+			$save_cpu_time_1 = $g;	//To prevent CPU wastage during cleaning! :P
+		}
+		$g++;
+	}
+}
+//Outputting Caches:
+if ($urlfile == true) {	//Seeing if the urlfile request was given
+for ($w = 0; $w <= $limit_g1_urls_num;) {
+		if ($g1_url_caches_read[0] == null) {
+			//echo ("ERROR: No "."gnutella"." alt. caches detected\r\n");	//No gnutella alt. caches exist!
+		}
+		if ($g1_url_caches_read[$w] == null) {
+			$w = $limit_g1_urls_num;	//To prevent CPU wastage! :P
+		}
+		if ($g1_url_caches_read[$w] != null) {
+			$pong_g1_output .= output_url_old($g1_url_caches_read[$w]);	//No Age Added In Spec. 1
+			$pong_g1_output .= "\r\n";
+			$save_cpu_time_2 = $w;	//To prevent CPU wastage during cleaning! :P
+		}
+		$w++;
+	}
+}
+if ($statfile) {
+	$stats_total = file("info/statistics/requests_total.dat");
+	$stats_hour = stats_hour();
+	$stats_update = stats_update();
+	$pong_g1_output .= $stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update;	//Outputting Stats
+}
+if ($pong_g1_output != null || $pong_g1_output != false) {
+	echo ($pong_g1_output);	//Outputting Result
+}
+//Spec. 1 - Gnutella No Supp.
+elseif ($g1_callout == false) {
+	die("ERROR: Network ".$g1_callout." not supported\r\n");
+}
+else {
+	echo ("ERROR: Nothing To Output");
+}
+/////////////END PONGS
+}
+}
+}
+?>
