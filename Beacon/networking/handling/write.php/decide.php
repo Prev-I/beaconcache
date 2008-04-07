@@ -1,0 +1,102 @@
+<?php
+//##################
+///GWebCache Spec. Decision Point:
+//##################
+//Universal Variables:
+if ($ovr_active) {
+$local_override = local_override();		//Block Override Variable
+}
+$client = var_clientkind();				//Client Name Variable
+$version = var_versionkind();			//Client Version Variable
+$ping = var_ping_first();				//Ping String Request
+$ip_inprocessing_old = var_ip1();		//Old Update IP
+$ip_inprocessing = var_ip();			//Update IP
+if ($ip_inprocessing_old) {
+	$ip_inprocessing = $ip_inprocessing_old;
+}
+$cache_url_inprocessing_old = var_url1();//Old Update Cache
+$cache_url_inprocessing = var_url();	//Update Cache
+if ($cache_url_inprocessing_old) {
+	$cache_url_inprocessing = $cache_url_inprocessing_old;
+}
+$cache_master_save = $cache_url_inprocessing;
+//IP Variable DDoS Protection:
+if ($ddos_active == true) {
+$ip_dissasib = explode(":", $ip_inprocessing);
+if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
+	$ip_inprocessing = false;
+	write_ddos();
+}
+}
+//Spec. 1 Variables:
+$urlfile = var_urlfile();				//Urlfile Variable
+$hostfile = var_hostfile();				//Hostfile Variable
+$bffile = var_bffile();					//BFile Variable To Ask For Hosts And URLs
+$statfile = var_statfile();				//Statfile Variable To Ask For Stats
+if ($bffile) {							//Set Hostfile And Urlfile True If Bffile Is True
+	$hostfile = "1";
+	$urlfile = "1";
+}
+//Spec. 2 Variables:
+$do_request = var_get();				//Get Variable
+$do_ping = var_updates();				//Update Variable
+$multi = var_multi();					//Multi Variable
+$cluster = var_cluster();				//Cluster Variable To Add Info For Each Host
+//Spec. 2 Check:
+if ($which_gnutella == true) {
+	$cache_spec = "2";
+}
+elseif ($cluster == true) {
+	$cache_spec = "2";
+}
+elseif ($multi == true) {
+	$cache_spec = "2";
+}
+elseif ($do_request == true) {
+	$cache_spec = "2";
+}
+//Spec. 1 Check:
+if ($hostfile == true || $urlfile == true || $bffile == true) {
+	$cache_spec = "1";
+}
+elseif ($which_gnutella == false) {
+	$cache_spec = "1";
+	$ping_question = true;
+}
+elseif ($ip_inprocessing_old == true || $cache_url_inprocessing_old == true) {
+	$cache_spec = "1";
+}
+//Spec. 2 Again:
+if ($multi == true) {
+	$cache_spec = "2";		//For Spec. 2 ping a bit?
+}
+//If None Yet:
+if ($cache_spec == "1" || $cache_spec == "2") {
+}
+else {
+	$cache_spec = "1";
+	$ping_question = true;
+}
+//Web Front If No Variables Detected
+if ($client == false && $ping == false && $version == false && $hostfile == false && $urlfile == false && $bffile == false && $which_gnutella == false) {
+	if ($do_ping == false && $do_request == false && $cluster == false && $multi == false && $statfile == false) {
+		$cache_spec = "none";
+	}
+}
+//Spec. Counter:
+if ($cache_spec == "1") {
+	write_spec("1");
+}
+elseif ($cache_spec == "2") {
+	write_spec("2");
+}
+//Client Variable Judgement:
+if ($client == false && $cache_spec != "none") {
+	if ($cache_spec == "2") {
+		die("I|WARNING|Invalid client");
+	}
+	elseif ($cache_spec == "1") {
+		die("WARNING: Invalid client");
+	}
+}
+?>
