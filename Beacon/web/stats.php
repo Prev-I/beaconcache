@@ -68,7 +68,7 @@ if ($poisoning_active == true) {
 	$poisoning_carry = $poisoning_cou[0];
 }
 else {
-	$ddos_carry = "OFF";
+	$poisoning_carry = "OFF";
 }
 if ($flood_active == true) {
 	$flood_iftrue = "<font color=\"green\"> ON";
