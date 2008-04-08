@@ -43,6 +43,21 @@ function var_url() {
 $url_cache_given = $_GET["url"];
 return $url_cache_given;
 }
+///////////The UHC Variable For UDP
+function var_uhc() {
+$uhc_given = $_GET["uhc"];
+return $uhc_given;
+}
+///////////The UKHL Variable For UDP
+function var_ukhl() {
+$ukhl_given = $_GET["ukhl"];
+return $ukhl_given;
+}
+///////////The Leaves Variable For Gnutella2 Leaf Count
+function var_leaves() {
+$leaves_given = $_GET["x_leaves"];
+return $leaves_given;
+}
 ///////////The IP Variable For Hosts
 function var_ip() {
 $ip_client_given = $_GET["ip"];
@@ -75,8 +90,8 @@ return $urlfile_given;
 }
 ///////////The BFile Variable Asking For Hosts & Urls
 function var_bffile() {
-$bffile_given = $_GET["bffile"];
-return $bffile_given;
+$bfile_given = $_GET["bfile"];
+return $bfile_given;
 }
 ///////////The Statfile Variable To Gain Updates Or Not:
 function var_statfile() {

@@ -9,6 +9,7 @@ $local_override = local_override();		//Block Override Variable
 $client = var_clientkind();				//Client Name Variable
 $version = var_versionkind();			//Client Version Variable
 $ping = var_ping_first();				//Ping String Request
+$leaves = var_leaves();					//Number Of Leaves In A Hub - To be used in later Beacon Cache versions.
 $ip_inprocessing_old = var_ip1();		//Old Update IP
 $ip_inprocessing = var_ip();			//Update IP
 if ($ip_inprocessing_old) {
