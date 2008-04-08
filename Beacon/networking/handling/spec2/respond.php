@@ -11,7 +11,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $cache_ver, $info_fie
 	if ($info_field_1 == "pong") {
 	//Version Pong
 		if ($info_field_2 == "version") {
-			if ($info_field_3 == "raza") {
+			/*if ($info_field_3 == "raza") {
 				if ($g1_iftrue == true && $g2_iftrue == true) {
 					if ($gnutella_vs == "gnutella2") {
 						$output .= "I|pong|".$cache_ver."|".$g2_iftrue."\r\n";		//Workaround To Get Shareaza To See This Cache Supports Gnutella2  --  Check This To See If Even Needed!
@@ -27,7 +27,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $cache_ver, $info_fie
 					$output .= "I|pong|".$cache_ver."|".$g1_iftrue."\r\n";
 				}
 			}
-			else {
+			else {*/
 			if ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2") {
 			$output .= "I|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."\r\n";
 			}
@@ -37,7 +37,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $cache_ver, $info_fie
 			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2") {
 			$output .= "I|pong|".$cache_ver."|".$g2_iftrue."\r\n";
 			}
-			}
+			//}
 		}
 		else {
 			//$output = false;
