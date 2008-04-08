@@ -12,9 +12,9 @@ define("GNUTELLA",			"yes");	//If "yes" this cache will handle Gnutella (G1) req
 define("GNUTELLA2",			"yes");	//If "yes" this cache will handle Gnutella2 (G2) requests.
 define("UDP",				"yes");	//If "yes" this cache will use and allow UDP packets. !!!NOT YET IMPLEMENTED!!!
 define("TIMEOUT",			"25");	//Timeout For Connecting Out To Given GWCs.
-define("DDOS",				"no");	//Should The Cache Check An Incoming IP Against The IP Variable?
-define("FLOOD",				"no");	//Should The Cache Prevent Flooding?
-define("CONNECTS_ALLOWED",	"25");	//How May Connects In A Hour To Tolerate Before Blocking A Client?
+define("DDOS",				"yes");	//Should The Cache Check An Incoming IP Against The IP Variable?
+define("FLOOD",				"yes");	//Should The Cache Prevent Flooding?
+define("CONNECTS_ALLOWED",	"10");	//How May Connects In A Hour To Tolerate Before Blocking A Client?
 define("OTHER_PORTS",		"no");	//Can The Cache Contact Non-Port 80 Caches?
 //Listing Limits:
 define("LIMIT_G1_HOSTS",	"30");	//Limit for how many hosts to read off the stored file.
