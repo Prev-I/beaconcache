@@ -49,7 +49,7 @@ $cluster = var_cluster();				//Cluster Variable To Add Info For Each Host
 ////////Workaround For The Gnutella Cache Scan, I Hope. :P
 if ($do_ping == false && $do_request == false) {
 	if ($cache_url_inprocessing == true || $ip_inprocessing == true) {
-		$do_ping == true;	//I think the scan may be naughty, as I think it's assuming since its sending the url variable, that it doesn't have to send an update variable too. :P
+		$do_ping = true;	//I think the scan may be naughty, as I think it's assuming since its sending the url variable, that it doesn't have to send an update variable too. :P
 	}
 }
 ////////Spec. 2 Check:
