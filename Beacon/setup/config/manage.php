@@ -57,16 +57,16 @@ else {
 	$timeout_time = $timeout_settings;
 }
 ////////DDoS Check:
-$ddos_settings = DDOS;
-switch ($ddos_settings) {
+$poisoning_settings = POISONING;
+switch ($poisoning_settings) {
 	case yes:
-		$ddos_active = true;
+		$poisoning_active = true;
 		break;
 	case no:
-		$ddos_active = false;
+		$poisoning_active = false;
 		break;
 	default:
-		$ddos_active = false;
+		$poisoning_active = false;
 }
 ////////Flood Check:
 $flood_settings = FLOOD;

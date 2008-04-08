@@ -364,12 +364,6 @@ for ($w = 0; $w <= $limit_g1_urls_num;) {
 		}
 		$w++;
 	}
-if ($statfile) {
-	$stats_total = file("info/statistics/requests_total.dat");
-	$stats_hour = stats_hour();
-	$stats_update = stats_update();
-	$pong_g1_output .= $stats_total[0].$stats_hour.$stats_update;	//Outputting Stats
-}
 if ($pong_g1_output != null || $pong_g1_output != false) {
 	echo ($pong_g1_output);	//Outputting Result
 }
@@ -425,20 +419,6 @@ for ($j = 0; $j <= $limit_g2_urls_num;) {
 		}
 		$j++;
 	}
-if ($statfile) {
-	$stats_total = file("info/statistics/requests_total.dat");
-	$stats_hour = stats_hour();
-	$stats_update = stats_update();
-	$pong_g2_output .= $stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update;	//Outputting Stats
-}
-if ($give_info) {
-	$info_output_detailing = "I|name|".$this_cache."\r\n";
-	$info_output_detailing .= "I|ver|".$just_cache_vs."\r\n";
-	$info_output_detailing .= "I|gwc-site|"."http://sourceforge.net/projects/beaconcache/"."\r\n";
-	$info_output_detailing .= "I|open-source|"."1"."\r\n";
-	$info_output_detailing .= "I|cache-talk|"."vs|"."0.1"."\r\n";
-	echo ($info_output_detailing);
-}
 if ($pong_g2_output != null || $pong_g2_output != false) {
 	echo ($pong_g2_output);	//Outputting Result
 }
@@ -450,6 +430,20 @@ else {
 	die("ERROR|Network ".$which_gnutella." not supported\r\n");
 }
 /////////////END PONGS
+}
+if ($statfile == true) {
+	$stats_total = file("info/statistics/requests_total.dat");
+	$stats_hour = stats_hour();
+	$stats_update = stats_update();
+	echo ($stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update);	//Outputting Stats
+}
+if ($give_info == true) {
+	$info_output_detailing = "I|name|".$this_cache."\r\n";
+	$info_output_detailing .= "I|ver|".$just_cache_vs."\r\n";
+	$info_output_detailing .= "I|gwc-site|"."http://sourceforge.net/projects/beaconcache/"."\r\n";
+	$info_output_detailing .= "I|open-source|"."1"."\r\n";
+	$info_output_detailing .= "I|cache-talk|"."vs|"."0.1"."\r\n";
+	echo($info_output_detailing);
 }
 }
 ?>

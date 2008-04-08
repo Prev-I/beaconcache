@@ -13,7 +13,6 @@ $ping = var_ping_first();				//Ping String Request
 $leaves = var_leaves();					//Number Of Leaves In A Hub - To be used in later Beacon Cache versions.
 $ip_inprocessing_old = var_ip1();		//Old Update IP
 $ip_inprocessing = var_ip();			//Update IP
-$give_info = var_info();				//Info Variable - Spec. 2 Only For Now
 $cache_url_inprocessing_old = var_url1();//Old Update Cache
 $cache_url_inprocessing = var_url();	//Update Cache
 ////////Very Old IP Updating From Spec. 1?
@@ -43,15 +42,10 @@ if ($bfile == true) {
 	$urlfile = "1";
 }
 ////////Spec. 2 Variables:
+$give_info = var_info();				//Cache Info Variable
 $do_request = var_get();				//Get Variable
 $multi = var_multi();					//Multi Variable
 $cluster = var_cluster();				//Cluster Variable To Add Info For Each Host
-////////Workaround For The Gnutella Cache Scan, I Hope. :P
-if ($do_ping == false && $do_request == false) {
-	if ($cache_url_inprocessing == true || $ip_inprocessing == true) {
-		$do_ping = true;	//I think the scan may be naughty, as I think it's assuming since its sending the url variable, that it doesn't have to send an update variable too. :P
-	}
-}
 ////////Spec. 2 Check:
 if ($which_gnutella == true) {
 	$cache_spec = "2";
@@ -63,6 +57,9 @@ elseif ($multi == true) {
 	$cache_spec = "2";
 }
 elseif ($do_request == true) {
+	$cache_spec = "2";
+}
+elseif ($do_ping == true) {
 	$cache_spec = "2";
 }
 ////////Spec. 1 Check:
@@ -78,7 +75,7 @@ elseif ($ip_inprocessing_old == true || $cache_url_inprocessing_old == true) {
 }
 ////////Spec. 2 Again:
 if ($multi == true) {
-	$cache_spec = "2";		//For Spec. 2 ping a bit?
+	$cache_spec = "2";		//For Spec. 2 ping?
 }
 ////////If None Yet:
 if ($cache_spec == "1" || $cache_spec == "2") {
@@ -86,6 +83,12 @@ if ($cache_spec == "1" || $cache_spec == "2") {
 else {
 	$cache_spec = "1";
 	$ping_question = true;
+}
+////////For The Spec. 1 Updating Without The Update Variable:
+if ($do_ping == false && $do_request == false && $cache_spec == "1") {
+	if ($cache_url_inprocessing == true || $ip_inprocessing == true) {
+		$do_ping = true;
+	}
 }
 ////////Web Front If No Variables Detected
 if ($client == false && $ping == false && $version == false && $hostfile == false && $urlfile == false && $bfile == false && $which_gnutella == false) {

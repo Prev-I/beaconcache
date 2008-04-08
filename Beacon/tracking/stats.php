@@ -222,7 +222,7 @@ function read_clients() {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iMesh:</td><td bgcolor=\"#ECECEC\"> ".$mesh."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">MLDonkey:</td><td bgcolor=\"#ECECEC\"> ".$mldk."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">giFT:</td><td bgcolor=\"#ECECEC\"> ".$gift."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mute:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mutella:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Qutella:</td><td bgcolor=\"#ECECEC\"> ".$qtel."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GNucleus:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GnucDNA:</td><td bgcolor=\"#ECECEC\"> ".$gdna."</td></tr>";

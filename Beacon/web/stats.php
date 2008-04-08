@@ -63,9 +63,9 @@ if(file_exists("info/statistics/ddos.dat") == false) {
 		$stajkljkljffdd = fopen("info/statistics/ddos.dat", "w");
 		fclose($stajkljkljffdd);
 }
-if ($ddos_active == true) {
-	$ddos_cou = file("info/statistics/ddos.dat");
-	$ddos_carry = $ddos_cou[0];
+if ($poisoning_active == true) {
+	$poisoning_cou = file("info/statistics/ddos.dat");
+	$poisoning_carry = $poisoning_cou[0];
 }
 else {
 	$ddos_carry = "OFF";
@@ -76,7 +76,7 @@ if ($flood_active == true) {
 else {
 	$flood_iftrue = "<font color=\"red\"> OFF";
 }
-echo( "<td bgcolor=\"#DDDDFF\">Total Core Requests:</td><td bgcolor=\"#ECECEC\"> ".$stats_total[0]."</td></tr><tr><td bgcolor=\"#DDDDFF\">Core Requests An Hour:</td><td bgcolor=\"#ECECEC\"> ".$stats_hour."</td></tr><tr><td bgcolor=\"#DDDDFF\">Updates An Hour:</td><td bgcolor=\"#ECECEC\"> ".$stats_update."</td></tr><tr><td bgcolor=\"#DDDDFF\">Total Warnings:</td><td bgcolor=\"#ECECEC\"><font color=\"#999944\"> ".$warnings_carry."</font></td></tr><tr><td bgcolor=\"#DDDDFF\">DDoS Preventions:</td><td bgcolor=\"#ECECEC\"><font color=\"red\"> ".$ddos_carry."</font></td></tr><tr><td bgcolor=\"#DDDDFF\">Flood Protection:</td><td bgcolor=\"#ECECEC\">".$flood_iftrue."</font></td>");
+echo( "<td bgcolor=\"#DDDDFF\">Total Core Requests:</td><td bgcolor=\"#ECECEC\"> ".$stats_total[0]."</td></tr><tr><td bgcolor=\"#DDDDFF\">Core Requests An Hour:</td><td bgcolor=\"#ECECEC\"> ".$stats_hour."</td></tr><tr><td bgcolor=\"#DDDDFF\">Updates An Hour:</td><td bgcolor=\"#ECECEC\"> ".$stats_update."</td></tr><tr><td bgcolor=\"#DDDDFF\">Total Warnings:</td><td bgcolor=\"#ECECEC\"><font color=\"#999944\"> ".$warnings_carry."</font></td></tr><tr><td bgcolor=\"#DDDDFF\">Poisoning Prevents:</td><td bgcolor=\"#ECECEC\"><font color=\"red\"> ".$poisoning_carry."</font></td></tr><tr><td bgcolor=\"#DDDDFF\">Flood Protection:</td><td bgcolor=\"#ECECEC\">".$flood_iftrue."</font></td>");
 ?>
 </tr>
 </table>
