@@ -56,7 +56,7 @@ if ($timeout_settings == false || $timeout_settings > 55) {
 else {
 	$timeout_time = $timeout_settings;
 }
-////////DDoS Check:
+////////Poisoning Check:
 $poisoning_settings = POISONING;
 switch ($poisoning_settings) {
 	case yes:

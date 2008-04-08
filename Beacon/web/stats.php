@@ -59,12 +59,12 @@ if(file_exists("info/statistics/warnings.dat") == false) {
 }
 $warnings_cou = file("info/statistics/warnings.dat");
 $warnings_carry = $warnings_cou[0];
-if(file_exists("info/statistics/ddos.dat") == false) {
-		$stajkljkljffdd = fopen("info/statistics/ddos.dat", "w");
+if(file_exists("info/statistics/poison.dat") == false) {
+		$stajkljkljffdd = fopen("info/statistics/poison.dat", "w");
 		fclose($stajkljkljffdd);
 }
 if ($poisoning_active == true) {
-	$poisoning_cou = file("info/statistics/ddos.dat");
+	$poisoning_cou = file("info/statistics/poison.dat");
 	$poisoning_carry = $poisoning_cou[0];
 }
 else {

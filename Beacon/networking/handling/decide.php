@@ -23,12 +23,12 @@ if ($ip_inprocessing_old) {
 if ($cache_url_inprocessing_old) {
 	$cache_url_inprocessing = $cache_url_inprocessing_old;
 }
-////////IP Variable DDoS Protection:
-if ($ddos_active == true) {
+////////IP Variable Poisoning Protection:
+if ($poison_active == true) {
 	$ip_dissasib = explode(":", $ip_inprocessing);
 	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 		$ip_inprocessing = false;
-		write_ddos();
+		write_poison();
 	}
 }
 ////////Spec. 1 Variables:

@@ -87,14 +87,14 @@ function save_warning() {
 	fwrite($w_sv, $val_w."\r\n");
 	fclose($w_sv);
 }
-function write_ddos() {
-	if(file_exists("info/statistics/ddos.dat") == false) {
-		$stats_w = fopen("info/statistics/ddos.dat", "x");
+function write_poison() {
+	if(file_exists("info/statistics/poison.dat") == false) {
+		$stats_w = fopen("info/statistics/poison.dat", "x");
 		fclose($stats_w);
 	}
-	$w_sv = fopen("info/statistics/ddos.dat", "r+");
-	$za = file("info/statistics/ddos.dat");
-	$skjhk = fopen("info/statistics/ddos.dat", "w");
+	$w_sv = fopen("info/statistics/poison.dat", "r+");
+	$za = file("info/statistics/poison.dat");
+	$skjhk = fopen("info/statistics/poison.dat", "w");
 	flock($w_sv, LOCK_EX);
 	$val_w = $za[0] + 1;
 	fwrite($w_sv, $val_w."\r\n");
