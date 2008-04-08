@@ -431,6 +431,14 @@ if ($statfile) {
 	$stats_update = stats_update();
 	$pong_g2_output .= $stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update;	//Outputting Stats
 }
+if ($give_info) {
+	$info_output_detailing = "I|name|".$this_cache."\r\n";
+	$info_output_detailing .= "I|ver|".$just_cache_vs."\r\n";
+	$info_output_detailing .= "I|gwc-site|"."http://sourceforge.net/projects/beaconcache/"."\r\n";
+	$info_output_detailing .= "I|open-source|"."1"."\r\n";
+	$info_output_detailing .= "I|cache-talk|"."vs|"."0.1"."\r\n";
+	echo ($info_output_detailing);
+}
 if ($pong_g2_output != null || $pong_g2_output != false) {
 	echo ($pong_g2_output);	//Outputting Result
 }

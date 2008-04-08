@@ -12,15 +12,17 @@ $ping = var_ping_first();				//Ping String Request
 $leaves = var_leaves();					//Number Of Leaves In A Hub - To be used in later Beacon Cache versions.
 $ip_inprocessing_old = var_ip1();		//Old Update IP
 $ip_inprocessing = var_ip();			//Update IP
+$give_info = var_info();				//Info Variable - Spec. 2 Only For Now
+////////Very Old IP Updating From Spec. 1?
 if ($ip_inprocessing_old) {
 	$ip_inprocessing = $ip_inprocessing_old;
 }
 $cache_url_inprocessing_old = var_url1();//Old Update Cache
 $cache_url_inprocessing = var_url();	//Update Cache
+////////Very Old URL Updating From Spec. 1?
 if ($cache_url_inprocessing_old) {
 	$cache_url_inprocessing = $cache_url_inprocessing_old;
 }
-$cache_master_save = $cache_url_inprocessing;
 //IP Variable DDoS Protection:
 if ($ddos_active == true) {
 $ip_dissasib = explode(":", $ip_inprocessing);
@@ -32,9 +34,9 @@ if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 //Spec. 1 Variables:
 $urlfile = var_urlfile();				//Urlfile Variable
 $hostfile = var_hostfile();				//Hostfile Variable
-$bffile = var_bffile();					//BFile Variable To Ask For Hosts And URLs
+$bfile = var_bfile();					//BFile Variable To Ask For Hosts And URLs
 $statfile = var_statfile();				//Statfile Variable To Ask For Stats
-if ($bffile) {							//Set Hostfile And Urlfile True If Bffile Is True
+if ($bfile == true) {							//Set Hostfile And Urlfile True If Bfile Is True
 	$hostfile = "1";
 	$urlfile = "1";
 }
@@ -57,7 +59,7 @@ elseif ($do_request == true) {
 	$cache_spec = "2";
 }
 //Spec. 1 Check:
-if ($hostfile == true || $urlfile == true || $bffile == true) {
+if ($hostfile == true || $urlfile == true || $bfile == true) {
 	$cache_spec = "1";
 }
 elseif ($which_gnutella == false) {
@@ -79,8 +81,8 @@ else {
 	$ping_question = true;
 }
 //Web Front If No Variables Detected
-if ($client == false && $ping == false && $version == false && $hostfile == false && $urlfile == false && $bffile == false && $which_gnutella == false) {
-	if ($do_ping == false && $do_request == false && $cluster == false && $multi == false && $statfile == false) {
+if ($client == false && $ping == false && $version == false && $hostfile == false && $urlfile == false && $bfile == false && $which_gnutella == false) {
+	if ($do_ping == false && $do_request == false && $cluster == false && $multi == false && $statfile == false && $info == false) {
 		$cache_spec = "none";
 	}
 }

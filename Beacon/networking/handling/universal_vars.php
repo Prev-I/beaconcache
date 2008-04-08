@@ -12,6 +12,11 @@ function var_updates() {
 $receive = $_GET["update"];
 return $receive;
 }
+///////////The Info Variable To Give Details On The Cache:
+function var_info() {
+$info_given = $_GET["info"];
+return $info_given;
+}
 ///////////The Client Variable For The Client Name:
 function var_clientkind() {
 $clientsee = $_GET["client"];
@@ -89,7 +94,7 @@ $urlfile_given = $_GET["urlfile"];
 return $urlfile_given;
 }
 ///////////The BFile Variable Asking For Hosts & Urls
-function var_bffile() {
+function var_bfile() {
 $bfile_given = $_GET["bfile"];
 return $bfile_given;
 }
