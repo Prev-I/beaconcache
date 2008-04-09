@@ -12,6 +12,14 @@ stats_write_update();	//Update Stats
 if ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
 $timer_gnutella_host = time();
 if ($ip_inprocessing == true) {
+////////IP Variable Poisoning Protection:
+if ($poisoning_active == true) {
+	$ip_dissasib = explode(":", $ip_inprocessing);
+	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
+		$ip_inprocessing = false;
+		write_poison();
+	}
+}
 /////IP Duplicate Check:
 if (file_exists("gnutella/hosts/store.dat") == false) {
 	$creation1 = fopen("gnutella/hosts/store.dat", "x");

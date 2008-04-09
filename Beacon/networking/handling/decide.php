@@ -23,14 +23,6 @@ if ($ip_inprocessing_old) {
 if ($cache_url_inprocessing_old) {
 	$cache_url_inprocessing = $cache_url_inprocessing_old;
 }
-////////IP Variable Poisoning Protection:
-if ($poisoning_active == true) {
-	$ip_dissasib = explode(":", $ip_inprocessing);
-	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
-		$ip_inprocessing = false;
-		write_poison();
-	}
-}
 ////////Spec. 1 Variables:
 $urlfile = var_urlfile();				//Urlfile Variable
 $hostfile = var_hostfile();				//Hostfile Variable
