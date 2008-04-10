@@ -19,14 +19,19 @@ else {
 		}
 		$altreader1 = fopen("gnutella/hosts/store.dat", "a");
 		flock($altreader1, LOCK_EX);
-		fwrite($altreader1, $host."|".$host_age."\r\n");
+		if ($clustering_in == false) {
+			fwrite($altreader1, $host."|".$host_age."\r\n");
+		}
+		else {
+			fwrite($altreader1, $host."|".$host_age."|".$clustering_in."\r\n");
+		}
 		fclose($altreader1);
 		$reader1_reader = fopen("gnutella/hosts/store.dat", "r+");
 		$reads1 = file("gnutella/hosts/store.dat");
 		$counter_hostsave = count($reads1);
 		if ($counter_hostsave >= $limit_g1_hosts_num2) {
 			foreach ($reads1 as $readshh) {
-				list($host2[$counter43], $host_age2[$counter44], $clustering_in[$counter45]) = explode("|", $readshh);
+				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
 				$counter43++;
 				$counter44++;
 				$counter45++;
@@ -38,11 +43,11 @@ else {
 			$cprk = 1;
 			while ($cprd <= $limit_g1_hosts_num2) {
 				$reader1_reader = fopen("gnutella/hosts/store.dat", "a+");
-				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in == false) {
+				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == false) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
-				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in == true) {
-					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_in);
+				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == true) {
+					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_i[$cprk]);
 				}
 				fclose($reader1_reader);
 				$cprd++;
@@ -60,13 +65,19 @@ else {
 		$reader2 = fopen("gnutella2/hosts/store.dat", "a");
 		flock($reader2, LOCK_EX);
 		fwrite($reader2, $host."|".$host_age."\r\n");
+		if ($clustering_in == false) {
+			fwrite($reader2, $host."|".$host_age."\r\n");
+		}
+		else {
+			fwrite($reader2, $host."|".$host_age."|".$clustering_in."\r\n");
+		}
 		fclose($reader2);
 		$reader1_reader = fopen("gnutella2/hosts/store.dat", "r+");
 		$reads1 = file("gnutella2/hosts/store.dat");
 		$counter_hostsave = count($reads1);
 		if ($counter_hostsave >= $limit_g2_hosts_num2) {
 			foreach ($reads1 as $readshh) {
-				list($host2[$counter43], $host_age2[$counter44], $clustering_in[$counter45]) = explode("|", $readshh);
+				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
 				$counter43++;
 				$counter44++;
 				$counter45++;
@@ -78,11 +89,11 @@ else {
 			$cprk = 1;
 			while ($cprd <= $limit_g2_hosts_num2) {
 				$reader1_reader = fopen("gnutella2/hosts/store.dat", "a+");
-				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in[$cprk] == false) {
+				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == false) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
-				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in[$cprk] == true) {
-					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_in[$cprk]);
+				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == true) {
+					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_i[$cprk]);
 				}
 				fclose($reader1_reader);
 				$cprd++;
@@ -99,14 +110,19 @@ else {
 		}
 		$altreader1 = fopen("gnutella/hosts/store.dat", "a");
 		flock($altreader1, LOCK_EX);
-		fwrite($altreader1, $host."|".$host_age."\r\n");
+		if ($clustering_in == false) {
+			fwrite($altreader1, $host."|".$host_age."\r\n");
+		}
+		else {
+			fwrite($altreader1, $host."|".$host_age."|".$clustering_in."\r\n");
+		}
 		fclose($altreader1);
 		$reader1_reader = fopen("gnutella/hosts/store.dat", "r+");
 		$reads1 = file("gnutella/hosts/store.dat");
 		$counter_hostsave = count($reads1);
 		if ($counter_hostsave >= $limit_g1_hosts_num2) {
 			foreach ($reads1 as $readshh) {
-				list($host2[$counter43], $host_age2[$counter44], $clustering_in[$counter45]) = explode("|", $readshh);
+				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
 				$counter43++;
 				$counter44++;
 				$counter45++;
@@ -118,11 +134,11 @@ else {
 			$cprk = 1;
 			while ($cprd <= $limit_g1_hosts_num2) {
 				$reader1_reader = fopen("gnutella/hosts/store.dat", "a+");
-				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in[$cprk] == false) {
+				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == false) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
-				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in == true) {
-					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_in[$cprk]);
+				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == true) {
+					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_i[$cprk]);
 				}
 				fclose($reader1_reader);
 				$cprd++;
