@@ -333,7 +333,7 @@ $getting_caches_g1 = file("gnutella/caches/good/store.dat");
 $k = count($getting_hosts_g1);
 $k_k = count($getting_caches_g1);
 while ($k >= 0) {
-	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], $cluster_output) = explode("|", $getting_hosts_g1[$k]);
+	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], $cluster_output[$k]) = explode("|", $getting_hosts_g1[$k]);
 	$g1_age_hosts_diff[$k] = $time_rd1 - $g1_age_hosts_read[$k];
 	$k--;
 }
@@ -393,7 +393,7 @@ $getting_caches_g2 = file("gnutella2/caches/good/store.dat");
 $gh = count($getting_hosts_g2);
 $gh_gh = count($getting_caches_g2);
 while ($gh >= 0) {
-	list($g2_ip_hosts_read[$gh], $g2_age_hosts_read[$gh], $cluster_output) = explode("|", $getting_hosts_g2[$gh]);
+	list($g2_ip_hosts_read[$gh], $g2_age_hosts_read[$gh], $cluster_output[$gh]) = explode("|", $getting_hosts_g2[$gh]);
 	$g2_age_hosts_diff[$gh] = $time_rd2 - $g2_age_hosts_read[$gh];
 	$gh--;
 }

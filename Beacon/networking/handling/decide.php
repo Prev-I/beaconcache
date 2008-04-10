@@ -118,6 +118,5 @@ if ($cache_spec == "2") {
 	else {
 		$cluster_out = false;
 	}
-	}
 }
 ?>
