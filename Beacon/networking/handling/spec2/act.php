@@ -333,7 +333,7 @@ $getting_caches_g1 = file("gnutella/caches/good/store.dat");
 $k = count($getting_hosts_g1);
 $k_k = count($getting_caches_g1);
 while ($k >= 0) {
-	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], $cluster_output[$k]) = explode("|", $getting_hosts_g1[$k]);
+	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], $cluster_outputs[$k]) = explode("|", $getting_hosts_g1[$k]);
 	$g1_age_hosts_diff[$k] = $time_rd1 - $g1_age_hosts_read[$k];
 	$k--;
 }
@@ -351,10 +351,10 @@ for ($g = 0; $g <= $limit_g1_hosts_num;) {
 			$g = $limit_g1_hosts_num;	//To prevent CPU wastage! :P
 		}
 		if ($g1_ip_hosts_read[$g] != null) {
-			if ($cluster_output == false) {
+			if ($cluster_outputs[$g] == false) {
 				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], "");
 			}
-			elseif ($cluster_output == true) {
+			elseif ($cluster_output[$g] == true) {
 				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], $cluster_output[$g]);
 			}
 			$pong_g1_output .= "\r\n";
@@ -393,7 +393,7 @@ $getting_caches_g2 = file("gnutella2/caches/good/store.dat");
 $gh = count($getting_hosts_g2);
 $gh_gh = count($getting_caches_g2);
 while ($gh >= 0) {
-	list($g2_ip_hosts_read[$gh], $g2_age_hosts_read[$gh], $cluster_output[$gh]) = explode("|", $getting_hosts_g2[$gh]);
+	list($g2_ip_hosts_read[$gh], $g2_age_hosts_read[$gh], $cluster_outputs[$gh]) = explode("|", $getting_hosts_g2[$gh]);
 	$g2_age_hosts_diff[$gh] = $time_rd2 - $g2_age_hosts_read[$gh];
 	$gh--;
 }
@@ -411,11 +411,11 @@ for ($i = 0; $i <= $limit_g2_hosts_num;) {
 			$i = $limit_g2_hosts_num;	//To prevent CPU wastage! :P
 		}
 		if ($g2_ip_hosts_read[$i] != null) {
-			if ($cluster_output == false) {
+			if ($cluster_outputs[$i] == false) {
 				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], "");
 			}
-			elseif ($cluster_output == true) {
-				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], $cluster_output[$i]);
+			elseif ($cluster_outputs[$i] == true) {
+				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], $cluster_outputs[$i]);
 			}
 			$pong_g2_output .= "\r\n";
 			$save_cpu_time_3 = $i;	//To prevent CPU wastage during cleaning! :P
