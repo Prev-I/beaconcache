@@ -352,7 +352,7 @@ for ($g = 0; $g <= $limit_g1_hosts_num;) {
 		}
 		if ($g1_ip_hosts_read[$g] != null) {
 			if ($cluster_outputs[$g] == false) {
-				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], "");
+				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], false);
 			}
 			elseif ($cluster_outputs[$g] == true) {
 				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], $cluster_outputs[$g]);
@@ -412,7 +412,7 @@ for ($i = 0; $i <= $limit_g2_hosts_num;) {
 		}
 		if ($g2_ip_hosts_read[$i] != null) {
 			if ($cluster_outputs[$i] == false) {
-				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], "");
+				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], false);
 			}
 			elseif ($cluster_outputs[$i] == true) {
 				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], $cluster_outputs[$i]);
