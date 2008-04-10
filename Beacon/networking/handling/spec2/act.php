@@ -354,8 +354,8 @@ for ($g = 0; $g <= $limit_g1_hosts_num;) {
 			if ($cluster_outputs[$g] == false) {
 				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], "");
 			}
-			elseif ($cluster_output[$g] == true) {
-				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], $cluster_output[$g]);
+			elseif ($cluster_outputs[$g] == true) {
+				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], $cluster_outputs[$g]);
 			}
 			$pong_g1_output .= "\r\n";
 			$save_cpu_time_1 = $g;	//To prevent CPU wastage during cleaning! :P
