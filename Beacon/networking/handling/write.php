@@ -151,8 +151,8 @@ else {
 }
 ///Saving The Good URLs:
 function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_urls_num, $limit_g2_urls_num) {
-$limit_g1_urls_num2 = $limit_g1_urls_num + 1;
-$limit_g2_urls_num2 = $limit_g2_urls_num + 1;
+$limit_g1_urls_num2 = $limit_g1_urls_num;
+$limit_g2_urls_num2 = $limit_g2_urls_num;
 if ($alt_cache_url == false) {
 }
 else {
