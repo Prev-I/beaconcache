@@ -22,8 +22,11 @@ else {
 		if ($clustering_in == false) {
 			fwrite($altreader1, $host."|".$host_age."\r\n");
 		}
-		else {
+		elseif ($clustering_in == true && $clustering_in != null) {
 			fwrite($altreader1, $host."|".$host_age."|".$clustering_in."\r\n");
+		}
+		else {
+			fwrite($altreader1, $host."|".$host_age."\r\n");
 		}
 		fclose($altreader1);
 		$reader1_reader = fopen("gnutella/hosts/store.dat", "r+");
@@ -68,8 +71,11 @@ else {
 		if ($clustering_in == false) {
 			fwrite($reader2, $host."|".$host_age."\r\n");
 		}
-		else {
+		elseif ($clustering_in == true && $clustering_in != null) {
 			fwrite($reader2, $host."|".$host_age."|".$clustering_in."\r\n");
+		}
+		else {
+			fwrite($altreader1, $host."|".$host_age."\r\n");
 		}
 		fclose($reader2);
 		$reader1_reader = fopen("gnutella2/hosts/store.dat", "r+");
@@ -113,8 +119,11 @@ else {
 		if ($clustering_in == false) {
 			fwrite($altreader1, $host."|".$host_age."\r\n");
 		}
-		else {
+		elseif ($clustering_in == true && $clustering_in != null) {
 			fwrite($altreader1, $host."|".$host_age."|".$clustering_in."\r\n");
+		}
+		else {
+			fwrite($altreader1, $host."|".$host_age."\r\n");
 		}
 		fclose($altreader1);
 		$reader1_reader = fopen("gnutella/hosts/store.dat", "r+");

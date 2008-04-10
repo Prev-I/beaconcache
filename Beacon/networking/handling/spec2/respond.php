@@ -113,7 +113,7 @@ if ($host) {
 			$output.= "|".$age;		//Adding The Age.
 		}
 		else {
-			$output.= "|"."1";	//Defaults To The Age Of 1 Second If None Present.
+			$output.= "|"."1";		//Defaults To The Age Of 1 Second If None Present.
 		}
 	}
 	elseif ($cluster == true) {
@@ -121,7 +121,7 @@ if ($host) {
 			$output.= "|".$age."|".$cluster;		//Adding The Age.
 		}
 		else {
-			$output.= "|"."1"."|".$cluster;	//Defaults To The Age Of 1 Second If None Present.
+			$output.= "|"."1"."|".$cluster;			//Defaults To The Age Of 1 Second If None Present.
 		}
 	}
 return $output;
