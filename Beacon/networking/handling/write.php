@@ -49,7 +49,7 @@ else {
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == false) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
-				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == true) {
+				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == true && $clustering_i[$cprk] != null) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_i[$cprk]);
 				}
 				fclose($reader1_reader);
@@ -99,7 +99,7 @@ else {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
 				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == true) {
-					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_i[$cprk]);
+					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_i[$cprk] && $clustering_i[$cprk] != null);
 				}
 				fclose($reader1_reader);
 				$cprd++;
@@ -147,7 +147,7 @@ else {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
 				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == true) {
-					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_i[$cprk]);
+					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_i[$cprk] && $clustering_i[$cprk] != null);
 				}
 				fclose($reader1_reader);
 				$cprd++;
