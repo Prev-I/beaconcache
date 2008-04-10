@@ -147,7 +147,7 @@ $dd_counta = count($stats_file_reads1);
 $dd_countb = $dd_counta;
 while ($dd_counta >= 0) {
 	$dd_counta--;
-	list($stats_file_host[$dd_counta], $stats_file_age[$dd_counta]) = explode("|", $stats_file_reads1[$dd_counta]);
+	list($stats_file_host[$dd_counta], $stats_file_age[$dd_counta], ) = explode("|", $stats_file_reads1[$dd_counta]);
 }
 print "<tr><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>";
 foreach ($stats_file_host as $hosted) {
@@ -168,7 +168,7 @@ $dd_counta1 = count($stats_file_reads2);
 $dd_countb1 = $dd_counta1;
 while ($dd_counta1 >= 0) {
 	$dd_counta1--;
-	list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1]) = explode("|", $stats_file_reads2[$dd_counta1]);
+	list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1], ) = explode("|", $stats_file_reads2[$dd_counta1]);
 }
 print "<tr><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>";
 foreach ($stats_file_host2 as $hosted2) {

@@ -99,20 +99,30 @@ if ($alt_cache) {
 		$output.= "|".$age;		//Adding The Age.
 	}
 	else {
-		$output.= "|"."1";	//Defaults To The Age Of 9999 Seconds If None Present.
+		$output.= "|"."1";	//Defaults To The Age Of 1 Second If None Present.
 	}
 return $output;
 }
 }
 //////////////////H - Hosts:
-function output_host($host, $age) {
+function output_host($host, $age, $cluster) {
 if ($host) {
 	$output = "H|".$host;
-	if ($age == true) {
-		$output.= "|".$age;		//Adding The Age.
+	if ($cluster == false) {
+		if ($age == true) {
+			$output.= "|".$age;		//Adding The Age.
+		}
+		else {
+			$output.= "|"."1";	//Defaults To The Age Of 1 Second If None Present.
+		}
 	}
-	else {
-		$output.= "|"."1";	//Defaults To The Age Of 9999 Seconds If None Present.
+	elseif ($cluster == true) {
+		if ($age == true) {
+			$output.= "|".$age."|".$cluster;		//Adding The Age.
+		}
+		else {
+			$output.= "|"."1"."|".$cluster;	//Defaults To The Age Of 1 Second If None Present.
+		}
 	}
 return $output;
 }

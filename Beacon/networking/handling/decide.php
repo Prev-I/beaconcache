@@ -104,4 +104,20 @@ if ($client == false && $cache_spec != "none") {
 		die("WARNING: Invalid client");
 	}
 }
+////////Clustering Info For Spec. 2
+if ($cache_spec == "2") {
+	if ($cluster == true) {
+		$cluster_size = strlen($cluster);
+		if ($cluster_size < 256) {
+			$cluster_out = $cluster;
+		}
+		else {
+			$cluster_out = false;
+		}
+	}
+	else {
+		$cluster_out = false;
+	}
+	}
+}
 ?>

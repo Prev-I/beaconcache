@@ -48,7 +48,7 @@ if ($ip_inprocessing == false) {			//Give Error
 			$skip_blank = "1";
 }
 if ($ff_count == false) {
-	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num);
+	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out);
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
 }
 elseif ($skip_blank != "1" || $ip_bad == true) {
@@ -199,7 +199,7 @@ if ($ip_inprocessing == false) {		//Error
 		$skip_blank3 = "1";
 }
 if ($q_count == false) {
-	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num);
+	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out);
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
 }
 elseif ($skip_blank3 != "1" || $ip_bad == true) {
@@ -333,7 +333,7 @@ $getting_caches_g1 = file("gnutella/caches/good/store.dat");
 $k = count($getting_hosts_g1);
 $k_k = count($getting_caches_g1);
 while ($k >= 0) {
-	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k]) = explode("|", $getting_hosts_g1[$k]);
+	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], $cluster_output) = explode("|", $getting_hosts_g1[$k]);
 	$g1_age_hosts_diff[$k] = $time_rd1 - $g1_age_hosts_read[$k];
 	$k--;
 }
@@ -351,7 +351,12 @@ for ($g = 0; $g <= $limit_g1_hosts_num;) {
 			$g = $limit_g1_hosts_num;	//To prevent CPU wastage! :P
 		}
 		if ($g1_ip_hosts_read[$g] != null) {
-			$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g]);
+			if ($cluster_output == false) {
+				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], "");
+			}
+			elseif ($cluster_output == true) {
+				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g12_age_hosts_diff[$g], $cluster_output[$g]);
+			}
 			$pong_g1_output .= "\r\n";
 			$save_cpu_time_1 = $g;	//To prevent CPU wastage during cleaning! :P
 		}
@@ -388,7 +393,7 @@ $getting_caches_g2 = file("gnutella2/caches/good/store.dat");
 $gh = count($getting_hosts_g2);
 $gh_gh = count($getting_caches_g2);
 while ($gh >= 0) {
-	list($g2_ip_hosts_read[$gh], $g2_age_hosts_read[$gh]) = explode("|", $getting_hosts_g2[$gh]);
+	list($g2_ip_hosts_read[$gh], $g2_age_hosts_read[$gh], $cluster_output) = explode("|", $getting_hosts_g2[$gh]);
 	$g2_age_hosts_diff[$gh] = $time_rd2 - $g2_age_hosts_read[$gh];
 	$gh--;
 }
@@ -406,7 +411,12 @@ for ($i = 0; $i <= $limit_g2_hosts_num;) {
 			$i = $limit_g2_hosts_num;	//To prevent CPU wastage! :P
 		}
 		if ($g2_ip_hosts_read[$i] != null) {
-			$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i]);
+			if ($cluster_output == false) {
+				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], "");
+			}
+			elseif ($cluster_output == true) {
+				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], $cluster_output[$i]);
+			}
 			$pong_g2_output .= "\r\n";
 			$save_cpu_time_3 = $i;	//To prevent CPU wastage during cleaning! :P
 		}

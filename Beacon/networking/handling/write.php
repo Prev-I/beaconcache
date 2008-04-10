@@ -5,7 +5,7 @@
 //be erroneous!
 //#############
 ///Saving The Hosts:
-function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $limit_g2_hosts_num) {
+function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $limit_g2_hosts_num, $clustering_in) {
 $limit_g1_hosts_num2 = $limit_g1_hosts_num;
 $limit_g2_hosts_num2 = $limit_g2_hosts_num;
 //Processing Gnutella
@@ -36,8 +36,11 @@ else {
 			$cprf = 1;
 			while ($cprd <= $limit_g1_hosts_num2) {
 				$reader1_reader = fopen("gnutella/hosts/store.dat", "a+");
-				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
-				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
+				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in == false) {
+					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
+				}
+				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in == true) {
+					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_in);
 				}
 				fclose($reader1_reader);
 				$cprd++;
@@ -70,8 +73,11 @@ else {
 			$cprf = 1;
 			while ($cprd <= $limit_g2_hosts_num2) {
 				$reader1_reader = fopen("gnutella2/hosts/store.dat", "a+");
-				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
-				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
+				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in == false) {
+					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
+				}
+				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in == true) {
+					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_in);
 				}
 				fclose($reader1_reader);
 				$cprd++;
@@ -104,8 +110,11 @@ else {
 			$cprf = 1;
 			while ($cprd <= $limit_g1_hosts_num2) {
 				$reader1_reader = fopen("gnutella/hosts/store.dat", "a+");
-				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
-				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
+				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in == false) {
+					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
+				}
+				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_in == true) {
+					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_in);
 				}
 				fclose($reader1_reader);
 				$cprd++;

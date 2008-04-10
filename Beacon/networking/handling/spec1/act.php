@@ -46,7 +46,7 @@ if ($ip_inprocessing == false) {	//Error
 			$skip_blank5 = "1";
 }
 if ($o_count == false) {
-	host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num);
+	host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, "");
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 }
 elseif ($skip_blank5 != "1" || $ip_bad == true) {
@@ -182,7 +182,7 @@ $getting_caches_g1 = file("gnutella/caches/good/store.dat");
 $k = count($getting_hosts_g1);
 $k_k = count($getting_caches_g1);
 while ($k >= 0) {
-	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k]) = explode("|", $getting_hosts_g1[$k]);
+	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], ) = explode("|", $getting_hosts_g1[$k]);
 	$g1_age_hosts_diff[$k] = $time_rd1 - $g1_age_hosts_read[$k];
 	$k--;
 }
