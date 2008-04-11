@@ -6,7 +6,7 @@
 	}
 	$submitter2 = $_POST["urladd2"];
 	if ($submitter2) {
-		header("Location: http://".$this_cache_detect."?net=gnutella2&client=BCON&version=2.3.1.3&update=1&url=".$submitter);
+		header("Location: http://".$this_cache_detect."?net=gnutella2&client=BCON&version=2.3.1.3&update=1&url=".$submitter2);
 		exit;
 	}
 ?>
