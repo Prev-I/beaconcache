@@ -15,10 +15,10 @@ else {
 //Gnutella:
 $g1_settings = GNUTELLA;
 switch ($g1_settings) {
-	case yes:
+	case "yes":
 		$g1_active = true;
 		break;
-	case no:
+	case "no":
 		$g1_active = false;
 		break;
 	default:
@@ -27,10 +27,10 @@ switch ($g1_settings) {
 //Gnutella2:
 $g2_settings = GNUTELLA2;
 switch ($g2_settings) {
-	case yes:
+	case "yes":
 		$g2_active = true;
 		break;
-	case no:
+	case "no":
 		$g2_active = false;
 		break;
 	default:
@@ -39,10 +39,10 @@ switch ($g2_settings) {
 ////////UDP Check:
 $udp_settings = UDP;
 switch ($udp_settings) {
-	case yes:
+	case "yes":
 		$udp_active = true;
 		break;
-	case no:
+	case "no":
 		$udp_active = false;
 		break;
 	default:
@@ -59,34 +59,34 @@ else {
 ////////Poisoning Check:
 $poisoning_settings = POISONING;
 switch ($poisoning_settings) {
-	case yes:
+	case "yes":
 		$poisoning_active = true;
 		break;
-	case no:
+	case "no":
 		$poisoning_active = false;
 		break;
 	default:
-		$poisoning_active = false;
+		$poisoning_active = true;
 }
 ////////Flood Check:
 $flood_settings = FLOOD;
 switch ($flood_settings) {
-	case yes:
+	case "yes":
 		$flood_active = true;
 		break;
-	case no:
+	case "no":
 		$flood_active = false;
 		break;
 	default:
-		$flood_active = false;
+		$flood_active = true;
 }
 ////////Flood Check:
 $port_nonstandard_settings = OTHER_PORTS;
 switch ($port_nonstandard_settings) {
-	case yes:
+	case "yes":
 		$port_nonstandard = true;
 		break;
-	case no:
+	case "no":
 		$port_nonstandard = false;
 		break;
 	default:
@@ -204,10 +204,10 @@ fclose($writeover6);
 }
 $ovr_settings = OVERRIDE;
 switch ($ovr_settings) {
-	case yes:
+	case "yes":
 		$ovr_active = true;
 		break;
-	case no:
+	case "no":
 		$ovr_active = false;
 		break;
 	default:
@@ -217,10 +217,10 @@ switch ($ovr_settings) {
 ////////Log Major Errors.
 $log_major_settings = MAJOR_ERRORS;
 switch ($log_major_settings) {
-	case yes:
+	case "yes":
 		$log_major_active = true;
 		break;
-	case no:
+	case "no":
 		$log_major_active = false;
 		break;
 	default:
@@ -229,10 +229,10 @@ switch ($log_major_settings) {
 ////////Log Minor Errors.
 $log_minor_settings = MINOR_ERRORS;
 switch ($log_minor_settings) {
-	case yes:
+	case "yes":
 		$log_minor_active = true;
 		break;
-	case no:
+	case "no":
 		$log_minor_active = false;
 		break;
 	default:
@@ -242,10 +242,10 @@ switch ($log_minor_settings) {
 ////////Web Front:
 $web_front_settings = WEB_FRONT;
 switch ($web_front_settings) {
-	case yes:
+	case "yes":
 		$web_front_active = true;
 	break;
-	case no:
+	case "no":
 		$web_front_active = false;
 	break;
 	default:
@@ -254,10 +254,10 @@ switch ($web_front_settings) {
 ////////Stats Option.
 $stats_settings = STATS;
 switch ($stats_settings) {
-	case yes:
+	case "yes":
 		$stats_active = true;
 		break;
-	case no:
+	case "no":
 		$stats_active = false;
 		break;
 	default:
@@ -266,10 +266,10 @@ switch ($stats_settings) {
 ////////Personal Info Display:
 $personal_settings = PERSONAL;
 switch ($personal_settings) {
-	case yes:
+	case "yes":
 		$personal_active = true;
 		break;
-	case no:
+	case "no":
 		$personal_active = false;
 		break;
 	default:
