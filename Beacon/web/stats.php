@@ -241,3 +241,18 @@ foreach ($stats_file_host4 as $hosted4) {
 </table>
 </td></tr></table>
 </center>
+<br />
+<center>
+<label for="urladd">Add A Gnutella Cache:</label>
+<form method="post">
+<input name="urladd" type="text" id="urladd" />
+<input name="urladder" id="urladder" type="submit" value="Add A G1 Cache" />
+</form>
+</center>
+<center>
+<label for="urladd2">Add A Gnutella2 Cache:</label>
+<form method="post">
+<input name="urladd2" type="text" id="urladd2" />
+<input name="urladder2" id="urladder2" type="submit" value="Add A G2 Cache" />
+</form></center>
+<br />
