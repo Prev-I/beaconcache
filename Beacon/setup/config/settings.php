@@ -27,7 +27,7 @@ define("LIMIT_CACHE_LIST",	"3");	//How big shall the cache lists be (In Kilobyte
 define("LIMIT_HOST_LIST",	"4");	//How big shall the host lists be (In Kilobytes)?
 define("LIMIT_OTHER",		"25");	//How big shall the other files not listed be (In Kilobytes)?
 //Over-ride the max. connects block on manual:
-define("OVERRIDE",			"yes");	//Should the override command exist? (Variable ovr=1 for the URL)
+define("OVERRIDE",			"no");	//Should the override command exist? (Variable ovr=1 for the URL)
 /////////////////////////////////////////////////
 ///Logging:
 define("MAJOR_ERRORS",		"yes");	//Should this cache log major errors? !!!NOT YET IMPLEMENTED!!!
