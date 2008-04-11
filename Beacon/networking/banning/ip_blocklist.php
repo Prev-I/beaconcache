@@ -3,6 +3,7 @@
 //Specific:
 $ip_block_list[0] = "0.0.0.0";
 $ip_block_list[1] = "127.0.0.1";
+$ip_block_list[1] = "255.255.255.255";
 //Almost Specific (11 Characters):
 $ip_block_list_oip[0] = "223.255.255";
 //Almost Specific (10 Characters):
