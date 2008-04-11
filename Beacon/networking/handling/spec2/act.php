@@ -18,6 +18,7 @@ if ($poisoning_active == true) {
 	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 		$ip_inprocessing = false;
 		write_poison();
+		die(output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 	}
 }
 /////IP Duplicate Check:
