@@ -210,6 +210,10 @@ function read_clients() {
 				$agio++;
 				break;
 			}
+			case "iswi": {
+				$iswi++;
+				break;
+			}
 			case "GCII": {
 				$test++;
 				break;
@@ -234,12 +238,16 @@ function read_clients() {
 				$pgdb++;
 				break;
 			}
+			case "BCON": {
+				$bcon++;
+				break;
+			}
 			default: {
 				$unknown++;
 			}
 		}
 	}
-	$total = $lime + $bear + $raza + $razb + $snow + $mrph + $coco + $phex + $mesh + $mldk + $mute + $gift + $qtel + $gnuc + $gdna + $agio + $test + $pgdb + $unknown;
+	$total = $lime + $bear + $raza + $razb + $snow + $mrph + $coco + $phex + $mesh + $mldk + $gift + $mute + $mtll + $qtel + $gnuc + $gdna + $agio + $iswi + $test + $pgdb + $unknown;
 	//Client Unique Requests Output Combine:
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Limewire:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>";
@@ -259,8 +267,10 @@ function read_clients() {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GNucleus:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GnucDNA:</td><td bgcolor=\"#ECECEC\"> ".$gdna."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Adagio:</td><td bgcolor=\"#ECECEC\"> ".$agio."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iSwipe:</td><td bgcolor=\"#ECECEC\"> ".$iswi."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWC Scan:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Beacon Cache:</td><td bgcolor=\"#ECECEC\"> ".$bcon."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Unknown:</td><td bgcolor=\"#ECECEC\"> ".$unknown."</td></tr>";
 return $clientlist;
 }
