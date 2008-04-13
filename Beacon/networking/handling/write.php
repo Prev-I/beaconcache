@@ -27,6 +27,7 @@ else {
 		}
 		fclose($altreader1);
 		$reader1_reader = fopen("gnutella/hosts/store.dat", "r+");
+		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/hosts/store.dat");
 		$counter_hostsave = count($reads1);
 		if ($counter_hostsave >= $limit_g1_hosts_num2) {
@@ -41,19 +42,20 @@ else {
 			$cprd = 1;
 			$cprf = 1;
 			$cprk = 1;
+			$reader1_reader = fopen("gnutella/hosts/store.dat", "a+");
+			flock($reader1_reader, LOCK_EX);
 			while ($cprd <= $limit_g1_hosts_num2) {
-				$reader1_reader = fopen("gnutella/hosts/store.dat", "a+");
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == false) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
 				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == true && $clustering_i[$cprk] != null) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_i[$cprk]);
 				}
-				fclose($reader1_reader);
 				$cprd++;
 				$cprf++;
 				$cprk++;
 			}
+			fclose($reader1_reader);
 		}
 	}
 //Processing Gnutella2
@@ -72,7 +74,9 @@ else {
 		}
 		fclose($reader2);
 		$reader1_reader = fopen("gnutella2/hosts/store.dat", "r+");
+		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella2/hosts/store.dat");
+		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
 		if ($counter_hostsave >= $limit_g2_hosts_num2) {
 			foreach ($reads1 as $readshh) {
@@ -86,19 +90,20 @@ else {
 			$cprd = 1;
 			$cprf = 1;
 			$cprk = 1;
+			$reader1_reader = fopen("gnutella2/hosts/store.dat", "a+");
+			flock($reader1_reader, LOCK_EX);
 			while ($cprd <= $limit_g2_hosts_num2) {
-				$reader1_reader = fopen("gnutella2/hosts/store.dat", "a+");
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == false) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
 				elseif($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == true && $clustering_i[$cprk] != null) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]."|".$clustering_i[$cprk]);
 				}
-				fclose($reader1_reader);
 				$cprd++;
 				$cprf++;
 				$cprk++;
 			}
+			fclose($reader1_reader);
 		}
 	}
 //Processing Spec. 1 (Gnutella)
@@ -112,7 +117,9 @@ else {
 		fwrite($altreader1, $host."|".$host_age."\r\n");
 		fclose($altreader1);
 		$reader1_reader = fopen("gnutella/hosts/store.dat", "r+");
+		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/hosts/store.dat");
+		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
 		if ($counter_hostsave >= $limit_g1_hosts_num2) {
 			foreach ($reads1 as $readshh) {
@@ -125,15 +132,16 @@ else {
 			fclose($reader1_del);
 			$cprd = 1;
 			$cprf = 1;
+			$reader1_reader = fopen("gnutella/hosts/store.dat", "a+");
+			flock($reader1_reader, LOCK_EX);
 			while ($cprd <= $limit_g1_hosts_num2) {
-				$reader1_reader = fopen("gnutella/hosts/store.dat", "a+");
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
-				fclose($reader1_reader);
 				$cprd++;
 				$cprf++;
 			}
+			fclose($reader1_reader);
 		}
 	}
 }
@@ -156,7 +164,9 @@ else {
 		fwrite($reader3, $alt_cache_url."|".$cache_age."\r\n");
 		fclose($reader3);
 		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r+");
+		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/caches/good/store.dat");
+		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
 		if ($counter_hostsave >= $limit_g1_urls_num2) {
 			foreach ($reads1 as $readshh) {
@@ -168,8 +178,9 @@ else {
 			fclose($reader1_del);
 			$cprd = 1;
 			$cprf = 1;
+			$reader1_reader = fopen("gnutella/caches/good/store.dat", "a+");
+			flock($reader1_reader, LOCK_EX);
 			while ($cprd <= $limit_g1_urls_num2) {
-				$reader1_reader = fopen("gnutella/caches/good/store.dat", "a+");
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
@@ -177,6 +188,7 @@ else {
 				$cprd++;
 				$cprf++;
 			}
+			fclose($reader1_reader);
 		}
 	}
 //Processing Gnutella2
@@ -190,7 +202,9 @@ else {
 		fwrite($reader4, $alt_cache_url."|".$cache_age."\r\n");
 		fclose($reader4);
 		$reader1_reader = fopen("gnutella2/caches/good/store.dat", "r+");
+		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella2/caches/good/store.dat");
+		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
 		if ($counter_hostsave >= $limit_g2_urls_num2) {
 			foreach ($reads1 as $readshh) {
@@ -202,15 +216,16 @@ else {
 			fclose($reader1_del);
 			$cprd = 1;
 			$cprf = 1;
+			$reader1_reader = fopen("gnutella2/caches/good/store.dat", "a+");
+			flock($reader1_reader, LOCK_EX);
 			while ($cprd <= $limit_g2_urls_num2) {
-				$reader1_reader = fopen("gnutella2/caches/good/store.dat", "a+");
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
-				fclose($reader1_reader);
 				$cprd++;
 				$cprf++;
 			}
+			fclose($reader1_reader);
 		}
 	}
 //Processing Gnutella (Default):
@@ -224,7 +239,9 @@ else {
 		fwrite($reader3, $alt_cache_url."|".$cache_age."\r\n");
 		fclose($reader3);
 		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r+");
+		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/caches/good/store.dat");
+		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
 		if ($counter_hostsave >= $limit_g1_urls_num2) {
 			foreach ($reads1 as $readshh) {
@@ -236,15 +253,16 @@ else {
 			fclose($reader1_del);
 			$cprd = 1;
 			$cprf = 1;
+			$reader1_reader = fopen("gnutella/caches/good/store.dat", "a+");
+			flock($reader1_reader, LOCK_EX);
 			while ($cprd <= $limit_g1_urls_num2) {
-				$reader1_reader = fopen("gnutella/caches/good/store.dat", "a+");
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
-				fclose($reader1_reader);
 				$cprd++;
 				$cprf++;
 			}
+			fclose($reader1_reader);
 		}
 	}
 }
