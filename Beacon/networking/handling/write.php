@@ -26,7 +26,7 @@ else {
 			fwrite($altreader1, $host."|".$host_age."|".$clustering_in."\r\n");
 		}
 		fclose($altreader1);
-		$reader1_reader = fopen("gnutella/hosts/store.dat", "r+");
+		$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/hosts/store.dat");
 		$counter_hostsave = count($reads1);
@@ -73,7 +73,7 @@ else {
 			fwrite($reader2, $host."|".$host_age."|".$clustering_in."\r\n");
 		}
 		fclose($reader2);
-		$reader1_reader = fopen("gnutella2/hosts/store.dat", "r+");
+		$reader1_reader = fopen("gnutella2/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella2/hosts/store.dat");
 		fclose($reader1_reader);
@@ -116,7 +116,7 @@ else {
 		flock($altreader1, LOCK_EX);
 		fwrite($altreader1, $host."|".$host_age."\r\n");
 		fclose($altreader1);
-		$reader1_reader = fopen("gnutella/hosts/store.dat", "r+");
+		$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/hosts/store.dat");
 		fclose($reader1_reader);
@@ -163,7 +163,7 @@ else {
 		flock($reader3, LOCK_EX);
 		fwrite($reader3, $alt_cache_url."|".$cache_age."\r\n");
 		fclose($reader3);
-		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r+");
+		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/caches/good/store.dat");
 		fclose($reader1_reader);
@@ -184,7 +184,6 @@ else {
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
-				fclose($reader1_reader);
 				$cprd++;
 				$cprf++;
 			}
@@ -201,7 +200,7 @@ else {
 		flock($reader4, LOCK_EX);
 		fwrite($reader4, $alt_cache_url."|".$cache_age."\r\n");
 		fclose($reader4);
-		$reader1_reader = fopen("gnutella2/caches/good/store.dat", "r+");
+		$reader1_reader = fopen("gnutella2/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella2/caches/good/store.dat");
 		fclose($reader1_reader);
@@ -238,7 +237,7 @@ else {
 		flock($reader3, LOCK_EX);
 		fwrite($reader3, $alt_cache_url."|".$cache_age."\r\n");
 		fclose($reader3);
-		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r+");
+		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/caches/good/store.dat");
 		fclose($reader1_reader);
