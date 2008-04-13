@@ -141,71 +141,102 @@ function read_clients() {
 	//Skimming For Client Name:
 	foreach ($cl_ as $clier) {
 	$clier = substr($clier , 0, 4);
-		if($clier == "LIME") {
-			$lime++;
-		}
-		elseif($clier == "BEAR") {
-			$bear++;
-		}
-		elseif($clier == "RAZA") {
-			$raza++;
-		}
-		elseif($clier == "RAZB") {
-			$razb++;
-		}
-		elseif($clier == "SNOW") {
-			$snow++;
-		}
-		elseif($clier == "MRPH") {
-			$mrph++;
-		}
-		elseif($clier == "COCO") {
-			$coco++;
-		}
-		elseif($clier == "PHEX") {
-			$phex++;
-		}
-		elseif($clier == "MESH") {
-			$mesh++;
-		}
-		elseif($clier == "MLDK") {
-			$mldk++;
-		}
-		elseif($clier == "MUTE") {
-			$mute++;
-		}
-		elseif($clier == "GIFT") {
-			$gift++;
-		}
-		elseif($clier == "QTEL") {
-			$qtel++;
-		}
-		elseif($clier == "GNUC") {
-			$gnuc++;
-		}
-		elseif($clier == "GDNA") {
-			$gdna++;
-		}
-		elseif($clier == "GCII") {
-			$test++;
-		}
-		elseif($clier == "AGIO") {
-			$agio++;
-		}
-		elseif($clier == "TEST") {
-			$test++;
-		}
-		elseif($clier == "SKLL") {
-			$test++;
-		}
-		elseif($clier == "BAZK") {
-			$test++;
-		}
-		elseif($clier == "PGDB") {
-			$pgdb++;
-		}
-		else {
-			$unknown++;
+		switch($clier) {
+			case "LIME": {
+				$lime++;
+				break;
+			}
+			case "BEAR": {
+				$bear++;
+				break;
+			}
+			case "RAZA": {
+				$raza++;
+				break;
+			}
+			case "RAZB": {
+				$razb++;
+				break;
+			}
+			case "SNOW": {
+				$snow++;
+				break;
+			}
+			case "MRPH": {
+				$mrph++;
+				break;
+			}
+			case "COCO": {
+				$coco++;
+				break;
+			}
+			case "PHEX": {
+				$phex++;
+				break;
+			}
+			case "MESH": {
+				$mesh++;
+				break;
+			}
+			case "MLDK": {
+				$mldk++;
+				break;
+			}
+			case "MUTE": {
+				$mute++;
+				break;
+			}
+			case "MTLL": {
+				$mtll++;
+				break;
+			}
+			case "GIFT": {
+				$gift++;
+				break;
+			}
+			case "QTEL": {
+				$qtel++;
+				break;
+			}
+			case "GNUC": {
+				$gnuc++;
+				break;
+			}
+			case "GDNA": {
+				$gdna++;
+				break;
+			}
+			case "AGIO": {
+				$agio++;
+				break;
+			}
+			case "GCII": {
+				$test++;
+				break;
+			}
+			case "CTCH": {
+				$test++;
+				break;
+			}
+			case "TEST": {
+				$test++;
+				break;
+			}
+			case "SKLL": {
+				$test++;
+				break;
+			}
+			case "BAZK": {
+				$test++;
+				break;
+			}
+			case "PGDB": {
+				$pgdb++;
+				break;
+			}
+			default: {
+				$unknown++;
+			}
 		}
 	}
 	$total = $lime + $bear + $raza + $razb + $snow + $mrph + $coco + $phex + $mesh + $mldk + $mute + $gift + $qtel + $gnuc + $gdna + $agio + $test + $pgdb + $unknown;
@@ -222,7 +253,8 @@ function read_clients() {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iMesh:</td><td bgcolor=\"#ECECEC\"> ".$mesh."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">MLDonkey:</td><td bgcolor=\"#ECECEC\"> ".$mldk."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">giFT:</td><td bgcolor=\"#ECECEC\"> ".$gift."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mutella:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mute:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mutella:</td><td bgcolor=\"#ECECEC\"> ".$mtll."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Qutella:</td><td bgcolor=\"#ECECEC\"> ".$qtel."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GNucleus:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GnucDNA:</td><td bgcolor=\"#ECECEC\"> ".$gdna."</td></tr>";
