@@ -21,7 +21,7 @@ Directions:
 3) Go to http://skulls.sourceforge.net/submit.php and put your cache's full address in. <- *********************************************
 *(In later versions I will implement an auto-bootstrap to other caches).
 -----------------------------------
-Beacon Cache users who want to update:
+To update Beacon Cache to a newer version:
 -----------------------------------
 1) Keep only the Gnutella and Gnutella2 folders with the folders and files inside them intact.
 2) Copy over the newer folders and files in place of the deleted.
