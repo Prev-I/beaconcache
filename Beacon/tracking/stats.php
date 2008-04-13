@@ -132,6 +132,10 @@ if ($full_time_alloc2 <= 3600) {
 return $stats_return_update;
 }
 function read_clients() {
+	if(file_exists("info/statistics/client_req.dat") == false) {
+		$stahkhjja = fopen("info/statistics/client_req.dat", "x");
+		fclose($stahkhjja);
+	}
 	$all_clients = file("info/statistics/client_req.dat");
 	$cli_counter = count($all_clients);
 	while($cli_counter > 0) {

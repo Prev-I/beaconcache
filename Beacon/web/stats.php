@@ -119,7 +119,7 @@ echo($read2[0]);
 <table>
 <?php
 if(file_exists("info/statistics/client_req.dat") == false) {
-		$stahkhjj = fopen("info/statistics/client_req.dat", "w");
+		$stahkhjj = fopen("info/statistics/client_req.dat", "x");
 		fclose($stahkhjj);
 }
 echo(read_clients());
