@@ -1,13 +1,11 @@
 <?php
 //#############
-///Writing to file stuff
-//The functions here may
-//be erroneous!
+///Writing to file functions
 //#############
 ///Saving The Hosts:
 function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $limit_g2_hosts_num, $clustering_in) {
-$limit_g1_hosts_num2 = $limit_g1_hosts_num;
-$limit_g2_hosts_num2 = $limit_g2_hosts_num;
+$limit_g1_hosts_num2 = $limit_g1_hosts_num + 1;
+$limit_g2_hosts_num2 = $limit_g2_hosts_num + 1;
 //Processing Gnutella
 if ($host == false) {
 }
@@ -148,8 +146,8 @@ else {
 }
 ///Saving The Good URLs:
 function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_urls_num, $limit_g2_urls_num) {
-$limit_g1_urls_num2 = $limit_g1_urls_num;
-$limit_g2_urls_num2 = $limit_g2_urls_num;
+$limit_g1_urls_num2 = $limit_g1_urls_num + 1;
+$limit_g2_urls_num2 = $limit_g2_urls_num + 1;
 if ($alt_cache_url == false) {
 }
 else {
