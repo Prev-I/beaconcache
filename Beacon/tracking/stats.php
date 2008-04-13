@@ -279,9 +279,9 @@ else {
 				$total++;
 				break;
 			}
-			case " ": {
+			/*case " ": {
 				break;
-			}
+			}*/
 			/*case "\r\n": {
 				break;
 			}*/
