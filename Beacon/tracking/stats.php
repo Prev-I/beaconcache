@@ -282,9 +282,9 @@ else {
 			case " ": {
 				break;
 			}
-			case "\r\n": {
+			/*case "\r\n": {
 				break;
-			}
+			}*/
 			/*case "": {
 				break;
 			}*/
