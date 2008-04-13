@@ -285,6 +285,9 @@ else {
 			case "\r\n": {
 				break;
 			}
+			case "": {
+				break;
+			}
 			default: {
 				$unknown++;
 				$total++;
