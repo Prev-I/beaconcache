@@ -142,6 +142,9 @@ function read_clients() {
 		list($cl_[$cli_counter], $ver[$cli_counter]) = explode("|", $all_clients[$cli_counter]);
 		$cli_counter--;
 		}
+if ($cl_[0] == false) {
+}
+else {
 	//Skimming For Client Name:
 	foreach ($cl_ as $clier) {
 	$clier = substr($clier , 0, 4);
@@ -276,12 +279,22 @@ function read_clients() {
 				$total++;
 				break;
 			}
+			case " ": {
+				break;
+			}
+			case "\r\n": {
+				break;
+			}
+			case "": {
+				break;
+			}
 			default: {
 				$unknown++;
 				$total++;
 			}
 		}
 	}
+}
 	//Client Unique Requests Output Combine:
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Limewire:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>";
