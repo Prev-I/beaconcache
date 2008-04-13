@@ -177,8 +177,14 @@ stats_write_request();	//Requests Stats
 ////////////////////Gnutella Updates:
 //die("I|nothing");	//Incomplete Area!!!!-------------------------------------------------------------------------------------------------------------
 $time_rd1 = time();
+$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
+flock($reader1_reader, LOCK_EX);
 $getting_hosts_g1 = file("gnutella/hosts/store.dat");
+fclose($reader1_reader);
+$reader2_reader = fopen("gnutella/hosts/store.dat", "r");
+flock($reader2_reader, LOCK_EX);
 $getting_caches_g1 = file("gnutella/caches/good/store.dat");
+fclose($reader2_reader);
 $k = count($getting_hosts_g1);
 $k_k = count($getting_caches_g1);
 while ($k >= 0) {

@@ -336,8 +336,14 @@ stats_write_request();	//Requests Stats
 if ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
 //die("I|nothing");	//Incomplete Area!!!!-------------------------------------------------------------------------------------------------------------
 $time_rd1 = time();
+$reader3_reader = fopen("gnutella/hosts/store.dat", "r");
+flock($reader3_reader, LOCK_EX);
 $getting_hosts_g1 = file("gnutella/hosts/store.dat");
+fclose($reader3_reader);
+$reader4_reader = fopen("gnutella/hosts/store.dat", "r");
+flock($reader4_reader, LOCK_EX);
 $getting_caches_g1 = file("gnutella/caches/good/store.dat");
+fclose($reader4_reader);
 $k = count($getting_hosts_g1);
 $k_k = count($getting_caches_g1);
 while ($k >= 0) {
@@ -396,8 +402,14 @@ else {
 elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
 //die("I|nothing");	//Incomplete Area!!!!-------------------------------------------------------------------------------------------------------------
 $time_rd2 = time();
+$reader5_reader = fopen("gnutella2/hosts/store.dat", "r");
+flock($reader5_reader, LOCK_EX);
 $getting_hosts_g2 = file("gnutella2/hosts/store.dat");
+fclose($reader5_reader);
+$reader6_reader = fopen("gnutella2/hosts/store.dat", "r");
+flock($reader6_reader, LOCK_EX);
 $getting_caches_g2 = file("gnutella2/caches/good/store.dat");
+fclose($reader6_reader);
 $gh = count($getting_hosts_g2);
 $gh_gh = count($getting_caches_g2);
 while ($gh >= 0) {
