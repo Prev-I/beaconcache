@@ -144,110 +144,140 @@ function read_clients() {
 		switch($clier) {
 			case "LIME": {
 				$lime++;
+				$total++;
 				break;
 			}
 			case "BEAR": {
 				$bear++;
+				$total++;
 				break;
 			}
 			case "RAZA": {
 				$raza++;
+				$total++;
 				break;
 			}
 			case "RAZB": {
 				$razb++;
+				$total++;
 				break;
 			}
 			case "SNOW": {
 				$snow++;
+				$total++;
 				break;
 			}
 			case "MRPH": {
 				$mrph++;
+				$total++;
 				break;
 			}
 			case "COCO": {
 				$coco++;
+				$total++;
 				break;
 			}
 			case "PHEX": {
 				$phex++;
+				$total++;
 				break;
 			}
 			case "MESH": {
 				$mesh++;
+				$total++;
 				break;
 			}
 			case "MLDK": {
 				$mldk++;
+				$total++;
 				break;
 			}
 			case "MUTE": {
 				$mute++;
+				$total++;
 				break;
 			}
 			case "MTLL": {
 				$mtll++;
+				$total++;
 				break;
 			}
 			case "GIFT": {
 				$gift++;
+				$total++;
 				break;
 			}
 			case "QTEL": {
 				$qtel++;
+				$total++;
 				break;
 			}
 			case "GNUC": {
 				$gnuc++;
+				$total++;
 				break;
 			}
 			case "GDNA": {
 				$gdna++;
+				$total++;
 				break;
 			}
 			case "AGIO": {
 				$agio++;
+				$total++;
 				break;
 			}
 			case "iswi": {
 				$iswi++;
+				$total++;
+				break;
+			}
+			case "ACQL": {
+				$acql++;
+				$total++;
 				break;
 			}
 			case "GCII": {
 				$test++;
+				$total++;
 				break;
 			}
 			case "CTCH": {
 				$test++;
+				$total++;
 				break;
 			}
 			case "TEST": {
 				$test++;
+				$total++;
 				break;
 			}
 			case "SKLL": {
 				$test++;
+				$total++;
 				break;
 			}
 			case "BAZK": {
 				$test++;
+				$total++;
 				break;
 			}
 			case "PGDB": {
 				$pgdb++;
+				$total++;
 				break;
 			}
 			case "BCON": {
 				$bcon++;
+				$total++;
 				break;
 			}
 			default: {
 				$unknown++;
+				$total++;
 			}
 		}
 	}
-	$total = $lime + $bear + $raza + $razb + $snow + $mrph + $coco + $phex + $mesh + $mldk + $gift + $mute + $mtll + $qtel + $gnuc + $gdna + $agio + $iswi + $test + $pgdb + $unknown;
 	//Client Unique Requests Output Combine:
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Limewire:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>";
@@ -268,6 +298,7 @@ function read_clients() {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GnucDNA:</td><td bgcolor=\"#ECECEC\"> ".$gdna."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Adagio:</td><td bgcolor=\"#ECECEC\"> ".$agio."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iSwipe:</td><td bgcolor=\"#ECECEC\"> ".$iswi."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Acqlite:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWC Scan:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Beacon Cache:</td><td bgcolor=\"#ECECEC\"> ".$bcon."</td></tr>";
