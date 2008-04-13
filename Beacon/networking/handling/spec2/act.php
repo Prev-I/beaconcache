@@ -18,7 +18,6 @@ if ($poisoning_active == true) {
 	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 		$ip_inprocessing = false;
 		write_poison();
-		die(output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 	}
 }
 /////IP Duplicate Check:
@@ -175,6 +174,14 @@ if ($ip_inprocessing == true) {
 /////IP Duplicate Check:
 if (file_exists("gnutella2/hosts/store.dat") == false) {
 	$creation2 = fopen("gnutella2/hosts/store.dat", "x");
+}
+////////IP Variable Poisoning Protection:
+if ($poisoning_active == true) {
+	$ip_dissasib = explode(":", $ip_inprocessing);
+	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
+		$ip_inprocessing = false;
+		write_poison();
+	}
 }
 list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
 if ($ip_check_port[0] == false) {		//Checking For The Port Number
