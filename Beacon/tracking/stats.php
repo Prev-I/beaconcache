@@ -142,7 +142,7 @@ function read_clients() {
 		list($cl_[$cli_counter], $ver[$cli_counter]) = explode("|", $all_clients[$cli_counter]);
 		$cli_counter--;
 		}
-if ($cl_[0] == false) {
+if (empty($cl_)) {
 }
 else {
 	//Skimming For Client Name:
@@ -279,15 +279,12 @@ else {
 				$total++;
 				break;
 			}
-			/*case " ": {
+			case " ": {
 				break;
-			}*/
-			/*case "\r\n": {
+			}
+			case "\r\n": {
 				break;
-			}*/
-			/*case "": {
-				break;
-			}*/
+			}
 			default: {
 				$unknown++;
 				$total++;
