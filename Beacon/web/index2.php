@@ -131,7 +131,9 @@ else {
 					?>
 				</td>
 			</tr>
-			<br />
+			<tr>
+				<td>
+					<br />
 <p><b>Total GWC "Specification" Judgements:</b></p>
 <table>
 	<tr>
@@ -175,6 +177,8 @@ if(file_exists("info/statistics/client_req.dat") == false) {
 }
 echo(read_clients());
 ?>
+</td>
+</tr>
 </table>
 		<?php
 		}
