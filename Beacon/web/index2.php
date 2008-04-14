@@ -131,7 +131,51 @@ else {
 					?>
 				</td>
 			</tr>
-
+			<br />
+<p><b>Total GWC "Specification" Judgements:</b></p>
+<table>
+	<tr>
+		<td bgcolor="#DDDDFF">
+			Spec. 1:
+		</td>
+		<td bgcolor="#DDDDFF">
+			Spec. 2:
+		</td>
+	</tr>
+	<tr>
+		<td bgcolor="#ECECEC">
+<?php
+if(file_exists("info/statistics/spec1.dat") == false) {
+	$stahkhk = fopen("info/statistics/spec1.dat", "w");
+	fclose($stahkhk);
+}
+$read1 = file("info/statistics/spec1.dat");
+echo($read1[0]);
+?>
+		</td>
+		<td bgcolor="#ECECEC">
+<?php
+if(file_exists("info/statistics/spec2.dat") == false) {
+		$stahkh = fopen("info/statistics/spec2.dat", "w");
+		fclose($stahkh);
+}
+$read2 = file("info/statistics/spec2.dat");
+echo($read2[0]);
+?>
+		</td>
+	</tr>
+</table>
+<br />
+<p><b>Per-Client Hits:</b></p>
+<table>
+<?php
+if(file_exists("info/statistics/client_req.dat") == false) {
+		$stahkhjj = fopen("info/statistics/client_req.dat", "x");
+		fclose($stahkhjj);
+}
+echo(read_clients());
+?>
+</table>
 		<?php
 		}
 		?>
