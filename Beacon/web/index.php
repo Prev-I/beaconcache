@@ -13,7 +13,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <!--Begin XHTML Sequence-->
 <?php
-$web_stats_on = $_GET["webstats"];
+		$web_stats_on = $_GET["webstats"];
 		$web_supp_on = $_GET["support"];
 		if ($web_stats_on) {
 			$display = "1";
