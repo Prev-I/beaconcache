@@ -148,14 +148,13 @@ else {
 			<table>
 			<tr>
 			<td valign="top">
-<center><p><b>Self Hostfile Detect:</b></p></center>
 <table>
 <tr>
 <td bgcolor="#DDDDFF">
-Host:
+<u><b>Host Detect:</b></u>
 </td>
 <td bgcolor="#DDDDFF">
-Age(Sec.):
+<u><b>Age(Sec.):</b></u>
 </td>
 </tr>
 <?php
@@ -206,14 +205,13 @@ foreach ($stats_file_host2 as $hosted2) {
 </table>
 </td>
 <td valign="top">
-<center><p><b>Self Urlfile Detect:</b></p></center>
 <table>
 <tr>
 <td bgcolor="#DDDDFF">
-URL:
+<u><b>URL Detect:</b></u>
 </td>
 <td bgcolor="#DDDDFF">
-Age(Sec.):
+<u><b>Age(Sec.):</b></u>
 </td>
 </tr>
 <?php
