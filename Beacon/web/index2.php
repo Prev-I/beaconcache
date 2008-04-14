@@ -4,9 +4,6 @@
 		if ($nickname == false) {
 			$nickname = "None";
 		}
-		if ($sitenamer == false) {
-			$sitenamer = "None";
-		}
 		$web_stats_on = $_GET["webstats"];
 		$web_supp_on = $_GET["support"];
 		$web_network_on = $_GET["netinfo"];
