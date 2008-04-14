@@ -382,11 +382,11 @@ GWC spec. 2 reference: <a href="http://gnucleus.sourceforge.net/gwebcache/newgwc
 <b>GWC Trackers:</b>
 <br />
 Gnutella Network: <a href="http://gcachescan.jonatkins.com/">Click Here</a><br />
-Gnutella2 Network: <a href="http://kevogod.trillinux.org/">Click Here</a>
+Gnutella2 Network: <a href="http://kevogod.trillinux.org/">Click Here</a><br />
 <br />
 <b>Beacon Cache:</b>
 <br />
-Project Page: <a href="http://sourceforge.net/projects/beaconcache/">Click Here</a><br />
+Project Page: <a href="http://sourceforge.net/projects/beaconcache/">Click Here</a>
 			</td>
 		</tr>
 		<?php
