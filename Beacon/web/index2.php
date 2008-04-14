@@ -1,0 +1,319 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--Begin XHTML Sequence-->
+<?php
+		if ($nickname == false) {
+			$nickname = "None";
+		}
+		if ($sitenamer == false) {
+			$sitenamer = "None";
+		}
+		$web_stats_on = $_GET["webstats"];
+		$web_supp_on = $_GET["support"];
+		$web_network_on = $_GET["netinfo"];
+		$web_nothing_on = $_GET["nothing"];
+		if ($web_stats_on) {
+			$display = "1";
+		}
+		elseif ($web_network_on) {
+			$display = "2";
+		}
+		elseif ($web_nothing_on) {
+			$display = "3";
+		}
+		elseif ($web_supp_on) {
+			$display = "4";
+		}
+		else {
+			$display = "3";
+		}
+?>
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<title><?php echo ($cache_ver); ?></title>
+		<meta name="robots" content="noindex,nofollow,noarchive" />
+		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+	</head>
+	<body bgcolor="#DDDDDD">
+	<div align="center">
+		<table bgcolor="#FFFFFF">
+			<tr>
+				<td bgcolor="#BBBBBB">
+					<font size="+2" color="#444444">
+						<b><u>Beacon Cache Gnutella Web Cache System</u></b>
+					</font>
+				</td>
+			</tr>
+			<tr>
+				<td bgcolor="#EEEEEE">
+					<a href="?nothing=1">Main</a> /
+					<a href="?netinfo=1">Network Info</a> /
+					<a href="?webstats=1">Cache Stats</a> /
+					<a href="?support=1">Support</a>
+				</td>
+			</tr>
+<?php
+			if ($display == "1") {	//Cache Stats
+if(file_exists("info/statistics/requests_total.dat") == false) {
+		$stahhghha = fopen("info/statistics/requests_total.dat", "w");
+		fclose($stahhghha);
+}
+$stats_total = file("info/statistics/requests_total.dat");
+$stats_hour = stats_hour();
+$stats_update = stats_update();
+if(file_exists("info/statistics/warnings.dat") == false) {
+		$stajkljkljl = fopen("info/statistics/warnings.dat", "w");
+		fclose($stajkljkljl);
+}
+$warnings_cou = file("info/statistics/warnings.dat");
+$warnings_carry = $warnings_cou[0];
+if(file_exists("info/statistics/poison.dat") == false) {
+		$stajkljkljffdd = fopen("info/statistics/poison.dat", "w");
+		fclose($stajkljkljffdd);
+}
+if ($poisoning_active == true) {
+	$poisoning_cou = file("info/statistics/poison.dat");
+	$poisoning_carry = $poisoning_cou[0];
+}
+else {
+	$poisoning_carry = "<font color=\"red\"> OFF</font>";
+}
+if ($flood_active == true) {
+	$flood_iftrue = "<font color=\"green\"> ON</font>";
+}
+else {
+	$flood_iftrue = "<font color=\"red\"> OFF</font>";
+}
+?>
+			<tr>
+				<td bgcolor="#CCCCCC">
+					<b>Cache Stats:</b>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<u>Total Requests:</u> <?php
+					echo ($stats_total[0]);
+					?>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<u>Requests An Hour:</u> <?php
+					echo ($stats_hour);
+					?>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<u>Updates An Hour:</u> <?php
+					echo ($stats_update);
+					?>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<u>Total Warnings:</u> <?php
+					echo ($warnings_carry);
+					?>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<u>Total Poisoning Prevents:</u> <?php
+					echo ($poisoning_carry);
+					?>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<u>Flood Protection:</u> <?php
+					echo ($flood_iftrue);
+					?>
+				</td>
+			</tr>
+
+		<?php
+		}
+		?>
+		<?php
+			if ($display == "2") {	//Network Info
+			?>
+			<tr>
+				<td bgcolor="#CCCCCC">
+					<b>Network Info:</b>
+				</td>
+			</tr>
+			<tr>
+			<td>
+			<table>
+			<tr>
+			<td valign="top">
+<center><p><b>Self Hostfile Detect:</b></p></center>
+<table>
+<tr>
+<td bgcolor="#DDDDFF">
+Host:
+</td>
+<td bgcolor="#DDDDFF">
+Age(Sec.):
+</td>
+</tr>
+<?php
+$abcde = time();
+if(file_exists("gnutella/hosts/store.dat") == false) {
+		$stadarwats = fopen("gnutella/hosts/store.dat", "w");
+		fclose($stadarwats);
+}
+$stats_file_reads1 = file("gnutella/hosts/store.dat");
+$dd_counta = count($stats_file_reads1);
+$dd_countb = $dd_counta;
+while ($dd_counta >= 0) {
+	$dd_counta--;
+	list($stats_file_host[$dd_counta], $stats_file_age[$dd_counta], ) = explode("|", $stats_file_reads1[$dd_counta]);
+}
+print "<tr><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>";
+foreach ($stats_file_host as $hosted) {
+	if ($hosted == null) {
+	}
+	else {
+	$dd_countb--;
+	$now = $abcde - $stats_file_age[$dd_countb];
+	echo("<tr><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted."\">".$hosted."</a></td><td bgcolor=\"#ECECEC\">".$now."</td></tr>");
+	}
+}
+if(file_exists("gnutella2/hosts/store.dat") == false) {
+		$stadarwats2 = fopen("gnutella2/hosts/store.dat", "w");
+		fclose($stadarwats2);
+}
+$stats_file_reads2 = file("gnutella2/hosts/store.dat");
+$dd_counta1 = count($stats_file_reads2);
+$dd_countb1 = $dd_counta1;
+while ($dd_counta1 >= 0) {
+	$dd_counta1--;
+	list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1], ) = explode("|", $stats_file_reads2[$dd_counta1]);
+}
+print "<tr><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>";
+foreach ($stats_file_host2 as $hosted2) {
+	if ($hosted2 == null) {
+	}
+	else {
+	$dd_countb1--;
+	$now2 = $abcde - $stats_file_age2[$dd_countb1];
+	echo("<tr><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a></td><td bgcolor=\"#ECECEC\">".$now2."</td></tr>");
+	}
+}
+?>
+</table>
+</td>
+<td valign="top">
+<center><p><b>Self Urlfile Detect:</b></p></center>
+<table>
+<tr>
+<td bgcolor="#DDDDFF">
+URL:
+</td>
+<td bgcolor="#DDDDFF">
+Age(Sec.):
+</td>
+</tr>
+<?php
+$abcdef = time();
+if(file_exists("gnutella/caches/good/store.dat") == false) {
+		$stahgfgfgfgfgfgfg = fopen("gnutella/caches/good/store.dat", "w");
+		fclose($stahgfgfgfgfgfgfg);
+}
+$stats_file_reads3 = file("gnutella/caches/good/store.dat");
+$dd_counta2 = count($stats_file_reads3);
+$dd_countb2 = $dd_counta2;
+while ($dd_counta2 >= 0) {
+	$dd_counta2--;
+	list($stats_file_host3[$dd_counta2], $stats_file_age3[$dd_counta2]) = explode("|", $stats_file_reads3[$dd_counta2]);
+}
+print "<tr><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>";
+foreach ($stats_file_host3 as $hosted3) {
+	if ($hosted3 == null) {
+	}
+	else {
+	$dd_countb2--;
+	$now3 = $abcdef - $stats_file_age3[$dd_countb2];
+	echo("<tr><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$now3."</td></tr>");
+	}
+}
+if(file_exists("gnutella2/caches/good/store.dat") == false) {
+		$stajtttats = fopen("gnutella2/caches/good/store.dat", "w");
+		fclose($stajtttats);
+}
+$stats_file_reads4 = file("gnutella2/caches/good/store.dat");
+$dd_counta3 = count($stats_file_reads4);
+$dd_countb3 = $dd_counta3;
+while ($dd_counta3 >= 0) {
+	$dd_counta3--;
+	list($stats_file_host4[$dd_counta3], $stats_file_age4[$dd_counta3]) = explode("|", $stats_file_reads4[$dd_counta3]);
+}
+print "<tr><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>";
+foreach ($stats_file_host4 as $hosted4) {
+	if ($hosted4 == null) {
+	}
+	else {
+	$dd_countb3--;
+	$now4 = $abcdef - $stats_file_age4[$dd_countb3];
+	echo("<tr><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$now4."</td></tr>");
+	}
+}
+?>
+</table>
+</td>
+</tr>
+</table></td>
+			</tr>
+		<?php
+		}
+		?>
+			<?php
+			if ($display == "3") {	//Cache Info
+			?>
+			<tr>
+				<td bgcolor="#CCCCCC">
+					<b>Cache Info:</b>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<u>Maintainer:</u> <?php
+					echo ($nickname);
+					?>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<u>Maintainer Website:</u> <?php
+					echo ($sitenamer);
+					?>
+				</td>
+			</tr>
+<?php
+echo ("<tr><td bgcolor=\"#DCDCDC\"><b>Cache Version: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>");
+print "<tr><td bgcolor=\"#CCCCCC\"><b>Networks Enabled: </b><font color=\"#7777FF\">";
+if ($g1_active == true && $g2_active == true) {
+	print "Gnutella and Gnutella2";
+}
+elseif ($g1_active == true && $g2_active == false) {
+	print "Gnutella";
+}
+elseif ($g1_active == false && $g2_active == true) {
+	print "Gnutella2";
+}
+else {
+	print "None :<";
+}
+?>
+					</font>
+				</td>
+			</tr>
+		<?php
+		}
+		?>
+		</table>
+		</div>
+	</body>
+</html>
