@@ -1,9 +1,9 @@
 <?php
 //##########################
 //Beacon Cache
-//Copyright 2008 - Grant Galitz (Project Admin)
-// - And In Parts -
-//The Beacon Cache Development Team (Werwin)
+//Copyright 2008 - The Beacon Cache Development Team 
+//- Grant Galitz (Coolg1026)(Project Admin)
+//- Will Erwin (Werwin)
 //Tested on PHP 5.2.5
 //Run this script at your own risk! xD
 ///////////////////Problems:
