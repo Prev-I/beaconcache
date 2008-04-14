@@ -1,6 +1,10 @@
 <?php
 //##################
 ///GWebCache Spec. 1 Procedure:
+
+// Needs to be updated to Gnutella 0.6 spec
+//See http://rfc-gnutella.sourceforge.net/developer/testing/
+
 //##################
 if ($cache_spec == "1") {
 save_client($client, $version);
