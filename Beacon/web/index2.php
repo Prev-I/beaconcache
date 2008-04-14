@@ -1,3 +1,15 @@
+<?php
+	$submitter = $_POST["urladd"];
+	if ($submitter) {
+		header("Location: http://".$this_cache_detect."?net=gnutella&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter);
+		exit;
+	}
+	$submitter2 = $_POST["urladd2"];
+	if ($submitter2) {
+		header("Location: http://".$this_cache_detect."?net=gnutella2&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter2);
+		exit;
+	}
+?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <!--Begin XHTML Sequence-->
 <?php
@@ -49,7 +61,8 @@
 				</td>
 			</tr>
 <?php
-			if ($display == "1") {	//Cache Stats
+if ($display == "1") {	//Cache Stats
+if ($stats_active == true) {
 if(file_exists("info/statistics/requests_total.dat") == false) {
 		$stahhghha = fopen("info/statistics/requests_total.dat", "w");
 		fclose($stahhghha);
@@ -185,9 +198,11 @@ echo(read_clients());
 </tr>
 		<?php
 		}
+	}
 		?>
 		<?php
 			if ($display == "2") {	//Network Info
+			if ($stats_active == true) {
 			?>
 			<tr>
 				<td bgcolor="#CCCCCC">
@@ -311,12 +326,27 @@ foreach ($stats_file_host4 as $hosted4) {
 }
 ?>
 </table>
+<br />
+<center>
+<label for="urladd">Add A Gnutella Cache:</label>
+<form method="post" action="">
+<input name="urladd" type="text" id="urladd" />
+<input name="urladder" id="urladder" type="submit" value="Add A G1 Cache" />
+</form>
+</center>
+<center>
+<label for="urladd2">Add A Gnutella2 Cache:</label>
+<form method="post" action="">
+<input name="urladd2" type="text" id="urladd2" />
+<input name="urladder2" id="urladder2" type="submit" value="Add A G2 Cache" />
+</form></center>
 </td>
 </tr>
 </table></td>
 			</tr>
 		<?php
 		}
+	}
 		?>
 			<?php
 			if ($display == "3") {	//Cache Info
