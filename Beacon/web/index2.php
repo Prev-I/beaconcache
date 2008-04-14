@@ -91,6 +91,12 @@ else {
 			</tr>
 			<tr>
 				<td>
+					<u><b>General Stats:</b></u>
+					<br />
+				</td>
+			</tr>
+			<tr>
+				<td>
 					<u>Total Requests:</u> <?php
 					echo ($stats_total[0]);
 					?>
@@ -177,9 +183,9 @@ if(file_exists("info/statistics/client_req.dat") == false) {
 }
 echo(read_clients());
 ?>
+</table>
 </td>
 </tr>
-</table>
 		<?php
 		}
 		?>
