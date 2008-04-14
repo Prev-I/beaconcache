@@ -2,6 +2,11 @@
 //#############
 ///Beginning Processing
 //#############
+
+//Detect PHP Version
+if (phpversion() < "4.1.0") { 
+die("You need to upgrade your PHP version to at least version 4.1.0");
+}
 ///////////////////////Check to see if none of the networks are selected.
 if ($g1_active == false && $g2_active == false) {
 	die($this_cache." is not in service.");			//No Networks Enabled
@@ -17,9 +22,10 @@ if ($g2_active == true) {
 $curr_location = $_SERVER["PHP_SELF"];				//Folder of gwc.php
 //Incoming Client Address:
 $incoming_ip = $_SERVER["REMOTE_ADDR"];				//IP Of Incoming Client
+
 //Server Name Detect:
 if ($_SERVER["SERVER_NAME"] != false) {
-	$curr_name = $_SERVER["SERVER_NAME"];
+	$curr_name = $_SERVER["SERVER_NAME"]; //If PHP > 4.1.0
 	}
 else {
 	$curr_name = $_SERVER["HTTP_HOST"];
