@@ -91,7 +91,7 @@ else {
 			</tr>
 			<tr>
 				<td>
-					<u><b>General Stats:</b></u>
+					<b>General Stats:</b>
 					<br />
 				</td>
 			</tr>
@@ -362,6 +362,30 @@ else {
 					</font>
 				</td>
 			</tr>
+		<?php
+		}
+		?>
+		<?php
+			if ($display == "4") {	//Network Info
+		?>
+		<tr>
+			<td bgcolor="#CCCCCC">
+				<b>Support:</b>
+			</td>
+		</tr>
+		<tr>
+			<td>
+<b>GWC References:</b>
+<br />
+GWC spec. 1 reference: <a href="http://gnucleus.sourceforge.net/gwebcache/specs.html">Click Here</a><br />
+GWC spec. 2 reference: <a href="http://gnucleus.sourceforge.net/gwebcache/newgwc.html">Click Here</a><br />
+<br />
+<b>GWC Trackers:</b>
+<br />
+Gnutella Network: <a href="http://gcachescan.jonatkins.com/">Click Here</a><br />
+Gnutella2 Network: <a href="http://kevogod.trillinux.org/">Click Here</a>
+			</td>
+		</tr>
 		<?php
 		}
 		?>
