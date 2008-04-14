@@ -59,7 +59,7 @@ $web_stats_on = $_GET["webstats"];
 		<br />
 		<!--<center><b>More coming soon!</b></center>-->
 		<center>Powered by: <a href="http://sourceforge.net/projects/beaconcache/">Beacon Cache</a></center>
-		<center>Copyright 2008 - By: Grant Galitz (Coolg1026)</center>
+		<center>Copyright 2008 - The Beacon Cache Development Team</center>
 	</body>
 </html>
 <!--End XHTML Sequence-->
