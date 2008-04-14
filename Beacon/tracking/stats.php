@@ -244,6 +244,11 @@ else {
 				$total++;
 				break;
 			}
+			case "ACQX": {
+				$acql++;
+				$total++;
+				break;
+			}
 			case "GCII": {
 				$test++;
 				$total++;
@@ -288,6 +293,9 @@ else {
 			case "": {
 				break;
 			}
+			case null: {
+				break;
+			}
 			default: {
 				$unknown++;
 				$total++;
@@ -310,12 +318,13 @@ else {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">giFT:</td><td bgcolor=\"#ECECEC\"> ".$gift."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mute:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mutella:</td><td bgcolor=\"#ECECEC\"> ".$mtll."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Qutella:</td><td bgcolor=\"#ECECEC\"> ".$qtel."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Qtella:</td><td bgcolor=\"#ECECEC\"> ".$qtel."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GNucleus:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GnucDNA:</td><td bgcolor=\"#ECECEC\"> ".$gdna."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Adagio:</td><td bgcolor=\"#ECECEC\"> ".$agio."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iSwipe:</td><td bgcolor=\"#ECECEC\"> ".$iswi."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Acqlite:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Acquisition:</td><td bgcolor=\"#ECECEC\"> ".$acqx."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWC Scan:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Beacon Cache:</td><td bgcolor=\"#ECECEC\"> ".$bcon."</td></tr>";
