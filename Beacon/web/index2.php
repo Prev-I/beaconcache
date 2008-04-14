@@ -331,16 +331,18 @@ foreach ($stats_file_host4 as $hosted4) {
 			</tr>
 			<tr>
 				<td>
-					<u>Maintainer:</u> <?php
-					echo ($nickname);
-					?>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<u>Maintainer Website:</u> <?php
-					echo ($sitenamer);
-					?>
+<?php
+if ($personal_active == true) {
+if ($nickname == true || $sitenamer == true) {
+	if ($nickname) {
+		echo("<u>Maintainer:</u> ".$nickname."<br />");
+	}
+	if ($sitenamer) {
+		echo("<u><Maintainer's Website:</u> <a href=\"".$sitenamer."\"> Click Here</a><br />");
+	}
+}
+}
+?>
 				</td>
 			</tr>
 <?php
