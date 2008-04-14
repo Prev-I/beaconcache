@@ -1,9 +1,8 @@
 <?php
 //////////////////
 //###########
-//#This page is for
-//#determining the
-//#output responses.
+//#This page is for determining the output responses.
+//Code needs cleaning up as some many if statements are commented out.
 //###########
 //////////////////I - Informational Response:
 function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $info_field_2, $info_field_3) {
