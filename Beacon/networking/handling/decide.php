@@ -82,6 +82,13 @@ if ($do_ping == false && $do_request == false && $cache_spec == "1") {
 		$do_ping = true;
 	}
 }
+////////For The Spec. 2 Updating Without The Update Variable:
+if ($do_ping == false && $do_request == false && $cache_spec == "2") {
+	if ($cache_url_inprocessing == true || $ip_inprocessing == true) {
+		$do_ping = true;
+		$ok_safer = true;
+	}
+}
 ////////Web Front If No Variables Detected
 if ($client == false && $ping == false && $version == false && $hostfile == false && $urlfile == false && $bfile == false && $which_gnutella == false) {
 	if ($do_ping == false && $do_request == false && $cluster == false && $multi == false && $statfile == false && $info == false) {

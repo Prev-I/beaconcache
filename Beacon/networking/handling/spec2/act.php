@@ -49,7 +49,12 @@ if ($ip_inprocessing == false) {			//Give Error
 }
 if ($ff_count == false) {
 	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out);
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+	if ($ok_safer == true) {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+	}
+	else {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+	}
 }
 elseif ($skip_blank != "1" || $ip_bad == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
@@ -150,10 +155,21 @@ if ($cache_url_inprocessing == false) {
 }
 if ($d_count == false && $cache_url_inprocessing != false) {
 	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num);
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+	if ($ok_safer == true) {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+	}
+	else {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+	}
 }
 elseif ($already_updated == true) {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "already"));
+	if ($ok_safer == true) {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+	}
+	else {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "already"));
+	}
 	save_warning();
 }
 elseif ($skip_blank2 != "1" || $existed_alittle == true) {
@@ -208,7 +224,12 @@ if ($ip_inprocessing == false) {		//Error
 }
 if ($q_count == false) {
 	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out);
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+	if ($ok_safer == true) {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+	}
+	else {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+	}
 }
 elseif ($skip_blank3 != "1" || $ip_bad == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
@@ -309,10 +330,21 @@ if ($cache_url_inprocessing == false) {
 }
 if ($c_count == false && $cache_url_inprocessing != false) {
 	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella2_host, $limit_g1_urls_num, $limit_g2_urls_num);
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+	if ($ok_safer == true) {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+	}
+	else {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+	}
 }
 elseif ($already_updated == true) {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "already"));
+	if ($ok_safer == true) {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+	}
+	else {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "already"));
+	}
 	save_warning();
 }
 elseif ($skip_blank4 != "1" || $existed_alittle == true) {

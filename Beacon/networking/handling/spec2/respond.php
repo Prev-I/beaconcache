@@ -48,13 +48,16 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $cache_ver, $info_fie
 	elseif ($info_field_1 == "update") {
 	//OK
 		if ($info_field_2 == "ok") {
-			$output = "I|update|"."OK";
+			$output = "I|update|"."OK"."\r\n";
 			if ($info_field_3 == "already") {	//URL Already In The Cache
-				$output .= "|URL already updated"."\r\n";
+				$output .= "I|update|"."OK"."|URL already updated"."\r\n";
 			}
 			else {
 				print "\r\n";
 			}
+		}
+		if ($info_field_2 == "ok_safe") {
+			$output = "OK"."\r\n";
 		}
 	//WARNINGS
 		elseif ($info_field_2 == "warning") {
