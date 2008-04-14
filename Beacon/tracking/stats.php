@@ -1,5 +1,6 @@
 <?php
 ////Writing The Stats
+//Writing the update time stamp:
 function stats_write_update() {
 	if(file_exists("info/statistics/updates_hour.dat") == false) {
 		$stats1 = fopen("info/statistics/updates_hour.dat", "x");
@@ -11,6 +12,7 @@ function stats_write_update() {
 		fwrite($stats_1, $stats_aa."\r\n");
 		fclose($stats_1);
 }
+//Writing the number of requests total and per-hour:
 function stats_write_request() {
 	if(file_exists("info/statistics/requests_total.dat") == false) {
 		$stats2 = fopen("info/statistics/requests_total.dat", "x");
@@ -33,6 +35,7 @@ function stats_write_request() {
 		fwrite($stats_3, $stats_ab."\r\n");
 		fclose($stats_3);
 }
+//Writing the number of specs. requested each:
 function write_spec($speccer) {
 if ($speccer == "1") {
 	if(file_exists("info/statistics/spec1.dat") == false) {
@@ -61,6 +64,7 @@ if ($speccer == "2") {
 		fclose($stats_speccer2);
 	}
 }
+//Saving client name and version:
 function save_client($client, $version) {
 	if ($version == false || $version == null) {
 		$version = "none";
@@ -74,6 +78,7 @@ function save_client($client, $version) {
 	fwrite($cli_sv, $client."|".$version."\r\n");
 	fclose($cli_sv);
 }
+//Writing the number of warnings:
 function save_warning() {
 	if(file_exists("info/statistics/warnings.dat") == false) {
 		$stats_w = fopen("info/statistics/warnings.dat", "x");
@@ -87,6 +92,7 @@ function save_warning() {
 	fwrite($w_sv, $val_w."\r\n");
 	fclose($w_sv);
 }
+//Writing the number of poisionings:
 function write_poison() {
 	if(file_exists("info/statistics/poison.dat") == false) {
 		$stats_w = fopen("info/statistics/poison.dat", "x");
@@ -101,6 +107,7 @@ function write_poison() {
 	fclose($w_sv);
 }
 ////Reading The Stats
+//Read-out the number of requests an hour:
 function stats_hour() {
 if(file_exists("info/statistics/requests_hour.dat") == false) {
 		$stats_qq = fopen("info/statistics/requests_hour.dat", "x");
@@ -116,6 +123,7 @@ if ($full_time_alloc <= 3600) {
 }
 return $stats_return_hour;
 }
+//Read-out the number of updates an hour:
 function stats_update() {
 if(file_exists("info/statistics/updates_hour.dat") == false) {
 		$stats_pp = fopen("info/statistics/updates_hour.dat", "x");
@@ -131,6 +139,7 @@ if ($full_time_alloc2 <= 3600) {
 }
 return $stats_return_update;
 }
+//Read-out the clients detected:
 function read_clients() {
 	if(file_exists("info/statistics/client_req.dat") == false) {
 		$stahkhjja = fopen("info/statistics/client_req.dat", "x");
