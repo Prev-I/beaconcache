@@ -167,7 +167,6 @@ elseif ($already_updated == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
 	}
 	else {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "already"));
 	}
 	save_warning();
@@ -342,7 +341,6 @@ elseif ($already_updated == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
 	}
 	else {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "already"));
 	}
 	save_warning();
