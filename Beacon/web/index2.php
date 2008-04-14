@@ -335,7 +335,7 @@ if ($nickname == true || $sitenamer == true) {
 		echo("<u>Maintainer:</u> ".$nickname."<br />");
 	}
 	if ($sitenamer) {
-		echo("<u><Maintainer's Website:</u> <a href=\"".$sitenamer."\"> Click Here</a><br />");
+		echo("<u>Maintainer's Website:</u> <a href=\"".$sitenamer."\"> Click Here</a><br />");
 	}
 }
 }
