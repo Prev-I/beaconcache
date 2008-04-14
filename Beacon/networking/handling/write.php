@@ -104,7 +104,7 @@ else {
 			fclose($reader1_reader);
 		}
 	}
-//Processing Spec. 1 (Gnutella)
+//Processing Spec. 1 (Gnutella) - Not In Use By Code - First Block For Both Specs.!!!!
 	else {
 		if(file_exists("gnutella/hosts/store.dat") == false) {
 		$altcreate = fopen("gnutella/hosts/store.dat", "x");
@@ -225,7 +225,7 @@ else {
 			fclose($reader1_reader);
 		}
 	}
-//Processing Gnutella (Default):
+//Processing Spec. 1 (Gnutella) - Not In Use By Code - First Block For Both Specs.!!!!
 	else {
 		if(file_exists("gnutella/caches/good/store.dat") == false) {
 		$create3 = fopen("gnutella/caches/good/store.dat", "x");
