@@ -271,20 +271,6 @@ else {
 			case "TEST": {
 				$test++;
 				$total++;
-				if (empty($cl_)) {
-				}
-				else {
-				//Skimming For Client Name:
-					foreach ($ver as $veriois) {
-						$veriois = substr($veriois , 0, 4);
-						switch($veriois) {
-							case "PGDB": {
-								$pgdb++;
-								$total++;
-							}
-						}
-					}
-				}
 				break;
 			}
 			case "SKLL": {
@@ -326,7 +312,15 @@ else {
 		}
 	}
 }
-	//Client Unique Requests Output Combine:
+//Skimming For GWC Scanner:
+foreach ($ver as $veriois) {
+	$veriois = substr($veriois , 0, 4);
+	if ($veriois == "PGDB") {
+		$pgdb++;
+		$total++;
+	}
+}
+//Client Unique Requests Output Combine:
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Limewire:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Bearshare:</td><td bgcolor=\"#ECECEC\"> ".$bear."</td></tr>";
