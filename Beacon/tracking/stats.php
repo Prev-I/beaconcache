@@ -258,37 +258,42 @@ else {
 				$total++;
 				break;
 			}
-			case "GCII": {
+			case "GCII": {	//PHPGnuCacheII GWC
 				$test++;
 				$total++;
 				break;
 			}
-			case "CHTC": {
+			case "CHTC": {	//CheaterCache GWC
 				$test++;
 				$total++;
 				break;
 			}
-			case "TEST": {
+			case "TEST": {	//Other GWCs
 				$test++;
 				$total++;
 				break;
 			}
-			case "SKLL": {
+			case "SKLL": {	//Skulls GWC
 				$test++;
 				$total++;
 				break;
 			}
-			case "BAZK": {
+			case "BAZK": {	//Bazooka GWC
 				$test++;
 				$total++;
 				break;
 			}
-			case "PGDB": {
+			case "CANN": {	//Skulls clone...
+				$test++;
+				$total++;
+				break;
+			}
+			case "PGDB": {	//Just in case the format is changed for the scanner :D
 				$pgdb++;
 				$total++;
 				break;
 			}
-			case "BCON": {
+			case "BCON": {	//Beacon Cache GWC
 				$bcon++;
 				$total++;
 				break;
