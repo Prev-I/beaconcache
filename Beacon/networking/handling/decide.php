@@ -55,9 +55,6 @@ elseif ($do_ping == true) {
 	$cache_spec = "2";
 }
 ////////Spec. 1 Check:
-if ($hostfile == true || $urlfile == true || $bfile == true) {
-	$cache_spec = "1";
-}
 elseif ($which_gnutella == false) {
 	$cache_spec = "1";
 	$ping_question = true;
