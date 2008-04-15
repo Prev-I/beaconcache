@@ -41,23 +41,38 @@
 		<title><?php echo ($cache_ver); ?></title>
 		<meta name="robots" content="noindex,nofollow,noarchive" />
 		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+		<style type="text/css">
+		a.nulled:link {
+			color: #444444;
+		}
+		a.nulled:visited {
+			color: #444444;
+		}
+		a.nulled:hover {
+			color: #444444;
+		}
+		a.nulled:active {
+			color: #444444;
+		}
+		</style>
 	</head>
 	<body bgcolor="#DDDDDD">
+	<br />
 	<div align="center">
 		<table bgcolor="#FFFFFF">
-			<tr>
+			<tr align="left">
 				<td bgcolor="#BBBBBB">
-					<font size="+2" color="#444444">
-						<b><u>Beacon Cache Gnutella Web Cache System</u></b>
+					<font size="+2">
+						<b><span style="color: #0000CC"> Beacon Cache </span><span style="color: #BA0000">Web Cache System</span></b>
 					</font>
 				</td>
 			</tr>
-			<tr>
+			<tr align="left">
 				<td bgcolor="#EEEEEE">
-					<a href="?nothing=1">Main</a> /
-					<a href="?netinfo=1">Network Info</a> /
-					<a href="?webstats=1">Cache Stats</a> /
-					<a href="?support=1">Support</a>
+					<a href="?nothing=1" class="nulled">Main</a> /
+					<a href="?netinfo=1" class="nulled">Network Info</a> /
+					<a href="?webstats=1" class="nulled">Cache Stats</a> /
+					<a href="?support=1" class="nulled">Support</a>
 				</td>
 			</tr>
 <?php
@@ -94,65 +109,65 @@ else {
 	$flood_iftrue = "<font color=\"red\"> OFF</font>";
 }
 ?>
-			<tr>
+			<tr align="left">
 				<td bgcolor="#CCCCCC">
 					<b>Cache Stats:</b>
 				</td>
 			</tr>
-			<tr>
+			<tr align="left">
 				<td>
 					<b>General Stats:</b>
 					<br />
 				</td>
 			</tr>
-			<tr>
+			<tr align="left">
 				<td>
 					<u>Total Requests:</u> <?php
 					echo ($stats_total[0]);
 					?>
 				</td>
 			</tr>
-			<tr>
+			<tr align="left">
 				<td>
 					<u>Requests An Hour:</u> <?php
 					echo ($stats_hour);
 					?>
 				</td>
 			</tr>
-			<tr>
+			<tr align="left">
 				<td>
 					<u>Updates An Hour:</u> <?php
 					echo ($stats_update);
 					?>
 				</td>
 			</tr>
-			<tr>
+			<tr align="left">
 				<td>
 					<u>Total Warnings:</u> <?php
 					echo ($warnings_carry);
 					?>
 				</td>
 			</tr>
-			<tr>
+			<tr align="left">
 				<td>
 					<u>Total Poisoning Prevents:</u> <?php
 					echo ($poisoning_carry);
 					?>
 				</td>
 			</tr>
-			<tr>
+			<tr align="left">
 				<td>
 					<u>Flood Protection:</u> <?php
 					echo ($flood_iftrue);
 					?>
 				</td>
 			</tr>
-			<tr>
+			<tr align="left">
 				<td>
 					<br />
 <p><b>Total GWC "Specification" Judgements:</b></p>
 <table>
-	<tr>
+	<tr align="left">
 		<td bgcolor="#DDDDFF">
 			Spec. 1:
 		</td>
@@ -160,7 +175,7 @@ else {
 			Spec. 2:
 		</td>
 	</tr>
-	<tr>
+	<tr align="left">
 		<td bgcolor="#ECECEC">
 <?php
 if(file_exists("info/statistics/spec1.dat") == false) {
@@ -204,18 +219,18 @@ echo(read_clients());
 			if ($display == "2") {	//Network Info
 			if ($stats_active == true) {
 			?>
-			<tr>
+			<tr align="left">
 				<td bgcolor="#CCCCCC">
 					<b>Network Info:</b>
 				</td>
 			</tr>
-			<tr>
+			<tr align="left">
 			<td>
 			<table>
-			<tr>
+			<tr align="left">
 			<td valign="top">
 <table>
-<tr>
+<tr align="left">
 <td bgcolor="#DDDDFF">
 <u><b>Host Detect:</b></u>
 </td>
@@ -236,14 +251,14 @@ while ($dd_counta >= 0) {
 	$dd_counta--;
 	list($stats_file_host[$dd_counta], $stats_file_age[$dd_counta], ) = explode("|", $stats_file_reads1[$dd_counta]);
 }
-print "<tr><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>";
+print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>";
 foreach ($stats_file_host as $hosted) {
 	if ($hosted == null) {
 	}
 	else {
 	$dd_countb--;
 	$now = $abcde - $stats_file_age[$dd_countb];
-	echo("<tr><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted."\">".$hosted."</a></td><td bgcolor=\"#ECECEC\">".$now."</td></tr>");
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted."\">".$hosted."</a></td><td bgcolor=\"#ECECEC\">".$now."</td></tr>");
 	}
 }
 if(file_exists("gnutella2/hosts/store.dat") == false) {
@@ -257,14 +272,14 @@ while ($dd_counta1 >= 0) {
 	$dd_counta1--;
 	list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1], ) = explode("|", $stats_file_reads2[$dd_counta1]);
 }
-print "<tr><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>";
+print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>";
 foreach ($stats_file_host2 as $hosted2) {
 	if ($hosted2 == null) {
 	}
 	else {
 	$dd_countb1--;
 	$now2 = $abcde - $stats_file_age2[$dd_countb1];
-	echo("<tr><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a></td><td bgcolor=\"#ECECEC\">".$now2."</td></tr>");
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a></td><td bgcolor=\"#ECECEC\">".$now2."</td></tr>");
 	}
 }
 ?>
@@ -272,7 +287,7 @@ foreach ($stats_file_host2 as $hosted2) {
 </td>
 <td valign="top">
 <table>
-<tr>
+<tr align="left">
 <td bgcolor="#DDDDFF">
 <u><b>URL Detect:</b></u>
 </td>
@@ -293,14 +308,14 @@ while ($dd_counta2 >= 0) {
 	$dd_counta2--;
 	list($stats_file_host3[$dd_counta2], $stats_file_age3[$dd_counta2]) = explode("|", $stats_file_reads3[$dd_counta2]);
 }
-print "<tr><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>";
+print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>";
 foreach ($stats_file_host3 as $hosted3) {
 	if ($hosted3 == null) {
 	}
 	else {
 	$dd_countb2--;
 	$now3 = $abcdef - $stats_file_age3[$dd_countb2];
-	echo("<tr><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$now3."</td></tr>");
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$now3."</td></tr>");
 	}
 }
 if(file_exists("gnutella2/caches/good/store.dat") == false) {
@@ -314,14 +329,14 @@ while ($dd_counta3 >= 0) {
 	$dd_counta3--;
 	list($stats_file_host4[$dd_counta3], $stats_file_age4[$dd_counta3]) = explode("|", $stats_file_reads4[$dd_counta3]);
 }
-print "<tr><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>";
+print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>";
 foreach ($stats_file_host4 as $hosted4) {
 	if ($hosted4 == null) {
 	}
 	else {
 	$dd_countb3--;
 	$now4 = $abcdef - $stats_file_age4[$dd_countb3];
-	echo("<tr><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$now4."</td></tr>");
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$now4."</td></tr>");
 	}
 }
 ?>
@@ -351,12 +366,12 @@ foreach ($stats_file_host4 as $hosted4) {
 			<?php
 			if ($display == "3") {	//Cache Info
 			?>
-			<tr>
+			<tr align="left">
 				<td bgcolor="#CCCCCC">
 					<b>Cache Info:</b>
 				</td>
 			</tr>
-			<tr>
+			<tr align="left">
 				<td>
 <?php
 if ($personal_active == true) {
@@ -365,7 +380,7 @@ if ($nickname == true || $sitenamer == true) {
 		echo("<u>Maintainer:</u> ".$nickname."<br />");
 	}
 	if ($sitenamer) {
-		echo("<u>Maintainer's Website:</u> <a href=\"".$sitenamer."\"> Click Here</a><br />");
+		echo("<u>Maintainer's Website:</u> <a href=\"".$sitenamer."\" class=\"nulled\"> Click Here</a><br />");
 	}
 }
 }
@@ -373,8 +388,8 @@ if ($nickname == true || $sitenamer == true) {
 				</td>
 			</tr>
 <?php
-echo ("<tr><td bgcolor=\"#DCDCDC\"><b>Cache Version: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>");
-print "<tr><td bgcolor=\"#CCCCCC\"><b>Networks Enabled: </b><font color=\"#7777FF\">";
+echo ("<tr align=\"left\"><td bgcolor=\"#DCDCDC\"><b>Cache Version: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>");
+print "<tr align=\"left\"><td bgcolor=\"#CCCCCC\"><b>Networks Enabled: </b><font color=\"#7777FF\">";
 if ($g1_active == true && $g2_active == true) {
 	print "Gnutella and Gnutella2";
 }
@@ -397,12 +412,12 @@ else {
 		<?php
 			if ($display == "4") {	//Network Info
 		?>
-		<tr>
+		<tr align="left">
 			<td bgcolor="#CCCCCC">
 				<b>Support:</b>
 			</td>
 		</tr>
-		<tr>
+		<tr align="left">
 			<td>
 <b>GWC References:</b>
 <br />
@@ -422,6 +437,11 @@ Project Page: <a href="http://sourceforge.net/projects/beaconcache/">Click Here<
 		<?php
 		}
 		?>
+		<tr align="left">
+		<td bgcolor="#BBBBBB">
+		<font color="#444444"><b>Powered by <a href="http://sourceforge.net/projects/beaconcache/" class="nulled">Beacon Cache</a></b></font>
+		</td>
+		</tr>
 		</table>
 		</div>
 	</body>
