@@ -263,7 +263,7 @@ else {
 				$total++;
 				break;
 			}
-			case "CTCH": {
+			case "CHTC": {
 				$test++;
 				$total++;
 				break;
@@ -271,6 +271,20 @@ else {
 			case "TEST": {
 				$test++;
 				$total++;
+				if (empty($cl_)) {
+				}
+				else {
+				//Skimming For Client Name:
+					foreach ($ver as $veriois) {
+						$veriois = substr($veriois , 0, 4);
+						switch($veriois) {
+							case "PGDB": {
+								$pgdb++;
+								$total++;
+							}
+						}
+					}
+				}
 				break;
 			}
 			case "SKLL": {
