@@ -5,6 +5,7 @@
 //- Grant Galitz (Coolg1026)(Project Admin)
 //- Will Erwin (Werwin)
 //Tested on PHP 5.2.5
+//Edited With Notepad++ - At Least In Majority
 //Run this script at your own risk! xD
 ///////////////////Problems:
 //No Error logging still.
