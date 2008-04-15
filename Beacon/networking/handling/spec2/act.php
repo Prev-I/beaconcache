@@ -491,7 +491,6 @@ for ($j = 0; $j <= $limit_g2_urls_num;) {
 		$j++;
 	}
 }
-}
 else {
 //Outputting Hosts:
 for ($i = 0; $i <= $limit_g2_hosts_num;) {
