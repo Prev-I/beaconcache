@@ -359,7 +359,7 @@ else {
 /////////////END PINGS
 }
 /////////////////////////////////////////////////
-if ($do_request == true) {
+if ($do_request == true || $hostfile == true || $urlfile == true) {
 stats_write_request();	//Requests Stats
 //////////////////////////////////////PONG
 ////////////////////Gnutella Updates:
