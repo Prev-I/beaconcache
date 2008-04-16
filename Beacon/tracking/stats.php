@@ -355,6 +355,7 @@ else {
 	}
 }
 $test = $test - $pgdb;	//Because the scanner is seen as a GWCache too.
+$mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 //Client Unique Requests Output Combine:
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Limewire:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>";
@@ -370,8 +371,7 @@ $test = $test - $pgdb;	//Because the scanner is seen as a GWCache too.
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iMesh:</td><td bgcolor=\"#ECECEC\"> ".$mesh."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">MLDonkey:</td><td bgcolor=\"#ECECEC\"> ".$mldk."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">giFT:</td><td bgcolor=\"#ECECEC\"> ".$gift."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mute:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mutella:</td><td bgcolor=\"#ECECEC\"> ".$mtll."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mutella:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Qtella:</td><td bgcolor=\"#ECECEC\"> ".$qtel."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnucleus:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnut:</td><td bgcolor=\"#ECECEC\"> ".$gnut."</td></tr>";
