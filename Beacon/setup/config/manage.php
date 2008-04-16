@@ -258,13 +258,13 @@ if ($full_time_alloc > 3600) {
 }
 if ($subtract_hours2 == true) {
 $subtr_req_hours2 = count($stats_reading_hour3);
-$after_total1 = $subtr_req_hours2 - $subtract_hours1;
+$after_total2 = $subtr_req_hours2 - $subtract_hours2;
 $readermuch_del2 = fopen("info/statistics/updates_hour.dat", "w");
 fclose($readermuch_del2);
-if ($subtract_hours1 > 0) {
+if ($subtract_hours2 > 0) {
 	$req_hold_ee2 = fopen("info/statistics/updates_hour.dat", "r+");
 	flock($req_hold_ee2, LOCK_EX);
-	for ($xasa2 = 1; $xasa2 <= $after_total1; $xasa2++) {
+	for ($xasa2 = 1; $xasa2 <= $after_total2; $xasa2++) {
 		fwrite($req_hold_ee2, $stats_reading_hour3[$xasa2]);
 	}
 	fclose($req_hold_ee2);
