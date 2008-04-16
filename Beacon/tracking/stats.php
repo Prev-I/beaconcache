@@ -147,7 +147,7 @@ function read_clients() {
 	}
 	$all_clients = file("info/statistics/client_req.dat");
 	$cli_counter = count($all_clients);
-	while($cli_counter > 0) {
+	while($cli_counter >= 0) {
 		list($cl_[$cli_counter], $ver[$cli_counter]) = explode("|", $all_clients[$cli_counter]);
 		$cli_counter--;
 		}
@@ -263,6 +263,16 @@ else {
 				$total++;
 				break;
 			}
+			case "GTKG": {
+				$gtkg++;
+				$total++;
+				break;
+			}
+			case "TFLS": {
+				$tfls++;
+				$total++;
+				break;
+			}
 			case "GCII": {	//PHPGnuCacheII GWC
 				$test++;
 				$total++;
@@ -334,6 +344,7 @@ else {
 		}
 	}
 }
+$test = $test - $pgdb;	//Because the scanner is seen as a GWCache too.
 //Client Unique Requests Output Combine:
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Limewire:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>";
@@ -351,10 +362,12 @@ else {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mute:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mutella:</td><td bgcolor=\"#ECECEC\"> ".$mtll."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Qtella:</td><td bgcolor=\"#ECECEC\"> ".$qtel."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GNucleus:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnucleus:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GnucDNA:</td><td bgcolor=\"#ECECEC\"> ".$gdna."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Adagio:</td><td bgcolor=\"#ECECEC\"> ".$agio."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iSwipe:</td><td bgcolor=\"#ECECEC\"> ".$iswi."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">TrustyFiles:</td><td bgcolor=\"#ECECEC\"> ".$tfls."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GTK Gnutella:</td><td bgcolor=\"#ECECEC\"> ".$gtkg."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Acqlite:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Acquisition:</td><td bgcolor=\"#ECECEC\"> ".$acqx."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>";
