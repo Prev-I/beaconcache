@@ -61,10 +61,10 @@
 			background-color: #FFECDE;
 		}
 		.color3 {
-			background-color: #FFDADA;
+			background-color: #FFEFEA;
 		}
 		.light1 {
-			background-color: #FFFFEC;
+			background-color: #FFFFDA;
 		}
 		</style>
 	</head>
