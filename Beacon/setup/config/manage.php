@@ -198,10 +198,70 @@ if(file_exists("info/statistics/requests_hour.dat") == false) {
 		$achg = fopen("info/statistics/requests_hour.dat", "x");
 		fclose($achg);
 		}
+///////////////
+$stats_real_time = time();
+$stats_reading_hour1 = file("info/statistics/requests_hour.dat");
+$subtract_hours1 = 0;
+foreach ($stats_reading_hour1 as $time_stats) {
+$full_time_alloc = $stats_real_time - $time_stats;
+if ($full_time_alloc > 3600) {
+	$subtract_hours1++;
+}
+}
+if ($subtract_hours1 == true) {
+$subtr_req_hours = count($stats_reading_hour1);
+$after_total1 = $subtr_req_hours - $subtract_hours1;
+$readermuch_del = fopen("info/statistics/requests_hour.dat", "w");
+fclose($readermuch_del);
+if ($subtract_hours1 > 0) {
+	$req_hold_ee = fopen("info/statistics/requests_hour.dat", "a+");
+	flock($req_hold_ee, LOCK_EX);
+	for ($xasa = $after_total1; $xasa > 0; $xasa--) {
+		fwrite($req_hold_ee, $stats_reading_hour1[$xasa]);
+	}
+	fclose($req_hold_ee);
+}
+}
+///////////////
 if (filesize("info/statistics/requests_hour.dat") > $hardlimit4) {
 $writeover6 = fopen("info/statistics/requests_hour.dat", "w");
 fclose($writeover6);
 }
+//Updates An Hour:
+if(file_exists("info/statistics/updates_hour.dat") == false) {
+		$achgssa = fopen("info/statistics/updates_hour.dat", "x");
+		fclose($achgssa);
+		}
+///////////////
+$stats_real_time1 = time();
+$stats_reading_hour3 = file("info/statistics/updates_hour.dat");
+$subtract_hours1 = 0;
+foreach ($stats_reading_hour3 as $time_stats1) {
+$full_time_alloc = $stats_real_time1 - $time_stats1;
+if ($full_time_alloc > 3600) {
+	$subtract_hours2++;
+}
+}
+if ($subtract_hours2 == true) {
+$subtr_req_hours2 = count($stats_reading_hour3);
+$after_total1 = $subtr_req_hours2 - $subtract_hours1;
+$readermuch_del2 = fopen("info/statistics/updates_hour.dat", "w");
+fclose($readermuch_del2);
+if ($subtract_hours1 > 0) {
+	$req_hold_ee2 = fopen("info/statistics/updates_hour.dat", "a+");
+	flock($req_hold_ee2, LOCK_EX);
+	for ($xasa2 = $after_total1; $xasa2 > 0; $xasa2--) {
+		fwrite($req_hold_ee2, $stats_reading_hour3[$xasa2]);
+	}
+	fclose($req_hold_ee2);
+}
+}
+///////////////
+if (filesize("info/statistics/updates_hour.dat") > $hardlimit4) {
+$writeover7 = fopen("info/statistics/updates_hour.dat", "w");
+fclose($writeover7);
+}
+//Override When Manual:
 $ovr_settings = OVERRIDE;
 switch ($ovr_settings) {
 	case "yes":
