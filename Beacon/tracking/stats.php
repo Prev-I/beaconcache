@@ -208,6 +208,11 @@ else {
 				$total++;
 				break;
 			}
+			case "GOLD": {
+				$gold++;
+				$total++;
+				break;
+			}
 			case "MLDK": {
 				$mldk++;
 				$total++;
@@ -235,6 +240,11 @@ else {
 			}
 			case "GNUC": {
 				$gnuc++;
+				$total++;
+				break;
+			}
+			case "GNUT": {
+				$gnut++;
 				$total++;
 				break;
 			}
@@ -355,6 +365,7 @@ $test = $test - $pgdb;	//Because the scanner is seen as a GWCache too.
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">FrostWire:</td><td bgcolor=\"#ECECEC\"> ".$snow."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Morpheus:</td><td bgcolor=\"#ECECEC\"> ".$mrph."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">CocoGnut:</td><td bgcolor=\"#ECECEC\"> ".$coco."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Ares Gold:</td><td bgcolor=\"#ECECEC\"> ".$gold."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Phex:</td><td bgcolor=\"#ECECEC\"> ".$phex."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iMesh:</td><td bgcolor=\"#ECECEC\"> ".$mesh."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">MLDonkey:</td><td bgcolor=\"#ECECEC\"> ".$mldk."</td></tr>";
@@ -363,6 +374,7 @@ $test = $test - $pgdb;	//Because the scanner is seen as a GWCache too.
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mutella:</td><td bgcolor=\"#ECECEC\"> ".$mtll."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Qtella:</td><td bgcolor=\"#ECECEC\"> ".$qtel."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnucleus:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnut:</td><td bgcolor=\"#ECECEC\"> ".$gnut."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GnucDNA:</td><td bgcolor=\"#ECECEC\"> ".$gdna."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Adagio:</td><td bgcolor=\"#ECECEC\"> ".$agio."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iSwipe:</td><td bgcolor=\"#ECECEC\"> ".$iswi."</td></tr>";
