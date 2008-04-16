@@ -193,12 +193,12 @@ if(file_exists("info/statistics/client_req.dat") == false) {
 $stats_reading_cli = file("info/statistics/client_req.dat");
 $cli_counterosoa = count($stats_reading_cli);
 if ($cli_counterosoa >= 1000 && $cli_counterosoa == true) {
-$readermuch_del4 = fopen("info/statistics/client_req.dat", "w");
-fclose($readermuch_del4);
+	$readermuch_del4 = fopen("info/statistics/client_req.dat", "w");
+	fclose($readermuch_del4);
 	$req_hold_ee3 = fopen("info/statistics/client_req.dat", "r+");
 	flock($req_hold_ee3, LOCK_EX);
 	for ($xasa3 = 1; $xasa3 <= 1000; $xasa3++) {
-		fwrite($req_hold_ee2, $stats_reading_cli[$xasa3]);
+		fwrite($req_hold_ee3, $stats_reading_cli[$xasa3]);
 	}
 	fclose($req_hold_ee3);
 }
