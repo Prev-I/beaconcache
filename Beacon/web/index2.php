@@ -54,21 +54,33 @@
 		a.nulled:active {
 			color: #444444;
 		}
+		.color1 {
+			background-color: #FFFFBF;
+		}
+		.color2 {
+			background-color: #FFECDE;
+		}
+		.color3 {
+			background-color: #FFDADA;
+		}
+		.light1 {
+			background-color: #FFFFEC;
+		}
 		</style>
 	</head>
-	<body bgcolor="#DDDDDD">
+	<body bgcolor="#EAFFEA">
 	<br />
 	<div align="center">
-		<table bgcolor="#FFFFFF">
+		<table bgcolor="#CCCCCC">
 			<tr align="left">
-				<td bgcolor="#BBBBBB">
+				<td class="color1">
 					<font size="+2">
 						<b><span style="color: #0000CC"> Beacon Cache </span><span style="color: #BA0000">Web Cache System</span></b>
 					</font>
 				</td>
 			</tr>
 			<tr align="left">
-				<td bgcolor="#EEEEEE">
+				<td class="light1">
 					<a href="?nothing=1" class="nulled">Main</a> /
 					<a href="?netinfo=1" class="nulled">Network Info</a> /
 					<a href="?webstats=1" class="nulled">Cache Stats</a> /
@@ -110,60 +122,60 @@ else {
 }
 ?>
 			<tr align="left">
-				<td bgcolor="#CCCCCC">
+				<td class="color2">
 					<b>Cache Stats:</b>
 				</td>
 			</tr>
 			<tr align="left">
-				<td>
+				<td bgcolor="#DBDBDB">
 					<b>General Stats:</b>
 					<br />
 				</td>
 			</tr>
 			<tr align="left">
-				<td>
+				<td bgcolor="#FFFFFF">
 					<u>Total Requests:</u> <?php
 					echo ($stats_total[0]);
 					?>
 				</td>
 			</tr>
 			<tr align="left">
-				<td>
+				<td bgcolor="#FFFFFF">
 					<u>Requests An Hour:</u> <?php
 					echo ($stats_hour);
 					?>
 				</td>
 			</tr>
 			<tr align="left">
-				<td>
+				<td bgcolor="#FFFFFF">
 					<u>Updates An Hour:</u> <?php
 					echo ($stats_update);
 					?>
 				</td>
 			</tr>
 			<tr align="left">
-				<td>
+				<td bgcolor="#FFFFFF">
 					<u>Total Warnings:</u> <?php
 					echo ($warnings_carry);
 					?>
 				</td>
 			</tr>
 			<tr align="left">
-				<td>
+				<td bgcolor="#FFFFFF">
 					<u>Total Poisoning Prevents:</u> <?php
 					echo ($poisoning_carry);
 					?>
 				</td>
 			</tr>
 			<tr align="left">
-				<td>
+				<td bgcolor="#FFFFFF">
 					<u>Flood Protection:</u> <?php
 					echo ($flood_iftrue);
 					?>
 				</td>
 			</tr>
 			<tr align="left">
-				<td>
+				<td bgcolor="#FFFFFF">
 					<br />
 <p><b>Total GWC "Specification" Judgements:</b></p>
 <table>
@@ -220,12 +232,12 @@ echo(read_clients());
 			if ($stats_active == true) {
 			?>
 			<tr align="left">
-				<td bgcolor="#CCCCCC">
+				<td class="color2">
 					<b>Network Info:</b>
 				</td>
 			</tr>
 			<tr align="left">
-			<td>
+			<td bgcolor="#FFFFFF">
 			<table>
 			<tr align="left">
 			<td valign="top">
@@ -367,12 +379,12 @@ foreach ($stats_file_host4 as $hosted4) {
 			if ($display == "3") {	//Cache Info
 			?>
 			<tr align="left">
-				<td bgcolor="#CCCCCC">
+				<td class="color2">
 					<b>Cache Info:</b>
 				</td>
 			</tr>
 			<tr align="left">
-				<td>
+				<td bgcolor="#FFFFFF">
 <?php
 if ($personal_active == true) {
 if ($nickname == true || $sitenamer == true) {
@@ -388,8 +400,8 @@ if ($nickname == true || $sitenamer == true) {
 				</td>
 			</tr>
 <?php
-echo ("<tr align=\"left\"><td bgcolor=\"#DCDCDC\"><b>Cache Version: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>");
-print "<tr align=\"left\"><td bgcolor=\"#CCCCCC\"><b>Networks Enabled: </b><font color=\"#7777FF\">";
+echo ("<tr align=\"left\"><td class=\"color3\"><b>Cache Version: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>");
+print "<tr align=\"left\"><td class=\"color2\"><b>Networks Enabled: </b><font color=\"#7777FF\">";
 if ($g1_active == true && $g2_active == true) {
 	print "Gnutella and Gnutella2";
 }
@@ -413,12 +425,12 @@ else {
 			if ($display == "4") {	//Network Info
 		?>
 		<tr align="left">
-			<td bgcolor="#CCCCCC">
+			<td class="color2">
 				<b>Support:</b>
 			</td>
 		</tr>
 		<tr align="left">
-			<td>
+			<td bgcolor="#FFFFFF">
 <b>GWC References:</b>
 <br />
 GWC spec. 1 reference: <a href="http://gnucleus.sourceforge.net/gwebcache/specs.html">Click Here</a><br />
@@ -438,7 +450,7 @@ Project Page: <a href="http://sourceforge.net/projects/beaconcache/">Click Here<
 		}
 		?>
 		<tr align="left">
-		<td bgcolor="#BBBBBB">
+		<td class="color1">
 		<font color="#444444"><b>Powered by <a href="http://sourceforge.net/projects/beaconcache/" class="nulled">Beacon Cache</a></b></font>
 		</td>
 		</tr>
