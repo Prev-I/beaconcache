@@ -197,7 +197,7 @@ $readermuch_del4 = fopen("info/statistics/client_req.dat", "w");
 fclose($readermuch_del4);
 	$req_hold_ee3 = fopen("info/statistics/client_req.dat", "r+");
 	flock($req_hold_ee3, LOCK_EX);
-	for ($xasa3 = 1000; $xasa3 > 0; $xasa3--) {
+	for ($xasa3 = 1; $xasa3 <= 1000; $xasa3++) {
 		fwrite($req_hold_ee2, $stats_reading_cli[$xasa3]);
 	}
 	fclose($req_hold_ee3);
@@ -230,7 +230,7 @@ fclose($readermuch_del);
 if ($subtract_hours1 > 0) {
 	$req_hold_ee = fopen("info/statistics/requests_hour.dat", "r+");
 	flock($req_hold_ee, LOCK_EX);
-	for ($xasa = $after_total1; $xasa > 0; $xasa--) {
+	for ($xasa = 1; $xasa <= $after_total1; $xasa++) {
 		fwrite($req_hold_ee, $stats_reading_hour1[$xasa]);
 	}
 	fclose($req_hold_ee);
@@ -264,7 +264,7 @@ fclose($readermuch_del2);
 if ($subtract_hours1 > 0) {
 	$req_hold_ee2 = fopen("info/statistics/updates_hour.dat", "r+");
 	flock($req_hold_ee2, LOCK_EX);
-	for ($xasa2 = $after_total1; $xasa2 > 0; $xasa2--) {
+	for ($xasa2 = 1; $xasa2 <= $after_total1; $xasa2++) {
 		fwrite($req_hold_ee2, $stats_reading_hour3[$xasa2]);
 	}
 	fclose($req_hold_ee2);
