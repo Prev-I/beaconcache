@@ -151,7 +151,7 @@ function read_clients() {
 		list($cl_[$cli_counter], $ver[$cli_counter]) = explode("|", $all_clients[$cli_counter]);
 		$cli_counter--;
 		}
-if (empty($cl_)) {
+if (empty($all_clients)) {
 }
 else {
 	//Skimming For Client Name:
@@ -175,6 +175,11 @@ else {
 			}
 			case "RAZB": {
 				$razb++;
+				$total++;
+				break;
+			}
+			case "RZCB": {
+				$rzcb++;
 				$total++;
 				break;
 			}
@@ -318,11 +323,15 @@ else {
 	}
 }
 //Skimming For GWC Scanner:
-foreach ($ver as $veriois) {
-	$veriois = substr($veriois , 0, 4);
-	if ($veriois == "PGDB") {
-		$pgdb++;
-		$total++;
+if (empty($all_clients)) {
+}
+else {
+	foreach ($ver as $veriois) {
+		$veriois = substr($veriois , 0, 4);
+		if ($veriois == "PGDB") {
+			$pgdb++;
+			$total++;
+		}
 	}
 }
 //Client Unique Requests Output Combine:
@@ -331,6 +340,7 @@ foreach ($ver as $veriois) {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Bearshare:</td><td bgcolor=\"#ECECEC\"> ".$bear."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Shareaza:</td><td bgcolor=\"#ECECEC\"> ".$raza."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Shareaza Beta:</td><td bgcolor=\"#ECECEC\"> ".$razb."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">ShareazaPlus:</td><td bgcolor=\"#ECECEC\"> ".$rzcb."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">FrostWire:</td><td bgcolor=\"#ECECEC\"> ".$snow."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Morpheus:</td><td bgcolor=\"#ECECEC\"> ".$mrph."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">CocoGnut:</td><td bgcolor=\"#ECECEC\"> ".$coco."</td></tr>";
