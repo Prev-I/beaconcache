@@ -283,6 +283,11 @@ else {
 				$total++;
 				break;
 			}
+			case "FSCP": {
+				$fscp++;
+				$total++;
+				break;
+			}
 			case "GCII": {	//PHPGnuCacheII GWC
 				$test++;
 				$total++;
@@ -342,7 +347,7 @@ else {
 		}
 	}
 }
-//Skimming For GWC Scanner:
+//Skimming For GWC Scanner and Beacon Cache within the TEST name:
 if (empty($all_clients)) {
 }
 else {
@@ -350,11 +355,14 @@ else {
 		$veriois = substr($veriois , 0, 4);
 		if ($veriois == "PGDB") {
 			$pgdb++;
-			$total++;
+		}
+		if ($veriois == "BCON") {
+			$bcon++;
 		}
 	}
 }
 $test = $test - $pgdb;	//Because the scanner is seen as a GWCache too.
+$test = $test - $bcon;	//Because Beacon Cache pings differently than its self-input.
 $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 //Client Unique Requests Output Combine:
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>";
@@ -382,6 +390,7 @@ $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GTK Gnutella:</td><td bgcolor=\"#ECECEC\"> ".$gtkg."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Acqlite:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Acquisition:</td><td bgcolor=\"#ECECEC\"> ".$acqx."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Star Control:</td><td bgcolor=\"#ECECEC\"> ".$fscp."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWC Scan:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Beacon Cache:</td><td bgcolor=\"#ECECEC\"> ".$bcon."</td></tr>";
