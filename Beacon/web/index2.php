@@ -400,7 +400,7 @@ if ($nickname == true || $sitenamer == true) {
 				</td>
 			</tr>
 <?php
-echo ("<tr align=\"left\"><td class=\"color3\"><b>Cache Version: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>");
+echo ("<tr align=\"left\"><td class=\"color3\"><b>Cache Build: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>");
 print "<tr align=\"left\"><td class=\"color2\"><b>Networks Enabled: </b><font color=\"#7777FF\">";
 if ($g1_active == true && $g2_active == true) {
 	print "Gnutella and Gnutella2";

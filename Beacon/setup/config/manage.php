@@ -190,7 +190,10 @@ if(file_exists("info/statistics/client_req.dat") == false) {
 		fclose($acc);
 		}
 ///////////////
+$req_hold_gf = fopen("info/statistics/client_req.dat", "r");
+flock($req_hold_gf, LOCK_EX);
 $stats_reading_cli = file("info/statistics/client_req.dat");
+fclose($req_hold_gf);
 $cli_counterosoa = count($stats_reading_cli);
 if ($cli_counterosoa >= 1000 && $cli_counterosoa == true) {
 	$readermuch_del4 = fopen("info/statistics/client_req.dat", "w");
@@ -214,7 +217,10 @@ if(file_exists("info/statistics/requests_hour.dat") == false) {
 		}
 ///////////////
 $stats_real_time = time();
+$req_hold_gr = fopen("info/statistics/requests_hour.dat", "r");
+flock($req_hold_gr, LOCK_EX);
 $stats_reading_hour1 = file("info/statistics/requests_hour.dat");
+fclose($req_hold_gr);
 $subtract_hours1 = 0;
 foreach ($stats_reading_hour1 as $time_stats) {
 $full_time_alloc = $stats_real_time - $time_stats;
@@ -248,7 +254,10 @@ if(file_exists("info/statistics/updates_hour.dat") == false) {
 		}
 ///////////////
 $stats_real_time1 = time();
+$req_hold_ga = fopen("info/statistics/updates_hour.dat", "r");
+flock($req_hold_ga, LOCK_EX);
 $stats_reading_hour3 = file("info/statistics/updates_hour.dat");
+fclose($req_hold_ga);
 $subtract_hours1 = 0;
 foreach ($stats_reading_hour3 as $time_stats1) {
 $full_time_alloc = $stats_real_time1 - $time_stats1;
