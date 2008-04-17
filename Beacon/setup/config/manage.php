@@ -231,6 +231,7 @@ if ($full_time_alloc > 3600) {
 if ($subtract_hours1 == true) {
 $subtr_req_hours = count($stats_reading_hour1);
 $after_total1 = $subtr_req_hours - $subtract_hours1;
+$after_total1++;
 $readermuch_del = fopen("info/statistics/requests_hour.dat", "w");
 fclose($readermuch_del);
 if ($subtract_hours1 > 0) {
@@ -268,6 +269,7 @@ if ($full_time_alloc > 3600) {
 if ($subtract_hours2 == true) {
 $subtr_req_hours2 = count($stats_reading_hour3);
 $after_total2 = $subtr_req_hours2 - $subtract_hours2;
+$after_total2++;
 $readermuch_del2 = fopen("info/statistics/updates_hour.dat", "w");
 fclose($readermuch_del2);
 if ($subtract_hours2 > 0) {
