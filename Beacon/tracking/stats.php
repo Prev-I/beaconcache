@@ -400,19 +400,11 @@ $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.limewire.com/\">Limewire</a>:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Bearshare:</td><td bgcolor=\"#ECECEC\"> ".$bear."</td></tr>";
-<<<<<<< .mine
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">Shareaza</a>:</td><td bgcolor=\"#ECECEC\"> ".$raza."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">Shareaza Beta</a>:</td><td bgcolor=\"#ECECEC\"> ".$razb."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">ShareazaPlus</a>:</td><td bgcolor=\"#ECECEC\"> ".$rzcb."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.frostwire.com/\">FrostWire</a>:</td><td bgcolor=\"#ECECEC\"> ".$snow."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.morpheus.com/\">Morpheus</a>:</td><td bgcolor=\"#ECECEC\"> ".$mrph."</td></tr>";
-=======
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">Shareaza</a>:</td><td bgcolor=\"#ECECEC\"> ".$raza."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Shareaza Beta:</td><td bgcolor=\"#ECECEC\"> ".$razb."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">ShareazaPlus:</td><td bgcolor=\"#ECECEC\"> ".$rzcb."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">FrostWire:</td><td bgcolor=\"#ECECEC\"> ".$snow."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href\"http://www.morpheus.com/\">Morpheus</a>:</td><td bgcolor=\"#ECECEC\"> ".$mrph."</td></tr>";
->>>>>>> .r173
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">CocoGnut:</td><td bgcolor=\"#ECECEC\"> ".$coco."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Ares Gold:</td><td bgcolor=\"#ECECEC\"> ".$gold."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AMP3:</td><td bgcolor=\"#ECECEC\"> ".$amp3."</td></tr>";
