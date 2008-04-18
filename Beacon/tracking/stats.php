@@ -288,6 +288,21 @@ else {
 				$total++;
 				break;
 			}
+			case "KIWI": {
+				$kiwi++;
+				$total++;
+				break;
+			}
+			case "SWAP": {
+				$swap++;
+				$total++;
+				break;
+			}
+			case "MNAP": {
+				$mnap++;
+				$total++;
+				break;
+			}
 			case "GCII": {	//PHPGnuCacheII GWC
 				$test++;
 				$total++;
@@ -379,6 +394,9 @@ $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iMesh:</td><td bgcolor=\"#ECECEC\"> ".$mesh."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">MLDonkey:</td><td bgcolor=\"#ECECEC\"> ".$mldk."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">giFT:</td><td bgcolor=\"#ECECEC\"> ".$gift."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Kiwi Alpha:</td><td bgcolor=\"#ECECEC\"> ".$kiwi."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Swapper:</td><td bgcolor=\"#ECECEC\"> ".$swap."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">MyNapster:</td><td bgcolor=\"#ECECEC\"> ".$mnap."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Mutella:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Qtella:</td><td bgcolor=\"#ECECEC\"> ".$qtel."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnucleus:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>";
