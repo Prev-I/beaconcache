@@ -157,7 +157,9 @@ else {
 	//Skimming For Client Name:
 	foreach ($cl_ as $clier) {
 	$clier = substr($clier , 0, 4);
+	$clier = ereg_replace(”[^A-Za-z]”, “”, $clier) //Strips out all but letters
 		switch($clier) {
+		
 			case "LIME": {
 				$lime++;
 				$total++;
