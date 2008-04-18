@@ -308,6 +308,11 @@ else {
 				$total++;
 				break;
 			}
+			case "AMP3": {
+				$amp3++;
+				$total++;
+				break;
+			}
 			case "GCII": {	//PHPGnuCacheII GWC
 				$test++;
 				$total++;
@@ -400,6 +405,7 @@ $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Morpheus:</td><td bgcolor=\"#ECECEC\"> ".$mrph."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">CocoGnut:</td><td bgcolor=\"#ECECEC\"> ".$coco."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Ares Gold:</td><td bgcolor=\"#ECECEC\"> ".$gold."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AMP3:</td><td bgcolor=\"#ECECEC\"> ".$amp3."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Phex:</td><td bgcolor=\"#ECECEC\"> ".$phex."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iMesh:</td><td bgcolor=\"#ECECEC\"> ".$mesh."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">MLDonkey:</td><td bgcolor=\"#ECECEC\"> ".$mldk."</td></tr>";
