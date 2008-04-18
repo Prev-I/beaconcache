@@ -135,28 +135,42 @@ else {
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
 					<u>Total Requests:</u> <?php
-					echo ($stats_total[0]);
+					if ($stats_total[0] > 0) { echo ($stats_total[0]);
+					}else{
+					echo "0";
+					}
+					?>
+
 					?>
 				</td>
 			</tr>
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
 					<u>Requests An Hour:</u> <?php
-					echo ($stats_hour);
+					if ($stats_hour > 0) { echo ($stats_hour);
+					}else{
+					echo "0";
+					}
 					?>
 				</td>
 			</tr>
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
 					<u>Updates An Hour:</u> <?php
-					echo ($stats_update);
+					if ($stats_update > 0) { echo ($stats_update);
+					}else{
+					echo "0";
+					}
 					?>
 				</td>
 			</tr>
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
 					<u>Total Warnings:</u> <?php
-					echo ($warnings_carry);
+					if ($warnings_carry > 0) { echo ($warnings_carry);
+					}else{
+					echo "0";
+					}
 					?>
 				</td>
 			</tr>
@@ -167,6 +181,7 @@ else {
 					echo ($poisoning_carry);
 					}else{
 					echo "0";
+					}
 					?>
 				</td>
 			</tr>
