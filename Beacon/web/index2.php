@@ -134,14 +134,14 @@ else {
 			</tr>
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
-					<u>Total Requests:</u> <?php
+					<u>Total Requests:</u>
+					<?php
 					if ($stats_total[0] > 0) { echo ($stats_total[0]);
 					}else{
 					echo "0";
 					}
 					?>
 
-					?>
 				</td>
 			</tr>
 			<tr align="left">
