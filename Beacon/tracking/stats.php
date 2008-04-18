@@ -399,19 +399,26 @@ $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 //Client Unique Requests Output Combine:
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.limewire.com/\">Limewire</a>:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>";
-
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Bearshare:</td><td bgcolor=\"#ECECEC\"> ".$bear."</td></tr>";
+<<<<<<< .mine
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">Shareaza</a>:</td><td bgcolor=\"#ECECEC\"> ".$raza."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">Shareaza Beta</a>:</td><td bgcolor=\"#ECECEC\"> ".$razb."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">ShareazaPlus</a>:</td><td bgcolor=\"#ECECEC\"> ".$rzcb."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.frostwire.com/\">FrostWire</a>:</td><td bgcolor=\"#ECECEC\"> ".$snow."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.morpheus.com/\">Morpheus</a>:</td><td bgcolor=\"#ECECEC\"> ".$mrph."</td></tr>";
+=======
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">Shareaza</a>:</td><td bgcolor=\"#ECECEC\"> ".$raza."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Shareaza Beta:</td><td bgcolor=\"#ECECEC\"> ".$razb."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">ShareazaPlus:</td><td bgcolor=\"#ECECEC\"> ".$rzcb."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">FrostWire:</td><td bgcolor=\"#ECECEC\"> ".$snow."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href\"http://www.morpheus.com/\">Morpheus</a>:</td><td bgcolor=\"#ECECEC\"> ".$mrph."</td></tr>";
+>>>>>>> .r173
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">CocoGnut:</td><td bgcolor=\"#ECECEC\"> ".$coco."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Ares Gold:</td><td bgcolor=\"#ECECEC\"> ".$gold."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AMP3:</td><td bgcolor=\"#ECECEC\"> ".$amp3."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.phex.org/mambo/\">Phex</a>:</td><td bgcolor=\"#ECECEC\"> ".$phex."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iMesh:</td><td bgcolor=\"#ECECEC\"> ".$mesh."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">MLDonkey:</td><td bgcolor=\"#ECECEC\"> ".$mldk."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://mldonkey.sourceforge.net/Main_Page\">MLDonkey</a>:</td><td bgcolor=\"#ECECEC\"> ".$mldk."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://sourceforge.net/projects/gift/\">giFT</a>:</td><td bgcolor=\"#ECECEC\"> ".$gift."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Kiwi Alpha:</td><td bgcolor=\"#ECECEC\"> ".$kiwi."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Swapper:</td><td bgcolor=\"#ECECEC\"> ".$swap."</td></tr>";
@@ -425,7 +432,7 @@ $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Adagio:</td><td bgcolor=\"#ECECEC\"> ".$agio."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iSwipe:</td><td bgcolor=\"#ECECEC\"> ".$iswi."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">TrustyFiles:</td><td bgcolor=\"#ECECEC\"> ".$tfls."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GTK Gnutella:</td><td bgcolor=\"#ECECEC\"> ".$gtkg."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gtk-gnutella.sourceforge.net/en/?page=news\">GTK Gnutella</a>:</td><td bgcolor=\"#ECECEC\"> ".$gtkg."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Acqlite:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Acquisition:</td><td bgcolor=\"#ECECEC\"> ".$acqx."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Star Control:</td><td bgcolor=\"#ECECEC\"> ".$fscp."</td></tr>";
