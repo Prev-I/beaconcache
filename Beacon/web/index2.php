@@ -163,7 +163,10 @@ else {
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
 					<u>Total Poisoning Prevents:</u> <?php
+					if ($poisoning_carry > 0) {
 					echo ($poisoning_carry);
+					}else{
+					echo "0";
 					?>
 				</td>
 			</tr>
