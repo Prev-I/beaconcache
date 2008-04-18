@@ -17,15 +17,15 @@ define("FLOOD",				"yes");	//Should The Cache Prevent Flooding?
 define("CONNECTS_ALLOWED",	"10");	//How May Connects In A Hour To Tolerate Before Blocking A Client?
 define("OTHER_PORTS",		"no");	//Can The Cache Contact Non-Port 80 Caches?
 //Listing Limits:
-define("LIMIT_G1_HOSTS",	"30");	//Limit for how many hosts to read off the stored file.
+define("LIMIT_G1_HOSTS",	"40");	//Limit for how many hosts to read off the stored file.
 define("LIMIT_G1_URLS",		"10");	//Limit for how many URLs to read off the stored file.
-define("LIMIT_G2_HOSTS",	"30");	//Limit for how many hosts to read off the stored file.
+define("LIMIT_G2_HOSTS",	"25");	//Limit for how many hosts to read off the stored file.
 define("LIMIT_G2_URLS",		"10");	//Limit for how many URLs to read off the stored file.
 //File Size Limits:
-define("LIMIT_IP_LIST",		"10");	//How big shall the IP tracking list be (In Kilobytes)?
-define("LIMIT_CACHE_LIST",	"3");	//How big shall the cache lists be (In Kilobytes)?
-define("LIMIT_HOST_LIST",	"4");	//How big shall the host lists be (In Kilobytes)?
-define("LIMIT_OTHER",		"25");	//How big shall the other files not listed be (In Kilobytes)?
+define("LIMIT_IP_LIST",		"50");	//How big shall the IP tracking list be (In Kilobytes)?
+define("LIMIT_CACHE_LIST",	"5");	//How big shall the cache lists be (In Kilobytes)?
+define("LIMIT_HOST_LIST",	"8");	//How big shall the host lists be (In Kilobytes)?
+define("LIMIT_OTHER",		"45");	//How big shall the other files not listed be (In Kilobytes)?
 //Over-ride the max. connects block on manual:
 define("OVERRIDE",			"no");	//Should the override command exist? (Variable ovr=1 for the URL)
 /////////////////////////////////////////////////
