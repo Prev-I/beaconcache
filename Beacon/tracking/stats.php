@@ -343,6 +343,11 @@ else {
 				$total++;
 				break;
 			}
+			case "AENE": {	//Aenea GWC Scanner
+				$aene++;
+				$total++;
+				break;
+			}
 			case " ": {
 				break;
 			}
@@ -411,6 +416,7 @@ $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Star Control:</td><td bgcolor=\"#ECECEC\"> ".$fscp."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWC Scan:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Aenea Hub Scan:</td><td bgcolor=\"#ECECEC\"> ".$aene."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Beacon Cache:</td><td bgcolor=\"#ECECEC\"> ".$bcon."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Unknown:</td><td bgcolor=\"#ECECEC\"> ".$unknown."</td></tr>";
 return $clientlist;
