@@ -303,6 +303,11 @@ else {
 				$total++;
 				break;
 			}
+			case "JTEL": {
+				$jtel++;
+				$total++;
+				break;
+			}
 			case "GCII": {	//PHPGnuCacheII GWC
 				$test++;
 				$total++;
@@ -407,6 +412,7 @@ $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnucleus:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnut:</td><td bgcolor=\"#ECECEC\"> ".$gnut."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GnucDNA:</td><td bgcolor=\"#ECECEC\"> ".$gdna."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">JTella:</td><td bgcolor=\"#ECECEC\"> ".$jtel."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Adagio:</td><td bgcolor=\"#ECECEC\"> ".$agio."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">iSwipe:</td><td bgcolor=\"#ECECEC\"> ".$iswi."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">TrustyFiles:</td><td bgcolor=\"#ECECEC\"> ".$tfls."</td></tr>";
