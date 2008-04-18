@@ -398,8 +398,7 @@ $test = $test - $bcon;	//Because Beacon Cache pings differently than its self-in
 $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 //Client Unique Requests Output Combine:
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.limewire.com/\">Limewire\"<a/>:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>";
-
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.limewire.com/\">Limewire</a>:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Bearshare:</td><td bgcolor=\"#ECECEC\"> ".$bear."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Shareaza:</td><td bgcolor=\"#ECECEC\"> ".$raza."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Shareaza Beta:</td><td bgcolor=\"#ECECEC\"> ".$razb."</td></tr>";
