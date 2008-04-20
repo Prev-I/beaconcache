@@ -6,11 +6,14 @@ if ($cache_spec == "2") {
 save_client($client, $version);
 ///Decide Whether To Accept Ping Or Do A Pong...
 	if ($do_ping == true) {
-stats_write_update();	//Update Stats
-//////////////////////////////////////PING
+//#############################################################################################Update:
+//########################
 ////////////////////Gnutella Updates:
+//########################
+stats_write_update();	//Update Stats
 if ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
 $timer_gnutella_host = time();
+//##############IP Check:
 if ($ip_inprocessing == true) {
 ////////IP Variable Poisoning Protection:
 if ($poisoning_active == true) {
@@ -20,9 +23,10 @@ if ($poisoning_active == true) {
 		write_poison();
 	}
 }
-/////IP Duplicate Check:
+/////IP File Check:
 if (file_exists("gnutella/hosts/store.dat") == false) {
 	$creation1 = fopen("gnutella/hosts/store.dat", "x");
+	fclose($creation1);
 }
 $port_checking_arr = explode(":", $ip_inprocessing);
 if ($port_checking_arr[1] == false) {		//Checking Given IP For Port Inluded
@@ -62,12 +66,13 @@ elseif ($skip_blank != "1" || $ip_bad == true) {
 }
 }
 if ($cache_url_inprocessing == true) {
-/////URL Check:
-//Checking For Duplicates:
+//##############URL Check:
+//URL File Check:
 if (file_exists("gnutella/caches/good/store.dat") == false) {
 	$creation3 = fopen("gnutella/caches/good/store.dat", "x");
+	fclose($creation3);
 }
-$g1_cache_precheck = file("gnutella/caches/good/store.dat");
+//Checking For Duplicates:
 $double_checker = file("gnutella/caches/good/store.dat");
 $this_cache_detect2 = "http://".$this_cache_detect;
 for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
@@ -182,13 +187,17 @@ else {
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
 }
+//########################
 ////////////////////Gnutella2 Updates:
+//########################
 elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
 $timer_gnutella2_host = time();
+//##############IP Check:
 if ($ip_inprocessing == true) {
-/////IP Duplicate Check:
+/////IP File Check:
 if (file_exists("gnutella2/hosts/store.dat") == false) {
-	$creation2 = fopen("gnutella2/hosts/store.dat", "x");
+	$creation1 = fopen("gnutella2/hosts/store.dat", "x");
+	fclose($creation1);
 }
 ////////IP Variable Poisoning Protection:
 if ($poisoning_active == true) {
@@ -236,12 +245,13 @@ elseif ($skip_blank3 != "1" || $ip_bad == true) {
 }
 }
 if ($cache_url_inprocessing == true) {
-/////URL Duplicate Check:
-//Checking For Duplicates:
+//##############URL Check:
+//URL File Check:
 if (file_exists("gnutella2/caches/good/store.dat") == false) {
-	$creation4 = fopen("gnutella2/caches/good/store.dat", "x");
+	$creation6 = fopen("gnutella2/caches/good/store.dat", "x");
+	fclose($creation6);
 }
-$g2_cache_precheck1 = file("gnutella2/caches/good/store.dat");
+/////URL Duplicate Check:
 $double_checker = file("gnutella2/caches/good/store.dat");
 $this_cache_detect2 = "http://".$this_cache_detect;
 for ($double_check22 = $limit_g2_hosts_num; $double_check22 >= 0; $double_check22--) {
@@ -356,15 +366,16 @@ else {
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
 }
-/////////////END PINGS
+//#############################################################################################END Updates
 }
 /////////////////////////////////////////////////
 if ($do_request == true || $hostfile == true || $urlfile == true) {
 stats_write_request();	//Requests Stats
-//////////////////////////////////////PONG
-////////////////////Gnutella Updates:
+//#############################################################################################Requests:
+//########################
+////////////////////Gnutella Requests:
+//########################
 if ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
-//die("I|nothing");	//Incomplete Area!!!!-------------------------------------------------------------------------------------------------------------
 $time_rd1 = time();
 $reader3_reader = fopen("gnutella/hosts/store.dat", "r");
 flock($reader3_reader, LOCK_EX);
@@ -387,7 +398,7 @@ while ($k_k >= 0) {
 	$k_k--;
 }
 if ($hostfile == true) {	//Seeing if the urlfile request was given
-//Outputting Hosts:
+//##############Outputting Hosts:
 for ($g = 0; $g <= $limit_g1_hosts_num;) {
 		if ($g1_ip_hosts_read[0] == null) {
 			$pong_g1_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
@@ -409,7 +420,7 @@ for ($g = 0; $g <= $limit_g1_hosts_num;) {
 	}
 }
 elseif ($urlfile == true) {	//Seeing if the urlfile request was given
-//Outputting Caches:
+//##############Outputting Caches:
 for ($w = 0; $w <= $limit_g1_urls_num;) {
 		if ($g1_url_caches_read[0] == null) {
 			$pong_g1_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
@@ -426,7 +437,7 @@ for ($w = 0; $w <= $limit_g1_urls_num;) {
 	}
 }
 else {
-//Outputting Hosts:
+//##############Outputting Hosts And Caches:
 for ($g = 0; $g <= $limit_g1_hosts_num;) {
 		if ($g1_ip_hosts_read[0] == null) {
 			$pong_g1_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
@@ -446,7 +457,6 @@ for ($g = 0; $g <= $limit_g1_hosts_num;) {
 		}
 		$g++;
 	}
-//Outputting Caches:
 for ($w = 0; $w <= $limit_g1_urls_num;) {
 		if ($g1_url_caches_read[0] == null) {
 			$pong_g1_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
@@ -462,16 +472,18 @@ for ($w = 0; $w <= $limit_g1_urls_num;) {
 		$w++;
 	}
 }
+//##############Outputting Result:
 if ($pong_g1_output != null || $pong_g1_output != false) {
-	echo ($pong_g1_output);	//Outputting Result
+	echo ($pong_g1_output);
 }
 else {
 	echo ("I|nothing");
 }
 }
-////////////////////Gnutella2 Updates:
+//########################
+////////////////////Gnutella2 Requests:
+//########################
 elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
-//die("I|nothing");	//Incomplete Area!!!!-------------------------------------------------------------------------------------------------------------
 $time_rd2 = time();
 $reader5_reader = fopen("gnutella2/hosts/store.dat", "r");
 flock($reader5_reader, LOCK_EX);
@@ -494,7 +506,7 @@ while ($gh_gh >= 0) {
 	$gh_gh--;
 }
 if ($hostfile == true) {	//Seeing if the hostfile request was given
-//Outputting Hosts:
+//##############Outputting Hosts:
 for ($i = 0; $i <= $limit_g2_hosts_num;) {
 		if ($g2_ip_hosts_read[0] == null) {
 			$pong_g2_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
@@ -516,7 +528,7 @@ for ($i = 0; $i <= $limit_g2_hosts_num;) {
 	}
 }
 elseif ($urlfile == true) {	//Seeing if the urlfile request was given
-//Outputting Caches:
+//##############Outputting Caches:
 for ($j = 0; $j <= $limit_g2_urls_num;) {
 		if ($g2_url_caches_read[0] == null) {
 			$pong_g2_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
@@ -533,7 +545,7 @@ for ($j = 0; $j <= $limit_g2_urls_num;) {
 	}
 }
 else {
-//Outputting Hosts:
+//##############Outputting Hosts And Caches:
 for ($i = 0; $i <= $limit_g2_hosts_num;) {
 		if ($g2_ip_hosts_read[0] == null) {
 			$pong_g2_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
@@ -553,7 +565,6 @@ for ($i = 0; $i <= $limit_g2_hosts_num;) {
 		}
 		$i++;
 	}
-//Outputting Caches:
 for ($j = 0; $j <= $limit_g2_urls_num;) {
 		if ($g2_url_caches_read[0] == null) {
 			$pong_g2_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
@@ -569,8 +580,9 @@ for ($j = 0; $j <= $limit_g2_urls_num;) {
 		$j++;
 	}
 }
+//##############Outputting Result:
 if ($pong_g2_output != null || $pong_g2_output != false) {
-	echo ($pong_g2_output);	//Outputting Result
+	echo ($pong_g2_output);
 }
 else {
 	echo ("I|nothing");
@@ -579,14 +591,16 @@ else {
 else {
 	die("ERROR|Network ".$which_gnutella." not supported\r\n");
 }
-/////////////END PONGS
+//#############################################################################################END Requests
 }
+//##############Statfile:
 if ($statfile == true) {
 	$stats_total = file("info/statistics/requests_total.dat");
 	$stats_hour = stats_hour();
 	$stats_update = stats_update();
 	echo ($stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update);	//Outputting Stats
 }
+//##############Info Of Cache:
 if ($give_info == true) {
 	$info_output_detailing = "I|name|".$this_cache."\r\n";
 	$info_output_detailing .= "I|ver|".$just_cache_vs."\r\n";

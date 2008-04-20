@@ -2,14 +2,13 @@
 //#############
 ///Writing to file functions
 //#############
-///Saving The Hosts:
+///###########################################################################Saving The Hosts:
 function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $limit_g2_hosts_num, $clustering_in) {
-$limit_g1_hosts_num2 = $limit_g1_hosts_num + 1;
-$limit_g2_hosts_num2 = $limit_g2_hosts_num + 1;
-//Processing Gnutella
 if ($host == false) {
+//##############HOST List still under max. level set.
 }
 else {
+//#######################Processing Gnutella
 	if ($gnutella_typing == "gnutella") {
 		if(file_exists("gnutella/hosts/store.dat") == false) {
 		$altcreate = fopen("gnutella/hosts/store.dat", "x");
@@ -27,8 +26,10 @@ else {
 		$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/hosts/store.dat");
+		flock($reader1_reader, LOCK_UN);
+		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
-		if ($counter_hostsave >= $limit_g1_hosts_num2) {
+		if ($counter_hostsave > $limit_g1_hosts_num) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
 				$counter43++;
@@ -42,7 +43,7 @@ else {
 			$cprk = 1;
 			$reader1_reader = fopen("gnutella/hosts/store.dat", "a+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd <= $limit_g1_hosts_num2) {
+			while ($cprd <= $limit_g1_hosts_num) {
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == false) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
@@ -53,10 +54,11 @@ else {
 				$cprf++;
 				$cprk++;
 			}
+			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
 		}
 	}
-//Processing Gnutella2
+//#######################Processing Gnutella2
 	elseif ($gnutella_typing == "gnutella2") {
 		if(file_exists("gnutella2/hosts/store.dat") == false) {
 		$create2 = fopen("gnutella2/hosts/store.dat", "x");
@@ -74,9 +76,10 @@ else {
 		$reader1_reader = fopen("gnutella2/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella2/hosts/store.dat");
-		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
-		if ($counter_hostsave >= $limit_g2_hosts_num2) {
+		flock($reader1_reader, LOCK_UN);
+		fclose($reader1_reader);
+		if ($counter_hostsave > $limit_g2_hosts_num) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
 				$counter43++;
@@ -90,7 +93,7 @@ else {
 			$cprk = 1;
 			$reader1_reader = fopen("gnutella2/hosts/store.dat", "a+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd <= $limit_g2_hosts_num2) {
+			while ($cprd <= $limit_g2_hosts_num) {
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == false) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
@@ -101,10 +104,11 @@ else {
 				$cprf++;
 				$cprk++;
 			}
+			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
 		}
 	}
-//Processing Spec. 1 (Gnutella) - Not In Use By Code - First Block For Both Specs.!!!!
+//#######################Processing Spec. 1 (Gnutella) - Not In Use By Code - First Block For Both Specs.!!!!
 	else {
 		if(file_exists("gnutella/hosts/store.dat") == false) {
 		$altcreate = fopen("gnutella/hosts/store.dat", "x");
@@ -117,9 +121,10 @@ else {
 		$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/hosts/store.dat");
-		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
-		if ($counter_hostsave >= $limit_g1_hosts_num2) {
+		flock($reader1_reader, LOCK_UN);
+		fclose($reader1_reader);
+		if ($counter_hostsave > $limit_g1_hosts_num) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
 				$counter43++;
@@ -132,26 +137,28 @@ else {
 			$cprf = 1;
 			$reader1_reader = fopen("gnutella/hosts/store.dat", "a+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd <= $limit_g1_hosts_num2) {
+			while ($cprd <= $limit_g1_hosts_num) {
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
 				$cprd++;
 				$cprf++;
 			}
+			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
 		}
 	}
 }
 }
-///Saving The Good URLs:
+//##############
+///###########################################################################Saving The Good URLs:
+//##############
 function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_urls_num, $limit_g2_urls_num) {
-$limit_g1_urls_num2 = $limit_g1_urls_num + 1;
-$limit_g2_urls_num2 = $limit_g2_urls_num + 1;
 if ($alt_cache_url == false) {
+//##############URL List still under max. level set.
 }
 else {
-//Processing Gnutella
+//#######################Processing Gnutella
 	if ($gnutella_typing2 == "gnutella") {
 		if(file_exists("gnutella/caches/good/store.dat") == false) {
 		$create3 = fopen("gnutella/caches/good/store.dat", "x");
@@ -164,9 +171,10 @@ else {
 		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/caches/good/store.dat");
-		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
-		if ($counter_hostsave >= $limit_g1_urls_num2) {
+		flock($reader1_reader, LOCK_UN);
+		fclose($reader1_reader);
+		if ($counter_hostsave > $limit_g1_urls_num) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44]) = explode("|", $readshh);
 				$counter43++;
@@ -178,17 +186,18 @@ else {
 			$cprf = 1;
 			$reader1_reader = fopen("gnutella/caches/good/store.dat", "a+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd <= $limit_g1_urls_num2) {
+			while ($cprd <= $limit_g1_urls_num) {
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
 				$cprd++;
 				$cprf++;
 			}
+			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
 		}
 	}
-//Processing Gnutella2
+//#######################Processing Gnutella2
 	elseif ($gnutella_typing2 == "gnutella2") {
 	if(file_exists("gnutella2/caches/good/store.dat") == false) {
 		$create4 = fopen("gnutella2/caches/good/store.dat", "x");
@@ -201,9 +210,10 @@ else {
 		$reader1_reader = fopen("gnutella2/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella2/caches/good/store.dat");
-		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
-		if ($counter_hostsave >= $limit_g2_urls_num2) {
+		flock($reader1_reader, LOCK_UN);
+		fclose($reader1_reader);
+		if ($counter_hostsave > $limit_g2_urls_num) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44]) = explode("|", $readshh);
 				$counter43++;
@@ -215,17 +225,18 @@ else {
 			$cprf = 1;
 			$reader1_reader = fopen("gnutella2/caches/good/store.dat", "a+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd <= $limit_g2_urls_num2) {
+			while ($cprd <= $limit_g2_urls_num) {
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
 				$cprd++;
 				$cprf++;
 			}
+			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
 		}
 	}
-//Processing Spec. 1 (Gnutella) - Not In Use By Code - First Block For Both Specs.!!!!
+//#######################Processing Spec. 1 (Gnutella) - Not In Use By Code - First Block For Both Specs.!!!!
 	else {
 		if(file_exists("gnutella/caches/good/store.dat") == false) {
 		$create3 = fopen("gnutella/caches/good/store.dat", "x");
@@ -238,9 +249,10 @@ else {
 		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/caches/good/store.dat");
-		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
-		if ($counter_hostsave >= $limit_g1_urls_num2) {
+		flock($reader1_reader, LOCK_UN);
+		fclose($reader1_reader);
+		if ($counter_hostsave > $limit_g1_urls_num) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44]) = explode("|", $readshh);
 				$counter43++;
@@ -252,32 +264,34 @@ else {
 			$cprf = 1;
 			$reader1_reader = fopen("gnutella/caches/good/store.dat", "a+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd <= $limit_g1_urls_num2) {
+			while ($cprd <= $limit_g1_urls_num) {
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
 				$cprd++;
 				$cprf++;
 			}
+			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
 		}
 	}
 }
 }
-///Tracking Incoming IP:
+///Tracking Incoming IP (Writing and Reading):
 function too_early($incoming_judge, $connect_times) {
 	if(file_exists("tracking/store.dat") == false) {
 		$create8 = fopen("tracking/store.dat", "x");
 		fclose($create8);
 	}
 	$reader10 = fopen("tracking/store.dat", "a+");
-		//die("Crashes here: too_early");
 		flock($reader10, LOCK_EX);
 		$age_now = time();
 		$counter = 0;
 		$incoming_full = $incoming_judge."|".$age_now."\r\n";
 		fwrite($reader10, $incoming_full);
 	$tracker_a = file("tracking/store.dat");
+	flock($reader10, LOCK_UN);
+	fclose($reader10);
 	foreach($tracker_a as $full_track) {
 		list($curr_now_ip, $age_read) = explode("|", $full_track);
 		$diff_age = $age_now - $age_read;

@@ -21,7 +21,12 @@ function stats_write_request() {
 		$stats_2 = fopen("info/statistics/requests_total.dat", "r+");
 		flock($stats_2, LOCK_EX);
 		$stats2_counter_first = file("info/statistics/requests_total.dat");
+		fclose($stats_2);
 		$stats_2_delete = fopen("info/statistics/requests_total.dat", "w");
+		flock($stats_2_delete, LOCK_EX);
+		fclose($stats_2_delete);
+		$stats_2 = fopen("info/statistics/requests_total.dat", "r+");
+		flock($stats_2, LOCK_EX);
 		$stats2_counter_result = $stats2_counter_first[0] + 1;
 		fwrite($stats_2, $stats2_counter_result);
 		fclose($stats_2);
@@ -45,7 +50,12 @@ if ($speccer == "1") {
 		$stats_speccer1 = fopen("info/statistics/spec1.dat", "r+");
 		flock($stats_speccer1, LOCK_EX);
 		$speccer1_read = file("info/statistics/spec1.dat");
+		fclose($stats_speccer1);
 		$stats_2_delete = fopen("info/statistics/spec1.dat", "w");
+		flock($stats_2_delete, LOCK_EX);
+		fclose($stats_2_delete);
+		$stats_speccer1 = fopen("info/statistics/spec1.dat", "r+");
+		flock($stats_speccer1, LOCK_EX);
 		$speccer1_final = $speccer1_read[0] + 1;
 		fwrite($stats_speccer1, $speccer1_final);
 		fclose($stats_speccer1);
@@ -58,7 +68,12 @@ if ($speccer == "2") {
 		$stats_speccer2 = fopen("info/statistics/spec2.dat", "r+");
 		flock($stats_speccer2, LOCK_EX);
 		$speccer2_read = file("info/statistics/spec2.dat");
+		fclose($stats_speccer2);
 		$stats_2_delete = fopen("info/statistics/spec2.dat", "w");
+		flock($stats_2_delete, LOCK_EX);
+		fclose($stats_speccer2);
+		$stats_speccer2 = fopen("info/statistics/spec2.dat", "r+");
+		flock($stats_speccer2, LOCK_EX);
 		$speccer2_final = $speccer2_read[0] + 1;
 		fwrite($stats_speccer2, $speccer2_final);
 		fclose($stats_speccer2);
@@ -85,8 +100,13 @@ function save_warning() {
 		fclose($stats_w);
 	}
 	$w_sv = fopen("info/statistics/warnings.dat", "r+");
+	flock($w_sv, LOCK_EX);
 	$za = file("info/statistics/warnings.dat");
+	fclose($w_sv);
 	$skjhk = fopen("info/statistics/warnings.dat", "w");
+	flock($skjhk, LOCK_EX);
+	fclose($skjhk);
+	$w_sv = fopen("info/statistics/warnings.dat", "r+");
 	flock($w_sv, LOCK_EX);
 	$val_w = $za[0] + 1;
 	fwrite($w_sv, $val_w."\r\n");
@@ -99,8 +119,13 @@ function write_poison() {
 		fclose($stats_w);
 	}
 	$w_sv = fopen("info/statistics/poison.dat", "r+");
+	flock($w_sv, LOCK_EX);
 	$za = file("info/statistics/poison.dat");
+	fclose($w_sv);
 	$skjhk = fopen("info/statistics/poison.dat", "w");
+	flock($skjhk, LOCK_EX);
+	fclose($skjhk);
+	$w_sv = fopen("info/statistics/poison.dat", "r+");
 	flock($w_sv, LOCK_EX);
 	$val_w = $za[0] + 1;
 	fwrite($w_sv, $val_w."\r\n");
@@ -113,8 +138,11 @@ if(file_exists("info/statistics/requests_hour.dat") == false) {
 		$stats_qq = fopen("info/statistics/requests_hour.dat", "x");
 		fclose($stats_qq);
 	}
+$w_satapa_q = fopen("info/statistics/requests_hour.dat", "r+");
+flock($w_satapa_q, LOCK_EX);
 $stats_real_time = time();
 $stats_reading_hour = file("info/statistics/requests_hour.dat");
+fclose($w_satapa_q);
 foreach ($stats_reading_hour as $time_stats) {
 $full_time_alloc = $stats_real_time - $time_stats;
 if ($full_time_alloc <= 3600) {
@@ -129,8 +157,11 @@ if(file_exists("info/statistics/updates_hour.dat") == false) {
 		$stats_pp = fopen("info/statistics/updates_hour.dat", "x");
 		fclose($stats_pp);
 	}
+$w_satapa_q = fopen("info/statistics/updates_hour.dat", "r+");
+flock($w_satapa_q, LOCK_EX);
 $stats_real_time = time();
 $stats_reading_update = file("info/statistics/updates_hour.dat");
+fclose($w_satapa_q);
 foreach ($stats_reading_update as $time_stats2) {
 $full_time_alloc2 = $stats_real_time - $time_stats2;
 if ($full_time_alloc2 <= 3600) {
@@ -145,7 +176,10 @@ function read_clients() {
 		$stahkhjja = fopen("info/statistics/client_req.dat", "x");
 		fclose($stahkhjja);
 	}
+	$w_satapa_q = fopen("info/statistics/client_req.dat", "r+");
+	flock($w_satapa_q, LOCK_EX);
 	$all_clients = file("info/statistics/client_req.dat");
+	fclose($w_satapa_q);
 	$cli_counter = count($all_clients);
 	while($cli_counter >= 0) {
 		list($cl_[$cli_counter], $ver[$cli_counter]) = explode("|", $all_clients[$cli_counter]);
@@ -157,7 +191,7 @@ else {
 	//Skimming For Client Name:
 	foreach ($cl_ as $clier) {
 	$clier = substr($clier , 0, 4);
-    $clier = ereg_replace("[^A-Za-z]", "", $clier); //Strips out all but letters
+    //$clier = ereg_replace("[^A-Za-z]", "", $clier); //Strips out all but letters (This should NOT be included - numbers matched in a name too + if name doesn't match it's put as unknown anyways :P)
 		switch($clier) {
 		
 			case "LIME": {

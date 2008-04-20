@@ -7,22 +7,25 @@ save_client($client, $version);
 if ($g1_callout == "gnutella") {
 ///Decide Whether To Accept Ping Or Do A Pong...
 	if ($do_ping == true) {
-stats_write_update();	//Update Stats
-//////////////////////////////////////PING
+//#############################################################################################Update:
+//########################
 ////////////////////Gnutella Updates:
+//########################
+stats_write_update();	//Update Stats
 $timer_gnutella_host3 = time();
+//##############IP Check:
 if ($ip_inprocessing == true) {
-////////IP Variable Poisoning Protection:
+/////IP File Check:
+if (file_exists("gnutella/hosts/store.dat") == false) {
+	$creation1 = fopen("gnutella/hosts/store.dat", "x");
+}
+//IP Variable Poisoning Protection:
 if ($poisoning_active == true) {
 	$ip_dissasib = explode(":", $ip_inprocessing);
 	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 		$ip_inprocessing = false;
 		write_poison();
 	}
-}
-/////IP Duplicate Check:
-if (file_exists("gnutella/hosts/store.dat") == false) {
-	$creation5 = fopen("gnutella/hosts/store.dat", "x");
 }
 list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
 if ($ip_check_port[0] == false) {	//Checking For Port Number
@@ -55,11 +58,12 @@ elseif ($skip_blank5 != "1" || $ip_bad == true) {
 }
 }
 if ($cache_url_inprocessing == true) {
-/////URL Check:
-//URL Duplicate Check:
+//##############URL Check:
+//URL File Check:
 if (file_exists("gnutella/caches/good/store.dat") == false) {
 	$creation6 = fopen("gnutella/caches/good/store.dat", "x");
 }
+//Checking For Duplicates:
 $double_checker = file("gnutella/caches/good/store.dat");
 $this_cache_detect2 = "http://".$this_cache_detect;
 for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
@@ -168,14 +172,15 @@ else {
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
-/////////////END PINGS
+//#############################################################################################END Updates
 	}
 /////////////////////////////////////////////////
 elseif ($hostfile == true || $urlfile == true || $bffile == true || $statfile == true) {
+//#############################################################################################Requests:
+//########################
+////////////////////Gnutella Requests:
+//########################
 stats_write_request();	//Requests Stats
-//////////////////////////////////////PONG
-////////////////////Gnutella Updates:
-//die("I|nothing");	//Incomplete Area!!!!-------------------------------------------------------------------------------------------------------------
 $time_rd1 = time();
 $reader1_reader = fopen("gnutella/hosts/store.dat", "r");
 flock($reader1_reader, LOCK_EX);
@@ -197,7 +202,7 @@ while ($k_k >= 0) {
 	$g1_age_caches_diff[$k_k] = $time_rd1 - $g1_age_caches_read[$k_k];
 	$k_k--;
 }
-//Outputting Hosts:
+//##############Outputting Hosts:
 if ($hostfile == true) {	//Seeing if the hostfile request was given
 for ($g = 0; $g <= $limit_g1_hosts_num;) {
 		if ($g1_ip_hosts_read[0] == null) {
@@ -214,7 +219,7 @@ for ($g = 0; $g <= $limit_g1_hosts_num;) {
 		$g++;
 	}
 }
-//Outputting Caches:
+//##############Outputting Caches:
 if ($urlfile == true) {	//Seeing if the urlfile request was given
 for ($w = 0; $w <= $limit_g1_urls_num;) {
 		if ($g1_url_caches_read[0] == null) {
@@ -231,14 +236,16 @@ for ($w = 0; $w <= $limit_g1_urls_num;) {
 		$w++;
 	}
 }
+//##############Statfile:
 if ($statfile) {
 	$stats_total = file("info/statistics/requests_total.dat");
 	$stats_hour = stats_hour();
 	$stats_update = stats_update();
 	$pong_g1_output .= $stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update;	//Outputting Stats
 }
+//##############Outputting Result:
 if ($pong_g1_output != null || $pong_g1_output != false) {
-	echo ($pong_g1_output);	//Outputting Result
+	echo ($pong_g1_output);
 }
 //Spec. 1 - Gnutella No Supp.
 elseif ($g1_callout == false) {
@@ -247,7 +254,7 @@ elseif ($g1_callout == false) {
 else {
 	echo ("ERROR: Nothing To Output");
 }
-/////////////END PONGS
+//#############################################################################################END Requests
 }
 }
 }
