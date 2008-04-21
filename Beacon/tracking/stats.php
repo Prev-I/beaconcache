@@ -157,6 +157,8 @@ return $stats_return_hour;
 function stats_update() {
 if(file_exists("info/statistics/updates_hour.dat") == false) {
 		$stats_pp = fopen("info/statistics/updates_hour.dat", "x");
+		flock($stats_pp, LOCK_EX);
+		flock($stats_pp, LOCK_UN);
 		fclose($stats_pp);
 	}
 $w_satapa_q = fopen("info/statistics/updates_hour.dat", "r+");
@@ -177,6 +179,8 @@ return $stats_return_update;
 function read_clients() {
 	if(file_exists("info/statistics/client_req.dat") == false) {
 		$stahkhjja = fopen("info/statistics/client_req.dat", "x");
+		flock($stahkhjja, LOCK_EX);
+		flock($stahkhjja, LOCK_UN);
 		fclose($stahkhjja);
 	}
 	$w_satapa_q = fopen("info/statistics/client_req.dat", "r+");
@@ -450,8 +454,6 @@ $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.morpheus.com/\">Morpheus</a>:</td><td bgcolor=\"#ECECEC\"> ".$mrph."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.alpha-programming.co.uk/software/cocognut/\">CocoGnut</a>:</td><td bgcolor=\"#ECECEC\"> ".$coco."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.aresgold.com/\">Ares Gold</a>:</td><td bgcolor=\"#ECECEC\"> ".$gold."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AMP3:</td><td bgcolor=\"#ECECEC\"> ".$amp3."</td></tr>";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AP2P:</td><td bgcolor=\"#ECECEC\"> ".$ap2p."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.phex.org/mambo/\">Phex</a>:</td><td bgcolor=\"#ECECEC\"> ".$phex."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://en.wikipedia.org/wiki/IMesh\">iMesh</a>:</td><td bgcolor=\"#ECECEC\"> ".$mesh."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://mldonkey.sourceforge.net/Main_Page\">MLDonkey</a>:</td><td bgcolor=\"#ECECEC\"> ".$mldk."</td></tr>";
@@ -472,6 +474,8 @@ $mute = $mtll + $mute;	//Mutella Vendor Code Combine...
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://acqlite.sourceforge.net/\">Acqlite</a>:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.acquisitionp2p.com/\">Acquisition</a>:</td><td bgcolor=\"#ECECEC\"> ".$acqx."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Star Control:</td><td bgcolor=\"#ECECEC\"> ".$fscp."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AMP3:</td><td bgcolor=\"#ECECEC\"> ".$amp3."</td></tr>";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AP2P:</td><td bgcolor=\"#ECECEC\"> ".$ap2p."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gcachescan.jonatkins.com/\">GWC Scan</a>:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://crawler.trillinux.org/\">Aenea Hub Scan</a>:</td><td bgcolor=\"#ECECEC\"> ".$aene."</td></tr>";
