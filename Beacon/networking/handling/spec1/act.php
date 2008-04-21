@@ -18,6 +18,8 @@ if ($ip_inprocessing == true) {
 /////IP File Check:
 if (file_exists("gnutella/hosts/store.dat") == false) {
 	$creation1 = fopen("gnutella/hosts/store.dat", "x");
+	flock($creation1, LOCK_EX);
+	flock($creation1, LOCK_UN);
 }
 //IP Variable Poisoning Protection:
 if ($poisoning_active == true) {
@@ -62,6 +64,8 @@ if ($cache_url_inprocessing == true) {
 //URL File Check:
 if (file_exists("gnutella/caches/good/store.dat") == false) {
 	$creation6 = fopen("gnutella/caches/good/store.dat", "x");
+	flock($creation6, LOCK_EX);
+	flock($creation6, LOCK_UN);
 }
 //Checking For Duplicates:
 $double_checker = file("gnutella/caches/good/store.dat");
@@ -185,10 +189,12 @@ $time_rd1 = time();
 $reader1_reader = fopen("gnutella/hosts/store.dat", "r");
 flock($reader1_reader, LOCK_EX);
 $getting_hosts_g1 = file("gnutella/hosts/store.dat");
+flock($reader1_reader, LOCK_UN);
 fclose($reader1_reader);
 $reader2_reader = fopen("gnutella/hosts/store.dat", "r");
 flock($reader2_reader, LOCK_EX);
 $getting_caches_g1 = file("gnutella/caches/good/store.dat");
+flock($reader2_reader, LOCK_UN);
 fclose($reader2_reader);
 $k = count($getting_hosts_g1);
 $k_k = count($getting_caches_g1);
@@ -238,10 +244,14 @@ for ($w = 0; $w <= $limit_g1_urls_num;) {
 }
 //##############Statfile:
 if ($statfile) {
+	$rer5statew_rde = fopen("info/statistics/requests_total.dat", "r");
+	flock($rer5statew_rde, LOCK_EX);
 	$stats_total = file("info/statistics/requests_total.dat");
+	flock($rer5statew_rde, LOCK_UN);
+	fclose($rer5statew_rde);
 	$stats_hour = stats_hour();
 	$stats_update = stats_update();
-	$pong_g1_output .= $stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update;	//Outputting Stats
+	$pong_g1_output .= $stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update."\r\n";	//Outputting Stats
 }
 //##############Outputting Result:
 if ($pong_g1_output != null || $pong_g1_output != false) {

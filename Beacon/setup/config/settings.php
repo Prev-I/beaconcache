@@ -38,7 +38,7 @@ define("WEB_FRONT",			"yes");	//If "yes" this cache will display the web front.
 define("STATS",				"yes");	//If "yes" this cache will display statistics.
 define("PERSONAL",			"yes");	//If "yes" this cache will display your personal info.
 define("NICKNAME",			"");	//Write your nick here (Optional).
-define("SITE",				"");	//Write your website here (Optional).
+define("SITE",				"");	//Write your personal website here (Optional).
 ////////###########################
 ///END SETTINGS
 require "manage.php";
