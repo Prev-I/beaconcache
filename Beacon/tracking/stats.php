@@ -4,13 +4,13 @@
 function stats_write_update() {
 	if(file_exists("info/statistics/updates_hour.dat") == false) {
 		$stats1 = fopen("info/statistics/updates_hour.dat", "x");
-		flock($stats1, LOCK_EX);
+		flock($stats1, LOCK_EX, true);
 		flock($stats1, LOCK_UN);
 		fclose($stats1);
 	}
 		$stats_aa = time();
 		$stats_1 = fopen("info/statistics/updates_hour.dat", "a");
-		flock($stats_1, LOCK_EX);
+		flock($stats_1, LOCK_EX, true);
 		fwrite($stats_1, $stats_aa."\r\n");
 		flock($stats_1, LOCK_UN);
 		fclose($stats_1);
@@ -19,12 +19,12 @@ function stats_write_update() {
 function stats_write_request() {
 	if(file_exists("info/statistics/requests_total.dat") == false) {
 		$stats2 = fopen("info/statistics/requests_total.dat", "x");
-		flock($stats2, LOCK_EX);
+		flock($stats2, LOCK_EX, true);
 		flock($stats2, LOCK_UN);
 		fclose($stats2);
 	}
 		$stats_2 = fopen("info/statistics/requests_total.dat", "r+");
-		flock($stats_2, LOCK_EX);
+		flock($stats_2, LOCK_EX, true);
 		$stats2_counter_first = file("info/statistics/requests_total.dat");
 		ftruncate($stats_2, 0);
 		$stats2_counter_result = $stats2_counter_first[0] + 1;
@@ -33,13 +33,13 @@ function stats_write_request() {
 		fclose($stats_2);
 	if(file_exists("info/statistics/requests_hour.dat") == false) {
 		$stats3 = fopen("info/statistics/requests_hour.dat", "x");
-		flock($stats3, LOCK_EX);
+		flock($stats3, LOCK_EX, true);
 		flock($stats3, LOCK_UN);
 		fclose($stats3);
 	}
 		$stats_ab = time();
 		$stats_3 = fopen("info/statistics/requests_hour.dat", "a");
-		flock($stats_3, LOCK_EX);
+		flock($stats_3, LOCK_EX, true);
 		fwrite($stats_3, $stats_ab."\r\n");
 		flock($stats_3, LOCK_UN);
 		fclose($stats_3);
@@ -49,12 +49,12 @@ function write_spec($speccer) {
 	if ($speccer == "1") {
 		if(file_exists("info/statistics/spec1.dat") == false) {
 			$fgffdgk = fopen("info/statistics/spec1.dat", "x");
-			flock($fgffdgk, LOCK_EX);
+			flock($fgffdgk, LOCK_EX, true);
 			flock($fgffdgk, LOCK_UN);
 			fclose($fgffdgk);
 		}
 		$stats_speccer1 = fopen("info/statistics/spec1.dat", "r+");
-		flock($stats_speccer1, LOCK_EX);
+		flock($stats_speccer1, LOCK_EX, true);
 		$speccer1_read = file("info/statistics/spec1.dat");
 		ftruncate($stats_speccer1, 0);
 		$speccer1_final = $speccer1_read[0] + 1;
@@ -65,12 +65,12 @@ function write_spec($speccer) {
 	if ($speccer == "2") {
 		if(file_exists("info/statistics/spec2.dat") == false) {
 			$confirmok = fopen("info/statistics/spec2.dat", "x");
-			flock($confirmok, LOCK_EX);
+			flock($confirmok, LOCK_EX, true);
 			flock($confirmok, LOCK_UN);
 			fclose($confirmok);
 		}
 		$stats_speccer2 = fopen("info/statistics/spec2.dat", "r+");
-		flock($stats_speccer2, LOCK_EX);
+		flock($stats_speccer2, LOCK_EX, true);
 		$speccer2_read = file("info/statistics/spec2.dat");
 		ftruncate($stats_speccer2, 0);
 		$speccer2_final = $speccer2_read[0] + 1;
@@ -86,12 +86,12 @@ function save_client($client, $version) {
 	}
 	if(file_exists("info/statistics/client_req.dat") == false) {
 		$stats_cli = fopen("info/statistics/client_req.dat", "x");
-		flock($stats_cli, LOCK_EX);
+		flock($stats_cli, LOCK_EX, true);
 		flock($stats_cli, LOCK_UN);
 		fclose($stats_cli);
 	}
 	$cli_sv = fopen("info/statistics/client_req.dat", "a");
-	flock($cli_sv, LOCK_EX);
+	flock($cli_sv, LOCK_EX, true);
 	fwrite($cli_sv, $client."|".$version."\r\n");
 	flock($cli_sv, LOCK_UN);
 	fclose($cli_sv);
@@ -100,12 +100,12 @@ function save_client($client, $version) {
 function save_warning() {
 	if(file_exists("info/statistics/warnings.dat") == false) {
 		$stats_w = fopen("info/statistics/warnings.dat", "x");
-		flock($stats_w, LOCK_EX);
+		flock($stats_w, LOCK_EX, true);
 		flock($stats_w, LOCK_UN);
 		fclose($stats_w);
 	}
 	$w_sv = fopen("info/statistics/warnings.dat", "r+");
-	flock($w_sv, LOCK_EX);
+	flock($w_sv, LOCK_EX, true);
 	$za = file("info/statistics/warnings.dat");
 	ftruncate($w_sv, 0);
 	$val_w = $za[0] + 1;
@@ -117,12 +117,12 @@ function save_warning() {
 function write_poison() {
 	if(file_exists("info/statistics/poison.dat") == false) {
 		$stats_w = fopen("info/statistics/poison.dat", "x");
-		flock($stats_w, LOCK_EX);
+		flock($stats_w, LOCK_EX, true);
 		flock($stats_w, LOCK_UN);
 		fclose($stats_w);
 	}
 	$w_sv = fopen("info/statistics/poison.dat", "r+");
-	flock($w_sv, LOCK_EX);
+	flock($w_sv, LOCK_EX, true);
 	$za = file("info/statistics/poison.dat");
 	ftruncate($w_sv, 0);
 	$val_w = $za[0] + 1;
@@ -135,12 +135,12 @@ function write_poison() {
 function stats_hour() {
 if(file_exists("info/statistics/requests_hour.dat") == false) {
 		$stats_qq = fopen("info/statistics/requests_hour.dat", "x");
-		flock($stats_qq, LOCK_EX);
+		flock($stats_qq, LOCK_EX, true);
 		flock($stats_qq, LOCK_UN);
 		fclose($stats_qq);
 	}
 $w_satapa_q = fopen("info/statistics/requests_hour.dat", "r+");
-flock($w_satapa_q, LOCK_EX);
+flock($w_satapa_q, LOCK_EX, true);
 $stats_real_time = time();
 $stats_reading_hour = file("info/statistics/requests_hour.dat");
 flock($w_satapa_q, LOCK_UN);
@@ -160,7 +160,7 @@ if(file_exists("info/statistics/updates_hour.dat") == false) {
 		fclose($stats_pp);
 	}
 $w_satapa_q = fopen("info/statistics/updates_hour.dat", "r+");
-flock($w_satapa_q, LOCK_EX);
+flock($w_satapa_q, LOCK_EX, true);
 $stats_real_time = time();
 $stats_reading_update = file("info/statistics/updates_hour.dat");
 flock($w_satapa_q, LOCK_UN);
@@ -180,7 +180,7 @@ function read_clients() {
 		fclose($stahkhjja);
 	}
 	$w_satapa_q = fopen("info/statistics/client_req.dat", "r+");
-	flock($w_satapa_q, LOCK_EX);
+	flock($w_satapa_q, LOCK_EX, true);
 	$all_clients = file("info/statistics/client_req.dat");
 	flock($w_satapa_q, LOCK_UN);
 	fclose($w_satapa_q);
