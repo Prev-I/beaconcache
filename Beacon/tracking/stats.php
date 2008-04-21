@@ -49,15 +49,17 @@ function stats_write_request() {
 }
 //Writing the number of specs. requested each:
 function write_spec($speccer) {
-if ($speccer == "1") {
-	if(file_exists("info/statistics/spec1.dat") == false) {
-		$fgffdgk = fopen("info/statistics/spec1.dat", "x");
-		fclose($fgffdgk);
-	}
+	if ($speccer == "1") {
+		if(file_exists("info/statistics/spec1.dat") == false) {
+			$fgffdgk = fopen("info/statistics/spec1.dat", "x");
+			flock($fgffdgk, LOCK_EX);
+			flock($fgffdgk, LOCK_UN);
+			fclose($fgffdgk);
+		}
 		$stats_speccer1 = fopen("info/statistics/spec1.dat", "r+");
 		flock($stats_speccer1, LOCK_EX);
 		$speccer1_read = file("info/statistics/spec1.dat");
-		flock($speccer1_read, LOCK_UN);
+		flock($stats_speccer1, LOCK_UN);
 		fclose($stats_speccer1);
 		$stats_2_delete = fopen("info/statistics/spec1.dat", "w");
 		flock($stats_2_delete, LOCK_EX);
@@ -70,11 +72,13 @@ if ($speccer == "1") {
 		flock($stats_speccer1, LOCK_UN);
 		fclose($stats_speccer1);
 	}
-if ($speccer == "2") {
-	if(file_exists("info/statistics/spec2.dat") == false) {
-		$confirmok = fopen("info/statistics/spec2.dat", "x");
-		fclose($confirmok);
-	}
+	if ($speccer == "2") {
+		if(file_exists("info/statistics/spec2.dat") == false) {
+			$confirmok = fopen("info/statistics/spec2.dat", "x");
+			flock($confirmok, LOCK_EX);
+			flock($confirmok, LOCK_UN);
+			fclose($confirmok);
+		}
 		$stats_speccer2 = fopen("info/statistics/spec2.dat", "r+");
 		flock($stats_speccer2, LOCK_EX);
 		$speccer2_read = file("info/statistics/spec2.dat");
@@ -82,8 +86,8 @@ if ($speccer == "2") {
 		fclose($stats_speccer2);
 		$stats_2_delete = fopen("info/statistics/spec2.dat", "w");
 		flock($stats_2_delete, LOCK_EX);
-		flock($stats_speccer2, LOCK_UN);
-		fclose($stats_speccer2);
+		flock($stats_2_delete, LOCK_UN);
+		fclose($stats_2_delete);
 		$stats_speccer2 = fopen("info/statistics/spec2.dat", "r+");
 		flock($stats_speccer2, LOCK_EX);
 		$speccer2_final = $speccer2_read[0] + 1;
