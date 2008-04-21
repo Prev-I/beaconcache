@@ -25,7 +25,9 @@ function stats_write_request() {
 	}
 		$stats_2 = fopen("info/statistics/requests_total.dat", "r+");
 		flock($stats_2, LOCK_EX);
-		$stats2_counter_first = fgets($stats_2);
+		while(!feof($stats_2)) {
+			$stats2_counter_first .= fgets($stats_2);
+		}
 		ftruncate($stats_2, 0);
 		$stats2_counter_result = $stats2_counter_first + 1;
 		fwrite($stats_2, $stats2_counter_result);
@@ -55,7 +57,9 @@ function write_spec($speccer) {
 		}
 		$stats_speccer1 = fopen("info/statistics/spec1.dat", "r+");
 		flock($stats_speccer1, LOCK_EX);
-		$speccer1_read = fgets($stats_speccer1);
+		while(!feof($stats_speccer1)) {
+			$speccer1_read .= fgets($stats_speccer1);
+		}
 		ftruncate($stats_speccer1, 0);
 		$speccer1_final = $speccer1_read + 1;
 		fwrite($stats_speccer1, $speccer1_final);
@@ -71,7 +75,9 @@ function write_spec($speccer) {
 		}
 		$stats_speccer2 = fopen("info/statistics/spec2.dat", "r+");
 		flock($stats_speccer2, LOCK_EX);
-		$speccer2_read = fgets($stats_speccer2);
+		while(!feof($stats_speccer2)) {
+			$speccer2_read .= fgets($stats_speccer2);
+		}
 		ftruncate($stats_speccer2, 0);
 		$speccer2_final = $speccer2_read + 1;
 		fwrite($stats_speccer2, $speccer2_final);
@@ -106,7 +112,9 @@ function save_warning() {
 	}
 	$w_sv = fopen("info/statistics/warnings.dat", "r+");
 	flock($w_sv, LOCK_EX);
-	$za = fgets($w_sv);
+	while(!feof($w_sv)) {
+		$za .= fgets($w_sv);
+	}
 	ftruncate($w_sv, 0);
 	$val_w = $za + 1;
 	fwrite($w_sv, $val_w."\r\n");
@@ -123,7 +131,9 @@ function write_poison() {
 	}
 	$w_sv = fopen("info/statistics/poison.dat", "r+");
 	flock($w_sv, LOCK_EX);
-	$za = fgets($w_sv);
+	while(!feof($w_sv)) {
+		$za .= fgets($w_sv);
+	}
 	ftruncate($w_sv, 0);
 	$val_w = $za + 1;
 	fwrite($w_sv, $val_w."\r\n");
@@ -142,7 +152,9 @@ if(file_exists("info/statistics/requests_hour.dat") == false) {
 $w_satapa_q = fopen("info/statistics/requests_hour.dat", "r+");
 flock($w_satapa_q, LOCK_EX);
 $stats_real_time = time();
-$stats_reading_hour = fgets($w_satapa_q);
+while(!feof($w_satapa_q)) {
+	$stats_reading_hour .= fgets($w_satapa_q);
+}
 flock($w_satapa_q, LOCK_UN);
 fclose($w_satapa_q);
 foreach ($stats_reading_hour as $time_stats) {
@@ -162,7 +174,9 @@ if(file_exists("info/statistics/updates_hour.dat") == false) {
 $w_satapa_q = fopen("info/statistics/updates_hour.dat", "r+");
 flock($w_satapa_q, LOCK_EX);
 $stats_real_time = time();
-$stats_reading_update = fgets($w_satapa_q);
+while(!feof($w_satapa_q)) {
+	$stats_reading_update .= fgets($w_satapa_q);
+}
 flock($w_satapa_q, LOCK_UN);
 fclose($w_satapa_q);
 foreach ($stats_reading_update as $time_stats2) {
@@ -181,7 +195,9 @@ function read_clients() {
 	}
 	$w_satapa_q = fopen("info/statistics/client_req.dat", "r+");
 	flock($w_satapa_q, LOCK_EX);
-	$all_clients = fgets($w_satapa_q);
+	while(!feof($w_satapa_q)) {
+		$all_clients .= fgets($w_satapa_q);
+	}
 	flock($w_satapa_q, LOCK_UN);
 	fclose($w_satapa_q);
 	$cli_counter = count($all_clients);
