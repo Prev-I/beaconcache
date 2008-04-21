@@ -92,6 +92,8 @@ if ($display == "1") {	//Cache Stats
 if ($stats_active == true) {
 if(file_exists("info/statistics/requests_total.dat") == false) {
 		$stahhghha = fopen("info/statistics/requests_total.dat", "w");
+		flock($stahhghha, LOCK_EX);
+		flock($stahhghha, LOCK_UN);
 		fclose($stahhghha);
 }
 $stats_total = file("info/statistics/requests_total.dat");
@@ -99,12 +101,16 @@ $stats_hour = stats_hour();
 $stats_update = stats_update();
 if(file_exists("info/statistics/warnings.dat") == false) {
 		$stajkljkljl = fopen("info/statistics/warnings.dat", "w");
+		flock($stajkljkljl, LOCK_EX);
+		flock($stajkljkljl, LOCK_UN);
 		fclose($stajkljkljl);
 }
 $warnings_cou = file("info/statistics/warnings.dat");
 $warnings_carry = $warnings_cou[0];
 if(file_exists("info/statistics/poison.dat") == false) {
 		$stajkljkljffdd = fopen("info/statistics/poison.dat", "w");
+		flock($stajkljkljffdd, LOCK_EX);
+		flock($stajkljkljffdd, LOCK_UN);
 		fclose($stajkljkljffdd);
 }
 if ($poisoning_active == true) {
@@ -210,6 +216,8 @@ else {
 <?php
 if(file_exists("info/statistics/spec1.dat") == false) {
 	$stahkhk = fopen("info/statistics/spec1.dat", "w");
+	flock($stahkhk, LOCK_EX);
+	flock($stahkhk, LOCK_UN);
 	fclose($stahkhk);
 }
 $read1 = file("info/statistics/spec1.dat");
@@ -219,8 +227,10 @@ echo($read1[0]);
 		<td bgcolor="#ECECEC">
 <?php
 if(file_exists("info/statistics/spec2.dat") == false) {
-		$stahkh = fopen("info/statistics/spec2.dat", "w");
-		fclose($stahkh);
+	$stahkh = fopen("info/statistics/spec2.dat", "w");
+	flock($stahkh, LOCK_EX);
+	flock($stahkh, LOCK_UN);
+	fclose($stahkh);
 }
 $read2 = file("info/statistics/spec2.dat");
 echo($read2[0]);
@@ -233,8 +243,10 @@ echo($read2[0]);
 <table>
 <?php
 if(file_exists("info/statistics/client_req.dat") == false) {
-		$stahkhjj = fopen("info/statistics/client_req.dat", "x");
-		fclose($stahkhjj);
+	$stahkhjj = fopen("info/statistics/client_req.dat", "x");
+	flock($stahkhjj, LOCK_EX);
+	flock($stahkhjj, LOCK_UN);
+	fclose($stahkhjj);
 }
 echo(read_clients());
 ?>
@@ -271,8 +283,10 @@ echo(read_clients());
 <?php
 $abcde = time();
 if(file_exists("gnutella/hosts/store.dat") == false) {
-		$stadarwats = fopen("gnutella/hosts/store.dat", "w");
-		fclose($stadarwats);
+	$stadarwats = fopen("gnutella/hosts/store.dat", "w");
+	flock($stadarwats, LOCK_EX);
+	flock($stadarwats, LOCK_UN);
+	fclose($stadarwats);
 }
 $stats_file_reads1 = file("gnutella/hosts/store.dat");
 $dd_counta = count($stats_file_reads1);
@@ -292,8 +306,10 @@ foreach ($stats_file_host as $hosted) {
 	}
 }
 if(file_exists("gnutella2/hosts/store.dat") == false) {
-		$stadarwats2 = fopen("gnutella2/hosts/store.dat", "w");
-		fclose($stadarwats2);
+	$stadarwats2 = fopen("gnutella2/hosts/store.dat", "w");
+	flock($stadarwats2, LOCK_EX);
+	flock($stadarwats2, LOCK_UN);
+	fclose($stadarwats2);
 }
 $stats_file_reads2 = file("gnutella2/hosts/store.dat");
 $dd_counta1 = count($stats_file_reads2);
@@ -328,8 +344,10 @@ foreach ($stats_file_host2 as $hosted2) {
 <?php
 $abcdef = time();
 if(file_exists("gnutella/caches/good/store.dat") == false) {
-		$stahgfgfgfgfgfgfg = fopen("gnutella/caches/good/store.dat", "w");
-		fclose($stahgfgfgfgfgfgfg);
+	$stahgfgfgfgfgfgfg = fopen("gnutella/caches/good/store.dat", "w");
+	flock($stahgfgfgfgfgfgfg, LOCK_EX);
+	flock($stahgfgfgfgfgfgfg, LOCK_UN);
+	fclose($stahgfgfgfgfgfgfg);
 }
 $stats_file_reads3 = file("gnutella/caches/good/store.dat");
 $dd_counta2 = count($stats_file_reads3);
@@ -349,8 +367,10 @@ foreach ($stats_file_host3 as $hosted3) {
 	}
 }
 if(file_exists("gnutella2/caches/good/store.dat") == false) {
-		$stajtttats = fopen("gnutella2/caches/good/store.dat", "w");
-		fclose($stajtttats);
+	$stajtttats = fopen("gnutella2/caches/good/store.dat", "w");
+	flock($stajtttats, LOCK_EX);
+	flock($stajtttats, LOCK_UN);
+	fclose($stajtttats);
 }
 $stats_file_reads4 = file("gnutella2/caches/good/store.dat");
 $dd_counta3 = count($stats_file_reads4);

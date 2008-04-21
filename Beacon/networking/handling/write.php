@@ -12,6 +12,8 @@ else {
 	if ($gnutella_typing == "gnutella") {
 		if(file_exists("gnutella/hosts/store.dat") == false) {
 		$altcreate = fopen("gnutella/hosts/store.dat", "x");
+		flock($altcreate, LOCK_EX);
+		flock($altcreate, LOCK_UN);
 		fclose($altcreate);
 		}
 		$altreader1 = fopen("gnutella/hosts/store.dat", "a");
@@ -22,6 +24,7 @@ else {
 		elseif ($clustering_in == true && $clustering_in != null) {
 			fwrite($altreader1, $host."|".$host_age."|".$clustering_in."\r\n");
 		}
+		flock($altreader1, LOCK_UN);
 		fclose($altreader1);
 		$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
@@ -37,6 +40,8 @@ else {
 				$counter45++;
 			}
 			$reader1_del = fopen("gnutella/hosts/store.dat", "w");
+			flock($reader1_del, LOCK_EX);
+			flock($reader1_del, LOCK_UN);
 			fclose($reader1_del);
 			$cprd = 1;
 			$cprf = 1;
@@ -62,6 +67,8 @@ else {
 	elseif ($gnutella_typing == "gnutella2") {
 		if(file_exists("gnutella2/hosts/store.dat") == false) {
 		$create2 = fopen("gnutella2/hosts/store.dat", "x");
+		flock($create2, LOCK_EX);
+		flock($create2, LOCK_UN);
 		fclose($create2);
 		}
 		$reader2 = fopen("gnutella2/hosts/store.dat", "a");
@@ -72,6 +79,7 @@ else {
 		elseif ($clustering_in == true && $clustering_in != null) {
 			fwrite($reader2, $host."|".$host_age."|".$clustering_in."\r\n");
 		}
+		flock($reader2, LOCK_UN);
 		fclose($reader2);
 		$reader1_reader = fopen("gnutella2/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
@@ -87,6 +95,8 @@ else {
 				$counter45++;
 			}
 			$reader1_del = fopen("gnutella2/hosts/store.dat", "w");
+			flock($reader1_del, LOCK_EX);
+			flock($reader1_del, LOCK_UN);
 			fclose($reader1_del);
 			$cprd = 1;
 			$cprf = 1;
@@ -113,11 +123,14 @@ else {
 	else {
 		if(file_exists("gnutella/hosts/store.dat") == false) {
 		$altcreate = fopen("gnutella/hosts/store.dat", "x");
+		flock($altcreate, LOCK_EX);
+		flock($altcreate, LOCK_UN);
 		fclose($altcreate);
 		}
 		$altreader1 = fopen("gnutella/hosts/store.dat", "a");
 		flock($altreader1, LOCK_EX);
 		fwrite($altreader1, $host."|".$host_age."\r\n");
+		flock($altreader1, LOCK_UN);
 		fclose($altreader1);
 		$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
@@ -133,6 +146,8 @@ else {
 				$counter45++;
 			}
 			$reader1_del = fopen("gnutella/hosts/store.dat", "w");
+			flock($reader1_del, LOCK_EX);
+			flock($reader1_del, LOCK_UN);
 			fclose($reader1_del);
 			$cprd = 1;
 			$cprf = 1;
@@ -163,11 +178,14 @@ else {
 	if ($gnutella_typing2 == "gnutella") {
 		if(file_exists("gnutella/caches/good/store.dat") == false) {
 		$create3 = fopen("gnutella/caches/good/store.dat", "x");
+		flock($create3, LOCK_EX);
+		flock($create3, LOCK_UN);
 		fclose($create3);
 		}
 		$reader3 = fopen("gnutella/caches/good/store.dat", "a");
 		flock($reader3, LOCK_EX);
 		fwrite($reader3, $alt_cache_url."|".$cache_age."\r\n");
+		flock($reader3, LOCK_UN);
 		fclose($reader3);
 		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
@@ -182,6 +200,8 @@ else {
 				$counter44++;
 			}
 			$reader1_del = fopen("gnutella/caches/good/store.dat", "w");
+			flock($reader1_del, LOCK_EX);
+			flock($reader1_del, LOCK_UN);
 			fclose($reader1_del);
 			$cprd = 1;
 			$cprf = 1;
@@ -202,11 +222,14 @@ else {
 	elseif ($gnutella_typing2 == "gnutella2") {
 	if(file_exists("gnutella2/caches/good/store.dat") == false) {
 		$create4 = fopen("gnutella2/caches/good/store.dat", "x");
+		flock($create4, LOCK_EX);
+		flock($create4, LOCK_UN);
 		fclose($create4);
 		}
 		$reader4 = fopen("gnutella2/caches/good/store.dat", "a");
 		flock($reader4, LOCK_EX);
 		fwrite($reader4, $alt_cache_url."|".$cache_age."\r\n");
+		flock($reader4, LOCK_UN);
 		fclose($reader4);
 		$reader1_reader = fopen("gnutella2/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
@@ -221,6 +244,8 @@ else {
 				$counter44++;
 			}
 			$reader1_del = fopen("gnutella2/caches/good/store.dat", "w");
+			flock($reader1_del, LOCK_EX);
+			flock($reader1_del, LOCK_UN);
 			fclose($reader1_del);
 			$cprd = 1;
 			$cprf = 1;
@@ -242,11 +267,14 @@ else {
 	else {
 		if(file_exists("gnutella/caches/good/store.dat") == false) {
 		$create3 = fopen("gnutella/caches/good/store.dat", "x");
+		flock($create3, LOCK_EX);
+		flock($create3, LOCK_UN);
 		fclose($create3);
 		}
 		$reader3 = fopen("gnutella/caches/good/store.dat", "a");
 		flock($reader3, LOCK_EX);
 		fwrite($reader3, $alt_cache_url."|".$cache_age."\r\n");
+		flock($reader3, LOCK_UN);
 		fclose($reader3);
 		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
@@ -261,6 +289,8 @@ else {
 				$counter44++;
 			}
 			$reader1_del = fopen("gnutella/caches/good/store.dat", "w");
+			flock($reader1_del, LOCK_EX);
+			flock($reader1_del, LOCK_UN);
 			fclose($reader1_del);
 			$cprd = 1;
 			$cprf = 1;
@@ -283,6 +313,8 @@ else {
 function too_early($incoming_judge, $connect_times) {
 	if(file_exists("tracking/store.dat") == false) {
 		$create8 = fopen("tracking/store.dat", "x");
+		flock($create8, LOCK_EX);
+		flock($create8, LOCK_UN);
 		fclose($create8);
 	}
 	$reader10 = fopen("tracking/store.dat", "a+");

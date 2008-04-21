@@ -4,6 +4,8 @@
 function stats_write_update() {
 	if(file_exists("info/statistics/updates_hour.dat") == false) {
 		$stats1 = fopen("info/statistics/updates_hour.dat", "x");
+		flock($stats1, LOCK_EX);
+		flock($stats1, LOCK_UN);
 		fclose($stats1);
 	}
 		$stats_aa = time();
@@ -17,6 +19,8 @@ function stats_write_update() {
 function stats_write_request() {
 	if(file_exists("info/statistics/requests_total.dat") == false) {
 		$stats2 = fopen("info/statistics/requests_total.dat", "x");
+		flock($stats2, LOCK_EX);
+		flock($stats2, LOCK_UN);
 		fclose($stats2);
 	}
 		$stats_2 = fopen("info/statistics/requests_total.dat", "r+");
@@ -117,6 +121,8 @@ function save_client($client, $version) {
 function save_warning() {
 	if(file_exists("info/statistics/warnings.dat") == false) {
 		$stats_w = fopen("info/statistics/warnings.dat", "x");
+		flock($stats_w, LOCK_EX);
+		flock($stats_w, LOCK_UN);
 		fclose($stats_w);
 	}
 	$w_sv = fopen("info/statistics/warnings.dat", "r+");
@@ -139,6 +145,8 @@ function save_warning() {
 function write_poison() {
 	if(file_exists("info/statistics/poison.dat") == false) {
 		$stats_w = fopen("info/statistics/poison.dat", "x");
+		flock($stats_w, LOCK_EX);
+		flock($stats_w, LOCK_UN);
 		fclose($stats_w);
 	}
 	$w_sv = fopen("info/statistics/poison.dat", "r+");
@@ -162,6 +170,8 @@ function write_poison() {
 function stats_hour() {
 if(file_exists("info/statistics/requests_hour.dat") == false) {
 		$stats_qq = fopen("info/statistics/requests_hour.dat", "x");
+		flock($stats_qq, LOCK_EX);
+		flock($stats_qq, LOCK_UN);
 		fclose($stats_qq);
 	}
 $w_satapa_q = fopen("info/statistics/requests_hour.dat", "r+");
