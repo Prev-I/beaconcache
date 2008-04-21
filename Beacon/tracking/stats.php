@@ -30,8 +30,14 @@ function stats_write_request() {
 		fclose($stats_2);
 		$stats_2 = fopen("info/statistics/requests_total.dat", "w+");
 		flock($stats_2, LOCK_EX);
-		$stats2_counter_result = $stats2_counter_first[0] + 1;
-		fwrite($stats_2, $stats2_counter_result);
+		if ($stats2_counter_first[0] != 0 && $stats2_counter_first[0] != false && $first_launch == false) {
+			$stats2_counter_result = $stats2_counter_first[0] + 1;
+			fwrite($stats_2, $stats2_counter_result);
+		}
+		elseif ($first_launch == true) {
+			$stats2_counter_result = $stats2_counter_first[0] + 1;
+			fwrite($stats_2, $stats2_counter_result);
+		}
 		flock($stats_2, LOCK_UN);
 		fclose($stats_2);
 	if(file_exists("info/statistics/requests_hour.dat") == false) {
@@ -63,8 +69,10 @@ function write_spec($speccer) {
 		fclose($stats_speccer1);
 		$stats_speccer1 = fopen("info/statistics/spec1.dat", "w+");
 		flock($stats_speccer1, LOCK_EX);
-		$speccer1_final = $speccer1_read[0] + 1;
-		fwrite($stats_speccer1, $speccer1_final);
+		if ($speccer1_read[0] != 0 || $speccer1_read[0] != false) {
+			$speccer1_final = $speccer1_read[0] + 1;
+			fwrite($stats_speccer1, $speccer1_final);
+		}
 		flock($stats_speccer1, LOCK_UN);
 		fclose($stats_speccer1);
 	}
@@ -82,8 +90,14 @@ function write_spec($speccer) {
 		fclose($stats_speccer2);
 		$stats_speccer2 = fopen("info/statistics/spec2.dat", "w+");
 		flock($stats_speccer2, LOCK_EX);
-		$speccer2_final = $speccer2_read[0] + 1;
-		fwrite($stats_speccer2, $speccer2_final);
+		if ($speccer2_read[0] != 0 && $speccer2_read[0] != false && $first_launch == false) {
+			$speccer2_final = $speccer2_read[0] + 1;
+			fwrite($stats_speccer2, $speccer2_final);
+		}
+		elseif ($first_launch == true) {
+			$speccer2_final = $speccer2_read[0] + 1;
+			fwrite($stats_speccer2, $speccer2_final);
+		}
 		flock($stats_speccer2, LOCK_UN);
 		fclose($stats_speccer2);
 	}
@@ -120,8 +134,14 @@ function save_warning() {
 	fclose($w_sv);
 	$w_sv = fopen("info/statistics/warnings.dat", "w+");
 	flock($w_sv, LOCK_EX);
-	$val_w = $za[0] + 1;
-	fwrite($w_sv, $val_w."\r\n");
+	if ($za[0] != 0 && $za[0] != false && $first_launch == false) {
+		$val_w = $za[0] + 1;
+		fwrite($w_sv, $val_w."\r\n");
+	}
+	elseif ($first_launch == true) {
+		$val_w = $za[0] + 1;
+		fwrite($w_sv, $val_w."\r\n");
+	}
 	flock($w_sv, LOCK_UN);
 	fclose($w_sv);
 }
@@ -140,8 +160,14 @@ function write_poison() {
 	fclose($w_sv);
 	$w_sv = fopen("info/statistics/poison.dat", "w+");
 	flock($w_sv, LOCK_EX);
-	$val_w = $za[0] + 1;
-	fwrite($w_sv, $val_w."\r\n");
+	if ($za[0] != 0 && $za[0] != false && $first_launch == false) {
+		$val_w = $za[0] + 1;
+		fwrite($w_sv, $val_w."\r\n");
+	}
+	elseif ($first_launch == true) {
+		$val_w = $za[0] + 1;
+		fwrite($w_sv, $val_w."\r\n");
+	}
 	flock($w_sv, LOCK_UN);
 	fclose($w_sv);
 }

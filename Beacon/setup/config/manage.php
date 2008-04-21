@@ -92,6 +92,18 @@ switch ($port_nonstandard_settings) {
 	default:
 		$port_nonstandard = false;
 }
+////////Frst Run Check:
+$first_launch_settings = FIRST_LAUNCH;
+switch ($first_launch_settings) {
+	case "yes":
+		$first_launch = true;
+		break;
+	case "no":
+		$first_launch = false;
+		break;
+	default:
+		$first_launch = true;
+}
 ////////Number Of Connects An Hour Allowed:
 $retries_allowed_settings = CONNECTS_ALLOWED;
 if ($retries_allowed_settings >= 1 && $retries_allowed_settings <= 30) {
