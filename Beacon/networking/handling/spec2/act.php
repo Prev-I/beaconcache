@@ -255,8 +255,8 @@ if ($cache_url_inprocessing == true) {
 //URL File Check:
 if (file_exists("gnutella2/caches/good/store.dat") == false) {
 	$creation6 = fopen("gnutella2/caches/good/store.dat", "x");
-	flock($creation1, LOCK_EX);
-	flock($creation1, LOCK_UN);
+	flock($creation6, LOCK_EX);
+	flock($creation6, LOCK_UN);
 	fclose($creation6);
 }
 /////URL Duplicate Check:
