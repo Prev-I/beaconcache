@@ -14,7 +14,7 @@ Directions:
 ----------------
 1) Go to setup/config/settings.php
 	- Configure all the cache settings from there.
-		- Posisoning protection IS important to enable in order to prevent scammers from screwing with your cache.
+		- Poisoning protection IS important to enable in order to prevent scammers from screwing with your cache.
 			- Yes, scammers do exist!
 		- Flood protection IS highly recommended to prevent cache overloading.
 		- Plus, don't forget to add your cache's full address :P	
