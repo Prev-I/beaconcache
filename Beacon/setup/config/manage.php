@@ -212,7 +212,7 @@ if(file_exists("info/statistics/client_req.dat") == false) {
 	fclose($acc);
 }
 ///////////////
-$req_hold_gf = fopen("info/statistics/client_req.dat", "r");
+$req_hold_gf = fopen("info/statistics/client_req.dat", "r+");
 flock($req_hold_gf, LOCK_EX);
 $stats_reading_cli = file("info/statistics/client_req.dat");
 flock($req_hold_gf, LOCK_UN);
@@ -243,7 +243,7 @@ if(file_exists("info/statistics/requests_hour.dat") == false) {
 }
 ///////////////
 $stats_real_time = time();
-$req_hold_gr = fopen("info/statistics/requests_hour.dat", "r");
+$req_hold_gr = fopen("info/statistics/requests_hour.dat", "r+");
 flock($req_hold_gr, LOCK_EX);
 $stats_reading_hour1 = file("info/statistics/requests_hour.dat");
 flock($req_hold_gr, LOCK_UN);
@@ -286,7 +286,7 @@ if(file_exists("info/statistics/updates_hour.dat") == false) {
 }
 ///////////////
 $stats_real_time1 = time();
-$req_hold_ga = fopen("info/statistics/updates_hour.dat", "r");
+$req_hold_ga = fopen("info/statistics/updates_hour.dat", "r+");
 flock($req_hold_ga, LOCK_EX);
 $stats_reading_hour3 = file("info/statistics/updates_hour.dat");
 flock($req_hold_ga, LOCK_UN);
