@@ -261,11 +261,8 @@ if ($subtract_hours1 == true) {
 	$subtr_req_hours = count($stats_reading_hour1);
 	if ($subtract_hours1 > 0) {
 		ftruncate($req_hold_ee, 0);
-		while ($subtract_hours1 > 0) {
-			for ($xasa = 1; $xasa <= $subtr_req_hours; $xasa++) {
-				fwrite($req_hold_ee, $stats_reading_hour1[$xasa]);
-				$subtract_hours1--;
-			}
+		for ($xasa = $subtract_hours1; $xasa <= $subtr_req_hours; $xasa++) {
+			fwrite($req_hold_ee, $stats_reading_hour1[$xasa]);
 		}
 	}
 	flock($req_hold_ee, LOCK_UN);
@@ -305,11 +302,8 @@ if ($subtract_hours2 == true) {
 	$subtr_req_hours2 = count($stats_reading_hour3);
 	if ($subtract_hours2 > 0) {
 		ftruncate($req_hold_ee2, 0);
-		while ($subtract_hours2 > 0) {
-			for ($xasa2 = 1; $xasa2 <= $subtr_req_hours2; $xasa2++) {
-				fwrite($req_hold_ee2, $stats_reading_hour3[$xasa2]);
-				$subtract_hours2--;
-			}
+		for ($xasa2 = $subtract_hours2; $xasa2 <= $subtr_req_hours2; $xasa2++) {
+			fwrite($req_hold_ee2, $stats_reading_hour3[$xasa2]);
 		}
 	}
 	flock($req_hold_ee2, LOCK_UN);
