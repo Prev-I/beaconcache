@@ -259,12 +259,13 @@ if ($subtract_hours1 == true) {
 	$req_hold_ee = fopen("info/statistics/requests_hour.dat", "r+");
 	flock($req_hold_ee, LOCK_EX);
 	$subtr_req_hours = count($stats_reading_hour1);
-	$after_total1 = $subtr_req_hours - $subtract_hours1;
-	$after_total1++;
 	if ($subtract_hours1 > 0) {
 		ftruncate($req_hold_ee, 0);
-		for ($xasa = 1; $xasa <= $after_total1; $xasa++) {
-			fwrite($req_hold_ee, $stats_reading_hour1[$xasa]);
+		while ($subtract_hours1 > 0) {
+			for ($xasa = 1; $xasa <= $subtr_req_hours; $xasa++) {
+				fwrite($req_hold_ee, $stats_reading_hour1[$xasa]);
+				$subtract_hours1--;
+			}
 		}
 	}
 	flock($req_hold_ee, LOCK_UN);
@@ -302,12 +303,13 @@ if ($subtract_hours2 == true) {
 	$req_hold_ee2 = fopen("info/statistics/updates_hour.dat", "r+");
 	flock($req_hold_ee2, LOCK_EX);
 	$subtr_req_hours2 = count($stats_reading_hour3);
-	$after_total2 = $subtr_req_hours2 - $subtract_hours2;
-	$after_total2++;
 	if ($subtract_hours2 > 0) {
 		ftruncate($req_hold_ee2, 0);
-		for ($xasa2 = 1; $xasa2 <= $after_total2; $xasa2++) {
-			fwrite($req_hold_ee2, $stats_reading_hour3[$xasa2]);
+		while ($subtract_hours2 > 0) {
+			for ($xasa2 = 1; $xasa2 <= $subtr_req_hours2; $xasa2++) {
+				fwrite($req_hold_ee2, $stats_reading_hour3[$xasa2]);
+				$subtract_hours2--;
+			}
 		}
 	}
 	flock($req_hold_ee2, LOCK_UN);
