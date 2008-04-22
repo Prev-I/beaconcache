@@ -14,11 +14,13 @@ Directions:
 ----------------
 1) Go to setup/config/settings.php
 	- Configure all the cache settings from there.
-		- DDoS protection MAY severely hurt the number of updates...
-		- Flood protection MAY limit some mainstream clients (Some clients were notorious for multiple connects :P).
+		- Posisoning protection IS important to enable in order to prevent scammers from screwing with your cache.
+			- Yes, scammers do exist!
+		- Flood protection IS highly recommended to prevent cache overloading.
 		- Plus, don't forget to add your cache's full address :P	
 2) Upload your cache.
 3) Go to http://skulls.sourceforge.net/submit.php and put your cache's full address in. <- *********************************************
+- OR - Go to any Beacon Cache and put your cache's full address in the URL submit boxes that apply. <- *********************************************
 *(In later versions I will implement an auto-bootstrap to other caches).
 -----------------------------------
 To update Beacon Cache to a newer version:
