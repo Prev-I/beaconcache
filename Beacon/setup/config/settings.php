@@ -41,5 +41,5 @@ define("NICKNAME",			"");	//Write your nick here (Optional).
 define("SITE",				"");	//Write your personal website here (Optional).
 ////////###########################
 ///END SETTINGS
-require "manage.php";
+require "no_config/manage.php";
 ?>
