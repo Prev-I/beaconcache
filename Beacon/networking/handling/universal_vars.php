@@ -48,6 +48,11 @@ function var_url() {
 $url_cache_given = $_GET["url"];
 return $url_cache_given;
 }
+///////////The Support Variable For Cache Details
+function var_support() {
+$supp_given = $_GET["support"];
+return $supp_given;
+}
 ///////////The UHC Variable For UDP
 function var_uhc() {
 $uhc_given = $_GET["uhc"];

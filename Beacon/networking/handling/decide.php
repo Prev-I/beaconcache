@@ -37,6 +37,7 @@ if ($bfile == true) {
 $give_info = var_info();				//Cache Info Variable
 $do_request = var_get();				//Get Variable
 $multi = var_multi();					//Multi Variable
+$add_support = var_support();			//Support Variable
 $cluster = var_cluster();				//Cluster Variable To Add Info For Each Host
 ////////Spec. 2 Check:
 if ($which_gnutella == true) {
@@ -52,6 +53,12 @@ elseif ($do_request == true) {
 	$cache_spec = "2";
 }
 elseif ($do_ping == true) {
+	$cache_spec = "2";
+}
+elseif ($give_info == true) {
+	$cache_spec = "2";
+}
+elseif ($add_support == true) {
 	$cache_spec = "2";
 }
 ////////Spec. 1 Check:
@@ -88,7 +95,7 @@ if ($do_ping == false && $do_request == false && $cache_spec == "2") {
 }
 ////////Web Front If No Variables Detected
 if ($client == false && $ping == false && $version == false && $hostfile == false && $urlfile == false && $bfile == false && $which_gnutella == false) {
-	if ($do_ping == false && $do_request == false && $cluster == false && $multi == false && $statfile == false && $info == false) {
+	if ($do_ping == false && $do_request == false && $cluster == false && $multi == false && $statfile == false && $give_info == false && $add_support == false) {
 		$cache_spec = "none";
 	}
 }

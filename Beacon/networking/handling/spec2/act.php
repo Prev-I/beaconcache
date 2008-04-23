@@ -622,8 +622,23 @@ if ($give_info == true) {
 	$info_output_detailing .= "I|ver|".$just_cache_vs."\r\n";
 	$info_output_detailing .= "I|gwc-site|"."http://sourceforge.net/projects/beaconcache/"."\r\n";
 	$info_output_detailing .= "I|open-source|"."1"."\r\n";
-	$info_output_detailing .= "I|cache-talk|"."vs|"."0.1"."\r\n";
+	//$info_output_detailing .= "I|cache-talk|"."vs|"."0.1"."\r\n";
 	echo($info_output_detailing);
+}
+//##############Support Of Cache:
+if ($add_support == true) {
+	if ($g1_callout == true) {
+		$supp_output_detailing = "I|support|".$g1_callout."\r\n";
+	}
+	if ($g2_callout == true) {
+		$supp_output_detailing .= "I|support|".$g2_callout."\r\n";
+	}
+	$supp_output_detailing .= "I|compression|"."none"."\r\n";
+	$supp_output_detailing .= "I|compression|"."none"."\r\n";
+	$supp_output_detailing .= "I|url|"."1"."\r\n";
+	$supp_output_detailing .= "I|uhc|"."0"."\r\n";
+	$supp_output_detailing .= "I|ukhl|"."0"."\r\n";
+	echo($supp_output_detailing);
 }
 }
 ?>
