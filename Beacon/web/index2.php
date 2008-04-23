@@ -17,7 +17,7 @@
 			$nickname = "None";
 		}
 		$web_stats_on = $_GET["webstats"];
-		$web_supp_on = $_GET["support"];
+		$web_supp_on = $_GET["support_2"];
 		$web_network_on = $_GET["netinfo"];
 		$web_nothing_on = $_GET["nothing"];
 		if ($web_stats_on) {
@@ -84,7 +84,7 @@
 					<a href="?nothing=1" class="nulled">Main</a> /
 					<a href="?netinfo=1" class="nulled">Network Info</a> /
 					<a href="?webstats=1" class="nulled">Cache Stats</a> /
-					<a href="?support=1" class="nulled">Support</a>
+					<a href="?support_2=1" class="nulled">Support</a>
 				</td>
 			</tr>
 <?php
