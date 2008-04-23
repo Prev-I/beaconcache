@@ -123,13 +123,16 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
-if ($no_connecting == false) {
+if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
-if ($connecting == false) {	
+if ($connecting == false && $fsockopen_active == true) {	
 	$cache_url_inprocessing = false;
 	$d_count++;
 	$existed_alittle = true;
+}
+elseif ($fsockopen_active == false) {
+	$cache_url_inprocessing = $cache_url_inprocessing;
 }
 else {	//If Connected, Will Try To See If It's A Cache Or Not	
 	$folder_carry_later = $folder_carry_later."?ping=1&client=TEST&version=".$very_short_name."&net=gnutella";	//Adding The Ping Command
@@ -306,13 +309,16 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
-if ($no_connecting == false) {
+if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
-if ($connecting == false) {	
+if ($connecting == false && $fsockopen_active == true) {	
 	$cache_url_inprocessing = false;
 	$c_count++;
 	$existed_alittle = true;
+}
+elseif ($fsockopen_active == false) {
+	$cache_url_inprocessing = $cache_url_inprocessing;
 }
 else {	//If Connected, Will Try To See If It's A Cache Or Not	
 	$folder_carry_later = $folder_carry_later."?ping=1&client=TEST&version=".$very_short_name."&net=gnutella2";	//Adding The Ping Command

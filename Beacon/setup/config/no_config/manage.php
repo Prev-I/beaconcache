@@ -92,6 +92,18 @@ switch ($port_nonstandard_settings) {
 	default:
 		$port_nonstandard = false;
 }
+////////Fsockopen Function Check:
+$fsockopen_settings = FSOCKOPEN;
+switch ($fsockopen_settings) {
+	case "yes":
+		$fsockopen_active = true;
+		break;
+	case "no":
+		$fsockopen_active = false;
+		break;
+	default:
+		$fsockopen_active = true;
+}
 ////////Number Of Connects An Hour Allowed:
 $retries_allowed_settings = CONNECTS_ALLOWED;
 if ($retries_allowed_settings >= 1 && $retries_allowed_settings <= 30) {
