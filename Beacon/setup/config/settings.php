@@ -16,6 +16,7 @@ define("POISONING",			"yes");	//Should The Cache Check An Incoming IP Against Th
 define("FLOOD",				"yes");	//Should The Cache Prevent Flooding?
 define("CONNECTS_ALLOWED",	"10");	//How May Connects In A Hour To Tolerate Before Blocking A Client?
 define("OTHER_PORTS",		"no");	//Can The Cache Contact Non-Port 80 Caches?
+define("FSOCKOPEN",			"yes");	//Can The Cache Contact Outside Sites With the fsockopen PHP function? (Put no if alt. cache list doesn't build while the host list is building)
 //Listing Limits:
 define("LIMIT_G1_HOSTS",	"40");	//Limit for how many hosts to read off the stored file.
 define("LIMIT_G1_URLS",		"10");	//Limit for how many URLs to read off the stored file.
