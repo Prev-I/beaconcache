@@ -79,9 +79,17 @@ if (file_exists("gnutella/caches/good/store.dat") == false) {
 //Checking For Duplicates:
 $double_checker = file("gnutella/caches/good/store.dat");
 $this_cache_detect2 = "http://".$this_cache_detect;
-for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
+$cache_url_inprocessing_cleansed_aq = $cache_url_inprocessing;
+$cache_url_inprocessing_cleansed_aq = str_replace("/", "", $cache_url_inprocessing_cleansed_aq);
+$this_cache_detect2 = str_replace("/", "", $this_cache_detect2);
+for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
-	if ($double_chek_ipper[$double_check22] == $cache_url_inprocessing || $cache_url_inprocessing == $this_cache_detect2) {
+	if ($double_chek_ipper[$double_check22] == $cache_url_inprocessing) {
+		$d_count++;
+		$cache_url_inprocessing = false;
+		$already_updated = true;
+	}
+	elseif ($cache_url_inprocessing_cleansed_aq == $this_cache_detect2) {
 		$d_count++;
 		$cache_url_inprocessing = false;
 		$already_updated = true;
@@ -262,12 +270,20 @@ if (file_exists("gnutella2/caches/good/store.dat") == false) {
 	flock($creation6, LOCK_UN);
 	fclose($creation6);
 }
-/////URL Duplicate Check:
+//Checking For Duplicates:
 $double_checker = file("gnutella2/caches/good/store.dat");
 $this_cache_detect2 = "http://".$this_cache_detect;
-for ($double_check22 = $limit_g2_hosts_num; $double_check22 >= 0; $double_check22--) {
+$cache_url_inprocessing_cleansed_aq = $cache_url_inprocessing;
+$cache_url_inprocessing_cleansed_aq = str_replace("/", "", $cache_url_inprocessing_cleansed_aq);
+$this_cache_detect2 = str_replace("/", "", $this_cache_detect2);
+for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
-	if ($double_chek_ipper[$double_check22] == $cache_url_inprocessing || $cache_url_inprocessing == $this_cache_detect2) {
+	if ($double_chek_ipper[$double_check22] == $cache_url_inprocessing) {
+		$c_count++;
+		$cache_url_inprocessing = false;
+		$already_updated = true;
+	}
+	elseif ($cache_url_inprocessing_cleansed_aq == $this_cache_detect2) {
 		$c_count++;
 		$cache_url_inprocessing = false;
 		$already_updated = true;
