@@ -57,9 +57,15 @@ elseif ($do_ping == true) {
 }
 elseif ($give_info == true) {
 	$cache_spec = "2";
+	if ($which_gnutella == false) {
+		$which_gnutella = "gnutella";
+	}
 }
 elseif ($add_support == true) {
 	$cache_spec = "2";
+	if ($which_gnutella == false) {
+		$which_gnutella = "gnutella";
+	}
 }
 ////////Spec. 1 Check:
 elseif ($which_gnutella == false) {
