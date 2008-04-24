@@ -170,7 +170,7 @@ else {
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
 					<u>Extended Requests Total:</u> <?php
-					if ($stats_ext[0] > 0) { echo ($stats_ext);
+					if ($stats_ext[0] > 0) { echo ($stats_ext[0]);
 					}else{
 					echo "0";
 					}
