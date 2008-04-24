@@ -97,6 +97,13 @@ if(file_exists("info/statistics/requests_total.dat") == false) {
 		fclose($stahhghha);
 }
 $stats_total = file("info/statistics/requests_total.dat");
+if(file_exists("info/statistics/extended_total.dat") == false) {
+		$stahhghhaw = fopen("info/statistics/extended_total.dat", "w");
+		flock($stahhghhaw, LOCK_EX);
+		flock($stahhghhaw, LOCK_UN);
+		fclose($stahhghhaw);
+}
+$stats_ext = file("info/statistics/extended_total.dat");
 $stats_hour = stats_hour();
 $stats_update = stats_update();
 if(file_exists("info/statistics/warnings.dat") == false) {
@@ -140,7 +147,7 @@ else {
 			</tr>
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
-					<u>Total Requests:</u>
+					<u>Core Requests:</u>
 					<?php
 					if ($stats_total[0] > 0) { echo ($stats_total[0]);
 					}else{
@@ -154,6 +161,16 @@ else {
 				<td bgcolor="#FFFFFF">
 					<u>Requests An Hour:</u> <?php
 					if ($stats_hour > 0) { echo ($stats_hour);
+					}else{
+					echo "0";
+					}
+					?>
+				</td>
+			</tr>
+			<tr align="left">
+				<td bgcolor="#FFFFFF">
+					<u>Extended Requests Total:</u> <?php
+					if ($stats_ext[0] > 0) { echo ($stats_ext);
 					}else{
 					echo "0";
 					}
@@ -184,9 +201,9 @@ else {
 				<td bgcolor="#FFFFFF">
 					<u>Total Poisoning Prevents:</u> <?php
 					if ($poisoning_carry > 0) {
-					echo ($poisoning_carry);
+					echo ("<font color=\"red\">".$poisoning_carry."</font>");
 					}else{
-					echo "0";
+					echo ("<font color=\"red\">"."0"."</font>");
 					}
 					?>
 				</td>

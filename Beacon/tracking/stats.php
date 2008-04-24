@@ -44,6 +44,22 @@ function stats_write_request() {
 		flock($stats_3, LOCK_UN);
 		fclose($stats_3);
 }
+function stats_write_extended() {
+	if(file_exists("info/statistics/extended_total.dat") == false) {
+		$stats2 = fopen("info/statistics/extended_total.dat", "x");
+		flock($stats2, LOCK_EX);
+		flock($stats2, LOCK_UN);
+		fclose($stats2);
+	}
+		$stats_2 = fopen("info/statistics/extended_total.dat", "r+");
+		flock($stats_2, LOCK_EX);
+		$stats2_counter_first = file("info/statistics/extended_total.dat");
+		ftruncate($stats_2, 0);
+		$stats2_counter_result = $stats2_counter_first[0] + 1;
+		fwrite($stats_2, $stats2_counter_result);
+		flock($stats_2, LOCK_UN);
+		fclose($stats_2);
+}
 //Writing the number of specs. requested each:
 function write_spec($speccer) {
 	if ($speccer == "1") {

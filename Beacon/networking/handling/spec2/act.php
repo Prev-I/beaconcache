@@ -6,11 +6,11 @@ if ($cache_spec == "2") {
 save_client($client, $version);
 ///Decide Whether To Accept Ping Or Do A Pong...
 	if ($do_ping == true) {
+		stats_write_update();	//Update Stats
 //#############################################################################################Update:
 //########################
 ////////////////////Gnutella Updates:
 //########################
-stats_write_update();	//Update Stats
 if ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
 $timer_gnutella_host = time();
 //##############IP Check:
@@ -441,11 +441,11 @@ for ($g = 0; $g <= $limit_g1_hosts_num;) {
 		if ($g1_ip_hosts_read[$g] != null) {
 			if ($cluster_outputs[$g] == false) {
 				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], false);
+				$pong_g1_output .= "\r\n";
 			}
 			elseif ($cluster_outputs[$g] == true) {
 				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], $cluster_outputs[$g]);
 			}
-			$pong_g1_output .= "\r\n";
 			$save_cpu_time_1 = $g;	//To prevent CPU wastage during cleaning! :P
 		}
 		$g++;
@@ -480,11 +480,11 @@ for ($g = 0; $g <= $limit_g1_hosts_num;) {
 		if ($g1_ip_hosts_read[$g] != null) {
 			if ($cluster_outputs[$g] == false) {
 				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], false);
+				$pong_g1_output .= "\r\n";
 			}
 			elseif ($cluster_outputs[$g] == true) {
 				$pong_g1_output .= output_host($g1_ip_hosts_read[$g], $g1_age_hosts_diff[$g], $cluster_outputs[$g]);
 			}
-			$pong_g1_output .= "\r\n";
 			$save_cpu_time_1 = $g;	//To prevent CPU wastage during cleaning! :P
 		}
 		$g++;
@@ -551,11 +551,11 @@ for ($i = 0; $i <= $limit_g2_hosts_num;) {
 		if ($g2_ip_hosts_read[$i] != null) {
 			if ($cluster_outputs[$i] == false) {
 				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], false);
+				$pong_g2_output .= "\r\n";
 			}
 			elseif ($cluster_outputs[$i] == true) {
 				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], $cluster_outputs[$i]);
 			}
-			$pong_g2_output .= "\r\n";
 			$save_cpu_time_3 = $i;	//To prevent CPU wastage during cleaning! :P
 		}
 		$i++;
@@ -590,11 +590,11 @@ for ($i = 0; $i <= $limit_g2_hosts_num;) {
 		if ($g2_ip_hosts_read[$i] != null) {
 			if ($cluster_outputs[$i] == false) {
 				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], false);
+				$pong_g2_output .= "\r\n";
 			}
 			elseif ($cluster_outputs[$i] == true) {
 				$pong_g2_output .= output_host($g2_ip_hosts_read[$i], $g2_age_hosts_diff[$i], $cluster_outputs[$i]);
 			}
-			$pong_g2_output .= "\r\n";
 			$save_cpu_time_3 = $i;	//To prevent CPU wastage during cleaning! :P
 		}
 		$i++;
@@ -629,6 +629,7 @@ else {
 }
 //##############Statfile:
 if ($statfile == true) {
+stats_write_extended();	//Extended Feature Requests Stats
 	$rer5statew_rde = fopen("info/statistics/requests_total.dat", "r");
 	flock($rer5statew_rde, LOCK_EX);
 	$stats_total = file("info/statistics/requests_total.dat");
@@ -640,6 +641,7 @@ if ($statfile == true) {
 }
 //##############Info Of Cache:
 if ($give_info == true) {
+stats_write_extended();	//Extended Feature Requests Stats
 	$info_output_detailing = "I|name|".$this_cache."\r\n";
 	$info_output_detailing .= "I|ver|".$just_cache_vs."\r\n";
 	$info_output_detailing .= "I|gwc-site|"."http://sourceforge.net/projects/beaconcache/"."\r\n";
@@ -649,6 +651,7 @@ if ($give_info == true) {
 }
 //##############Support Of Cache:
 if ($add_support == true) {
+stats_write_extended();	//Extended Feature Requests Stats
 	if ($g1_callout == true) {
 		$supp_output_detailing = "I|support|".$g1_callout."\r\n";
 	}
@@ -657,7 +660,12 @@ if ($add_support == true) {
 	}
 	$supp_output_detailing .= "I|compression|"."none"."\r\n";
 	$supp_output_detailing .= "I|compression|"."none"."\r\n";
-	$supp_output_detailing .= "I|url|"."1"."\r\n";
+	if ($fsockopen_active == true) {
+		$supp_output_detailing .= "I|url|"."1"."\r\n";
+	}
+	elseif ($fsockopen_active == false) {
+		$supp_output_detailing .= "I|url|"."0"."\r\n";
+	}
 	$supp_output_detailing .= "I|uhc|"."0"."\r\n";
 	$supp_output_detailing .= "I|ukhl|"."0"."\r\n";
 	echo($supp_output_detailing);
