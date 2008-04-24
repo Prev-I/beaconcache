@@ -159,7 +159,7 @@ else {
 			</tr>
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
-					<u>Requests An Hour:</u> <?php
+					<u>Core Requests An Hour:</u> <?php
 					if ($stats_hour > 0) { echo ($stats_hour);
 					}else{
 					echo "0";
