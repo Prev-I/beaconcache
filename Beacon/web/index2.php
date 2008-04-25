@@ -147,7 +147,31 @@ else {
 			</tr>
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
-					<u>Core Requests:</u>
+					<u>Total Hits:</u>
+<?php
+if(file_exists("info/statistics/spec1.dat") == false) {
+	$stahkhk = fopen("info/statistics/spec1.dat", "w");
+	flock($stahkhk, LOCK_EX);
+	flock($stahkhk, LOCK_UN);
+	fclose($stahkhk);
+}
+$read1 = file("info/statistics/spec1.dat");
+if(file_exists("info/statistics/spec2.dat") == false) {
+	$stahkhka = fopen("info/statistics/spec2.dat", "w");
+	flock($stahkhka, LOCK_EX);
+	flock($stahkhka, LOCK_UN);
+	fclose($stahkhka);
+}
+$read2 = file("info/statistics/spec2.dat");
+$hits_tota_add = $read1[0] + $read2[0];
+echo($hits_tota_add);
+?>
+
+				</td>
+			</tr>
+			<tr align="left">
+				<td bgcolor="#FFFFFF">
+					<u>Total Core Requests:</u>
 					<?php
 					if ($stats_total[0] > 0) { echo ($stats_total[0]);
 					}else{
