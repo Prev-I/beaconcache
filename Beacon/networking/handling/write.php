@@ -7,6 +7,7 @@ function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $lim
 if ($timeout_list == false) {
 	$timeout_list = 86400;
 }
+$timeout_list += time();
 if ($host == false) {
 //##############HOST List still under max. level set.
 }
@@ -173,6 +174,7 @@ function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_
 if ($timeout_list2 == false) {
 	$timeout_list2 = 86400;
 }
+$timeout_list2 += time();
 if ($alt_cache_url == false) {
 //##############URL List still under max. level set.
 }
