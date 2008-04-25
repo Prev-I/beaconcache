@@ -144,6 +144,22 @@ if ($limit_g2_urls_settings >= 1 && $limit_g2_urls_settings <= 50) {
 else {
 	$limit_g2_urls_num = "10";
 }
+////////Max. Number Of Hours For Hosts Before Expire:
+$expire_hosts_settings = EXPIRE_HOSTS;
+if ($expire_hosts_settings >= 1 && $expire_hosts_settings <= 48) {
+	$expire_hosts_num = $expire_hosts_settings;
+}
+else {
+	$expire_hosts_num = "24";
+}
+////////Max. Number Of Hours For URLs Before Expire:
+$expire_urls_settings = EXPIRE_URLS;
+if ($expire_urls_settings >= 1 && $expire_urls_settings <= 72) {
+	$expire_urls_num = $expire_urls_settings;
+}
+else {
+	$expire_urls_num = "48";
+}
 ////////Maximum Size Allowed For IP List
 $limit_ip_list_settings = LIMIT_IP_LIST;
 $hardlimit1 = $limit_ip_list_settings * 1024;

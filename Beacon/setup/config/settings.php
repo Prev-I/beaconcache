@@ -22,6 +22,9 @@ define("LIMIT_G1_HOSTS",	"40");	//Limit for how many hosts to read off the store
 define("LIMIT_G1_URLS",		"10");	//Limit for how many URLs to read off the stored file.
 define("LIMIT_G2_HOSTS",	"25");	//Limit for how many hosts to read off the stored file.
 define("LIMIT_G2_URLS",		"10");	//Limit for how many URLs to read off the stored file.
+//Expire Settings:
+define("EXPIRE_HOSTS",		"12");	//Maximum number of hours a host can be in the cache.
+define("EXPIRE_URLS",		"24");	//Maximum number of hours a URL can be in the cache.
 //File Size Limits:
 define("LIMIT_IP_LIST",		"50");	//How big shall the IP tracking list be (In Kilobytes)?
 define("LIMIT_CACHE_LIST",	"5");	//How big shall the cache lists be (In Kilobytes)?

@@ -51,7 +51,7 @@ if ($ip_inprocessing == false) {	//Error
 			$skip_blank5 = "1";
 }
 if ($o_count == false) {
-	host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, "");
+	host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, "", $expire_hosts_num);
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 }
 elseif ($skip_blank5 != "1" || $ip_bad == true) {
@@ -167,7 +167,7 @@ if ($cache_url_inprocessing == false) {
 		
 }
 if ($s_count == false && $cache_url_inprocessing == true) {
-	good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num);
+	good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 }
 elseif ($already_updated == true) {

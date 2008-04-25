@@ -3,7 +3,7 @@
 ///Writing to file functions
 //#############
 ///#########################Saving The Hosts:
-function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $limit_g2_hosts_num, $clustering_in) {
+function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $limit_g2_hosts_num, $clustering_in, $timeout_list) {
 if ($timeout_list == false) {
 	$timeout_list = 86400;
 }
@@ -169,7 +169,7 @@ else {
 //##############
 ///#########################Saving The Good URLs:
 //##############
-function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_urls_num, $limit_g2_urls_num) {
+function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_urls_num, $limit_g2_urls_num, $timeout_list2) {
 if ($timeout_list2 == false) {
 	$timeout_list2 = 86400;
 }

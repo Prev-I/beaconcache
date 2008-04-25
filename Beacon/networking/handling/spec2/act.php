@@ -54,7 +54,7 @@ if ($ip_inprocessing == false) {			//Give Error
 			$skip_blank = "1";
 }
 if ($ff_count == false) {
-	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out);
+	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out, $expire_hosts_num);
 	if ($ok_safer == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
 	}
@@ -174,7 +174,7 @@ if ($cache_url_inprocessing == false) {
 		$skip_blank2 = "1";
 }
 if ($d_count == false && $cache_url_inprocessing != false) {
-	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num);
+	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 	if ($ok_safer == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
 	}
@@ -248,7 +248,7 @@ if ($ip_inprocessing == false) {		//Error
 		$skip_blank3 = "1";
 }
 if ($q_count == false) {
-	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out);
+	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out, $expire_hosts_num);
 	if ($ok_safer == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
 	}
@@ -368,7 +368,7 @@ if ($cache_url_inprocessing == false) {
 		$skip_blank4 = "1";
 }
 if ($c_count == false && $cache_url_inprocessing != false) {
-	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella2_host, $limit_g1_urls_num, $limit_g2_urls_num);
+	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella2_host, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 	if ($ok_safer == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
 	}
