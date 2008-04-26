@@ -4,8 +4,6 @@
 //#############
 ///#########################Saving The Hosts:
 function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $limit_g2_hosts_num, $clustering_in, $timeout_list) {
-$limit_g1_hosts_num2 = $limit_g1_hosts_num + 1;
-$limit_g2_hosts_num2 = $limit_g2_hosts_num + 1;
 if ($timeout_list == false) {
 	$timeout_list = 86400;
 }
@@ -37,34 +35,33 @@ else {
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
-		if ($counter_hostsave > 0) {
+		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
 				$counter43++;
 				$counter44++;
 				$counter45++;
 			}
-			if ($counter_hostsave >= $limit_g1_hosts_num2) {
-				//$cprd = $counter_hostsave - $limit_g1_hosts_num;
-				//$cprf = $counter_hostsave - $limit_g1_hosts_num;
-				//$cprk = $counter_hostsave - $limit_g1_hosts_num;
-				$cprd = 1;
-				$cprf = 1;
-				$cprk = 1;
+			if ($counter_hostsave > $limit_g1_hosts_num) {
+				$cprd = $counter_hostsave - $limit_g1_hosts_num;
+				$cprf = $counter_hostsave - $limit_g1_hosts_num;
+				$cprk = $counter_hostsave - $limit_g1_hosts_num;
+				//$cprd = 1;
+				//$cprf = 1;
+				//$cprk = 1;
 			}
 			else {
 				$cprd = 0;
 				$cprf = 0;
 				$cprk = 0;
 			}
-			//if ($counter_hostsave > $limit_g1_hosts_num2) {
 			$reader1_reader = fopen("gnutella/hosts/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd < $limit_g1_hosts_num2) {
-				//$host_age3 = time() - $host_age2[$cprf];
-				//if ($host_age3 >= $timeout_list) {
-				//	$host_age2[$cprf] = false;
-				//}
+			while ($cprd <= $limit_g1_hosts_num) {
+				$host_age3 = time() - $host_age2[$cprf];
+				if ($host_age3 >= $timeout_list) {
+					$host_age2[$cprf] = false;
+				}
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == false) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
@@ -77,7 +74,6 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-			//}
 		}
 	}
 //##############Processing Gnutella2
@@ -104,34 +100,33 @@ else {
 		$counter_hostsave = count($reads1);
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
-		if ($counter_hostsave > 0) {
+		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
 				$counter43++;
 				$counter44++;
 				$counter45++;
 			}
-			if ($counter_hostsave >= $limit_g2_hosts_num2) {
-				//$cprd = $counter_hostsave - $limit_g2_hosts_num;
-				//$cprf = $counter_hostsave - $limit_g2_hosts_num;
-				//$cprk = $counter_hostsave - $limit_g2_hosts_num;
-				$cprd = 1;
-				$cprf = 1;
-				$cprk = 1;
+			if ($counter_hostsave > $limit_g2_hosts_num) {
+				$cprd = $counter_hostsave - $limit_g2_hosts_num;
+				$cprf = $counter_hostsave - $limit_g2_hosts_num;
+				$cprk = $counter_hostsave - $limit_g2_hosts_num;
+				//$cprd = 1;
+				//$cprf = 1;
+				//$cprk = 1;
 			}
 			else {
 				$cprd = 0;
 				$cprf = 0;
 				$cprk = 0;
 			}
-			//if ($counter_hostsave > $limit_g2_hosts_num2) {
 			$reader1_reader = fopen("gnutella2/hosts/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd < $limit_g2_hosts_num2) {
-				//$host_age3 = time() - $host_age2[$cprf];
-				//if ($host_age3 >= $timeout_list) {
-				//	$host_age2[$cprf] = false;
-				//}
+			while ($cprd <= $limit_g2_hosts_num) {
+				$host_age3 = time() - $host_age2[$cprf];
+				if ($host_age3 >= $timeout_list) {
+					$host_age2[$cprf] = false;
+				}
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true && $clustering_i[$cprk] == false) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
@@ -144,7 +139,6 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-			//}
 		}
 	}
 //##############Processing Spec. 1 (Gnutella) 
@@ -167,31 +161,30 @@ else {
 		$counter_hostsave = count($reads1);
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
-		if ($counter_hostsave > 0) {
+		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
 				$counter43++;
 				$counter44++;
 				$counter45++;
 			}
-			if ($counter_hostsave >= $limit_g1_hosts_num2) {
-				//$cprd = $counter_hostsave - $limit_g1_hosts_num;
-				//$cprf = $counter_hostsave - $limit_g1_hosts_num;
-				$cprd = 1;
-				$cprf = 1;
+			if ($counter_hostsave > $limit_g1_hosts_num) {
+				$cprd = $counter_hostsave - $limit_g1_hosts_num;
+				$cprf = $counter_hostsave - $limit_g1_hosts_num;
+				//$cprd = 1;
+				//$cprf = 1;
 			}
 			else {
 				$cprd = 0;
 				$cprf = 0;
 			}
-			//if ($counter_hostsave > $limit_g1_hosts_num2) {
 			$reader1_reader = fopen("gnutella/hosts/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd < $limit_g1_hosts_num2) {
-				//$host_age3 = time() - $host_age2[$cprf];
-				//if ($host_age3 >= $timeout_list) {
-				//	$host_age2[$cprf] = false;
-				//}
+			while ($cprd <= $limit_g1_hosts_num) {
+				$host_age3 = time() - $host_age2[$cprf];
+				if ($host_age3 >= $timeout_list) {
+					$host_age2[$cprf] = false;
+				}
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 					fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
@@ -200,7 +193,6 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-			//}
 		}
 	}
 }
@@ -209,8 +201,6 @@ else {
 ///#########################Saving The Good URLs:
 //##############
 function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_urls_num, $limit_g2_urls_num, $timeout_list2) {
-$limit_g1_urls_num2 = $limit_g1_urls_num + 1;
-$limit_g2_urls_num2 = $limit_g2_urls_num + 1;
 if ($timeout_list2 == false) {
 	$timeout_list2 = 86400;
 }
@@ -237,30 +227,29 @@ else {
 		$counter_hostsave = count($reads1);
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
-		if ($counter_hostsave > 0) {
+		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44]) = explode("|", $readshh);
 				$counter43++;
 				$counter44++;
 			}
-			if ($counter_hostsave >= $limit_g1_urls_num2) {
-				//$cprd = $counter_hostsave - $limit_g1_urls_num;
-				//$cprf = $counter_hostsave - $limit_g1_urls_num;
-				$cprd = 1;
-				$cprf = 1;
+			if ($counter_hostsave > $limit_g1_urls_num) {
+				$cprd = $counter_hostsave - $limit_g1_urls_num;
+				$cprf = $counter_hostsave - $limit_g1_urls_num;
+				//$cprd = 1;
+				//$cprf = 1;
 			}
 			else {
 				$cprd = 0;
 				$cprf = 0;
 			}
-			//if ($counter_hostsave > $limit_g1_urls_num2) {
 			$reader1_reader = fopen("gnutella/caches/good/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd < $limit_g1_urls_num2) {
-				//$host_age3 = time() - $host_age2[$cprf];
-				//if ($host_age3 >= $timeout_list2) {
-				//	$host_age2[$cprf] = false;
-				//}
+			while ($cprd <= $limit_g1_urls_num) {
+				$host_age3 = time() - $host_age2[$cprf];
+				if ($host_age3 >= $timeout_list2) {
+					$host_age2[$cprf] = false;
+				}
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
@@ -269,7 +258,6 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-			//}
 		}
 	}
 //##############Processing Gnutella2
@@ -291,30 +279,29 @@ else {
 		$counter_hostsave = count($reads1);
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
-		if ($counter_hostsave > 0) {
+		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44]) = explode("|", $readshh);
 				$counter43++;
 				$counter44++;
 			}
-			if ($counter_hostsave >= $limit_g2_urls_num2) {
-				//$cprd = $counter_hostsave - $limit_g2_urls_num;
-				//$cprf = $counter_hostsave - $limit_g2_urls_num;
-				$cprd = 1;
-				$cprf = 1;
+			if ($counter_hostsave > $limit_g2_urls_num) {
+				$cprd = $counter_hostsave - $limit_g2_urls_num;
+				$cprf = $counter_hostsave - $limit_g2_urls_num;
+				//$cprd = 1;
+				//$cprf = 1;
 			}
 			else {
 				$cprd = 0;
 				$cprf = 0;
 			}
-			//if ($counter_hostsave > $limit_g2_urls_num2) {
 			$reader1_reader = fopen("gnutella2/caches/good/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd < $limit_g2_urls_num2) {
-				//$host_age3 = time() - $host_age2[$cprf];
-				//if ($host_age3 >= $timeout_list2) {
-				//	$host_age2[$cprf] = false;
-				//}
+			while ($cprd <= $limit_g2_urls_num) {
+				$host_age3 = time() - $host_age2[$cprf];
+				if ($host_age3 >= $timeout_list2) {
+					$host_age2[$cprf] = false;
+				}
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
@@ -323,7 +310,6 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-			//}
 		}
 	}
 //##############Processing Spec. 1 (Gnutella) 
@@ -346,30 +332,29 @@ else {
 		$counter_hostsave = count($reads1);
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
-		if ($counter_hostsave > 0) {
+		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44]) = explode("|", $readshh);
 				$counter43++;
 				$counter44++;
 			}
-			if ($counter_hostsave >= $limit_g1_urls_num2) {
-				//$cprd = $counter_hostsave - $limit_g1_urls_num;
-				//$cprf = $counter_hostsave - $limit_g1_urls_num;
-				$cprd = 1;
-				$cprf = 1;
+			if ($counter_hostsave > $limit_g1_urls_num) {
+				$cprd = $counter_hostsave - $limit_g1_urls_num;
+				$cprf = $counter_hostsave - $limit_g1_urls_num;
+				//$cprd = 1;
+				//$cprf = 1;
 			}
 			else {
 				$cprd = 0;
 				$cprf = 0;
 			}
-			//if ($counter_hostsave > $limit_g1_urls_num2) {
 			$reader1_reader = fopen("gnutella/caches/good/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
-			while ($cprd < $limit_g1_urls_num2) {
-				//$host_age3 = time() - $host_age2[$cprf];
-				//if ($host_age3 >= $timeout_list2) {
-				//	$host_age2[$cprf] = false;
-				//}
+			while ($cprd <= $limit_g1_urls_num) {
+				$host_age3 = time() - $host_age2[$cprf];
+				if ($host_age3 >= $timeout_list2) {
+					$host_age2[$cprf] = false;
+				}
 				if ($host2[$cprd] == true && $host_age2[$cprf] == true) {
 				fwrite($reader1_reader, $host2[$cprd]."|".$host_age2[$cprf]);
 				}
@@ -378,7 +363,6 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-			//}
 		}
 	}
 }
