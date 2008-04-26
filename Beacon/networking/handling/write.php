@@ -45,9 +45,12 @@ else {
 				$counter45++;
 			}
 			if ($counter_hostsave >= $limit_g1_hosts_num2) {
-				$cprd = $counter_hostsave - $limit_g1_hosts_num;
-				$cprf = $counter_hostsave - $limit_g1_hosts_num;
-				$cprk = $counter_hostsave - $limit_g1_hosts_num;
+				//$cprd = $counter_hostsave - $limit_g1_hosts_num;
+				//$cprf = $counter_hostsave - $limit_g1_hosts_num;
+				//$cprk = $counter_hostsave - $limit_g1_hosts_num;
+				$cprd = 1;
+				$cprf = 1;
+				$cprk = 1;
 			}
 			else {
 				$cprd = 0;
@@ -109,9 +112,12 @@ else {
 				$counter45++;
 			}
 			if ($counter_hostsave >= $limit_g2_hosts_num2) {
-				$cprd = $counter_hostsave - $limit_g2_hosts_num;
-				$cprf = $counter_hostsave - $limit_g2_hosts_num;
-				$cprk = $counter_hostsave - $limit_g2_hosts_num;
+				//$cprd = $counter_hostsave - $limit_g2_hosts_num;
+				//$cprf = $counter_hostsave - $limit_g2_hosts_num;
+				//$cprk = $counter_hostsave - $limit_g2_hosts_num;
+				$cprd = 1;
+				$cprf = 1;
+				$cprk = 1;
 			}
 			else {
 				$cprd = 0;
@@ -169,8 +175,10 @@ else {
 				$counter45++;
 			}
 			if ($counter_hostsave >= $limit_g1_hosts_num2) {
-				$cprd = $counter_hostsave - $limit_g1_hosts_num;
-				$cprf = $counter_hostsave - $limit_g1_hosts_num;
+				//$cprd = $counter_hostsave - $limit_g1_hosts_num;
+				//$cprf = $counter_hostsave - $limit_g1_hosts_num;
+				$cprd = 1;
+				$cprf = 1;
 			}
 			else {
 				$cprd = 0;
@@ -236,8 +244,10 @@ else {
 				$counter44++;
 			}
 			if ($counter_hostsave >= $limit_g1_urls_num2) {
-				$cprd = $counter_hostsave - $limit_g1_urls_num;
-				$cprf = $counter_hostsave - $limit_g1_urls_num;
+				//$cprd = $counter_hostsave - $limit_g1_urls_num;
+				//$cprf = $counter_hostsave - $limit_g1_urls_num;
+				$cprd = 1;
+				$cprf = 1;
 			}
 			else {
 				$cprd = 0;
@@ -288,8 +298,10 @@ else {
 				$counter44++;
 			}
 			if ($counter_hostsave >= $limit_g2_urls_num2) {
-				$cprd = $counter_hostsave - $limit_g2_urls_num;
-				$cprf = $counter_hostsave - $limit_g2_urls_num;
+				//$cprd = $counter_hostsave - $limit_g2_urls_num;
+				//$cprf = $counter_hostsave - $limit_g2_urls_num;
+				$cprd = 1;
+				$cprf = 1;
 			}
 			else {
 				$cprd = 0;
@@ -341,8 +353,10 @@ else {
 				$counter44++;
 			}
 			if ($counter_hostsave >= $limit_g1_urls_num2) {
-				$cprd = $counter_hostsave - $limit_g1_urls_num;
-				$cprf = $counter_hostsave - $limit_g1_urls_num;
+				//$cprd = $counter_hostsave - $limit_g1_urls_num;
+				//$cprf = $counter_hostsave - $limit_g1_urls_num;
+				$cprd = 1;
+				$cprf = 1;
 			}
 			else {
 				$cprd = 0;
