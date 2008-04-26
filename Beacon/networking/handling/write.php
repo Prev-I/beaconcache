@@ -368,6 +368,7 @@ else {
 		}
 	}
 }
+}
 ///#########################Tracking Incoming IP (Writing and Reading):
 function too_early($incoming_judge, $connect_times) {
 	if(file_exists("tracking/store.dat") == false) {
