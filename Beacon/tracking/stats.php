@@ -413,9 +413,7 @@ else {
 				$total++;
 				break;
 			}
-			case "BCON": {	//Beacon Cache GWC
-				$bcon++;
-				$total++;
+			case "BCON": {	//Beacon Cache GWC Self-Input
 				break;
 			}
 			case "AENE": {	//Aenea GWC Scanner
@@ -456,9 +454,9 @@ else {
 		}
 	}
 }
-$test = $test - $pgdb;	//Because the scanner is seen as a GWCache too.
-$test = $test - $bcon;	//Because Beacon Cache pings differently than its self-input.
-$mute = $mtll + $mute;	//Mutella Vendor Code Combine...
+$test = $test - $pgdb;			//Because the scanner is seen as a GWCache too.
+$test = $test - $bcon;			//Because Beacon Cache pings differently than its self-input.
+$mute = $mtll + $mute;			//Mutella Vendor Code Combine...
 //Client Unique Requests Output Combine:
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.limewire.com/\">Limewire</a>:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>";
