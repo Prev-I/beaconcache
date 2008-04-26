@@ -50,10 +50,11 @@ else {
 				$cprk = $counter_hostsave - $limit_g1_hosts_num;
 			}
 			else {
-				$cprd = "0";
-				$cprf = "0";
-				$cprk = "0";
+				$cprd = 0;
+				$cprf = 0;
+				$cprk = 0;
 			}
+			if ($cprd < $limit_g1_hosts_num2) {
 			$reader1_reader = fopen("gnutella/hosts/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
 			while ($cprd < $limit_g1_hosts_num2) {
@@ -73,6 +74,7 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
+			}
 		}
 	}
 //##############Processing Gnutella2
@@ -112,10 +114,11 @@ else {
 				$cprk = $counter_hostsave - $limit_g2_hosts_num;
 			}
 			else {
-				$cprd = "0";
-				$cprf = "0";
-				$cprk = "0";
+				$cprd = 0;
+				$cprf = 0;
+				$cprk = 0;
 			}
+			if ($cprd < $limit_g2_hosts_num2) {
 			$reader1_reader = fopen("gnutella2/hosts/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
 			while ($cprd < $limit_g2_hosts_num2) {
@@ -135,6 +138,7 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
+			}
 		}
 	}
 //##############Processing Spec. 1 (Gnutella) 
@@ -169,9 +173,10 @@ else {
 				$cprf = $counter_hostsave - $limit_g1_hosts_num;
 			}
 			else {
-				$cprd = "0";
-				$cprf = "0";
+				$cprd = 0;
+				$cprf = 0;
 			}
+			if ($cprd < $limit_g1_hosts_num2) {
 			$reader1_reader = fopen("gnutella/hosts/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
 			while ($cprd < $limit_g1_hosts_num2) {
@@ -187,6 +192,7 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
+			}
 		}
 	}
 }
@@ -234,9 +240,10 @@ else {
 				$cprf = $counter_hostsave - $limit_g1_urls_num;
 			}
 			else {
-				$cprd = "0";
-				$cprf = "0";
+				$cprd = 0;
+				$cprf = 0;
 			}
+			if ($cprd < $limit_g1_urls_num2) {
 			$reader1_reader = fopen("gnutella/caches/good/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
 			while ($cprd < $limit_g1_urls_num2) {
@@ -252,6 +259,7 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
+			}
 		}
 	}
 //##############Processing Gnutella2
@@ -284,9 +292,10 @@ else {
 				$cprf = $counter_hostsave - $limit_g2_urls_num;
 			}
 			else {
-				$cprd = "0";
-				$cprf = "0";
+				$cprd = 0;
+				$cprf = 0;
 			}
+			if ($cprd < $limit_g2_urls_num2) {
 			$reader1_reader = fopen("gnutella2/caches/good/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
 			while ($cprd < $limit_g2_urls_num2) {
@@ -302,6 +311,7 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
+			}
 		}
 	}
 //##############Processing Spec. 1 (Gnutella) 
@@ -335,9 +345,10 @@ else {
 				$cprf = $counter_hostsave - $limit_g1_urls_num;
 			}
 			else {
-				$cprd = "0";
-				$cprf = "0";
+				$cprd = 0;
+				$cprf = 0;
 			}
+			if ($cprd < $limit_g1_urls_num2) {
 			$reader1_reader = fopen("gnutella/caches/good/store.dat", "w+");
 			flock($reader1_reader, LOCK_EX);
 			while ($cprd < $limit_g1_urls_num2) {
@@ -353,9 +364,9 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
+			}
 		}
 	}
-}
 }
 ///#########################Tracking Incoming IP (Writing and Reading):
 function too_early($incoming_judge, $connect_times) {
