@@ -70,9 +70,6 @@ if (file_exists("gnutella/caches/good/store.dat") == false) {
 //Checking For Duplicates:
 $double_checker = file("gnutella/caches/good/store.dat");
 $this_cache_detect2 = "http://".$this_cache_detect;
-$cache_url_inprocessing_cleansed_aq = $cache_url_inprocessing;
-$cache_url_inprocessing_cleansed_aq = str_replace("/", "", $cache_url_inprocessing_cleansed_aq);
-$this_cache_detect2 = str_replace("/", "", $this_cache_detect2);
 for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 	if ($double_chek_ipper[$double_check22] == $cache_url_inprocessing) {
@@ -80,13 +77,18 @@ for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22
 		$cache_url_inprocessing = false;
 		$already_updated = true;
 	}
-	elseif ($cache_url_inprocessing_cleansed_aq == $this_cache_detect2) {
+	elseif (stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing) == true || stristr($cache_url_inprocessing, $double_chek_ipper[$double_check22]) == true) {
 		$s_count++;
 		$cache_url_inprocessing = false;
 		$already_updated = true;
 	}
 	else {
 	}
+}
+if (stristr($this_cache_detect2, $cache_url_inprocessing) == true || stristr($cache_url_inprocessing, $this_cache_detect2) == true) {
+	$s_count++;
+	$cache_url_inprocessing = false;
+	$already_updated = true;
 }
 //URL Connection Test:
 if (strstr($cache_url_inprocessing, "nyud.net") == true) {
@@ -96,8 +98,9 @@ if (strstr($cache_url_inprocessing, "http://") == true) {
 	$cache_url_arr = explode("://", $cache_url_inprocessing);
 }
 else {
-	$cache_url_arr[0] = "http";
-	$cache_url_arr[1] = $cache_url_inprocessing;
+	$s_count++;
+	$cache_url_inprocessing = false;
+	$already_updated = true;
 }
 if (strstr($cache_url_arr[1], "/") == true) {
 	$folder_slash_num = strpos($cache_url_arr[1], "/");						//Where The Folder Begins...
