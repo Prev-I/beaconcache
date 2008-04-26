@@ -35,6 +35,9 @@ else {
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
 		$counter_hostsave = count($reads1);
+		$counter43 = 0;
+		$counter44 = 0;
+		$counter45 = 0;
 		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
@@ -100,6 +103,9 @@ else {
 		$counter_hostsave = count($reads1);
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
+		$counter43 = 0;
+		$counter44 = 0;
+		$counter45 = 0;
 		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
@@ -161,6 +167,9 @@ else {
 		$counter_hostsave = count($reads1);
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
+		$counter43 = 0;
+		$counter44 = 0;
+		$counter45 = 0;
 		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44], $clustering_i[$counter45]) = explode("|", $readshh);
@@ -227,6 +236,8 @@ else {
 		$counter_hostsave = count($reads1);
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
+		$counter43 = 0;
+		$counter44 = 0;
 		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44]) = explode("|", $readshh);
@@ -279,6 +290,8 @@ else {
 		$counter_hostsave = count($reads1);
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
+		$counter43 = 0;
+		$counter44 = 0;
 		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44]) = explode("|", $readshh);
@@ -332,6 +345,8 @@ else {
 		$counter_hostsave = count($reads1);
 		flock($reader1_reader, LOCK_UN);
 		fclose($reader1_reader);
+		$counter43 = 0;
+		$counter44 = 0;
 		if ($counter_hostsave >= 1) {
 			foreach ($reads1 as $readshh) {
 				list($host2[$counter43], $host_age2[$counter44]) = explode("|", $readshh);
