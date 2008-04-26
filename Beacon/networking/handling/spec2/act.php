@@ -79,6 +79,7 @@ if (file_exists("gnutella/caches/good/store.dat") == false) {
 //Checking For Duplicates:
 $double_checker = file("gnutella/caches/good/store.dat");
 $this_cache_detect2 = "http://".$this_cache_detect;
+if (!empty($double_checker)) {
 for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 	if ($cache_url_inprocessing == true && $double_chek_ipper[$double_check22] == true) {
@@ -91,6 +92,7 @@ for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22
 	}
 	else {
 	}
+}
 }
 if (stristr($this_cache_detect2, $cache_url_inprocessing) == true || stristr($cache_url_inprocessing, $this_cache_detect2) == true) {
 	$d_count++;
@@ -276,6 +278,7 @@ if (file_exists("gnutella2/caches/good/store.dat") == false) {
 //Checking For Duplicates:
 $double_checker = file("gnutella2/caches/good/store.dat");
 $this_cache_detect2 = "http://".$this_cache_detect;
+if (!empty($double_checker)) {
 for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 	if ($cache_url_inprocessing == true && $double_chek_ipper[$double_check22] == true) {
@@ -288,6 +291,7 @@ for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22
 	}
 	else {
 	}
+}
 }
 if (stristr($this_cache_detect2, $cache_url_inprocessing) == true || stristr($cache_url_inprocessing, $this_cache_detect2) == true) {
 	$c_count++;
