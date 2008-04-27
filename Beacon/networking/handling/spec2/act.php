@@ -12,8 +12,6 @@ save_client($client, $version);
 ////////////////////Gnutella Updates:
 //########################
 if ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
-control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $expire_hosts_num);
-control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 $timer_gnutella_host = time();
 //##############IP Check:
 if ($ip_inprocessing == true) {
@@ -213,8 +211,6 @@ else {
 ////////////////////Gnutella2 Updates:
 //########################
 elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
-control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $expire_hosts_num);
-control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 $timer_gnutella2_host = time();
 //##############IP Check:
 if ($ip_inprocessing == true) {
