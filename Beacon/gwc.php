@@ -14,9 +14,9 @@
 /////////////////////////////////////////////////
 ////////////////////////////Cache Name And Version
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
-define("CACHE_VERSION",	"0.1.9.5");				//Version number of this cache.
-define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
-define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION."".CACHE_BUILD);	//Name And Version Number Combined
+define("CACHE_VERSION",	"0.2.0.0");					//Version number of this cache.
+define("CACHE_BUILD",	"Beta");					//Is this cache alpha or beta?
+define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION." ".CACHE_BUILD);	//Name And Version Number Combined
 $this_cache = CACHE_NAME;							//Just The Name
 $just_cache_vs = CACHE_VERSION;						//Just The Version
 $cache_ver = CACHE_FULL;							//Name And Version Number
@@ -53,6 +53,9 @@ include "tracking/track.php";						//Tracking The Client Hits
 /////////////////////////////////////////////////
 //Given IP Banning
 include "networking/banning/ban_ip.php";			//Processing The Given IP
+/////////////////////////////////////////////////
+//"Housekeeping" For The Listings :P
+require "networking/handling/housekeeping.php";		//Managing The Listings
 /////////////////////////////////////////////////
 //The Cache's HELLO. :P
 require "networking/handling/pong.php";				//Decide type and send a PONG

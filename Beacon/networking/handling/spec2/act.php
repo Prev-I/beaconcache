@@ -12,6 +12,8 @@ save_client($client, $version);
 ////////////////////Gnutella Updates:
 //########################
 if ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
+control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $expire_hosts_num);
+control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 $timer_gnutella_host = time();
 //##############IP Check:
 if ($ip_inprocessing == true) {
@@ -211,6 +213,8 @@ else {
 ////////////////////Gnutella2 Updates:
 //########################
 elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
+control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $expire_hosts_num);
+control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 $timer_gnutella2_host = time();
 //##############IP Check:
 if ($ip_inprocessing == true) {
@@ -358,12 +362,13 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$success_q = strstr($conngets, "PONG");
 	$success_q2 = stristr($conngets, "I|pong");
 	$success_q3 = stristr($conngets, "gnutella2");
+	$success_q4 = stristr($conngets, "GhostWhiteCrab");
 	if ($success_q == false && $success_q2 == false) {
 		$cache_url_inprocessing = false;
 		$c_count++;
 		$existed_alittle = true;
 	}
-	elseif ($success_q3 == false) {
+	elseif ($success_q3 == false && $success_q4 == false) {
 		$cache_url_inprocessing = false;
 		$c_count++;
 		$existed_alittle = true;

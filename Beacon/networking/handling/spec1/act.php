@@ -12,6 +12,8 @@ if ($g1_callout == "gnutella") {
 ////////////////////Gnutella Updates:
 //########################
 stats_write_update();	//Update Stats
+control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $expire_hosts_num);
+control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 $timer_gnutella_host3 = time();
 //##############IP Check:
 if ($ip_inprocessing == true) {
