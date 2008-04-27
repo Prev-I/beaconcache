@@ -69,4 +69,8 @@ require "networking/handling/spec1/act.php";		//Spec. 1 Processing
 /////////////////////////////////////////////////
 //Web Front:
 include "networking/handling/web.php";				//Sending The Web Front If No Variables Accepted From The URL
+/////////////////////////////////////////////////
+//Ending Session:
+flock($altreader111122, LOCK_UN);
+fclose($altreader111122);
 ?>

@@ -57,4 +57,13 @@ if(CACHE_ADDRESS != "" && CACHE_ADDRESS != "http://") {
 		die();
 		}
 	}
+//One client at a time...
+if(file_exists("tracking/handle.dat") == false) {
+	$createo = fopen("tracking/handle.dat", "x");
+	flock($createo, LOCK_EX);
+	flock($createo, LOCK_UN);
+	fclose($createo);
+}
+$altreader111122 = fopen("tracking/handle.dat", "r+");
+flock($altreader111122, LOCK_EX);
 ?>
