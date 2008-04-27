@@ -29,7 +29,7 @@ else {
 		}
 		flock($altreader1, LOCK_UN);
 		fclose($altreader1);
-		$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/hosts/store.dat");
 		flock($reader1_reader, LOCK_UN);
@@ -77,7 +77,7 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-		}
+		}*/
 	}
 //##############Processing Gnutella2
 	elseif ($gnutella_typing == "gnutella2") {
@@ -97,7 +97,7 @@ else {
 		}
 		flock($reader2, LOCK_UN);
 		fclose($reader2);
-		$reader1_reader = fopen("gnutella2/hosts/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella2/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella2/hosts/store.dat");
 		$counter_hostsave = count($reads1);
@@ -145,7 +145,7 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-		}
+		}*/
 	}
 //##############Processing Spec. 1 (Gnutella) 
 //##############Not In Use By Code - First Block For Both Specs.!!!! (DISABLED)
@@ -161,7 +161,7 @@ else {
 		fwrite($altreader1, $host."|".$host_age."\r\n");
 		flock($altreader1, LOCK_UN);
 		fclose($altreader1);
-		$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/hosts/store.dat");
 		$counter_hostsave = count($reads1);
@@ -202,7 +202,7 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-		}
+		}*/
 	}
 }
 }
@@ -230,7 +230,7 @@ else {
 		fwrite($reader3, $alt_cache_url."|".$cache_age."\r\n");
 		flock($reader3, LOCK_UN);
 		fclose($reader3);
-		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/caches/good/store.dat");
 		$counter_hostsave = count($reads1);
@@ -269,7 +269,7 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-		}
+		}*/
 	}
 //##############Processing Gnutella2
 	elseif ($gnutella_typing2 == "gnutella2") {
@@ -284,7 +284,7 @@ else {
 		fwrite($reader4, $alt_cache_url."|".$cache_age."\r\n");
 		flock($reader4, LOCK_UN);
 		fclose($reader4);
-		$reader1_reader = fopen("gnutella2/caches/good/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella2/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella2/caches/good/store.dat");
 		$counter_hostsave = count($reads1);
@@ -323,7 +323,7 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-		}
+		}*/
 	}
 //##############Processing Spec. 1 (Gnutella) 
 //##############Not In Use By Code - First Block For Both Specs.!!!! (DISABLED)
@@ -339,7 +339,7 @@ else {
 		fwrite($reader3, $alt_cache_url."|".$cache_age."\r\n");
 		flock($reader3, LOCK_UN);
 		fclose($reader3);
-		$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/caches/good/store.dat");
 		$counter_hostsave = count($reads1);
@@ -378,7 +378,7 @@ else {
 			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
-		}
+		}*/
 	}
 }
 }
