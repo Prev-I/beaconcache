@@ -175,8 +175,10 @@ if ($expire_url == false) {
 		}
 	}
 }
+if ($cache_spec == "1" || $cache_spec == "2") {
 control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $expire_hosts_num);
 control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $expire_hosts_num);
 control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
+}
 ?>
