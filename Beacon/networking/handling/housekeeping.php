@@ -47,7 +47,7 @@ if ($expire_host == false) {
 				$subtract_anti = $gnutella_counter - $g1_max_host_size;
 				$control_reader2 = fopen("gnutella/hosts/store.dat", "w+");
 				flock($control_reader2, LOCK_EX);
-				for ($restrict = $marker; $marker > $subtract_anti; $marker--) {
+				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					if ($age[$marker2] < $expire_host) {
 						fwrite($control_reader2, $second_point[$marker2]);
 						$marker2++;
@@ -75,7 +75,7 @@ if ($expire_host == false) {
 				$subtract_anti = $gnutella_counter - $g2_max_host_size;
 				$control_reader2 = fopen("gnutella2/hosts/store.dat", "w+");
 				flock($control_reader2, LOCK_EX);
-				for ($restrict = $marker; $marker > $subtract_anti; $marker--) {
+				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					if ($age[$marker2] < $expire_host) {
 						fwrite($control_reader2, $second_point[$marker2]);
 						$marker2++;
@@ -131,7 +131,7 @@ if ($expire_url == false) {
 				$subtract_anti = $gnutella_counter - $g1_max_url_size;
 				$control_reader2 = fopen("gnutella/caches/good/store.dat", "w+");
 				flock($control_reader2, LOCK_EX);
-				for ($restrict = $marker; $marker > $subtract_anti; $marker--) {
+				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					if ($age[$marker2] < $expire_url) {
 						fwrite($control_reader2, $second_point[$marker2]);
 						$marker2++;
@@ -159,7 +159,7 @@ if ($expire_url == false) {
 				$subtract_anti = $gnutella_counter - $g2_max_url_size;
 				$control_reader2 = fopen("gnutella2/caches/good/store.dat", "w+");
 				flock($control_reader2, LOCK_EX);
-				for ($restrict = $marker; $marker > $subtract_anti; $marker--) {
+				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					if ($age[$marker2] < $expire_url) {
 						fwrite($control_reader2, $second_point[$marker2]);
 						$marker2++;
