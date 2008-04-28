@@ -50,6 +50,7 @@ if ($expire_host == false) {
 				else {
 					$subtract_anti = 0;
 				}
+				$marker2 = $subtract_anti;
 				$control_reader2 = fopen("gnutella/hosts/store.dat", "w+");
 				flock($control_reader2, LOCK_EX);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
@@ -84,6 +85,7 @@ if ($expire_host == false) {
 				else {
 					$subtract_anti = 0;
 				}
+				$marker2 = $subtract_anti;
 				$control_reader2 = fopen("gnutella2/hosts/store.dat", "w+");
 				flock($control_reader2, LOCK_EX);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
@@ -146,6 +148,7 @@ if ($expire_url == false) {
 				else {
 					$subtract_anti = 0;
 				}
+				$marker2 = $subtract_anti;
 				$control_reader2 = fopen("gnutella/caches/good/store.dat", "w+");
 				flock($control_reader2, LOCK_EX);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
@@ -180,6 +183,7 @@ if ($expire_url == false) {
 				else {
 					$subtract_anti = 0;
 				}
+				$marker2 = $subtract_anti;
 				$control_reader2 = fopen("gnutella2/caches/good/store.dat", "w+");
 				flock($control_reader2, LOCK_EX);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
