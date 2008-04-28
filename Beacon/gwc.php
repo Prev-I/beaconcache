@@ -19,7 +19,7 @@ $cache_ver = CACHE_FULL;							//Name And Version Number
 $very_short_name = "BCON";							//Vendor Code For This Cache
 /////////////////////////////////////////////////
 //Beginning Session:
-require "networking/begin_session";					//Blocking Other Process Threads
+require "networking/begin_session.php";				//Blocking Other Process Threads
 /////////////////////////////////////////////////
 //Settings...
 require "setup/config/settings.php";				//Settings Script
@@ -36,7 +36,7 @@ require "networking/handling/spec2/respond.php";	//Ping - Pong Response Resource
 require "networking/handling/write.php";			//Writing-To-File Resources Script
 /////////////////////////////////////////////////
 ///Get Which Network To Serve.
-$which_gnutella = var_net();	//Spec. 2 Variable!
+$which_gnutella = var_net();						//Spec. 2 Variable!
 /////////////////////////////////////////////////
 //Stats
 include "tracking/stats.php";						//Counting Stats
@@ -70,5 +70,5 @@ require "networking/handling/spec1/act.php";		//Spec. 1 Processing
 include "networking/handling/web.php";				//Sending The Web Front If No Variables Accepted From The URL
 /////////////////////////////////////////////////
 //Ending Session:
-require "networking/end_session";					//Allowing The Next Thread To Continue...
+require "networking/end_session.php";				//Allowing The Next Thread To Continue...
 ?>
