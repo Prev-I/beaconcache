@@ -10,8 +10,8 @@ if ($expire_host == false) {
 	$expire_host = 86400;
 }
 //Making sure files exist...
-	if(file_exists("gnutella2/hosts/store.dat") == false) {
-		$altcreate = fopen("gnutella2/hosts/store.dat", "x");
+	if(file_exists("gnutella/hosts/store.dat") == false) {
+		$altcreate = fopen("gnutella/hosts/store.dat", "x");
 		flock($altcreate, LOCK_EX);
 		flock($altcreate, LOCK_UN);
 		fclose($altcreate);
@@ -95,15 +95,15 @@ if ($expire_url == false) {
 	$expire_url = 86400;
 }
 //Making sure files exist...
-	if(file_exists("gnutella2/hosts/store.dat") == false) {
-		$altcreate = fopen("gnutella2/hosts/store.dat", "x");
+	if(file_exists("gnutella/caches/good/store.dat") == false) {
+		$altcreate = fopen("gnutella/caches/good/store.dat", "x");
 		flock($altcreate, LOCK_EX);
 		flock($altcreate, LOCK_UN);
 		fclose($altcreate);
 		$escape = 1;
 	}
-	if(file_exists("gnutella2/hosts/store.dat") == false) {
-		$altcreate2 = fopen("gnutella2/hosts/store.dat", "x");
+	if(file_exists("gnutella2/caches/good/store.dat") == false) {
+		$altcreate2 = fopen("gnutella2/caches/good/store.dat", "x");
 		flock($altcreate2, LOCK_EX);
 		flock($altcreate2, LOCK_UN);
 		fclose($altcreate2);
