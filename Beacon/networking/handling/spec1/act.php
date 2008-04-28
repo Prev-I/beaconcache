@@ -90,7 +90,7 @@ if (stristr($this_cache_detect2, $cache_url_inprocessing) == true || stristr($ca
 	$already_updated = true;
 }
 if ($s_count == true) {
-	$cache_url_inprocessing = false;
+	$no_connecting = true;
 }
 //URL Connection Test:
 if (strstr($cache_url_inprocessing, "nyud.net") == true) {
@@ -102,7 +102,8 @@ if (strstr($cache_url_inprocessing, "http://") == true) {
 else {
 	$s_count++;
 	$cache_url_inprocessing = false;
-	$already_updated = true;
+	$existed_alittle = true;
+	$no_connecting = true;
 }
 if (strstr($cache_url_arr[1], "/") == true) {
 	$folder_slash_num = strpos($cache_url_arr[1], "/");						//Where The Folder Begins...
@@ -115,7 +116,7 @@ else {
 if (strstr($folder_carry_later, "//") == true) {
 	$s_count++;
 	$cache_url_inprocessing = false;
-	$already_updated = true;
+	$existed_alittle = true;
 	$no_connecting = true;
 }
 else {
@@ -176,8 +177,7 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 //Wrap-Up
 if ($cache_url_inprocessing == false) {
 		$s_count++;
-		$skip_blank6 = "1";
-		
+		$existed_alittle = true;
 }
 if ($s_count == false && $cache_url_inprocessing == true) {
 	good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
@@ -188,7 +188,7 @@ elseif ($already_updated == true) {
 	//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "already"));	Disabled for retarded clients that don't connect ever again after failure :P
 	save_warning();
 }
-elseif ($skip_blank6 != "1" || $existed_alittle == true) {
+elseif ($existed_alittle == true) {
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 	//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));		Disabled for retarded clients that don't connect ever again after failure :P
 	save_warning();
