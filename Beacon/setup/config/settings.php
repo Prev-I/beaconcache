@@ -11,6 +11,7 @@ define("CACHE_ADDRESS",		"http://");	//Cache Address (Optional).
 define("GNUTELLA",			"yes");	//If "yes" this cache will handle Gnutella (G1) requests.
 define("GNUTELLA2",			"yes");	//If "yes" this cache will handle Gnutella2 (G2) requests.
 define("UDP",				"yes");	//If "yes" this cache will use and allow UDP packets. !!!NOT YET IMPLEMENTED!!!
+define("SINGLE_THREAD",		"yes");	//If "yes" this cache will process threads one at a time (*Enable If Corruption Occurs*)
 define("TIMEOUT",			"25");	//Timeout For Connecting Out To Given GWCs.
 define("POISONING",			"yes");	//Should The Cache Check An Incoming IP Against The IP Variable To Prevent Cache Poisoning?
 define("FLOOD",				"yes");	//Should The Cache Prevent Flooding?

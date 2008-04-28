@@ -3,24 +3,23 @@
 //Beacon Cache
 //Copyright 2008 - The Beacon Cache Development Team 
 //- Grant Galitz (Coolg1026)(Project Admin)
-//- Will Erwin (Werwin)
+//- Will Erwin (Werwin)(Code Consistency Checker / Code Reviewer)
 //Tested on PHP 5.2.5
-//Edited With Notepad++ - At Least In Majority
 //Run this script at your own risk! xD
-///////////////////Problems:
-//No Error logging still.
-//No UDP yet.
 //##########################
 /////////////////////////////////////////////////
 ////////////////////////////Cache Name And Version
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
-define("CACHE_VERSION",	"0.2.0.1");					//Version number of this cache.
-define("CACHE_BUILD",	"Beta");					//Is this cache alpha or beta?
-define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION." ".CACHE_BUILD);	//Name And Version Number Combined
+define("CACHE_VERSION",	"0.2.0.2");					//Version number of this cache.
+define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
+define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION."".CACHE_BUILD);	//Name And Version Number Combined
 $this_cache = CACHE_NAME;							//Just The Name
 $just_cache_vs = CACHE_VERSION;						//Just The Version
 $cache_ver = CACHE_FULL;							//Name And Version Number
 $very_short_name = "BCON";							//Vendor Code For This Cache
+/////////////////////////////////////////////////
+//Beginning Session:
+require "networking/begin_session";					//Blocking Other Process Threads
 /////////////////////////////////////////////////
 //Settings...
 require "setup/config/settings.php";				//Settings Script
@@ -71,6 +70,5 @@ require "networking/handling/spec1/act.php";		//Spec. 1 Processing
 include "networking/handling/web.php";				//Sending The Web Front If No Variables Accepted From The URL
 /////////////////////////////////////////////////
 //Ending Session:
-flock($altreader111122, LOCK_UN);
-fclose($altreader111122);
+require "networking/end_session";					//Allowing The Next Thread To Continue...
 ?>

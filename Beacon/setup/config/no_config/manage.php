@@ -48,6 +48,18 @@ switch ($udp_settings) {
 	default:
 		$udp_active = false;
 }
+////////Single Thread Check:
+$thread_settings = SINGLE_THREAD;
+switch ($thread_settings) {
+	case "yes":
+		$single_thread = true;
+		break;
+	case "no":
+		$single_thread = false;
+		break;
+	default:
+		$single_thread = true;
+}
 ////////Timeout Check:
 $timeout_settings = TIMEOUT;
 if ($timeout_settings == false || $timeout_settings > 55) {
