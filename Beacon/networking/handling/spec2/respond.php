@@ -60,15 +60,14 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $cache_ver, $info_fie
 		}
 	//WARNINGS
 		elseif ($info_field_2 == "warning") {
-			$output = "I|WARNING|";
 			if ($info_field_3 == "early") {
-				$output .= "You came back too early"."\r\n";	//Too Early
+				$output .= "I|WARNING|"."You came back too early"."\r\n";	//Too Early
 			}
 			elseif ($info_field_3 == "rejected_ip") {	//Rejected IP
-				$output .= "update|"."Invalid host"."\r\n";
+				$output .= "I|update|WARNING|"."Invalid host"."\r\n";
 			}
 			elseif ($info_field_3 == "rejected_url") {	//Rejected URL
-				$output .= "update|"."Invalid URL"."\r\n";
+				$output .= "I|update|WARNING|"."Invalid URL"."\r\n";
 			}
 			else {
 			//$output = false;
