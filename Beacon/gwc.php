@@ -18,11 +18,11 @@ $just_cache_vs = CACHE_VERSION;						//Just The Version
 $cache_ver = CACHE_FULL;							//Name And Version Number
 $very_short_name = "BCON";							//Vendor Code For This Cache
 /////////////////////////////////////////////////
-//Beginning Session:
-require "networking/begin_session.php";				//Blocking Other Process Threads
-/////////////////////////////////////////////////
 //Settings...
 require "setup/config/settings.php";				//Settings Script
+/////////////////////////////////////////////////
+//Beginning Session:
+require "networking/begin_session.php";				//Blocking Other Process Threads
 /////////////////////////////////////////////////
 //Start-Up
 require "networking/start.php";						//Beginning Processing
