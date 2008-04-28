@@ -112,6 +112,14 @@ if (strstr($cache_url_arr[1], "/") == true) {
 else {
 	$url_final = $cache_url_arr[1];
 }
+if (strstr($folder_carry_later, "//") == true) {
+	$s_count++;
+	$cache_url_inprocessing = false;
+	$already_updated = true;
+	$no_connecting = true;
+}
+else {
+}
 if (strpos($url_final, ":") == true) {
 	$url_final_check = explode(":", $url_final);
 	$url_final = $url_final_check[0];
