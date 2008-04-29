@@ -125,13 +125,13 @@ if ($poisoning_active == true) {
 	$poisoning_carry = $poisoning_cou[0];
 }
 else {
-	$poisoning_carry = "<font color=\"red\"> OFF</font>";
+	$poisoning_carry = "<font color=\"red\"> OFF</font>\r\n";
 }
 if ($flood_active == true) {
-	$flood_iftrue = "<font color=\"green\"> ON</font>";
+	$flood_iftrue = "<font color=\"green\"> ON</font>\r\n";
 }
 else {
-	$flood_iftrue = "<font color=\"red\"> OFF</font>";
+	$flood_iftrue = "<font color=\"red\"> OFF</font>\r\n";
 }
 ?>
 			<tr align="left">
@@ -155,14 +155,22 @@ if(file_exists("info/statistics/spec1.dat") == false) {
 	flock($stahkhk, LOCK_UN);
 	fclose($stahkhk);
 }
+$stats = fopen("info/statistics/spec1.dat", "r+");
+flock($stats, LOCK_EX);
 $read1 = file("info/statistics/spec1.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
 if(file_exists("info/statistics/spec2.dat") == false) {
 	$stahkhka = fopen("info/statistics/spec2.dat", "w");
 	flock($stahkhka, LOCK_EX);
 	flock($stahkhka, LOCK_UN);
 	fclose($stahkhka);
 }
+$stats = fopen("info/statistics/spec2.dat", "r+");
+flock($stats, LOCK_EX);
 $read2 = file("info/statistics/spec2.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
 $hits_tota_add = $read1[0] + $read2[0];
 echo($hits_tota_add);
 ?>
@@ -225,9 +233,9 @@ echo($hits_tota_add);
 				<td bgcolor="#FFFFFF">
 					<u>Total Poisoning Prevents:</u> <?php
 					if ($poisoning_carry > 0) {
-					echo ("<font color=\"red\">".$poisoning_carry."</font>");
+					echo ("<font color=\"red\">".$poisoning_carry."</font>\r\n");
 					}else{
-					echo ("<font color=\"red\">"."0"."</font>");
+					echo ("<font color=\"red\">"."0"."</font>\r\n");
 					}
 					?>
 				</td>
@@ -261,7 +269,11 @@ if(file_exists("info/statistics/spec1.dat") == false) {
 	flock($stahkhk, LOCK_UN);
 	fclose($stahkhk);
 }
+$stats = fopen("info/statistics/spec1.dat", "r+");
+flock($stats, LOCK_EX);
 $read1 = file("info/statistics/spec1.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
 echo($read1[0]);
 ?>
 		</td>
@@ -273,7 +285,11 @@ if(file_exists("info/statistics/spec2.dat") == false) {
 	flock($stahkh, LOCK_UN);
 	fclose($stahkh);
 }
+$stats = fopen("info/statistics/spec2.dat", "r+");
+flock($stats, LOCK_EX);
 $read2 = file("info/statistics/spec2.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
 echo($read2[0]);
 ?>
 		</td>
@@ -329,21 +345,25 @@ if(file_exists("gnutella/hosts/store.dat") == false) {
 	flock($stadarwats, LOCK_UN);
 	fclose($stadarwats);
 }
+$stats = fopen("gnutella/hosts/store.dat", "r+");
+flock($stats, LOCK_EX);
 $stats_file_reads1 = file("gnutella/hosts/store.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
 $dd_counta = count($stats_file_reads1);
 $dd_countb = $dd_counta;
 while ($dd_counta >= 0) {
 	$dd_counta--;
 	list($stats_file_host[$dd_counta], $stats_file_age[$dd_counta], ) = explode("|", $stats_file_reads1[$dd_counta]);
 }
-print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>";
+print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>\r\n";
 foreach ($stats_file_host as $hosted) {
 	if ($hosted == null) {
 	}
 	else {
 	$dd_countb--;
 	$now = $abcde - $stats_file_age[$dd_countb];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted."\">".$hosted."</a></td><td bgcolor=\"#ECECEC\">".$now."</td></tr>");
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted."\">".$hosted."</a></td><td bgcolor=\"#ECECEC\">".$now."</td></tr>\r\n");
 	}
 }
 if(file_exists("gnutella2/hosts/store.dat") == false) {
@@ -352,21 +372,25 @@ if(file_exists("gnutella2/hosts/store.dat") == false) {
 	flock($stadarwats2, LOCK_UN);
 	fclose($stadarwats2);
 }
+$stats = fopen("gnutella2/hosts/store.dat", "r+");
+flock($stats, LOCK_EX);
 $stats_file_reads2 = file("gnutella2/hosts/store.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
 $dd_counta1 = count($stats_file_reads2);
 $dd_countb1 = $dd_counta1;
 while ($dd_counta1 >= 0) {
 	$dd_counta1--;
 	list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1], ) = explode("|", $stats_file_reads2[$dd_counta1]);
 }
-print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>";
+print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
 foreach ($stats_file_host2 as $hosted2) {
 	if ($hosted2 == null) {
 	}
 	else {
 	$dd_countb1--;
 	$now2 = $abcde - $stats_file_age2[$dd_countb1];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a></td><td bgcolor=\"#ECECEC\">".$now2."</td></tr>");
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a></td><td bgcolor=\"#ECECEC\">".$now2."</td></tr>\r\n");
 	}
 }
 ?>
@@ -390,21 +414,25 @@ if(file_exists("gnutella/caches/good/store.dat") == false) {
 	flock($stahgfgfgfgfgfgfg, LOCK_UN);
 	fclose($stahgfgfgfgfgfgfg);
 }
+$stats = fopen("gnutella/caches/good/store.dat", "r+");
+flock($stats, LOCK_EX);
 $stats_file_reads3 = file("gnutella/caches/good/store.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
 $dd_counta2 = count($stats_file_reads3);
 $dd_countb2 = $dd_counta2;
 while ($dd_counta2 >= 0) {
 	$dd_counta2--;
 	list($stats_file_host3[$dd_counta2], $stats_file_age3[$dd_counta2]) = explode("|", $stats_file_reads3[$dd_counta2]);
 }
-print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>";
+print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>\r\n";
 foreach ($stats_file_host3 as $hosted3) {
 	if ($hosted3 == null) {
 	}
 	else {
 	$dd_countb2--;
 	$now3 = $abcdef - $stats_file_age3[$dd_countb2];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$now3."</td></tr>");
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$now3."</td></tr>\r\n");
 	}
 }
 if(file_exists("gnutella2/caches/good/store.dat") == false) {
@@ -413,21 +441,25 @@ if(file_exists("gnutella2/caches/good/store.dat") == false) {
 	flock($stajtttats, LOCK_UN);
 	fclose($stajtttats);
 }
+$stats = fopen("gnutella2/caches/good/store.dat", "r+");
+flock($stats, LOCK_EX);
 $stats_file_reads4 = file("gnutella2/caches/good/store.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
 $dd_counta3 = count($stats_file_reads4);
 $dd_countb3 = $dd_counta3;
 while ($dd_counta3 >= 0) {
 	$dd_counta3--;
 	list($stats_file_host4[$dd_counta3], $stats_file_age4[$dd_counta3]) = explode("|", $stats_file_reads4[$dd_counta3]);
 }
-print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>";
+print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
 foreach ($stats_file_host4 as $hosted4) {
 	if ($hosted4 == null) {
 	}
 	else {
 	$dd_countb3--;
 	$now4 = $abcdef - $stats_file_age4[$dd_countb3];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$now4."</td></tr>");
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$now4."</td></tr>\r\n");
 	}
 }
 ?>
@@ -468,10 +500,10 @@ foreach ($stats_file_host4 as $hosted4) {
 if ($personal_active == true) {
 if ($nickname == true || $sitenamer == true) {
 	if ($nickname) {
-		echo("<u>Maintainer:</u> ".$nickname."<br />");
+		echo("<u>Maintainer:</u> ".$nickname."<br />\r\n");
 	}
 	if ($sitenamer) {
-		echo("<u>Maintainer's Website:</u> <a href=\"".$sitenamer."\" class=\"nulled\"> Click Here</a><br />");
+		echo("<u>Maintainer's Website:</u> <a href=\"".$sitenamer."\" class=\"nulled\"> Click Here</a><br />\r\n");
 	}
 }
 }
@@ -479,8 +511,8 @@ if ($nickname == true || $sitenamer == true) {
 				</td>
 			</tr>
 <?php
-echo ("<tr align=\"left\"><td class=\"color3\"><b>Cache Build: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>");
-print "<tr align=\"left\"><td class=\"color2\"><b>Networks Enabled: </b><font color=\"#7777FF\">";
+echo ("<tr align=\"left\"><td class=\"color3\"><b>Cache Build: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>\r\n");
+print "<tr align=\"left\"><td class=\"color2\"><b>Networks Enabled: </b><font color=\"#7777FF\">\r\n";
 if ($g1_active == true && $g2_active == true) {
 	print "Gnutella and Gnutella2";
 }
@@ -529,11 +561,11 @@ Project Page: <a href="http://sourceforge.net/projects/beaconcache/">Click Here<
 		}
 		?>
 		<tr align="left">
-		<td class="color1">
-		<font color="#444444"><b>Powered by <a href="http://sourceforge.net/projects/beaconcache/" class="nulled">Beacon Cache</a></b></font>
-		</td>
+			<td class="color1">
+				<font color="#444444"><b>Powered by <a href="http://sourceforge.net/projects/beaconcache/" class="nulled">Beacon Cache</a></b></font>
+			</td>
 		</tr>
-		</table>
-		</div>
-	</body>
+	</table>
+</div>
+</body>
 </html>
