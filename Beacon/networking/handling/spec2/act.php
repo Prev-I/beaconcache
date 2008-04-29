@@ -422,6 +422,9 @@ else {
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
 }
+else {
+	die("ERROR|Network ".$which_gnutella." not supported\r\n");
+}
 //#############################################################################################END Updates
 }
 /////////////////////////////////////////////////
