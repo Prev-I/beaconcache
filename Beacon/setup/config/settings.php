@@ -51,5 +51,5 @@ define("SITE",				"");	//Write your personal website here (Optional).
 require "networking/begin_session.php";				//Blocking Other Process Threads If SINGLE_THREAD is "yes".
 /////////////////////////////////////////////////
 //Beginning Settings And Non-listing File Management:
-require "no_config/manage.php";						//Managing non=essential files and settings...
+require "no_config/manage.php";						//Managing non-essential files and settings...
 ?>
