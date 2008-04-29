@@ -46,5 +46,10 @@ define("NICKNAME",			"");	//Write your nick here (Optional).
 define("SITE",				"");	//Write your personal website here (Optional).
 ////////###########################
 ///END SETTINGS
-require "no_config/manage.php";
+/////////////////////////////////////////////////
+//Beginning Session:
+require "networking/begin_session.php";				//Blocking Other Process Threads If SINGLE_THREAD is "yes".
+/////////////////////////////////////////////////
+//Beginning Settings And Non-listing File Management:
+require "no_config/manage.php";						//Managing non=essential files and settings...
 ?>

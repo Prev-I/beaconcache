@@ -48,18 +48,6 @@ switch ($udp_settings) {
 	default:
 		$udp_active = false;
 }
-////////Single Thread Check:
-$thread_settings = SINGLE_THREAD;
-switch ($thread_settings) {
-	case "yes":
-		$single_thread = true;
-		break;
-	case "no":
-		$single_thread = false;
-		break;
-	default:
-		$single_thread = true;
-}
 ////////Timeout Check:
 $timeout_settings = TIMEOUT;
 if ($timeout_settings == false || $timeout_settings > 55) {
@@ -257,18 +245,15 @@ if(file_exists("info/statistics/client_req.dat") == false) {
 $req_hold_gf = fopen("info/statistics/client_req.dat", "r+");
 flock($req_hold_gf, LOCK_EX);
 $stats_reading_cli = file("info/statistics/client_req.dat");
-flock($req_hold_gf, LOCK_UN);
-fclose($req_hold_gf);
 $cli_counterosoa = count($stats_reading_cli);
 if ($cli_counterosoa >= 1000 && $cli_counterosoa == true) {
-	$req_hold_ee3 = fopen("info/statistics/client_req.dat", "w+");
-	flock($req_hold_ee3, LOCK_EX);
+	ftruncate($req_hold_gf, 0);
 	for ($xasa3 = 1; $xasa3 <= 1000; $xasa3++) {
-		fwrite($req_hold_ee3, $stats_reading_cli[$xasa3]);
+		fwrite($req_hold_gf, $stats_reading_cli[$xasa3]);
 	}
-	flock($req_hold_ee3, LOCK_UN);
-	fclose($req_hold_ee3);
 }
+flock($req_hold_gf, LOCK_UN);
+fclose($req_hold_gf);
 ///////////////
 if (filesize("info/statistics/client_req.dat") > $hardlimit4) {
 	$writeover5 = fopen("info/statistics/client_req.dat", "w");
