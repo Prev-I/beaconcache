@@ -144,8 +144,17 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
+if ($single_thread == true) {
+	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+	fclose($altreader111122);
+}
 if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
+}
+//If One Thread Allowed....
+if ($single_thread == true) {
+	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+	flock($altreader111122, LOCK_EX);
 }
 if ($connecting == false && $fsockopen_active == true) {	
 	$cache_url_inprocessing = false;
@@ -350,8 +359,17 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
+if ($single_thread == true) {
+	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+	fclose($altreader111122);
+}
 if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
+}
+//If One Thread Allowed....
+if ($single_thread == true) {
+	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+	flock($altreader111122, LOCK_EX);
 }
 if ($connecting == false && $fsockopen_active == true) {	
 	$cache_url_inprocessing = false;

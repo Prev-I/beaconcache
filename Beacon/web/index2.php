@@ -96,14 +96,22 @@ if(file_exists("info/statistics/requests_total.dat") == false) {
 		flock($stahhghha, LOCK_UN);
 		fclose($stahhghha);
 }
+$stats = fopen("info/statistics/requests_total.dat", "r+");
+flock($stats, LOCK_EX);
 $stats_total = file("info/statistics/requests_total.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
 if(file_exists("info/statistics/extended_total.dat") == false) {
 		$stahhghhaw = fopen("info/statistics/extended_total.dat", "w");
 		flock($stahhghhaw, LOCK_EX);
 		flock($stahhghhaw, LOCK_UN);
 		fclose($stahhghhaw);
 }
+$stats = fopen("info/statistics/extended_total.dat", "r+");
+flock($stats, LOCK_EX);
 $stats_ext = file("info/statistics/extended_total.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
 $stats_hour = stats_hour();
 $stats_update = stats_update();
 if(file_exists("info/statistics/warnings.dat") == false) {
@@ -112,7 +120,11 @@ if(file_exists("info/statistics/warnings.dat") == false) {
 		flock($stajkljkljl, LOCK_UN);
 		fclose($stajkljkljl);
 }
+$stats = fopen("info/statistics/warnings.dat", "r+");
+flock($stats, LOCK_EX);
 $warnings_cou = file("info/statistics/warnings.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
 $warnings_carry = $warnings_cou[0];
 if(file_exists("info/statistics/poison.dat") == false) {
 		$stajkljkljffdd = fopen("info/statistics/poison.dat", "w");
@@ -121,7 +133,11 @@ if(file_exists("info/statistics/poison.dat") == false) {
 		fclose($stajkljkljffdd);
 }
 if ($poisoning_active == true) {
+	$stats = fopen("info/statistics/poison.dat", "r+");
+	flock($stats, LOCK_EX);
 	$poisoning_cou = file("info/statistics/poison.dat");
+	flock($stats, LOCK_UN);
+	fclose($stats);
 	$poisoning_carry = $poisoning_cou[0];
 }
 else {
