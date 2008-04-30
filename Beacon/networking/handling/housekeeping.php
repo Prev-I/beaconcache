@@ -30,7 +30,7 @@ if ($expire_host == false) {
 //No come at 2... xD
 	if ($escape != 1) {
 		if ($which_net == "gnutella") {
-			$control_reader = fopen("gnutella/hosts/store.dat", "r");
+			$control_reader = fopen("gnutella/hosts/store.dat", "r+");
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella/hosts/store.dat");
 			flock($control_reader, LOCK_UN);
@@ -65,7 +65,7 @@ if ($expire_host == false) {
 			}
 		}
 		elseif ($which_net == "gnutella2") {
-			$control_reader = fopen("gnutella2/hosts/store.dat", "r");
+			$control_reader = fopen("gnutella2/hosts/store.dat", "r+");
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella2/hosts/store.dat");
 			flock($control_reader, LOCK_UN);
@@ -128,7 +128,7 @@ if ($expire_url == false) {
 //No come at 2:30... xD
 	if ($escape != 1) {
 		if ($which_net == "gnutella") {
-			$control_reader = fopen("gnutella/caches/good/store.dat", "r");
+			$control_reader = fopen("gnutella/caches/good/store.dat", "r+");
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella/caches/good/store.dat");
 			flock($control_reader, LOCK_UN);
@@ -172,7 +172,7 @@ if ($expire_url == false) {
 			}
 		}
 		elseif ($which_net == "gnutella2") {
-			$control_reader = fopen("gnutella2/caches/good/store.dat", "r");
+			$control_reader = fopen("gnutella2/caches/good/store.dat", "r+");
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella2/caches/good/store.dat");
 			flock($control_reader, LOCK_UN);

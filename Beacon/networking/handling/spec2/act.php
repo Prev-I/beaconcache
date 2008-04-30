@@ -19,7 +19,7 @@ if ($ip_inprocessing == true) {
 if ($poisoning_active == true) {
 	$ip_dissasib = explode(":", $ip_inprocessing);
 	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
-		$ip_inprocessing = false;
+		$ff_count++;
 		write_poison();
 	}
 }
@@ -31,33 +31,37 @@ if (file_exists("gnutella/hosts/store.dat") == false) {
 	fclose($creation1);
 }
 $port_checking_arr = explode(":", $ip_inprocessing);
+if ($port_checking_arr[0] == false) {		//Checking Given IP For IP Inluded
+	$ff_count++;
+}
 if ($port_checking_arr[1] == false) {		//Checking Given IP For Port Inluded
 	$ff_count++;
-	$ip_inprocessing = false;
-	$ip_bad = true;
+}
+else {
+	if(is_numeric($port_checking_arr[1]) == false) {
+		$ff_count++;
+	}
 }
 //Checking For Duplicates
-$control_reader = fopen("gnutella/hosts/store.dat", "r");
+$control_reader = fopen("gnutella/hosts/store.dat", "r+");
 flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella/hosts/store.dat");
 flock($control_reader, LOCK_UN);
 fclose($control_reader);
 for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
-	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
-	if ($double_chek_ipper[$double_check22] == $ip_inprocessing) {
+	list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
+	if ($double_chek_ipper[$double_check22] ==  $incoming_ip) {
 		$ff_count++;
-		$ip_inprocessing = false;
-		$ip_bad = true;
 	}
 	else {
 	}
 }
 //Wrap-Up
-if ($ip_inprocessing == false) {			//Give Error
-			$ff_count++;
-			$skip_blank = "1";
+if ($ff_count == true) {			//Give Error
+	$ip_inprocessing = false;
+	$ip_bad = true;
 }
-if ($ff_count == false) {
+if ($ff_count == false && $ip_inprocessing == true)) {
 	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out, $expire_hosts_num);
 	if ($ok_safer == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
@@ -66,7 +70,11 @@ if ($ff_count == false) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
 	}
 }
-elseif ($skip_blank != "1" || $ip_bad == true) {
+elseif ($ip_bad == true) {
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
+	save_warning();
+}
+else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
 }
@@ -81,7 +89,7 @@ if (file_exists("gnutella/caches/good/store.dat") == false) {
 	fclose($creation3);
 }
 //Checking For Duplicates:
-$control_reader = fopen("gnutella/caches/good/store.dat", "r");
+$control_reader = fopen("gnutella/caches/good/store.dat", "r+");
 flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella/caches/good/store.dat");
 flock($control_reader, LOCK_UN);
@@ -252,38 +260,42 @@ if (file_exists("gnutella2/hosts/store.dat") == false) {
 if ($poisoning_active == true) {
 	$ip_dissasib = explode(":", $ip_inprocessing);
 	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
-		$ip_inprocessing = false;
+		$q_count++;
 		write_poison();
 	}
 }
 list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
+if ($ip_check[0] == false) {			//Checking For The IP Number
+	$q_count++;
+}
 if ($ip_check_port[0] == false) {		//Checking For The Port Number
 	$q_count++;
-	$ip_inprocessing = false;
-	$ip_bad = true;
+}
+else {
+	if(is_numeric($ip_check_port) == false) {
+		$q_count++;
+	}
 }
 //Checking For Duplicates
-$control_reader = fopen("gnutella2/hosts/store.dat", "r");
+$control_reader = fopen("gnutella2/hosts/store.dat", "r+");
 flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella2/hosts/store.dat");
 flock($control_reader, LOCK_UN);
 fclose($control_reader);
 for ($double_check22 = $limit_g2_hosts_num; $double_check22 >= 0; $double_check22--) {
-	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
-	if ($double_chek_ipper[$double_check22] == $ip_inprocessing) {
+	list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
+	if ($double_chek_ipper[$double_check22] ==  $incoming_ip) {
 		$q_count++;
-		$ip_inprocessing = false;
-		$ip_bad = true;
 	}
 	else {
 	}
 }
 //Wrap-Up
-if ($ip_inprocessing == false) {		//Error
-		$q_count++;
-		$skip_blank3 = "1";
+if ($q_count == true) {		//Error
+		$ip_inprocessing = false;
+		$ip_bad == true;
 }
-if ($q_count == false) {
+if ($q_count == false && $ip_inprocessing == true) {
 	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out, $expire_hosts_num);
 	if ($ok_safer == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
@@ -292,7 +304,11 @@ if ($q_count == false) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
 	}
 }
-elseif ($skip_blank3 != "1" || $ip_bad == true) {
+elseif ($ip_bad == true) {
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
+	save_warning();
+}
+else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
 }
@@ -307,7 +323,7 @@ if (file_exists("gnutella2/caches/good/store.dat") == false) {
 	fclose($creation6);
 }
 //Checking For Duplicates:
-$control_reader = fopen("gnutella2/caches/good/store.dat", "r");
+$control_reader = fopen("gnutella2/caches/good/store.dat", "r+");
 flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella2/caches/good/store.dat");
 flock($control_reader, LOCK_UN);
@@ -479,12 +495,12 @@ stats_write_request();	//Requests Stats
 //########################
 if ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
 $time_rd1 = time();
-$reader3_reader = fopen("gnutella/hosts/store.dat", "r");
+$reader3_reader = fopen("gnutella/hosts/store.dat", "r+");
 flock($reader3_reader, LOCK_EX);
 $getting_hosts_g1 = file("gnutella/hosts/store.dat");
 flock($reader3_reader, LOCK_UN);
 fclose($reader3_reader);
-$reader4_reader = fopen("gnutella/hosts/store.dat", "r");
+$reader4_reader = fopen("gnutella/hosts/store.dat", "r+");
 flock($reader4_reader, LOCK_EX);
 $getting_caches_g1 = file("gnutella/caches/good/store.dat");
 flock($reader4_reader, LOCK_UN);
@@ -595,12 +611,12 @@ else {
 //########################
 elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
 $time_rd2 = time();
-$reader5_reader = fopen("gnutella2/hosts/store.dat", "r");
+$reader5_reader = fopen("gnutella2/hosts/store.dat", "r+");
 flock($reader5_reader, LOCK_EX);
 $getting_hosts_g2 = file("gnutella2/hosts/store.dat");
 flock($reader5_reader, LOCK_UN);
 fclose($reader5_reader);
-$reader6_reader = fopen("gnutella2/hosts/store.dat", "r");
+$reader6_reader = fopen("gnutella2/hosts/store.dat", "r+");
 flock($reader6_reader, LOCK_EX);
 $getting_caches_g2 = file("gnutella2/caches/good/store.dat");
 flock($reader6_reader, LOCK_UN);
@@ -714,7 +730,7 @@ else {
 //##############Statfile:
 if ($statfile == true) {
 stats_write_extended();	//Extended Feature Requests Stats
-	$rer5statew_rde = fopen("info/statistics/requests_total.dat", "r");
+	$rer5statew_rde = fopen("info/statistics/requests_total.dat", "r+");
 	flock($rer5statew_rde, LOCK_EX);
 	$stats_total = file("info/statistics/requests_total.dat");
 	flock($rer5statew_rde, LOCK_UN);

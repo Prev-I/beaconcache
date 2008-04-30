@@ -30,7 +30,7 @@ else {
 		flock($altreader1, LOCK_UN);
 		fclose($altreader1);
 		control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $expire_hosts_num);
-		/*$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella/hosts/store.dat", "r+");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/hosts/store.dat");
 		flock($reader1_reader, LOCK_UN);
@@ -99,7 +99,7 @@ else {
 		flock($reader2, LOCK_UN);
 		fclose($reader2);
 		control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $expire_hosts_num);
-		/*$reader1_reader = fopen("gnutella2/hosts/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella2/hosts/store.dat", "r+");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella2/hosts/store.dat");
 		$counter_hostsave = count($reads1);
@@ -164,7 +164,7 @@ else {
 		flock($altreader1, LOCK_UN);
 		fclose($altreader1);
 		control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $expire_hosts_num);
-		/*$reader1_reader = fopen("gnutella/hosts/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella/hosts/store.dat", "r+");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/hosts/store.dat");
 		$counter_hostsave = count($reads1);
@@ -234,7 +234,7 @@ else {
 		flock($reader3, LOCK_UN);
 		fclose($reader3);
 		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
-		/*$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella/caches/good/store.dat", "r+");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/caches/good/store.dat");
 		$counter_hostsave = count($reads1);
@@ -289,7 +289,7 @@ else {
 		flock($reader4, LOCK_UN);
 		fclose($reader4);
 		control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
-		/*$reader1_reader = fopen("gnutella2/caches/good/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella2/caches/good/store.dat", "r+");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella2/caches/good/store.dat");
 		$counter_hostsave = count($reads1);
@@ -345,7 +345,7 @@ else {
 		flock($reader3, LOCK_UN);
 		fclose($reader3);
 		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
-		/*$reader1_reader = fopen("gnutella/caches/good/store.dat", "r");
+		/*$reader1_reader = fopen("gnutella/caches/good/store.dat", "r+");
 		flock($reader1_reader, LOCK_EX);
 		$reads1 = file("gnutella/caches/good/store.dat");
 		$counter_hostsave = count($reads1);
