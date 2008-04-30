@@ -61,7 +61,7 @@ if ($ff_count == true) {			//Give Error
 	$ip_inprocessing = false;
 	$ip_bad = true;
 }
-if ($ff_count == false && $ip_inprocessing == true)) {
+if ($ff_count == false && $ip_inprocessing == true) {
 	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out, $expire_hosts_num);
 	if ($ok_safer == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
