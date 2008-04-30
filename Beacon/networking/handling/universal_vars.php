@@ -22,6 +22,7 @@ function var_clientkind() {
 	$clientsee = $_GET["client"];
 	return $clientsee;
 }
+///////////The Version Variable For The Client Version:
 function var_versionkind() {
 	$versionsee = $_GET["version"];
 	return $versionsee;
@@ -81,10 +82,15 @@ function var_hostfile() {
 	$hostfile_given = $_GET["hostfile"];
 	return $hostfile_given;
 }
-///////////The URLfile Variable For Hosts
+///////////The URLfile Variable For URLs
 function var_urlfile() {
 	$urlfile_given = $_GET["urlfile"];
 	return $urlfile_given;
+}
+///////////The GWCS Variable For URLs
+function var_gwcs() {
+	$gwcs_given = $_GET["gwcs"];
+	return $gwcs_given;
 }
 ///////////The BFile Variable Asking For Hosts & Urls
 function var_bfile() {
@@ -100,6 +106,11 @@ function var_statfile() {
 function var_multi() {
 	$multi_given = $_GET["multi"];
 	return $multi_given;
+}
+///////////The Data Variable
+function var_data() {
+	$data_given = $_GET["data"];
+	return $data_given;
 }
 ///////////The Cluster Variable
 function var_cluster() {

@@ -27,10 +27,15 @@ if ($cache_url_inprocessing_old) {
 $urlfile = var_urlfile();				//Urlfile Variable
 $hostfile = var_hostfile();				//Hostfile Variable
 $bfile = var_bfile();					//BFile Variable To Ask For Hosts And URLs
+$gwcs = var_gwcs();						//Exactly Like urlfile, but combined with hostfile (For the support of spec. 3 draft)
 $statfile = var_statfile();				//Statfile Variable To Ask For Stats
 ////////Set Hostfile And Urlfile True If Bfile Is True
 if ($bfile == true) {					
 	$hostfile = "1";
+	$urlfile = "1";
+}
+////////Exactly Like urlfile, but combined with hostfile (For the support of spec. 3 draft)
+if ($gwcs == true) {					
 	$urlfile = "1";
 }
 ////////Spec. 2 Variables:
@@ -100,7 +105,7 @@ if ($do_ping == false && $do_request == false && $cache_spec == "2") {
 	}
 }
 ////////Web Front If No Variables Detected
-if ($client == false && $ping == false && $version == false && $hostfile == false && $urlfile == false && $bfile == false && $which_gnutella == false) {
+if ($client == false && $ping == false && $version == false && $hostfile == false && $urlfile == false && $gwcs == false && $bfile == false && $which_gnutella == false) {
 	if ($do_ping == false && $do_request == false && $cluster == false && $multi == false && $statfile == false && $give_info == false && $add_support == false) {
 		$cache_spec = "none";
 	}
