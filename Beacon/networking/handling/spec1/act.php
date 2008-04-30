@@ -35,7 +35,11 @@ if ($ip_check_port[0] == false) {	//Checking For Port Number
 	$ip_inprocessing = false;
 	$ip_bad = true;
 }
+$control_reader = fopen("gnutella/hosts/store.dat", "r");
+flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella/hosts/store.dat");
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 	if ($double_chek_ipper[$double_check22] == $ip_inprocessing) {
@@ -68,7 +72,11 @@ if (file_exists("gnutella/caches/good/store.dat") == false) {
 	flock($creation6, LOCK_UN);
 }
 //Checking For Duplicates:
+$control_reader = fopen("gnutella/caches/good/store.dat", "r");
+flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella/caches/good/store.dat");
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 $this_cache_detect2 = "http://".$this_cache_detect;
 if (!empty($double_checker)) {
 for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
