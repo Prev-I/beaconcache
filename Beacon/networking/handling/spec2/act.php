@@ -151,11 +151,6 @@ if ($single_thread == true) {
 if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
-//If One Thread Allowed....
-if ($single_thread == true) {
-	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
-	flock($altreader111122, LOCK_EX);
-}
 if ($connecting == false && $fsockopen_active == true) {	
 	$cache_url_inprocessing = false;
 	$d_count++;
@@ -176,12 +171,14 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$success_q = strstr($conngets, "PONG");
 	$success_q2 = stristr($conngets, "I|pong");
 	$success_q3 = stristr($conngets, "|gnutella2");
+	$success_kill = stristr($conngets, "I|net-not-supported");
+	$success_mute = stristr($conngets, "MWebCache");
 	if ($success_q == false && $success_q2 == false) {
 		$cache_url_inprocessing = false;
 		$d_count++;
 		$existed_alittle = true;
 	}
-	elseif ($success_q3 == true) {
+	elseif ($success_q3 == true || $success_kill == true || $success_mute == true) {
 		$cache_url_inprocessing = false;
 		$d_count++;
 		$existed_alittle = true;
@@ -194,6 +191,11 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 if ($cache_url_inprocessing == false) {
 		$d_count++;
 		$existed_alittle = true;
+}
+//If One Thread Allowed....
+if ($single_thread == true) {
+	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+	flock($altreader111122, LOCK_EX);
 }
 if ($d_count == false && $cache_url_inprocessing != false) {
 	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
@@ -366,11 +368,6 @@ if ($single_thread == true) {
 if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
-//If One Thread Allowed....
-if ($single_thread == true) {
-	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
-	flock($altreader111122, LOCK_EX);
-}
 if ($connecting == false && $fsockopen_active == true) {	
 	$cache_url_inprocessing = false;
 	$c_count++;
@@ -392,17 +389,24 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$success_q2 = stristr($conngets, "I|pong");
 	$success_q3 = stristr($conngets, "gnutella2");
 	$success_q4 = stristr($conngets, "GhostWhiteCrab");
-	if ($success_q == false && $success_q2 == false) {
-		$cache_url_inprocessing = false;
+	$success_q5 = stristr($conngets, "GWebCache");
+	$success_q6 = stristr($conngets, "CheaterCache");
+	$success_q7 = stristr($conngets, "PHPGnuCacheII");
+	$success_kill = stristr($conngets, "I|net-not-supported");
+	$success_mute = stristr($conngets, "MWebCache");
+	if ($success_q == true || $success_q2 == true) {	//"PONG" and "I|pong" detect...
+		if ($success_q3 == false && $success_q4 == false && $success_q5 == false && $success_q6 == false && $success_q7 == false && $success_mute == true) {
+			$c_count++;
+			$existed_alittle = true;
+		}
+		if ($success_kill == true) {					//"net-not-supported" detect...
+			$c_count++;
+			$existed_alittle = true;
+		}
+	}
+	else {												//NOT A GWebCache...
 		$c_count++;
 		$existed_alittle = true;
-	}
-	elseif ($success_q3 == false && $success_q4 == false) {
-		$cache_url_inprocessing = false;
-		$c_count++;
-		$existed_alittle = true;
-	}
-	else {
 	}
 	fclose($connecting);
 }
@@ -410,6 +414,11 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 if ($cache_url_inprocessing == false) {
 		$c_count++;
 		$existed_alittle = true;
+}
+//If One Thread Allowed....
+if ($single_thread == true) {
+	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+	flock($altreader111122, LOCK_EX);
 }
 if ($c_count == false && $cache_url_inprocessing != false) {
 	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella2_host, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
@@ -441,7 +450,7 @@ else {
 }
 }
 else {
-	die("ERROR|Network ".$which_gnutella." not supported\r\n");
+	die("I|net-not-supported\r\n");
 }
 //#############################################################################################END Updates
 }
@@ -481,6 +490,7 @@ if ($hostfile == true || $urlfile == true) {
 //##############Outputting Hosts:
 		for ($g = 0; $g <= $limit_g1_hosts_num;) {
 			if ($g1_ip_hosts_read[0] == null) {
+				$pong_g1_output .= "I|nothing\r\n";
 				$pong_g1_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
 			}
 			if ($g1_ip_hosts_read[$g] == null) {
@@ -503,6 +513,7 @@ if ($hostfile == true || $urlfile == true) {
 //##############Outputting Caches:
 		for ($w = 0; $w <= $limit_g1_urls_num;) {
 			if ($g1_url_caches_read[0] == null) {
+				$pong_g1_output .= "I|nothing\r\n";
 				$pong_g1_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
 			}
 			if ($g1_url_caches_read[$w] == null) {
@@ -521,6 +532,7 @@ else {
 //##############Outputting Hosts And Caches:
 	for ($g = 0; $g <= $limit_g1_hosts_num;) {
 		if ($g1_ip_hosts_read[0] == null) {
+			$pong_g1_output .= "I|nothing\r\n";
 			$pong_g1_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
 		}
 		if ($g1_ip_hosts_read[$g] == null) {
@@ -540,6 +552,7 @@ else {
 	}
 	for ($w = 0; $w <= $limit_g1_urls_num;) {
 		if ($g1_url_caches_read[0] == null) {
+			$pong_g1_output .= "I|nothing\r\n";
 			$pong_g1_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
 		}
 		if ($g1_url_caches_read[$w] == null) {
@@ -554,11 +567,11 @@ else {
 	}
 }
 //##############Outputting Result:
-if ($pong_g1_output != null || $pong_g1_output != false) {
+if ($pong_g1_output != null || $pong_g1_output == true) {
 	echo ($pong_g1_output);
 }
 else {
-	echo ("I|nothing");
+	echo ("I|nothing\r\n");
 }
 }
 //########################
@@ -593,6 +606,7 @@ if ($hostfile == true || $urlfile == true) {
 //##############Outputting Hosts:
 		for ($i = 0; $i <= $limit_g2_hosts_num;) {
 			if ($g2_ip_hosts_read[0] == null) {
+				$pong_g2_output .= "I|nothing\r\n";
 				$pong_g2_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
 			}
 			if ($g2_ip_hosts_read[$i] == null) {
@@ -615,6 +629,7 @@ if ($hostfile == true || $urlfile == true) {
 //##############Outputting Caches:
 		for ($j = 0; $j <= $limit_g2_urls_num;) {
 			if ($g2_url_caches_read[0] == null) {
+				$pong_g2_output .= "I|nothing\r\n";
 				$pong_g2_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
 			}
 			if ($g2_url_caches_read[$j] == null) {
@@ -633,6 +648,7 @@ else {
 //##############Outputting Hosts And Caches:
 for ($i = 0; $i <= $limit_g2_hosts_num;) {
 		if ($g2_ip_hosts_read[0] == null) {
+			$pong_g2_output .= "I|nothing\r\n";
 			$pong_g2_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
 		}
 		if ($g2_ip_hosts_read[$i] == null) {
@@ -652,6 +668,7 @@ for ($i = 0; $i <= $limit_g2_hosts_num;) {
 	}
 for ($j = 0; $j <= $limit_g2_urls_num;) {
 		if ($g2_url_caches_read[0] == null) {
+			$pong_g2_output .= "I|nothing\r\n";
 			$pong_g2_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
 		}
 		if ($g2_url_caches_read[$j] == null) {
@@ -666,7 +683,7 @@ for ($j = 0; $j <= $limit_g2_urls_num;) {
 	}
 }
 //##############Outputting Result:
-if ($pong_g2_output != null || $pong_g2_output != false) {
+if ($pong_g2_output != null || $pong_g2_output == true) {
 	echo ($pong_g2_output);
 }
 else {
@@ -674,7 +691,7 @@ else {
 }
 }
 else {
-	die("ERROR|Network ".$which_gnutella." not supported\r\n");
+	die("I|net-not-supported\r\n");
 }
 //#############################################################################################END Requests
 }
@@ -702,7 +719,7 @@ stats_write_extended();	//Extended Feature Requests Stats
 }
 //##############Support Of Cache:
 if ($add_support == true) {
-stats_write_extended();	//Extended Feature Requests Stats
+	stats_write_extended();	//Extended Feature Requests Stats
 	if ($g1_callout == true) {
 		$supp_output_detailing = "I|support|".$g1_callout."\r\n";
 	}

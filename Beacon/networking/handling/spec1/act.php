@@ -144,11 +144,6 @@ if ($single_thread == true) {
 if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
-//If One Thread Allowed....
-if ($single_thread == true) {
-	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
-	flock($altreader111122, LOCK_EX);
-}
 if ($connecting == false && $fsockopen_active == true) { 
 	$cache_url_inprocessing = false;
 	$s_count++;
@@ -169,12 +164,14 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$success_q = strstr($conngets, "PONG");
 	$success_q2 = stristr($conngets, "I|pong");
 	$success_q3 = stristr($conngets, "|gnutella2");
+	$success_kill = stristr($conngets, "I|net-not-supported");
+	$success_mute = stristr($conngets, "MWebCache");
 	if ($success_q == false && $success_q2 == false) {
 		$cache_url_inprocessing = false;
 		$s_count++;
 		$existed_alittle = true;
 	}
-	elseif ($success_q3 == true) {
+	elseif ($success_q3 == true || $success_kill == true || $success_mute == true) {
 		$cache_url_inprocessing = false;
 		$s_count++;
 		$existed_alittle = true;
@@ -187,6 +184,11 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 if ($cache_url_inprocessing == false) {
 		$s_count++;
 		$existed_alittle = true;
+}
+//If One Thread Allowed....
+if ($single_thread == true) {
+	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+	flock($altreader111122, LOCK_EX);
 }
 if ($s_count == false && $cache_url_inprocessing == true) {
 	good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
@@ -279,7 +281,7 @@ for ($w = 0; $w <= $limit_g1_urls_num;) {
 	}
 }
 //##############Statfile:
-if ($statfile) {
+if ($statfile == true) {
 stats_write_extended();	//Extended Feature Requests Stats
 	$rer5statew_rde = fopen("info/statistics/requests_total.dat", "r");
 	flock($rer5statew_rde, LOCK_EX);
@@ -291,21 +293,21 @@ stats_write_extended();	//Extended Feature Requests Stats
 	$pong_g1_output .= $stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update."\r\n";	//Outputting Stats
 }
 //##############Outputting Result:
-if ($pong_g1_output != null || $pong_g1_output != false) {
+if ($pong_g1_output == true && $pong_g1_output != null) {
 	echo ($pong_g1_output);
 }
-//Spec. 1 - Gnutella No Supp.
-elseif ($g1_callout == false) {
-	die("ERROR: Network ".$g1_callout." not supported\r\n");
-}
 else {
-	echo ("ERROR: Nothing To Output");
+	echo ("ERROR: nothing");
 }
 //#############################################################################################END Requests
 }
 }
+//Spec. 1 - Gnutella No Supp.
+elseif ($g1_callout == false) {
+	die("ERROR: net-not-supported\r\n");
+}
 else {
-	die("ERROR|Network "."gnutella"." not supported\r\n");
+	die("ERROR: net-not-supported\r\n");
 }
 }
 ?>
