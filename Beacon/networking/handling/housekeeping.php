@@ -57,8 +57,8 @@ if ($expire_host == false) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_host) {
 						fwrite($control_reader2, $second_point[$marker2]);
-						$marker2++;
 					}
+					$marker2++;
 				}
 				flock($control_reader2, LOCK_UN);
 				fclose($control_reader2);
@@ -92,8 +92,8 @@ if ($expire_host == false) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_host) {
 						fwrite($control_reader2, $second_point[$marker2]);
-						$marker2++;
 					}
+					$marker2++;
 				}
 				flock($control_reader2, LOCK_UN);
 				fclose($control_reader2);
@@ -164,8 +164,8 @@ if ($expire_url == false) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_url) {
 						fwrite($control_reader2, $second_point[$marker2]);
-						$marker2++;
 					}
+					$marker2++;
 				}
 				flock($control_reader2, LOCK_UN);
 				fclose($control_reader2);
@@ -208,8 +208,8 @@ if ($expire_url == false) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_url) {
 						fwrite($control_reader2, $second_point[$marker2]);
-						$marker2++;
 					}
+					$marker2++;
 				}
 				flock($control_reader2, LOCK_UN);
 				fclose($control_reader2);
