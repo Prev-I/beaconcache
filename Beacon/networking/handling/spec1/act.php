@@ -136,7 +136,7 @@ if (strstr($cache_url_arr[1], "/") == true) {
 else {
 	$url_final = $cache_url_arr[1];
 }
-if (strstr($folder_carry_later, "//") == true) {
+if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$s_count++;
 	$cache_url_inprocessing = false;
 	$existed_alittle = true;
@@ -154,9 +154,6 @@ if ($url_final_check[1] == false) {
 elseif ($url_final_check[1] != 80 && $port_nonstandard == false) {
 	$no_connecting = true;
 }
-else {
-	//$url_final_check_porter = strpos($url_final_check[1], "/");
-	//$url_final_check[1] = substr($url_final_check_porter, "/");
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
@@ -185,16 +182,17 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 		$conngets .= fgets($connecting);	//Getting The Data
 	}
 	$success_q = strstr($conngets, "PONG");
-	$success_q2 = stristr($conngets, "I|pong");
+	$success_q2 = stristr($conngets, "i|pong");
 	$success_q3 = stristr($conngets, "|gnutella2");
-	$success_kill = stristr($conngets, "I|net-not-supported");
+	$success_kill = stristr($conngets, "i|net-not-supported");
+	$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 	$success_mute = stristr($conngets, "MWebCache");
 	if ($success_q == false && $success_q2 == false) {
 		$cache_url_inprocessing = false;
 		$s_count++;
 		$existed_alittle = true;
 	}
-	elseif ($success_q3 == true || $success_kill == true || $success_mute == true) {
+	elseif ($success_q3 == true || $success_kill == true || $success_kill2 == true || $success_mute == true) {
 		$cache_url_inprocessing = false;
 		$s_count++;
 		$existed_alittle = true;
@@ -235,9 +233,12 @@ else {
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
 //#############################################################################################END Updates
-	}
+}
+else {
+	die("WARNING: Invalid Format\r\n");
+}
 /////////////////////////////////////////////////
-elseif ($hostfile == true || $urlfile == true || $bffile == true || $statfile == true) {
+if ($hostfile == true || $urlfile == true || $bffile == true || $statfile == true) {
 //#############################################################################################Requests:
 //########################
 ////////////////////Gnutella Requests:
@@ -327,10 +328,10 @@ else {
 }
 //Spec. 1 - Gnutella No Supp.
 elseif ($g1_callout == false) {
-	die("ERROR: net-not-supported\r\n");
+	die("ERROR: Network not supported\r\n");
 }
 else {
-	die("ERROR: net-not-supported\r\n");
+	die("ERROR: Network not supported\r\n");
 }
 }
 ?>

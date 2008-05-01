@@ -55,7 +55,14 @@ function var_ukhl() {
 ///////////The Leaves Variable For Gnutella2 Leaf Count
 function var_leaves() {
 	$leaves_given = $_GET["x_leaves"];
-	return $leaves_given;
+	$leaves_given2 = $_GET["x.leaves"];
+	if ($leaves_given == true) {
+		$leaves_given3 = $leaves_given;
+	}
+	else {
+		$leaves_given3 = $leaves_given2;
+	}
+	return $leaves_given3;
 }
 ///////////The IP Variable For Hosts
 function var_ip() {

@@ -144,7 +144,7 @@ if (strstr($cache_url_arr[1], "/") == true) {
 else {
 	$url_final = $cache_url_arr[1];
 }
-if (strstr($folder_carry_later, "//") == true) {
+if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$d_count++;
 	$cache_url_inprocessing = false;
 	$existed_alittle = true;
@@ -163,7 +163,6 @@ elseif ($url_final_check[1] != 80 && $port_nonstandard == false) {
 	$no_connecting = true;
 }
 else {
-	//$url_final_check[1] = strpos($url_final_check[1], "/");
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
@@ -192,16 +191,17 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 		$conngets .= fgets($connecting);	//Getting The Data
 	}
 	$success_q = strstr($conngets, "PONG");
-	$success_q2 = stristr($conngets, "I|pong");
+	$success_q2 = stristr($conngets, "i|pong");
 	$success_q3 = stristr($conngets, "|gnutella2");
-	$success_kill = stristr($conngets, "I|net-not-supported");
+	$success_kill = stristr($conngets, "i|net-not-supported");
+	$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 	$success_mute = stristr($conngets, "MWebCache");
 	if ($success_q == false && $success_q2 == false) {
 		$cache_url_inprocessing = false;
 		$d_count++;
 		$existed_alittle = true;
 	}
-	elseif ($success_q3 == true || $success_kill == true || $success_mute == true) {
+	elseif ($success_q3 == true || $success_kill == true || $success_kill2 == true || $success_mute == true) {
 		$cache_url_inprocessing = false;
 		$d_count++;
 		$existed_alittle = true;
@@ -385,7 +385,7 @@ if (strstr($cache_url_arr[1], "/") == true) {
 else {
 	$url_final = $cache_url_arr[1];
 }
-if (strstr($folder_carry_later, "//") == true) {
+if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$c_count++;
 	$cache_url_inprocessing = false;
 	$no_connecting = true;
@@ -403,7 +403,6 @@ elseif ($url_final_check[1] != 80 && $port_nonstandard == false) {
 	$no_connecting = true;
 }
 else {
-	//$url_final_check[1] = strpos($url_final_check[1], "/");
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
@@ -432,20 +431,21 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 		$conngets .= fgets($connecting);	//Getting The Data
 	}
 	$success_q = strstr($conngets, "PONG");
-	$success_q2 = stristr($conngets, "I|pong");
+	$success_q2 = stristr($conngets, "i|pong");
 	$success_q3 = stristr($conngets, "gnutella2");
 	$success_q4 = stristr($conngets, "GhostWhiteCrab");
 	$success_q5 = stristr($conngets, "GWebCache");
 	$success_q6 = stristr($conngets, "CheaterCache");
 	$success_q7 = stristr($conngets, "PHPGnuCacheII");
-	$success_kill = stristr($conngets, "I|net-not-supported");
+	$success_kill = stristr($conngets, "i|net-not-supported");
+	$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 	$success_mute = stristr($conngets, "MWebCache");
-	if ($success_q == true || $success_q2 == true) {	//"PONG" and "I|pong" detect...
+	if ($success_q == true || $success_q2 == true) {	//"PONG" and "i|pong" detect...
 		if ($success_q3 == false && $success_q4 == false && $success_q5 == false && $success_q6 == false && $success_q7 == false && $success_mute == true) {
 			$c_count++;
 			$existed_alittle = true;
 		}
-		if ($success_kill == true) {					//"net-not-supported" detect...
+		if ($success_kill == true || $success_kill2 == true) {		//"net-not-supported" detect...
 			$c_count++;
 			$existed_alittle = true;
 		}
@@ -496,9 +496,12 @@ else {
 }
 }
 else {
-	die("I|net-not-supported\r\n");
+	die("ERROR: Network not supported\r\n"."i|net-not-supported\r\n");
 }
 //#############################################################################################END Updates
+}
+else {
+	die("WARNING: Invalid Format\r\n");
 }
 /////////////////////////////////////////////////
 if ($do_request == true || $hostfile == true || $urlfile == true) {
@@ -536,8 +539,8 @@ if ($hostfile == true || $urlfile == true) {
 //##############Outputting Hosts:
 		for ($g = 0; $g <= $limit_g1_hosts_num;) {
 			if ($g1_ip_hosts_read[0] == null) {
-				$pong_g1_output .= "I|nothing\r\n";
-				$pong_g1_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
+				$pong_g1_output .= "i|nothing\r\n";
+				$pong_g1_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
 			}
 			if ($g1_ip_hosts_read[$g] == null) {
 				$g = $limit_g1_hosts_num;	//To prevent CPU wastage! :P
@@ -559,8 +562,8 @@ if ($hostfile == true || $urlfile == true) {
 //##############Outputting Caches:
 		for ($w = 0; $w <= $limit_g1_urls_num;) {
 			if ($g1_url_caches_read[0] == null) {
-				$pong_g1_output .= "I|nothing\r\n";
-				$pong_g1_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
+				$pong_g1_output .= "i|nothing\r\n";
+				$pong_g1_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
 			}
 			if ($g1_url_caches_read[$w] == null) {
 				$w = $limit_g1_urls_num;	//To prevent CPU wastage! :P
@@ -578,8 +581,8 @@ else {
 //##############Outputting Hosts And Caches:
 	for ($g = 0; $g <= $limit_g1_hosts_num;) {
 		if ($g1_ip_hosts_read[0] == null) {
-			$pong_g1_output .= "I|nothing\r\n";
-			$pong_g1_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
+			$pong_g1_output .= "i|nothing\r\n";
+			$pong_g1_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
 		}
 		if ($g1_ip_hosts_read[$g] == null) {
 			$g = $limit_g1_hosts_num;	//To prevent CPU wastage! :P
@@ -598,8 +601,8 @@ else {
 	}
 	for ($w = 0; $w <= $limit_g1_urls_num;) {
 		if ($g1_url_caches_read[0] == null) {
-			$pong_g1_output .= "I|nothing\r\n";
-			$pong_g1_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
+			$pong_g1_output .= "i|nothing\r\n";
+			$pong_g1_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
 		}
 		if ($g1_url_caches_read[$w] == null) {
 			$w = $limit_g1_urls_num;	//To prevent CPU wastage! :P
@@ -617,7 +620,7 @@ if ($pong_g1_output != null || $pong_g1_output == true) {
 	echo ($pong_g1_output);
 }
 else {
-	echo ("I|nothing\r\n");
+	echo ("i|nothing\r\n");
 }
 }
 //########################
@@ -652,8 +655,8 @@ if ($hostfile == true || $urlfile == true) {
 //##############Outputting Hosts:
 		for ($i = 0; $i <= $limit_g2_hosts_num;) {
 			if ($g2_ip_hosts_read[0] == null) {
-				$pong_g2_output .= "I|nothing\r\n";
-				$pong_g2_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
+				$pong_g2_output .= "i|nothing\r\n";
+				$pong_g2_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
 			}
 			if ($g2_ip_hosts_read[$i] == null) {
 				$i = $limit_g2_hosts_num;	//To prevent CPU wastage! :P
@@ -675,8 +678,8 @@ if ($hostfile == true || $urlfile == true) {
 //##############Outputting Caches:
 		for ($j = 0; $j <= $limit_g2_urls_num;) {
 			if ($g2_url_caches_read[0] == null) {
-				$pong_g2_output .= "I|nothing\r\n";
-				$pong_g2_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
+				$pong_g2_output .= "i|nothing\r\n";
+				$pong_g2_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
 			}
 			if ($g2_url_caches_read[$j] == null) {
 				$j = $limit_g2_urls_num;	//To prevent CPU wastage! :P
@@ -694,8 +697,8 @@ else {
 //##############Outputting Hosts And Caches:
 for ($i = 0; $i <= $limit_g2_hosts_num;) {
 		if ($g2_ip_hosts_read[0] == null) {
-			$pong_g2_output .= "I|nothing\r\n";
-			$pong_g2_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
+			$pong_g2_output .= "i|nothing\r\n";
+			$pong_g2_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
 		}
 		if ($g2_ip_hosts_read[$i] == null) {
 			$i = $limit_g2_hosts_num;	//To prevent CPU wastage! :P
@@ -714,8 +717,8 @@ for ($i = 0; $i <= $limit_g2_hosts_num;) {
 	}
 for ($j = 0; $j <= $limit_g2_urls_num;) {
 		if ($g2_url_caches_read[0] == null) {
-			$pong_g2_output .= "I|nothing\r\n";
-			$pong_g2_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
+			$pong_g2_output .= "i|nothing\r\n";
+			$pong_g2_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
 		}
 		if ($g2_url_caches_read[$j] == null) {
 			$j = $limit_g2_urls_num;	//To prevent CPU wastage! :P
@@ -733,11 +736,11 @@ if ($pong_g2_output != null || $pong_g2_output == true) {
 	echo ($pong_g2_output);
 }
 else {
-	echo ("I|nothing");
+	echo ("i|nothing");
 }
 }
 else {
-	die("I|net-not-supported\r\n");
+	die("ERROR: Network not supported\r\n"."i|net-not-supported\r\n");
 }
 //#############################################################################################END Requests
 }
@@ -756,32 +759,31 @@ stats_write_extended();	//Extended Feature Requests Stats
 //##############Info Of Cache:
 if ($give_info == true) {
 stats_write_extended();	//Extended Feature Requests Stats
-	$info_output_detailing = "I|name|".$this_cache."\r\n";
-	$info_output_detailing .= "I|ver|".$just_cache_vs."\r\n";
-	$info_output_detailing .= "I|gwc-site|"."http://sourceforge.net/projects/beaconcache/"."\r\n";
-	$info_output_detailing .= "I|open-source|"."1"."\r\n";
-	//$info_output_detailing .= "I|cache-talk|"."vs|"."0.1"."\r\n";
+	$info_output_detailing = "i|name|".$this_cache."\r\n";
+	$info_output_detailing .= "i|ver|".$just_cache_vs."\r\n";
+	$info_output_detailing .= "i|gwc-site|"."http://sourceforge.net/projects/beaconcache/"."\r\n";
+	$info_output_detailing .= "i|open-source|"."1"."\r\n";
 	echo($info_output_detailing);
 }
 //##############Support Of Cache:
 if ($add_support == true) {
 	stats_write_extended();	//Extended Feature Requests Stats
 	if ($g1_callout == true) {
-		$supp_output_detailing = "I|support|".$g1_callout."\r\n";
+		$supp_output_detailing = "i|support|".$g1_callout."\r\n";
 	}
 	if ($g2_callout == true) {
-		$supp_output_detailing .= "I|support|".$g2_callout."\r\n";
+		$supp_output_detailing .= "i|support|".$g2_callout."\r\n";
 	}
-	$supp_output_detailing .= "I|compression|"."none"."\r\n";
-	$supp_output_detailing .= "I|compression|"."none"."\r\n";
+	$supp_output_detailing .= "i|compression|"."none"."\r\n";
+	$supp_output_detailing .= "i|compression|"."none"."\r\n";
 	if ($fsockopen_active == true) {
-		$supp_output_detailing .= "I|url|"."1"."\r\n";
+		$supp_output_detailing .= "i|url|"."1"."\r\n";
 	}
 	elseif ($fsockopen_active == false) {
-		$supp_output_detailing .= "I|url|"."0"."\r\n";
+		$supp_output_detailing .= "i|url|"."0"."\r\n";
 	}
-	$supp_output_detailing .= "I|uhc|"."0"."\r\n";
-	$supp_output_detailing .= "I|ukhl|"."0"."\r\n";
+	$supp_output_detailing .= "i|uhc|"."0"."\r\n";
+	$supp_output_detailing .= "i|ukhl|"."0"."\r\n";
 	echo($supp_output_detailing);
 }
 }

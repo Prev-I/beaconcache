@@ -13,8 +13,6 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 			$output .= "PONG ".$cache_ver."\r\n";
 			}
 		else {
-			//$output .= false;
-			//$log_major .= "Bad Informational Response Lookup - Field 1: Pong - Field: 2 Error"."\r\n";
 		}
 	}
 ///Update
@@ -42,26 +40,13 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 				$output .= "IP already updated"."\r\n";
 			}
 			else {
-			//$output = false;
-			//$log_major .= "Bad Informational Response Lookup - Field 1: Update - Field 2: Warning - Field: 3 Error"."\r\n";
 			}
 		}
 		else {
-			//$output = false;
-			//$log_major .= "Bad Informational Response Lookup - Field 1: Update - Field: 2 Error"."\r\n";
 		}
 	}
 	else {
-	//$output = false;
-	//$log_major .= "Bad Informational Response Lookup - Field: 1 Error"."\r\n";
 	}
-//Carrying The Errors To The Output.
-//if ($log_major == true) {
-//	$output = "!|".$log_major;
-//}
-//else {
-//	$log_major = false;
-//}
 return $output;
 }
 //////////////////U - URLs:

@@ -120,7 +120,7 @@ elseif ($cache_spec == "2") {
 ////////Client Variable Judgement:
 if ($client == false && $cache_spec != "none") {
 	if ($cache_spec == "2") {
-		die("I|WARNING|Invalid client");
+		die("i|warning|Invalid client");
 	}
 	elseif ($cache_spec == "1") {
 		die("WARNING: Invalid client");
