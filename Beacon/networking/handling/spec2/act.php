@@ -31,10 +31,10 @@ if (file_exists("gnutella/hosts/store.dat") == false) {
 	fclose($creation1);
 }
 $port_checking_arr = explode(":", $ip_inprocessing);
-if ($port_checking_arr[0] == false) {		//Checking Given IP For IP Inluded
+if ($port_checking_arr[0] == false) {		//Checking Given IP For IP Included
 	$ff_count++;
 }
-if ($port_checking_arr[1] == false) {		//Checking Given IP For Port Inluded
+if ($port_checking_arr[1] == false) {		//Checking Given IP For Port Included
 	$ff_count++;
 }
 else {
