@@ -48,9 +48,11 @@ flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella/hosts/store.dat");
 flock($control_reader, LOCK_UN);
 fclose($control_reader);
+list($double_cip, ) = explode(":", $ip_inprocessing);
 for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
-	if ($double_chek_ipper[$double_check22] ==  $incoming_ip) {
+	list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+	if ($double_che_ipper[$double_check22] == $double_cip) {
 		$ff_count++;
 	}
 	else {
@@ -282,9 +284,11 @@ flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella2/hosts/store.dat");
 flock($control_reader, LOCK_UN);
 fclose($control_reader);
+list($double_cip, ) = explode(":", $ip_inprocessing);
 for ($double_check22 = $limit_g2_hosts_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
-	if ($double_chek_ipper[$double_check22] ==  $incoming_ip) {
+	list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+	if ($double_che_ipper[$double_check22] == $double_cip) {
 		$q_count++;
 	}
 	else {
