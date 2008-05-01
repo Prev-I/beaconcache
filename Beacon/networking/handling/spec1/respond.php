@@ -38,6 +38,9 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 			elseif ($info_field_3 == "already") {	//URL Already In The Cache
 				$output .= "URL already updated"."\r\n";
 			}
+			elseif ($info_field_3 == "ip_already") {	//URL Already In The Cache
+				$output .= "IP already updated"."\r\n";
+			}
 			else {
 			//$output = false;
 			//$log_major .= "Bad Informational Response Lookup - Field 1: Update - Field 2: Warning - Field: 3 Error"."\r\n";

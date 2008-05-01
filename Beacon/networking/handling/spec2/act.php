@@ -54,6 +54,7 @@ for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check2
 	list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
 	if ($double_che_ipper[$double_check22] == $double_cip) {
 		$ff_count++;
+		$ip_alrd = true;
 	}
 	else {
 	}
@@ -71,6 +72,10 @@ if ($ff_count == false && $ip_inprocessing == true) {
 	else {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
 	}
+}
+elseif ($ip_alrd == true) {
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "ip_already"));
+	save_warning();
 }
 elseif ($ip_bad == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
@@ -290,6 +295,7 @@ for ($double_check22 = $limit_g2_hosts_num; $double_check22 >= 0; $double_check2
 	list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
 	if ($double_che_ipper[$double_check22] == $double_cip) {
 		$q_count++;
+		$ip_alrd = true;
 	}
 	else {
 	}
@@ -307,6 +313,10 @@ if ($q_count == false && $ip_inprocessing == true) {
 	else {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
 	}
+}
+elseif ($ip_alrd == true) {
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "ip_already"));
+	save_warning();
 }
 elseif ($ip_bad == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));

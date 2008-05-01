@@ -51,6 +51,9 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $cache_ver, $info_fie
 			if ($info_field_3 == "already") {	//URL Already In The Cache
 				$output .= "I|update|"."OK"."|URL already updated"."\r\n";
 			}
+			elseif ($info_field_3 == "ip_already") {	//URL Already In The Cache
+				$output .= "I|update|"."OK"."|IP already updated"."\r\n";
+			}
 			else {
 				$output .= "I|update|"."OK"."\r\n";
 			}
