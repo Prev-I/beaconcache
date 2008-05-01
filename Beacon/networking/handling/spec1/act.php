@@ -328,4 +328,5 @@ else {
 else {
 	die("ERROR: Network not supported\r\n");
 }
+}
 ?>
