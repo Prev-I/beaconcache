@@ -155,7 +155,6 @@ elseif ($url_final_check[1] != 80 && $port_nonstandard == false) {
 	$no_connecting = true;
 }
 	$cache_check_port = $url_final_check[1];
-}
 $url_final = "".$url_final;
 if ($single_thread == true) {
 	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -232,11 +231,11 @@ else {
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
-//#############################################################################################END Updates
-}
 else {
 	die("WARNING: Invalid Format\r\n");
 }
+}
+//#############################################################################################END Updates
 /////////////////////////////////////////////////
 if ($hostfile == true || $urlfile == true || $bffile == true || $statfile == true) {
 //#############################################################################################Requests:
@@ -326,12 +325,7 @@ else {
 //#############################################################################################END Requests
 }
 }
-//Spec. 1 - Gnutella No Supp.
-elseif ($g1_callout == false) {
-	die("ERROR: Network not supported\r\n");
-}
 else {
 	die("ERROR: Network not supported\r\n");
-}
 }
 ?>
