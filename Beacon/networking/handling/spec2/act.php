@@ -789,5 +789,9 @@ if ($add_support == true) {
 	$supp_output_detailing .= "i|ukhl|"."0"."\r\n";
 	echo($supp_output_detailing);
 }
+//WTF - Incomplete Request... :P
+if ($hostfile == false && $urlfile == false && $do_request == false && $statfile == false && $do_ping == false) {
+	die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
+}
 }
 ?>
