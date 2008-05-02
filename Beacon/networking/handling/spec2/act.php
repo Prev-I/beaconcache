@@ -248,6 +248,9 @@ else {
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
+else {
+	die("WARNING: Invalid Format\r\n");
+}
 }
 //########################
 ////////////////////Gnutella2 Updates:
@@ -494,14 +497,14 @@ else {
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
+else {
+	die("WARNING: Invalid Format\r\n");
+}
 }
 else {
 	die("ERROR: Network not supported\r\n"."i|net-not-supported\r\n");
 }
 //#############################################################################################END Updates
-}
-else {
-	die("WARNING: Invalid Format\r\n");
 }
 /////////////////////////////////////////////////
 if ($do_request == true || $hostfile == true || $urlfile == true) {
