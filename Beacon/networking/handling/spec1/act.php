@@ -124,7 +124,6 @@ if (strstr($cache_url_inprocessing, "http://") == true) {
 }
 else {
 	$s_count++;
-	$cache_url_inprocessing = false;
 	$existed_alittle = true;
 	$no_connecting = true;
 }
@@ -138,7 +137,6 @@ else {
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$s_count++;
-	$cache_url_inprocessing = false;
 	$existed_alittle = true;
 	$no_connecting = true;
 }
@@ -164,11 +162,10 @@ if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
 if ($connecting == false && $fsockopen_active == true) { 
-	$cache_url_inprocessing = false;
 	$s_count++;
 	$existed_alittle = true;
 }
-elseif ($fsockopen_active == false) {
+elseif ($connecting == true && $fsockopen_active == false) {
 	$cache_url_inprocessing = $cache_url_inprocessing;
 }
 else {	//If Connected, Will Try To See If It's A Cache Or Not	
@@ -187,12 +184,10 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 	$success_mute = stristr($conngets, "MWebCache");
 	if ($success_q == false && $success_q2 == false) {
-		$cache_url_inprocessing = false;
 		$s_count++;
 		$existed_alittle = true;
 	}
 	elseif ($success_q3 == true || $success_kill == true || $success_kill2 == true || $success_mute == true) {
-		$cache_url_inprocessing = false;
 		$s_count++;
 		$existed_alittle = true;
 	}
@@ -201,9 +196,9 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	fclose($connecting);
 }
 //Wrap-Up
-if ($cache_url_inprocessing == false) {
+if ($s_count == true) {
 		$s_count++;
-		$existed_alittle = true;
+		$cache_url_inprocessing == false;
 }
 //If One Thread Allowed....
 if ($single_thread == true) {
