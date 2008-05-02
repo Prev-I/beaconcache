@@ -333,4 +333,5 @@ else {
 if ($hostfile == false && $urlfile == false && $bffile == false && $statfile == false && $do_ping == false) {
 	die("WARNING: Invalid Format\r\n");
 }
+}
 ?>
