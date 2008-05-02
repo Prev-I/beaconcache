@@ -82,9 +82,10 @@ if ($cache_url_inprocessing == true) {
 //##############URL Check:
 //URL File Check:
 if (file_exists("gnutella/caches/good/store.dat") == false) {
-	$creation6 = fopen("gnutella/caches/good/store.dat", "x");
-	flock($creation6, LOCK_EX);
-	flock($creation6, LOCK_UN);
+	$creation3 = fopen("gnutella/caches/good/store.dat", "x");
+	flock($creation3, LOCK_EX);
+	flock($creation3, LOCK_UN);
+	fclose($creation3);
 }
 //Checking For Duplicates:
 $control_reader = fopen("gnutella/caches/good/store.dat", "r+");
@@ -101,7 +102,7 @@ for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22
 		$url_check_stri2 = stristr($cache_url_inprocessing, $double_chek_ipper[$double_check22]);
 	}
 	if ($url_check_stri1 == true || $url_check_stri2 == true) {
-		$s_count++;
+		$d_count++;
 		$already_updated = true;
 	}
 	else {
@@ -109,10 +110,10 @@ for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22
 }
 }
 if (stristr($this_cache_detect2, $cache_url_inprocessing) == true || stristr($cache_url_inprocessing, $this_cache_detect2) == true) {
-	$s_count++;
+	$d_count++;
 	$already_updated = true;
 }
-if ($s_count == true) {
+if ($d_count == true) {
 	$no_connecting = true;
 }
 //URL Connection Test:
@@ -123,7 +124,7 @@ if (strstr($cache_url_inprocessing, "http://") == true) {
 	$cache_url_arr = explode("://", $cache_url_inprocessing);
 }
 else {
-	$s_count++;
+	$d_count++;
 	$existed_alittle = true;
 	$no_connecting = true;
 }
@@ -136,7 +137,8 @@ else {
 	$url_final = $cache_url_arr[1];
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
-	$s_count++;
+	$d_count++;
+	$cache_url_inprocessing = false;
 	$existed_alittle = true;
 	$no_connecting = true;
 }
@@ -152,7 +154,9 @@ if ($url_final_check[1] == false) {
 elseif ($url_final_check[1] != 80 && $port_nonstandard == false) {
 	$no_connecting = true;
 }
+else {
 	$cache_check_port = $url_final_check[1];
+}
 $url_final = "".$url_final;
 if ($single_thread == true) {
 	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -161,11 +165,12 @@ if ($single_thread == true) {
 if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
-if ($connecting == false && $fsockopen_active == true) { 
-	$s_count++;
+if ($connecting == false && $fsockopen_active == true) {	
+	$cache_url_inprocessing = false;
+	$d_count++;
 	$existed_alittle = true;
 }
-elseif ($connecting == true && $fsockopen_active == false) {
+elseif ($fsockopen_active == false) {
 	$cache_url_inprocessing = $cache_url_inprocessing;
 }
 else {	//If Connected, Will Try To See If It's A Cache Or Not	
@@ -184,11 +189,13 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 	$success_mute = stristr($conngets, "MWebCache");
 	if ($success_q == false && $success_q2 == false) {
-		$s_count++;
+		$cache_url_inprocessing = false;
+		$d_count++;
 		$existed_alittle = true;
 	}
 	elseif ($success_q3 == true || $success_kill == true || $success_kill2 == true || $success_mute == true) {
-		$s_count++;
+		$cache_url_inprocessing = false;
+		$d_count++;
 		$existed_alittle = true;
 	}
 	else {
@@ -196,16 +203,16 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	fclose($connecting);
 }
 //Wrap-Up
-if ($s_count == true) {
-		$s_count++;
-		$cache_url_inprocessing == false;
+if ($cache_url_inprocessing == false) {
+		$d_count++;
+		$existed_alittle = true;
 }
 //If One Thread Allowed....
 if ($single_thread == true) {
 	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
 	flock($altreader111122, LOCK_EX);
 }
-if ($s_count == false && $cache_url_inprocessing == true) {
+if ($d_count == false && $cache_url_inprocessing != false) {
 	good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 }
