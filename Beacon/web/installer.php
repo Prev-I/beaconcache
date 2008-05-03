@@ -51,86 +51,84 @@
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
 					<br />
-					<div align="left">
-						<label for="cache_address">Cache Address:</label>
-						<label for="gnutella">Enable Gnutella:</label>
-						<label for="gnutella2">Enable Gnutella2:</label>
-						<label for="single_thread">One thread limit:</label>
-						<label for="timeout">Max. fsockopen timeout:</label>
-						<label for="poison">Max. fsockopen timeout:</label>
-						<label for="flood">Max. fsockopen timeout:</label>
-						<label for="max_connects">Max. fsockopen timeout:</label>
-						<label for="other_port">Max. fsockopen timeout:</label>
-						<label for="fsockopen">Max. fsockopen timeout:</label>
-						<label for="g1_hosts">Max. fsockopen timeout:</label>
-						<label for="g1_urls">Max. fsockopen timeout:</label>
-						<label for="g2_hosts">Max. fsockopen timeout:</label>
-						<label for="g2_urls">Max. fsockopen timeout:</label>
-						<label for="expire_hosts">Cache Address:</label>
-						<label for="expire_urls">Enable Gnutella:</label>
-						<label for="limit_ip_list">Enable Gnutella2:</label>
-						<label for="limit_cache_list">One thread limit:</label>
-						<label for="limit_host_list">Max. fsockopen timeout:</label>
-						<label for="limit_other_list">Max. fsockopen timeout:</label>
-						<label for="override">Max. fsockopen timeout:</label>
-						<label for="web_front">Max. fsockopen timeout:</label>
-						<label for="stats">Max. fsockopen timeout:</label>
-						<label for="personal">Max. fsockopen timeout:</label>
-						<label for="nickname">Max. fsockopen timeout:</label>
-						<label for="g1_urls">Max. fsockopen timeout:</label>
-						<label for="g2_hosts">Max. fsockopen timeout:</label>
-						<label for="site">Max. fsockopen timeout:</label>
+					<div align="left">	
 						<form method="post" action="">
+							<label for="cache_address">Cache Address:</label>
 							<input type="text" name="cache_address" value="http://" />
 							<br />
+							<label for="gnutella">Enable Gnutella:</label>
 							<input type="checkbox" name="gnutella" value="yes" />
 							<br />
+							<label for="gnutella2">Enable Gnutella2:</label>
 							<input type="checkbox" name="gnutella2" value="yes" />
 							<br />
+							<label for="single_thread">One thread limit:</label>
 							<input type="checkbox" name="single_thread" value="yes" />
 							<br />
+							<label for="timeout">Max. fsockopen timeout:</label>
 							<input type="text" name="timeout" value="10" />
 							<br />
+							<label for="poison">Prevent non-matching IP updates:</label>
 							<input type="checkbox" name="poison" value="yes" />
 							<br />
+							<label for="flood">Enable max. connects limit:</label>
 							<input type="checkbox" name="flood" value="yes" />
 							<br />
+							<label for="max_connects">Max. connects allowed from a client per hour:</label>
 							<input type="text" name="max_connects" value="10" />
 							<br />
+							<label for="other_port">Can the cache connect to non-port 80 caches?:</label>
 							<input type="checkbox" name="other_port" value="yes" />
 							<br />
+							<label for="fsockopen">Enable fsockopen:</label>
 							<input type="checkbox" name="fsockopen" value="yes" />
 							<br />
+							<label for="g1_hosts">Max. Gnutella hosts:</label>
 							<input type="text" name="g1_hosts" value="40" />
 							<br />
+							<label for="g1_urls">Max. Gnutella URLs:</label>
 							<input type="text" name="g1_urls" value="10" />
 							<br />
+							<label for="g2_hosts">Max. Gnutella2 hosts:</label>
 							<input type="text" name="g2_hosts" value="25" />
 							<br />
+							<label for="g2_urls">Max. Gnutella2 URLs:</label>
 							<input type="text" name="g2_urls" value="10" />
 							<br />
+							<label for="expire_hosts">How many hours should a host be in the cache for?:</label>
 							<input type="text" name="expire_hosts" value="6" />
 							<br />
+							<label for="expire_urls">How many hours should a URL be in the cache for?:</label>
 							<input type="text" name="expire_urls" value="24" />
 							<br />
+							<label for="limit_ip_list">Max. size of the IP tracking list:</label>
 							<input type="text" name="limit_ip_list" value="15" />
 							<br />
+							<label for="limit_cache_list">Max. size of the URL lists:</label>
 							<input type="text" name="limit_cache_list" value="5" />
 							<br />
+							<label for="limit_host_list">Max. size of the host lists:</label>
 							<input type="text" name="limit_host_list" value="10" />
 							<br />
+							<label for="limit_other_list">Max. size of the other lists:</label>
 							<input type="text" name="limit_other_list" value="20" />
 							<br />
+							<label for="override">:</label>
 							<input type="checkbox" name="override" value="yes" />
 							<br />
+							<label for="web_front">:</label>
 							<input type="checkbox" name="web_front" value="yes" />
 							<br />
+							<label for="stats">:</label>
 							<input type="checkbox" name="stats" value="yes" />
 							<br />
+							<label for="personal">:</label>
 							<input type="checkbox" name="personal" value="yes" />
 							<br />
+							<label for="nickname">:</label>
 							<input type="checkbox" name="nickname" value="yes" />
 							<br />
+							<label for="site">:</label>
 							<input type="checkbox" name="site" value="yes" />
 							<br />
 							<input type="submit" value="Save Settings" />
