@@ -106,7 +106,7 @@ switch ($fsockopen_settings) {
 }
 ////////Number Of Connects An Hour Allowed:
 $retries_allowed_settings = CONNECTS_ALLOWED;
-if ($retries_allowed_settings >= 1 && $retries_allowed_settings <= 30) {
+if ($retries_allowed_settings >= 5 && $retries_allowed_settings <= 30) {
 	$retries_allowed = $retries_allowed_settings;
 }
 else {
