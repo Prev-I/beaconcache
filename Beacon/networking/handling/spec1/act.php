@@ -62,16 +62,7 @@ if ($o_count == true) {	//Error
 	$ip_inprocessing = true;
 }
 if ($o_count == false && $ip_inprocessing == true) {
-	//If One Thread Allowed....
-	if ($single_thread == true) {
-	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
-	flock($altreader111122, LOCK_EX);
-}
 	host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, "", $expire_hosts_num);
-	if ($single_thread == true) {
-	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
-	fclose($altreader111122);
-}
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 }
 elseif ($ip_alrd == true) {
