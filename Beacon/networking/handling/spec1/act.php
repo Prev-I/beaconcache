@@ -62,7 +62,16 @@ if ($o_count == true) {	//Error
 	$ip_inprocessing = true;
 }
 if ($o_count == false && $ip_inprocessing == true) {
+	//If One Thread Allowed....
+	if ($single_thread == true) {
+	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+	flock($altreader111122, LOCK_EX);
+}
 	host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, "", $expire_hosts_num);
+	if ($single_thread == true) {
+	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+	fclose($altreader111122);
+}
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 }
 elseif ($ip_alrd == true) {
@@ -158,9 +167,10 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
+//If One Thread Allowed....
 if ($single_thread == true) {
-	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
-	fclose($altreader111122);
+	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+	flock($altreader111122, LOCK_EX);
 }
 if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
@@ -207,11 +217,6 @@ if ($cache_url_inprocessing == false) {
 		$d_count++;
 		$existed_alittle = true;
 }
-//If One Thread Allowed....
-if ($single_thread == true) {
-	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
-	flock($altreader111122, LOCK_EX);
-}
 if ($d_count == false && $cache_url_inprocessing != false) {
 	good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
@@ -235,6 +240,10 @@ else {
 }
 else {
 	die("WARNING: Invalid Format\r\n");
+}
+if ($single_thread == true) {
+	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+	fclose($altreader111122);
 }
 }
 //#############################################################################################END Updates

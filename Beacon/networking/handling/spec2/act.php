@@ -65,7 +65,16 @@ if ($ff_count == true) {			//Give Error
 	$ip_bad = true;
 }
 if ($ff_count == false && $ip_inprocessing == true) {
+	//If One Thread Allowed....
+	if ($single_thread == true) {
+	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+	flock($altreader111122, LOCK_EX);
+}
 	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out, $expire_hosts_num);
+	if ($single_thread == true) {
+	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+	fclose($altreader111122);
+}
 	if ($ok_safer == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
 	}
@@ -166,9 +175,10 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
+//If One Thread Allowed....
 if ($single_thread == true) {
-	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
-	fclose($altreader111122);
+	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+	flock($altreader111122, LOCK_EX);
 }
 if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
@@ -215,11 +225,6 @@ if ($cache_url_inprocessing == false) {
 		$d_count++;
 		$existed_alittle = true;
 }
-//If One Thread Allowed....
-if ($single_thread == true) {
-	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
-	flock($altreader111122, LOCK_EX);
-}
 if ($d_count == false && $cache_url_inprocessing != false) {
 	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 	if ($ok_safer == true) {
@@ -250,6 +255,10 @@ else {
 }
 else {
 	die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
+}
+if ($single_thread == true) {
+	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+	fclose($altreader111122);
 }
 }
 //########################
@@ -309,7 +318,16 @@ if ($q_count == true) {		//Error
 		$ip_bad == true;
 }
 if ($q_count == false && $ip_inprocessing == true) {
+	//If One Thread Allowed....
+	if ($single_thread == true) {
+	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+	flock($altreader111122, LOCK_EX);
+}
 	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out, $expire_hosts_num);
+	if ($single_thread == true) {
+	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+	fclose($altreader111122);
+}
 	if ($ok_safer == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
 	}
@@ -409,9 +427,10 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
-if ($single_thread == true) {
-	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
-	fclose($altreader111122);
+	//If One Thread Allowed....
+	if ($single_thread == true) {
+	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+	flock($altreader111122, LOCK_EX);
 }
 if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
@@ -464,11 +483,6 @@ if ($cache_url_inprocessing == false) {
 		$c_count++;
 		$existed_alittle = true;
 }
-//If One Thread Allowed....
-if ($single_thread == true) {
-	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
-	flock($altreader111122, LOCK_EX);
-}
 if ($c_count == false && $cache_url_inprocessing != false) {
 	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella2_host, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
 	if ($ok_safer == true) {
@@ -499,6 +513,10 @@ else {
 }
 else {
 	die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
+}
+if ($single_thread == true) {
+	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+	fclose($altreader111122);
 }
 }
 else {

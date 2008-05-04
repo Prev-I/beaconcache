@@ -10,7 +10,7 @@
 /////////////////////////////////////////////////
 ////////////////////////////Cache Name And Version
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
-define("CACHE_VERSION",	"0.2.0.6");					//Version number of this cache.
+define("CACHE_VERSION",	"0.2.0.6.2");					//Version number of this cache.
 define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
 define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION."".CACHE_BUILD);	//Name And Version Number Combined
 $this_cache = CACHE_NAME;							//Just The Name
@@ -67,5 +67,5 @@ require "networking/handling/spec1/act.php";		//Spec. 1 Processing
 include "networking/handling/web.php";				//Sending The Web Front If No Variables Accepted From The URL
 /////////////////////////////////////////////////
 //Ending Session:
-require "networking/end_session.php";				//Allowing The Next Thread To Continue...
+//require "networking/end_session.php";				//Allowing The Next Thread To Continue...
 ?>
