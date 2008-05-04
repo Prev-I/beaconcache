@@ -67,5 +67,5 @@ require "networking/handling/spec1/act.php";		//Spec. 1 Processing
 include "networking/handling/web.php";				//Sending The Web Front If No Variables Accepted From The URL
 /////////////////////////////////////////////////
 //Ending Session:
-//require "networking/end_session.php";				//Allowing The Next Thread To Continue...
+require "networking/end_session.php";				//Allowing The Next Thread To Continue...
 ?>

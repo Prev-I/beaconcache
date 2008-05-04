@@ -44,8 +44,6 @@ else {
 $control_reader = fopen("gnutella/hosts/store.dat", "r+");
 flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella/hosts/store.dat");
-flock($control_reader, LOCK_UN);
-fclose($control_reader);
 list($double_cip, ) = explode(":", $ip_inprocessing);
 for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
@@ -57,6 +55,8 @@ for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check2
 	else {
 	}
 }
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 if ($o_count == true) {	//Error
 	$ip_bad = true;
 	$ip_inprocessing = true;
@@ -100,8 +100,6 @@ if (file_exists("gnutella/caches/good/store.dat") == false) {
 $control_reader = fopen("gnutella/caches/good/store.dat", "r+");
 flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella/caches/good/store.dat");
-flock($control_reader, LOCK_UN);
-fclose($control_reader);
 $this_cache_detect2 = "http://".$this_cache_detect;
 if (!empty($double_checker)) {
 for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
@@ -118,6 +116,8 @@ for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22
 	}
 }
 }
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 if (stristr($this_cache_detect2, $cache_url_inprocessing) == true || stristr($cache_url_inprocessing, $this_cache_detect2) == true) {
 	$d_count++;
 	$already_updated = true;
@@ -167,11 +167,6 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
-//If One Thread Allowed....
-if ($single_thread == true) {
-	$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
-	flock($altreader111122, LOCK_EX);
-}
 if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
@@ -240,10 +235,6 @@ else {
 }
 else {
 	die("WARNING: Invalid Format\r\n");
-}
-if ($single_thread == true) {
-	flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
-	fclose($altreader111122);
 }
 }
 //#############################################################################################END Updates
