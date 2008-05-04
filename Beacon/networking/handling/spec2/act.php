@@ -57,8 +57,6 @@ for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check2
 	else {
 	}
 }
-flock($control_reader, LOCK_UN);
-fclose($control_reader);
 //Wrap-Up
 if ($ff_count == true) {			//Give Error
 	$ip_inprocessing = false;
@@ -85,6 +83,8 @@ else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
 }
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 }
 if ($cache_url_inprocessing == true) {
 //##############URL Check:
@@ -115,8 +115,6 @@ for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22
 	}
 }
 }
-flock($control_reader, LOCK_UN);
-fclose($control_reader);
 if (stristr($this_cache_detect2, $cache_url_inprocessing) == true || stristr($cache_url_inprocessing, $this_cache_detect2) == true) {
 	$d_count++;
 	$already_updated = true;
@@ -238,6 +236,8 @@ else {
 	save_warning();
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 }
 else {
 	die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
@@ -292,8 +292,6 @@ for ($double_check22 = $limit_g2_hosts_num; $double_check22 >= 0; $double_check2
 	else {
 	}
 }
-flock($control_reader, LOCK_UN);
-fclose($control_reader);
 //Wrap-Up
 if ($q_count == true) {		//Error
 		$ip_inprocessing = false;
@@ -320,6 +318,8 @@ else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
 }
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 }
 if ($cache_url_inprocessing == true) {
 //##############URL Check:
@@ -350,8 +350,6 @@ for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22
 	}
 }
 }
-flock($control_reader, LOCK_UN);
-fclose($control_reader);
 if (stristr($this_cache_detect2, $cache_url_inprocessing) == true || stristr($cache_url_inprocessing, $this_cache_detect2) == true) {
 	$c_count++;
 	$already_updated = true;
@@ -478,6 +476,8 @@ else {
 	save_warning();
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 }
 else {
 	die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
