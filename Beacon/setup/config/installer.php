@@ -1,8 +1,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <!--Begin XHTML Sequence-->
 <?php
-if(file_exists("installer/vars_set_here.dat") == false) {
-	$xio = fopen("installer/vars_set_here.dat", "x");
+if(file_exists("no_config/installer/vars_set_here.dat") == false) {
+	$xio = fopen("no_config/installer/vars_set_here.dat", "x");
 	flock($xio, LOCK_EX);
 	flock($xio, LOCK_UN);
 	fclose($xio);
@@ -84,7 +84,7 @@ if(file_exists("installer/vars_set_here.dat") == false) {
 		$final_installer_write .= "|";
 	$submitter26 = $_POST["site"];
 		$final_installer_write .= $submitter28;
-	$xio = fopen("installer/vars_set_here.dat", "w+");
+	$xio = fopen("no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
 	flock($xio, LOCK_UN);
