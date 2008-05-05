@@ -42,12 +42,11 @@ if ($expire_host == false) {
 			if ($gnutella_counter >= 1) {
 				$marker = 0;
 				$marker2 = 0;
-				$check_sure = 0;
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
 					list($third_point[$marker], $age[$marker]) = explode("|", $second_point[$marker]);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-						if ($third_point[$marker] == true && $double_chek_ipper[$double_check22] == true) {
+						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
 							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
 						}
 						if ($ip_check_stri1 >= 2) {
@@ -89,12 +88,11 @@ if ($expire_host == false) {
 			if ($gnutella_counter >= 1) {
 				$marker = 0;
 				$marker2 = 0;
-				$check_sure = 0;
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
 					list($third_point[$marker], $age[$marker]) = explode("|", $second_point[$marker]);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-						if ($third_point[$marker] == true && $double_chek_ipper[$double_check22] == true) {
+						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
 							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
 						}
 						if ($ip_check_stri1 >= 2) {
@@ -164,12 +162,11 @@ if ($expire_url == false) {
 			if ($gnutella_counter >= 1) {
 				$marker = 0;
 				$marker2 = 0;
-				$check_sure = 0;
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
 					list($third_point[$marker], $age[$marker]) = explode("|", $second_point[$marker]);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-						if ($third_point[$marker] == true && $double_chek_ipper[$double_check22] == true) {
+						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
 							$url_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
 						}
 						if ($url_check_stri1 >= 2) {
@@ -211,12 +208,11 @@ if ($expire_url == false) {
 			if ($gnutella_counter >= 1) {
 				$marker = 0;
 				$marker2 = 0;
-				$check_sure = 0;
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
 					list($third_point[$marker], $age[$marker]) = explode("|", $second_point[$marker]);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-						if ($third_point[$marker] == true && $double_chek_ipper[$double_check22] == true) {
+						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
 							$url_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
 						}
 						if ($url_check_stri1 >= 2) {
