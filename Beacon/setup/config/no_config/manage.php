@@ -13,7 +13,9 @@ else {
 ////////###Network Variables Check:
 ////////Networks Check:
 //Gnutella:
-$g1_settings = GNUTELLA;
+if ($g1_settings == false) {
+	$g1_settings = GNUTELLA;
+}
 switch ($g1_settings) {
 	case "yes":
 		$g1_active = true;
@@ -25,7 +27,9 @@ switch ($g1_settings) {
 		$g1_active = false;
 }
 //Gnutella2:
-$g2_settings = GNUTELLA2;
+if ($g2_settings == false) {
+	$g2_settings = GNUTELLA2;
+}
 switch ($g2_settings) {
 	case "yes":
 		$g2_active = true;
@@ -37,7 +41,9 @@ switch ($g2_settings) {
 		$g2_active = false;
 }
 ////////UDP Check:
-$udp_settings = UDP;
+if ($udp_settings == false) {
+	$udp_settings = UDP;
+}
 switch ($udp_settings) {
 	case "yes":
 		$udp_active = true;
@@ -49,7 +55,9 @@ switch ($udp_settings) {
 		$udp_active = false;
 }
 ////////Timeout Check:
-$timeout_settings = TIMEOUT;
+if ($timeout_settings == false) {
+	$timeout_settings = TIMEOUT;
+}
 if ($timeout_settings == false || $timeout_settings > 55) {
 	$timeout_time = 30;
 }
@@ -57,7 +65,9 @@ else {
 	$timeout_time = $timeout_settings;
 }
 ////////Poisoning Check:
-$poisoning_settings = POISONING;
+if ($poisoning_settings == false) {
+	$poisoning_settings = POISONING;
+}
 switch ($poisoning_settings) {
 	case "yes":
 		$poisoning_active = true;
@@ -69,7 +79,9 @@ switch ($poisoning_settings) {
 		$poisoning_active = true;
 }
 ////////Flood Check:
-$flood_settings = FLOOD;
+if ($flood_settings == false) {
+	$flood_settings = FLOOD;
+}
 switch ($flood_settings) {
 	case "yes":
 		$flood_active = true;
@@ -81,7 +93,9 @@ switch ($flood_settings) {
 		$flood_active = true;
 }
 ////////Flood Check:
-$port_nonstandard_settings = OTHER_PORTS;
+if ($port_nonstandard_settings == false) {
+	$port_nonstandard_settings = OTHER_PORTS;
+}
 switch ($port_nonstandard_settings) {
 	case "yes":
 		$port_nonstandard = true;
@@ -93,7 +107,9 @@ switch ($port_nonstandard_settings) {
 		$port_nonstandard = false;
 }
 ////////Fsockopen Function Check:
-$fsockopen_settings = FSOCKOPEN;
+if ($fsockopen_settings == false) {
+	$fsockopen_settings = FSOCKOPEN;
+}
 switch ($fsockopen_settings) {
 	case "yes":
 		$fsockopen_active = true;
@@ -105,7 +121,9 @@ switch ($fsockopen_settings) {
 		$fsockopen_active = true;
 }
 ////////Number Of Connects An Hour Allowed:
-$retries_allowed_settings = CONNECTS_ALLOWED;
+if ($retries_allowed_settings == false) {
+	$retries_allowed_settings = CONNECTS_ALLOWED;
+}
 if ($retries_allowed_settings >= 5 && $retries_allowed_settings <= 30) {
 	$retries_allowed = $retries_allowed_settings;
 }
@@ -113,7 +131,9 @@ else {
 	$retries_allowed = "25";
 }
 ////////Number Of G1 Hosts Out Check:
-$limit_g1_hosts_settings = LIMIT_G1_HOSTS;
+if ($limit_g1_hosts_settings == false) {
+	$limit_g1_hosts_settings = LIMIT_G1_HOSTS;
+}
 if ($limit_g1_hosts_settings >= 1 && $limit_g1_hosts_settings <= 100) {
 	$limit_g1_hosts_num = $limit_g1_hosts_settings;
 }
@@ -121,7 +141,9 @@ else {
 	$limit_g1_hosts_num = "25";
 }
 ////////Number Of G1 URLs Out Check:
-$limit_g1_urls_settings = LIMIT_G1_URLS;
+if ($limit_g1_urls_settings == false) {
+	$limit_g1_urls_settings = LIMIT_G1_URLS;
+}
 if ($limit_g1_urls_settings >= 1 && $limit_g1_urls_settings <= 50) {
 	$limit_g1_urls_num = $limit_g1_urls_settings;
 }
@@ -129,7 +151,9 @@ else {
 	$limit_g1_urls_num = "10";
 }
 ////////Number Of G2 Hosts Out Check:
-$limit_g2_hosts_settings = LIMIT_G2_HOSTS;
+if ($limit_g2_hosts_settings == false) {
+	$limit_g2_hosts_settings = LIMIT_G2_HOSTS;
+}
 if ($limit_g2_hosts_settings >= 1 && $limit_g2_hosts_settings <= 100) {
 	$limit_g2_hosts_num = $limit_g2_hosts_settings;
 }
@@ -137,7 +161,9 @@ else {
 	$limit_g2_hosts_num = "25";
 }
 ////////Number Of G2 URLs Out Check:
-$limit_g2_urls_settings = LIMIT_G2_URLS;
+if ($limit_g2_urls_settings == false) {
+	$limit_g2_urls_settings = LIMIT_G2_URLS;
+}
 if ($limit_g2_urls_settings >= 1 && $limit_g2_urls_settings <= 50) {
 	$limit_g2_urls_num = $limit_g2_urls_settings;
 }
@@ -145,7 +171,9 @@ else {
 	$limit_g2_urls_num = "10";
 }
 ////////Max. Number Of Hours For Hosts Before Expire:
-$expire_hosts_settings = EXPIRE_HOSTS;
+if ($expire_hosts_settings == false) {
+	$expire_hosts_settings = EXPIRE_HOSTS;
+}
 if ($expire_hosts_settings >= 1 && $expire_hosts_settings <= 48) {
 	$expire_hosts_num = $expire_hosts_settings;
 }
@@ -154,7 +182,9 @@ else {
 }
 $expire_hosts_num = $expire_hosts_num * 3600;
 ////////Max. Number Of Hours For URLs Before Expire:
-$expire_urls_settings = EXPIRE_URLS;
+if ($expire_urls_settings == false) {
+	$expire_urls_settings = EXPIRE_URLS;
+}
 if ($expire_urls_settings >= 1 && $expire_urls_settings <= 72) {
 	$expire_urls_num = $expire_urls_settings;
 }
@@ -163,7 +193,9 @@ else {
 }
 $expire_urls_num = $expire_urls_num * 3600;
 ////////Maximum Size Allowed For IP List
-$limit_ip_list_settings = LIMIT_IP_LIST;
+if ($limit_ip_list_settings == false) {
+	$limit_ip_list_settings = LIMIT_IP_LIST;
+}
 $hardlimit1 = $limit_ip_list_settings * 1024;
 if(file_exists("tracking/store.dat") == false) {
 	$xio = fopen("tracking/store.dat", "x");
@@ -178,7 +210,9 @@ if (filesize("tracking/store.dat") > $hardlimit1) {
 	fclose($writeover);
 }
 ////////Maximum Size Allowed For Cache List
-$limit_cache_list_settings = LIMIT_CACHE_LIST;
+if ($limit_cache_list_settings == false) {
+	$limit_cache_list_settings = LIMIT_CACHE_LIST;
+}
 $hardlimit2 = $limit_cache_list_settings * 1024;
 if(file_exists("gnutella/caches/good/store.dat") == false) {
 	$iio = fopen("gnutella/caches/good/store.dat", "x");
@@ -205,7 +239,9 @@ if (filesize("gnutella2/caches/good/store.dat") > $hardlimit2) {
 	fclose($writeover2);
 }
 ////////Maximum Size Allowed For Host List
-$limit_host_list_settings = LIMIT_HOST_LIST;
+if ($limit_host_list_settings == false) {
+	$limit_host_list_settings = LIMIT_HOST_LIST;
+}
 $hardlimit3 = $limit_host_list_settings * 1024;
 if(file_exists("gnutella/hosts/store.dat") == false) {
 	$ad = fopen("gnutella/hosts/store.dat", "x");
@@ -232,7 +268,9 @@ if (filesize("gnutella2/hosts/store.dat") > $hardlimit3) {
 	fclose($writeover4);
 }
 //####################Maximum Size Allowed For Other Files
-$limit_others_settings = LIMIT_OTHER;
+if ($limit_others_settings == false) {
+	$limit_others_settings = LIMIT_OTHER;
+}
 $hardlimit4 = $limit_others_settings * 1024;
 //#######Client Tracking: 
 if(file_exists("info/statistics/client_req.dat") == false) {
@@ -344,7 +382,9 @@ if (filesize("info/statistics/updates_hour.dat") > $hardlimit4) {
 	fclose($writeover7);
 }
 //####################Override When Manual:
-$ovr_settings = OVERRIDE;
+if ($ovr_settings == false) {
+	$ovr_settings = OVERRIDE;
+}
 switch ($ovr_settings) {
 	case "yes":
 		$ovr_active = true;
@@ -357,7 +397,9 @@ switch ($ovr_settings) {
 }
 //####################Log Errors Variables Check:
 //#######Log Major Errors.
-$log_major_settings = MAJOR_ERRORS;
+if ($log_major_settings == false) {
+	$log_major_settings = MAJOR_ERRORS;
+}
 switch ($log_major_settings) {
 	case "yes":
 		$log_major_active = true;
@@ -369,7 +411,9 @@ switch ($log_major_settings) {
 		$log_major_active = false;
 }
 //#######Log Minor Errors.
-$log_minor_settings = MINOR_ERRORS;
+if ($log_minor_settings == false) {
+	$log_minor_settings = MINOR_ERRORS;
+}
 switch ($log_minor_settings) {
 	case "yes":
 		$log_minor_active = true;
@@ -382,7 +426,9 @@ switch ($log_minor_settings) {
 }
 //####################Extra Info Variables Check:
 //#######Web Front:
-$web_front_settings = WEB_FRONT;
+if ($web_front_settings == false) {
+	$web_front_settings = WEB_FRONT;
+}
 switch ($web_front_settings) {
 	case "yes":
 		$web_front_active = true;
@@ -394,7 +440,9 @@ switch ($web_front_settings) {
 		$web_front_active = false;
 }
 //#######Stats Option.
-$stats_settings = STATS;
+if ($stats_settings == false) {
+	$stats_settings = STATS;
+}
 switch ($stats_settings) {
 	case "yes":
 		$stats_active = true;
@@ -406,7 +454,9 @@ switch ($stats_settings) {
 		$stats_active = false;
 }
 //#######Personal Info Display:
-$personal_settings = PERSONAL;
+if ($personal_settings == false) {
+	$personal_settings = PERSONAL;
+}
 switch ($personal_settings) {
 	case "yes":
 		$personal_active = true;
@@ -418,7 +468,9 @@ switch ($personal_settings) {
 		$personal_active = false;
 }
 //#######Your Nickname.
-$nickname_settings = NICKNAME;
+if ($nickname_settings == false) {
+	$nickname_settings = NICKNAME;
+}
 if ($nickname_settings != false) {
 	$nickname = $nickname_settings;
 }
@@ -426,7 +478,9 @@ else {
 	$nickname = false;
 }
 //#######Your Site.
-$site_settings = SITE;
+if ($site_settings == false) {
+	$site_settings = SITE;
+}
 if ($site_settings != false) {
 	$sitenamer = $site_settings;
 }
