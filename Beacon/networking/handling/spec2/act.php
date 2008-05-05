@@ -46,6 +46,8 @@ else {
 $control_reader = fopen("gnutella/hosts/store.dat", "r+");
 flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella/hosts/store.dat");
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 list($double_cip, ) = explode(":", $ip_inprocessing);
 for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
@@ -83,8 +85,6 @@ else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
 }
-flock($control_reader, LOCK_UN);
-fclose($control_reader);
 }
 if ($cache_url_inprocessing == true) {
 //##############URL Check:
@@ -99,6 +99,8 @@ if (file_exists("gnutella/caches/good/store.dat") == false) {
 $control_reader = fopen("gnutella/caches/good/store.dat", "r+");
 flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella/caches/good/store.dat");
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 $this_cache_detect2 = "http://".$this_cache_detect;
 if (!empty($double_checker)) {
 for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
@@ -236,8 +238,6 @@ else {
 	save_warning();
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
-flock($control_reader, LOCK_UN);
-fclose($control_reader);
 }
 else {
 	die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
@@ -281,6 +281,8 @@ else {
 $control_reader = fopen("gnutella2/hosts/store.dat", "r+");
 flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella2/hosts/store.dat");
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 list($double_cip, ) = explode(":", $ip_inprocessing);
 for ($double_check22 = $limit_g2_hosts_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
@@ -318,8 +320,6 @@ else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
 }
-flock($control_reader, LOCK_UN);
-fclose($control_reader);
 }
 if ($cache_url_inprocessing == true) {
 //##############URL Check:
@@ -334,6 +334,8 @@ if (file_exists("gnutella2/caches/good/store.dat") == false) {
 $control_reader = fopen("gnutella2/caches/good/store.dat", "r+");
 flock($control_reader, LOCK_EX);
 $double_checker = file("gnutella2/caches/good/store.dat");
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
 $this_cache_detect2 = "http://".$this_cache_detect;
 if (!empty($double_checker)) {
 for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22--) {
@@ -476,8 +478,6 @@ else {
 	save_warning();
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
-flock($control_reader, LOCK_UN);
-fclose($control_reader);
 }
 else {
 	die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
