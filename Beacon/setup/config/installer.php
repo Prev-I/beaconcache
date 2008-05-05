@@ -240,9 +240,9 @@ if ($start_install == true) {
 	<?php
 $red1 = "<div align=\"right\"><font color=\"red\">SET: ";
 $red2 = "</font></div>";
-$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "r+");
+$xio = fopen("no_config/installer/vars_set_here.dat", "r+");
 flock($xio, LOCK_EX);
-$xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
+$xio_scan = file("no_config/installer/vars_set_here.dat");
 flock($xio, LOCK_UN);
 fclose($xio);
 if (!empty($xio_scan) == true) {
