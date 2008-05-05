@@ -13,19 +13,6 @@ if(file_exists("setup/config/installer_vars/vars_set_here.dat") == false) {
 	flock($xio, LOCK_UN);
 	fclose($xio);
 }
-if(file_exists("setup/config/installer_vars/installed.dat") == false) {
-	$xio = fopen("setup/config/installer_vars/installed.dat", "r+");
-	flock($xio, LOCK_EX);
-	$install_cont = file("setup/config/installer_vars/installed.dat");
-	flock($xio, LOCK_UN);
-	fclose($xio);
-}
-if(file_exists("setup/config/installer_vars/vars_set_here.dat") == false) {
-	$xio = fopen("setup/config/installer_vars/vars_set_here.dat", "x");
-	flock($xio, LOCK_EX);
-	flock($xio, LOCK_UN);
-	fclose($xio);
-}
 if (empty($install_cont) == true) {
 	$submitter = $_POST["cache_address"];
 	if ($submitter) {
@@ -156,12 +143,12 @@ if (empty($install_cont) == true) {
 	if ($submitter26) {
 		$final_installer_write .= $submitter28;
 	}
-	$xio = fopen("setup/config/installer_vars/vars_set_here.dat", "r+");
+	$xio = fopen("setup/config/installer_vars/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
 	flock($xio, LOCK_UN);
 	fclose($xio);
-	$xio2 = fopen("setup/config/installer_vars/installed.dat", "a+");
+	$xio2 = fopen("setup/config/installer_vars/installed.dat", "w+");
 	flock($xio2, LOCK_EX);
 	fwrite($xio2, "1");
 	flock($xio2, LOCK_UN);
