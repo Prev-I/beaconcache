@@ -7,6 +7,8 @@ if(file_exists("no_config/installer/vars_set_here.dat") == false) {
 	flock($xio, LOCK_UN);
 	fclose($xio);
 }
+$start_install = $_GET["installed"];
+if ($start_install == true) {
 	$submitter = $_POST["cache_address"];
 		$final_installer_write .= $submitter;
 		$final_installer_write .= "|";
@@ -89,6 +91,7 @@ if(file_exists("no_config/installer/vars_set_here.dat") == false) {
 	fwrite($xio, $final_installer_write);
 	flock($xio, LOCK_UN);
 	fclose($xio);
+}
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
@@ -142,7 +145,7 @@ if(file_exists("no_config/installer/vars_set_here.dat") == false) {
 				<td bgcolor="#FFFFFF">
 					<br />
 					<div align="left">	
-						<form method="post" action="">
+						<form method="post" action="?installed=1">
 							<label for="cache_address">Cache Address:</label>
 							<input type="text" name="cache_address" value="http://" />
 							<br />
