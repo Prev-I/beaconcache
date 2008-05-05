@@ -26,8 +26,8 @@ if (empty($xio_scan) == false) {
 	$limit_g1_urls_num = $master_value_array[11];
 	$limit_g2_hosts_num = $master_value_array[12];
 	$limit_g2_urls_num = $master_value_array[13];
-	$expire_hosts_num = $master_value_array[14] * 3600;
-	$expire_urls_num = $master_value_array[15] * 3600;
+	$expire_hosts_num = $master_value_array[14];
+	$expire_urls_num = $master_value_array[15];
 	$limit_ip_list_settings = $master_value_array[16];
 	$limit_cache_list_settings = $master_value_array[17];
 	$limit_host_list_settings = $master_value_array[18];

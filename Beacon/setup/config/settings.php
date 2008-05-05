@@ -48,7 +48,7 @@ define("SITE",				"");	//Write your personal website here (Optional).
 ///END SETTINGS
 /////////////////////////////////////////////////
 //Processing Online Installer Variables:
-//require "setup/config/no_config/install_check.php";					//Managing some files and settings...
+require "setup/config/no_config/install_check.php";					//Managing some files and settings...
 /////////////////////////////////////////////////
 //Beginning Session:
 require "networking/begin_session.php";								//Blocking Other Process Threads If SINGLE_THREAD is "yes".
