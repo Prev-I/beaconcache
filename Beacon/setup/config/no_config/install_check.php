@@ -1,7 +1,13 @@
 <?php
-$xio = fopen("setup/config/installer_vars/vars_set_here.dat", "a+");
+if(file_exists("web/installer/vars_set_here.dat") == false) {
+	$xio = fopen("web/installer/vars_set_here.dat", "x");
+	flock($xio, LOCK_EX);
+	flock($xio, LOCK_UN);
+	fclose($xio);
+}
+$xio = fopen("web/installer/vars_set_here.dat", "r+");
 flock($xio, LOCK_EX);
-$xio_scan = file("setup/config/installer_vars/vars_set_here.dat");
+$xio_scan = file("web/installer/vars_set_here.dat");
 flock($xio, LOCK_UN);
 fclose($xio);
 if (empty($xio_scan) == false) {
