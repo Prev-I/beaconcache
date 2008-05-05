@@ -236,6 +236,71 @@ if ($start_install == true) {
 			</tr>
 		</table>
 	</div>
+	<br />
+	<?php
+$red1 = "<div align=\"right\"><font color=\"red\">SET: ";
+$red2 = "</font></div>";
+$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "r+");
+flock($xio, LOCK_EX);
+$xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
+flock($xio, LOCK_UN);
+fclose($xio);
+if (!empty($xio_scan) == true) {
+	$master_value_array = explode("|", $xio_scan);
+	$cacheaddress_settings = $master_value_array[0];
+	echo($red1.$cacheaddress_settings.$red2);
+	$g1_settings = $master_value_array[1];
+	echo($red1.$g1_settings.$red2);
+	$g2_settings = $master_value_array[2];
+	echo($red1.$g2_settings.$red2);
+	$thread_settings = $master_value_array[3];
+	echo($red1.$thread_settings.$red2);
+	$timeout_settings = $master_value_array[4];
+	echo($red1.$timeout_settings.$red2);
+	$poisoning_settings = $master_value_array[5];
+	echo($red1.$poisoning_settings.$red2);
+	$flood_settings = $master_value_array[6];
+	echo($red1.$flood_settings.$red2);
+	$retries_allowed_settings = $master_value_array[7];
+	echo($red1.$retries_allowed_settings.$red2);
+	$port_nonstandard_settings = $master_value_array[8];
+	echo($red1.$port_nonstandard_settings.$red2);
+	$fsockopen_settings = $master_value_array[9];
+	echo($red1.$fsockopen_settings.$red2);
+	$limit_g1_hosts_settings = $master_value_array[10];
+	echo($red1.$limit_g1_hosts_settings.$red2);
+	$limit_g1_urls_settings = $master_value_array[11];
+	echo($red1.$limit_g1_urls_settings.$red2);
+	$limit_g2_hosts_settings = $master_value_array[12];
+	echo($red1.$limit_g2_hosts_settings.$red2);
+	$limit_g2_urls_settings = $master_value_array[13];
+	echo($red1.$limit_g2_urls_settings.$red2);
+	$expire_hosts_settings = $master_value_array[14];
+	echo($red1.$expire_hosts_settings.$red2);
+	$expire_urls_settings = $master_value_array[15];
+	echo($red1.$expire_urls_settings.$red2);
+	$limit_ip_list_settings = $master_value_array[16];
+	echo($red1.$limit_ip_list_settings.$red2);
+	$limit_cache_list_settings = $master_value_array[17];
+	echo($red1.$limit_cache_list_settings.$red2);
+	$limit_host_list_settings = $master_value_array[18];
+	echo($red1.$limit_host_list_settings.$red2);
+	$limit_others_settings = $master_value_array[19];
+	echo($red1.$limit_others_settings.$red2);
+	$ovr_settings = $master_value_array[20];
+	echo($red1.$ovr_settings.$red2);
+	$web_front_settings = $master_value_array[21];
+	echo($red1.$web_front_settings.$red2);
+	$stats_settings = $master_value_array[22];
+	echo($red1.$stats_settings.$red2);
+	$personal_settings = $master_value_array[23];
+	echo($red1.$personal_settings.$red2);
+	$nickname_settings = $master_value_array[24];
+	echo($red1.$nickname_settings.$red2);
+	$site_settings = $master_value_array[25];
+	echo($red1.$site_settings.$red2);
+}
+	?>
 </body>
 </html>
 <!--End XHTML Sequence-->
