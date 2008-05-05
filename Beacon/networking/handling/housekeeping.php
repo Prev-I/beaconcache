@@ -33,12 +33,12 @@ if ($expire_host == false) {
 			$control_reader = fopen("gnutella/hosts/store.dat", "r+");
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella/hosts/store.dat");
-			flock($control_reader, LOCK_UN);
-			fclose($control_reader);
 			$gnutella_counter = count($obtain_gnutella);
 			while(!feof($control_reader)) {
 				$gnutella_counter2 .= fgets($control_reader);
 			}
+			flock($control_reader, LOCK_UN);
+			fclose($control_reader);
 			if ($gnutella_counter >= 1) {
 				$marker = 0;
 				$marker2 = 0;
@@ -83,12 +83,12 @@ if ($expire_host == false) {
 			$control_reader = fopen("gnutella2/hosts/store.dat", "r+");
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella2/hosts/store.dat");
-			flock($control_reader, LOCK_UN);
-			fclose($control_reader);
 			$gnutella_counter = count($obtain_gnutella);
 			while(!feof($control_reader)) {
 				$gnutella_counter2 .= fgets($control_reader);
 			}
+			flock($control_reader, LOCK_UN);
+			fclose($control_reader);
 			if ($gnutella_counter >= 1) {
 				$marker = 0;
 				$marker2 = 0;
@@ -161,12 +161,12 @@ if ($expire_url == false) {
 			$control_reader = fopen("gnutella/caches/good/store.dat", "r+");
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella/caches/good/store.dat");
-			flock($control_reader, LOCK_UN);
-			fclose($control_reader);
 			$gnutella_counter = count($obtain_gnutella);
 			while(!feof($control_reader)) {
 				$gnutella_counter2 .= fgets($control_reader);
 			}
+			flock($control_reader, LOCK_UN);
+			fclose($control_reader);
 			if ($gnutella_counter >= 1) {
 				$marker = 0;
 				$marker2 = 0;
@@ -211,12 +211,12 @@ if ($expire_url == false) {
 			$control_reader = fopen("gnutella2/caches/good/store.dat", "r+");
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella2/caches/good/store.dat");
-			flock($control_reader, LOCK_UN);
-			fclose($control_reader);
 			$gnutella_counter = count($obtain_gnutella);
 			while(!feof($control_reader)) {
 				$gnutella_counter2 .= fgets($control_reader);
 			}
+			flock($control_reader, LOCK_UN);
+			fclose($control_reader);
 			if ($gnutella_counter >= 1) {
 				$marker = 0;
 				$marker2 = 0;
