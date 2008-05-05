@@ -35,7 +35,7 @@ if ($expire_host == false) {
 			$obtain_gnutella = file("gnutella/hosts/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
 			while(!feof($control_reader)) {
-				$gnutella_counter2 .= fgets($control_reader);
+				$obtain_gnutella2 .= fgets($control_reader);
 			}
 			flock($control_reader, LOCK_UN);
 			fclose($control_reader);
@@ -48,7 +48,7 @@ if ($expire_host == false) {
 					list($third_point[$marker], $age[$marker]) = explode("|", $second_point[$marker]);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $double_chek_ipper[$double_check22] == true) {
-							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
+							$ip_check_stri1 = substr_count(, $third_point[$marker]);
 						}
 						if ($ip_check_stri1 >= 2) {
 							$age[$marker] = 1;
@@ -82,7 +82,7 @@ if ($expire_host == false) {
 			$obtain_gnutella = file("gnutella2/hosts/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
 			while(!feof($control_reader)) {
-				$gnutella_counter2 .= fgets($control_reader);
+				$obtain_gnutella2 .= fgets($control_reader);
 			}
 			flock($control_reader, LOCK_UN);
 			fclose($control_reader);
@@ -157,7 +157,7 @@ if ($expire_url == false) {
 			$obtain_gnutella = file("gnutella/caches/good/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
 			while(!feof($control_reader)) {
-				$gnutella_counter2 .= fgets($control_reader);
+				$obtain_gnutella2 .= fgets($control_reader);
 			}
 			flock($control_reader, LOCK_UN);
 			fclose($control_reader);
@@ -204,7 +204,7 @@ if ($expire_url == false) {
 			$obtain_gnutella = file("gnutella2/caches/good/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
 			while(!feof($control_reader)) {
-				$gnutella_counter2 .= fgets($control_reader);
+				$obtain_gnutella2 .= fgets($control_reader);
 			}
 			flock($control_reader, LOCK_UN);
 			fclose($control_reader);
