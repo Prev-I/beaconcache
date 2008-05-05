@@ -1,6 +1,8 @@
 <?php
 ////////Single Thread Check:
-$thread_settings = SINGLE_THREAD;
+if ($thread_settings == false) {
+	$thread_settings = SINGLE_THREAD;
+}
 switch ($thread_settings) {
 	case "yes":
 		$single_thread = true;

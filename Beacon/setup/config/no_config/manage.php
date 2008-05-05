@@ -131,7 +131,7 @@ else {
 	$retries_allowed = "25";
 }
 ////////Number Of G1 Hosts Out Check:
-if ($limit_g1_hosts_settings == false) {
+if ( == false) {
 	$limit_g1_hosts_settings = LIMIT_G1_HOSTS;
 }
 if ($limit_g1_hosts_settings >= 1 && $limit_g1_hosts_settings <= 100) {
