@@ -772,7 +772,7 @@ if ($add_support == true) {
 	echo($supp_output_detailing);
 }
 //WTF - Incomplete Request... :P
-if ($hostfile == false && $urlfile == false && $do_request == false && $statfile == false && $do_ping == false && $give_info == false && $add_support == false) {
+if ($hostfile == false && $urlfile == false && $do_request == false && $statfile == false && $do_ping == false && $give_info == false && $add_support == false && $ping == false) {
 	die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
 }
 }

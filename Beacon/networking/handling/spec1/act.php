@@ -323,7 +323,7 @@ else {
 	die("ERROR: Network not supported\r\n");
 }
 //WTF - Incomplete Request... :P
-if ($hostfile == false && $urlfile == false && $bffile == false && $statfile == false && $do_ping == false) {
+if ($hostfile == false && $urlfile == false && $bffile == false && $statfile == false && $do_ping == false && $ping == false) {
 	die("WARNING: Invalid Format\r\n");
 }
 }
