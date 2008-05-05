@@ -11,7 +11,7 @@ $xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
 flock($xio, LOCK_UN);
 fclose($xio);
 if (empty($xio_scan) == false) {
-	$master_value_array = explode ("|", $xio_scan);
+	$master_value_array = explode("|", $xio_scan);
 	$cacheaddress_settings = $master_value_array[0];
 	$g1_settings = $master_value_array[1];
 	$g2_settings = $master_value_array[2];
