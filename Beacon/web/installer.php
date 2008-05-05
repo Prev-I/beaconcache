@@ -201,31 +201,31 @@ if (empty($install_cont) == true) {
 							<input type="text" name="cache_address" value="http://" />
 							<br />
 							<label for="gnutella">Enable Gnutella:</label>
-							<input type="checkbox" name="gnutella" value="yes" />
+							<input type="text" name="gnutella" value="yes" />
 							<br />
 							<label for="gnutella2">Enable Gnutella2:</label>
-							<input type="checkbox" name="gnutella2" value="yes" />
+							<input type="text" name="gnutella2" value="yes" />
 							<br />
 							<label for="single_thread">One thread limit:</label>
-							<input type="checkbox" name="single_thread" value="yes" />
+							<input type="text" name="single_thread" value="yes" />
 							<br />
 							<label for="timeout">Max. fsockopen timeout:</label>
 							<input type="text" name="timeout" value="10" />
 							<br />
 							<label for="poison">Prevent non-matching IP updates:</label>
-							<input type="checkbox" name="poison" value="yes" />
+							<input type="text" name="poison" value="yes" />
 							<br />
 							<label for="flood">Enable max. connects limit:</label>
-							<input type="checkbox" name="flood" value="yes" />
+							<input type="text" name="flood" value="yes" />
 							<br />
 							<label for="max_connects">Max. connects allowed from a client per hour:</label>
 							<input type="text" name="max_connects" value="10" />
 							<br />
 							<label for="other_port">Can the cache connect to non-port 80 caches?:</label>
-							<input type="checkbox" name="other_port" value="yes" />
+							<input type="text" name="other_port" value="yes" />
 							<br />
 							<label for="fsockopen">Enable fsockopen:</label>
-							<input type="checkbox" name="fsockopen" value="yes" />
+							<input type="text" name="fsockopen" value="yes" />
 							<br />
 							<label for="g1_hosts">Max. Gnutella hosts:</label>
 							<input type="text" name="g1_hosts" value="40" />
@@ -258,16 +258,16 @@ if (empty($install_cont) == true) {
 							<input type="text" name="limit_other_list" value="20" />
 							<br />
 							<label for="override">Should the override variable ovr=1 exist?:</label>
-							<input type="checkbox" name="override" value="yes" />
+							<input type="text" name="override" value="yes" />
 							<br />
 							<label for="web_front">Should the web front exist?:</label>
-							<input type="checkbox" name="web_front" value="yes" />
+							<input type="text" name="web_front" value="yes" />
 							<br />
 							<label for="stats">Should the stats be shown?:</label>
-							<input type="checkbox" name="stats" value="yes" />
+							<input type="text" name="stats" value="yes" />
 							<br />
 							<label for="personal">Should the cache display personal info:</label>
-							<input type="checkbox" name="personal" value="yes" />
+							<input type="text" name="personal" value="yes" />
 							<br />
 							<label for="nickname">What's your name?:</label>
 							<input type="text" name="site" value="" />
