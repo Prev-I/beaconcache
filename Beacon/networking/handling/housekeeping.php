@@ -34,8 +34,8 @@ if ($expire_host == false) {
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella/hosts/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
-			while(!feof($control_reader)) {
-				$obtain_gnutella2 .= fgets($control_reader);
+			foreach ($obtain_gnutella as $hold_val) {
+				$obtain_gnutella2 .= $hold_val;
 			}
 			flock($control_reader, LOCK_UN);
 			fclose($control_reader);
@@ -81,8 +81,8 @@ if ($expire_host == false) {
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella2/hosts/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
-			while(!feof($control_reader)) {
-				$obtain_gnutella2 .= fgets($control_reader);
+			foreach ($obtain_gnutella as $hold_val) {
+				$obtain_gnutella2 .= $hold_val;
 			}
 			flock($control_reader, LOCK_UN);
 			fclose($control_reader);
@@ -156,8 +156,8 @@ if ($expire_url == false) {
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella/caches/good/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
-			while(!feof($control_reader)) {
-				$obtain_gnutella2 .= fgets($control_reader);
+			foreach ($obtain_gnutella as $hold_val) {
+				$obtain_gnutella2 .= $hold_val;
 			}
 			flock($control_reader, LOCK_UN);
 			fclose($control_reader);
@@ -203,8 +203,8 @@ if ($expire_url == false) {
 			flock($control_reader, LOCK_EX);
 			$obtain_gnutella = file("gnutella2/caches/good/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
-			while(!feof($control_reader)) {
-				$obtain_gnutella2 .= fgets($control_reader);
+			foreach ($obtain_gnutella as $hold_val) {
+				$obtain_gnutella2 .= $hold_val;
 			}
 			flock($control_reader, LOCK_UN);
 			fclose($control_reader);
