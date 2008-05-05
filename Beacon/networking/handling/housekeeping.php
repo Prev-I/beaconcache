@@ -49,11 +49,8 @@ if ($expire_host == false) {
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $double_chek_ipper[$double_check22] == true) {
 							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
-							if ($ip_check_stri1 > 1) {
-								$check_sure++;
-							}
 						}
-						if ($check_sure >= 2) {
+						if ($ip_check_stri1 >= 2) {
 							$age[$marker] = 1;
 						}
 					}
@@ -99,11 +96,8 @@ if ($expire_host == false) {
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $double_chek_ipper[$double_check22] == true) {
 							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
-							if ($ip_check_stri1 > 1) {
-								$check_sure++;
-							}
 						}
-						if ($check_sure >= 2) {
+						if ($ip_check_stri1 >= 2) {
 							$age[$marker] = 1;
 						}
 					}
@@ -177,11 +171,8 @@ if ($expire_url == false) {
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $double_chek_ipper[$double_check22] == true) {
 							$url_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
-							if ($url_check_stri1 > 1) {
-								$check_sure++;
-							}
 						}
-						if ($check_sure >= 2) {
+						if ($url_check_stri1 >= 2) {
 							$age[$marker] = 1;
 						}
 					}
@@ -227,11 +218,8 @@ if ($expire_url == false) {
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $double_chek_ipper[$double_check22] == true) {
 							$url_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
-							if ($url_check_stri1 > 1) {
-								$check_sure++;
-							}
 						}
-						if ($check_sure >= 2) {
+						if ($url_check_stri1 >= 2) {
 							$age[$marker] = 1;
 						}
 					}
