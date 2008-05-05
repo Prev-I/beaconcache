@@ -12,7 +12,7 @@ flock($xio, LOCK_UN);
 fclose($xio);
 if (empty($xio_scan) == false) {
 	$master_value_array = explode ("|", $xio_scan);
-	$cacheaddress = $master_value_array[0];
+	$cacheaddress_settings = $master_value_array[0];
 	$g1_settings = $master_value_array[1];
 	$g2_settings = $master_value_array[2];
 	$thread_settings = $master_value_array[3];

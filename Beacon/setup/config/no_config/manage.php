@@ -3,7 +3,9 @@
 ////////This script checks the values in the settings.php file.
 ////////###########################
 ////////Cache Address:
-$cacheaddress_settings = CACHE_ADDRESS;
+if ($cacheaddress_settings == false) {
+	$cacheaddress_settings = CACHE_ADDRESS;
+}
 if ($cacheaddress_settings == false || $cacheaddress_settings == "http://") {
 	$cacheaddress = false;
 }
