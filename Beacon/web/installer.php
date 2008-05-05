@@ -1,12 +1,6 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <!--Begin XHTML Sequence-->
 <?php
-if(file_exists("setup/config/installer_vars/installed.dat") == false) {
-	$xio = fopen("setup/config/installer_vars/installed.dat", "x");
-	flock($xio, LOCK_EX);
-	flock($xio, LOCK_UN);
-	fclose($xio);
-}
 if(file_exists("setup/config/installer_vars/vars_set_here.dat") == false) {
 	$xio = fopen("setup/config/installer_vars/vars_set_here.dat", "x");
 	flock($xio, LOCK_EX);
@@ -148,11 +142,6 @@ if (empty($install_cont) == true) {
 	fwrite($xio, $final_installer_write);
 	flock($xio, LOCK_UN);
 	fclose($xio);
-	$xio2 = fopen("setup/config/installer_vars/installed.dat", "w+");
-	flock($xio2, LOCK_EX);
-	fwrite($xio2, "1");
-	flock($xio2, LOCK_UN);
-	fclose($xio2);
 }
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
