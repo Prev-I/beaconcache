@@ -7,7 +7,6 @@ if(file_exists("installer/vars_set_here.dat") == false) {
 	flock($xio, LOCK_UN);
 	fclose($xio);
 }
-if (empty($install_cont) == true) {
 	$submitter = $_POST["cache_address"];
 		$final_installer_write .= $submitter;
 		$final_installer_write .= "|";
@@ -90,7 +89,6 @@ if (empty($install_cont) == true) {
 	fwrite($xio, $final_installer_write);
 	flock($xio, LOCK_UN);
 	fclose($xio);
-}
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
