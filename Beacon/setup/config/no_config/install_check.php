@@ -4,7 +4,7 @@ flock($xio, LOCK_EX);
 $xio_scan = file("setup/config/installer_vars/vars_set_here.dat");
 flock($xio, LOCK_UN);
 fclose($xio);
-if () {
+if (empty($xio_scan) == false) {
 	$master_value_array = explode ("|", $xio_scan);
 	$cacheaddress = $master_value_array[0];
 	$g1_active = $master_value_array[1];
