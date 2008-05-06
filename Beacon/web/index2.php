@@ -377,7 +377,9 @@ while ($dd_counta >= 0) {
 	$dd_counta--;
 	list($stats_file_host[$dd_counta], $stats_file_age[$dd_counta], ) = explode("|", $stats_file_reads1[$dd_counta]);
 }
-print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>\r\n";
+if ($g1_active == true) {
+	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>\r\n";
+}
 foreach ($stats_file_host as $hosted) {
 	if ($hosted == null) {
 	}
@@ -404,7 +406,9 @@ while ($dd_counta1 >= 0) {
 	$dd_counta1--;
 	list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1], ) = explode("|", $stats_file_reads2[$dd_counta1]);
 }
-print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
+if ($g2_active == true) {
+	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
+}
 foreach ($stats_file_host2 as $hosted2) {
 	if ($hosted2 == null) {
 	}
@@ -431,7 +435,9 @@ while ($dd_counta6 >= 0) {
 	$dd_counta6--;
 	list($stats_file_host6[$dd_counta6], $stats_file_age6[$dd_counta6], ) = explode("|", $stats_file_reads6[$dd_counta6]);
 }
-print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Kademlia:</b></center></td></tr>\r\n";
+if ($kad_active == true) {
+	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Kademlia:</b></center></td></tr>\r\n";
+}
 foreach ($stats_file_host6 as $hosted6) {
 	if ($hosted6 == null) {
 	}
@@ -473,7 +479,9 @@ while ($dd_counta2 >= 0) {
 	$dd_counta2--;
 	list($stats_file_host3[$dd_counta2], $stats_file_age3[$dd_counta2]) = explode("|", $stats_file_reads3[$dd_counta2]);
 }
-print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>\r\n";
+if ($g1_active == true) {
+	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>\r\n";
+}
 foreach ($stats_file_host3 as $hosted3) {
 	if ($hosted3 == null) {
 	}
@@ -500,7 +508,9 @@ while ($dd_counta3 >= 0) {
 	$dd_counta3--;
 	list($stats_file_host4[$dd_counta3], $stats_file_age4[$dd_counta3]) = explode("|", $stats_file_reads4[$dd_counta3]);
 }
-print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
+if ($g2_active == true) {
+	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
+}
 foreach ($stats_file_host4 as $hosted4) {
 	if ($hosted4 == null) {
 	}
@@ -527,7 +537,9 @@ while ($dd_counta5 >= 0) {
 	$dd_counta5--;
 	list($stats_file_host5[$dd_counta5], $stats_file_age5[$dd_counta5]) = explode("|", $stats_file_reads5[$dd_counta5]);
 }
-print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Kademlia:</b></center></td></tr>\r\n";
+if ($kad_active == true) {
+	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Kademlia:</b></center></td></tr>\r\n";
+}
 foreach ($stats_file_host5 as $hosted5) {
 	if ($hosted5 == null) {
 	}
