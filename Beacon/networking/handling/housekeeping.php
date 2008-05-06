@@ -5,7 +5,7 @@
 //And to control list sizes.
 //#################
 //Checking IP Listings...
-function control_ip($which_net, $g1_max_host_size, $g2_max_host_size, $limit_kad_hosts_num, $expire_host) {
+function control_ip($which_net, $g1_max_host_size, $g2_max_host_size, $kad_max_host_size, $expire_host) {
 if ($expire_host == false) {
 	$expire_host = 86400;
 }
@@ -177,7 +177,7 @@ if ($expire_host == false) {
 	}
 }
 //Checking URL Listings...
-function control_url($which_net, $g1_max_url_size, $g2_max_url_size, $limit_kad_urls_num, $expire_url) {
+function control_url($which_net, $g1_max_url_size, $g2_max_url_size, $kad_max_url_size, $expire_url) {
 if ($expire_url == false) {
 	$expire_url = 86400;
 }
