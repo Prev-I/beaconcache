@@ -422,23 +422,23 @@ if(file_exists("kad/hosts/store.dat") == false) {
 }
 $stats = fopen("kad/hosts/store.dat", "r+");
 flock($stats, LOCK_EX);
-$stats_file_reads2 = file("kad/hosts/store.dat");
+$stats_file_reads6 = file("kad/hosts/store.dat");
 flock($stats, LOCK_UN);
 fclose($stats);
-$dd_counta1 = count($stats_file_reads2);
-$dd_countb1 = $dd_counta1;
-while ($dd_counta1 >= 0) {
-	$dd_counta1--;
-	list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1], ) = explode("|", $stats_file_reads2[$dd_counta1]);
+$dd_counta6 = count($stats_file_reads6);
+$dd_countb6 = $dd_counta6;
+while ($dd_counta6 >= 0) {
+	$dd_counta6--;
+	list($stats_file_host6[$dd_counta6], $stats_file_age6[$dd_counta6], ) = explode("|", $stats_file_reads6[$dd_counta6]);
 }
 print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Kademlia:</b></center></td></tr>\r\n";
-foreach ($stats_file_host2 as $hosted2) {
-	if ($hosted2 == null) {
+foreach ($stats_file_host6 as $hosted6) {
+	if ($hosted6 == null) {
 	}
 	else {
-	$dd_countb1--;
-	$now2 = $abcde - $stats_file_age2[$dd_countb1];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted2."\">".$hosted2."</a></td><td bgcolor=\"#ECECEC\">".$now2."</td></tr>\r\n");
+	$dd_countb6--;
+	$now6 = $abcde - $stats_file_age6[$dd_countb6];
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted6."\">".$hosted6."</a></td><td bgcolor=\"#ECECEC\">".$now6."</td></tr>\r\n");
 	}
 }
 ?>
@@ -518,23 +518,23 @@ if(file_exists("kad/caches/good/store.dat") == false) {
 }
 $stats = fopen("kad/caches/good/store.dat", "r+");
 flock($stats, LOCK_EX);
-$stats_file_reads4 = file("kad/caches/good/store.dat");
+$stats_file_reads5 = file("kad/caches/good/store.dat");
 flock($stats, LOCK_UN);
 fclose($stats);
-$dd_counta3 = count($stats_file_reads4);
-$dd_countb3 = $dd_counta3;
-while ($dd_counta3 >= 0) {
-	$dd_counta3--;
-	list($stats_file_host4[$dd_counta3], $stats_file_age4[$dd_counta3]) = explode("|", $stats_file_reads4[$dd_counta3]);
+$dd_counta5 = count($stats_file_reads5);
+$dd_countb5 = $dd_counta5;
+while ($dd_counta5 >= 0) {
+	$dd_counta5--;
+	list($stats_file_host5[$dd_counta5], $stats_file_age5[$dd_counta5]) = explode("|", $stats_file_reads5[$dd_counta5]);
 }
 print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Kademlia:</b></center></td></tr>\r\n";
-foreach ($stats_file_host4 as $hosted4) {
-	if ($hosted4 == null) {
+foreach ($stats_file_host5 as $hosted5) {
+	if ($hosted5 == null) {
 	}
 	else {
-	$dd_countb3--;
-	$now4 = $abcdef - $stats_file_age4[$dd_countb3];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$now4."</td></tr>\r\n");
+	$dd_countb5--;
+	$now5 = $abcdef - $stats_file_age5[$dd_countb5];
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted5."\">".$hosted5."</a></td><td bgcolor=\"#ECECEC\">".$now5."</td></tr>\r\n");
 	}
 }
 ?>

@@ -486,7 +486,7 @@ else {
 //########################
 ////////////////////Kad Updates:
 //########################
-elseif ($which_gnutella == "kad" && $g2_callout == "kad") {
+elseif ($which_gnutella == "kad" && $kad_callout == "kad") {
 $timer_kad_host = time();
 //##############IP Check:
 if ($ip_inprocessing == true) {
@@ -1113,7 +1113,7 @@ if ($add_support == true) {
 		$supp_output_detailing = "i|support|".$g1_callout."\r\n";
 	}
 	if ($kad_callout == true) {
-		$supp_output_detailing .= "i|support|".$kad_callout."\r\n";
+		$supp_output_detailing .= "i|support|".$g2_callout."\r\n";
 	}
 	if ($kad_callout == true) {
 		$supp_output_detailing .= "i|support|".$kad_callout."\r\n";
