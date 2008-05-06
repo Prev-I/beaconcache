@@ -15,7 +15,7 @@ if ($flood_active == true) {
 	if ($ip_track_1 == $incoming_ip && $local_override != "1" && $cache_spec != "none") {
 		if ($cache_spec == "2") {
 			save_warning();
-			die(output_info("", "", "", "", "update", "warning", "early"));
+			die(output_info("", "", "", "", "", "update", "warning", "early"));
 		}
 		else {
 			save_warning();
