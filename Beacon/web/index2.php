@@ -9,6 +9,11 @@
 		header("Location: http://".$this_cache_detect."?net=gnutella2&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter2);
 		exit;
 	}
+	$submitter3 = $_POST["urladd3"];
+	if ($submitter3) {
+		header("Location: http://".$this_cache_detect."?net=kad&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter2);
+		exit;
+	}
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <!--Begin XHTML Sequence-->
@@ -409,6 +414,33 @@ foreach ($stats_file_host2 as $hosted2) {
 	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a></td><td bgcolor=\"#ECECEC\">".$now2."</td></tr>\r\n");
 	}
 }
+if(file_exists("kad/hosts/store.dat") == false) {
+	$stadarwats2 = fopen("kad/hosts/store.dat", "w");
+	flock($stadarwats2, LOCK_EX);
+	flock($stadarwats2, LOCK_UN);
+	fclose($stadarwats2);
+}
+$stats = fopen("kad/hosts/store.dat", "r+");
+flock($stats, LOCK_EX);
+$stats_file_reads2 = file("kad/hosts/store.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
+$dd_counta1 = count($stats_file_reads2);
+$dd_countb1 = $dd_counta1;
+while ($dd_counta1 >= 0) {
+	$dd_counta1--;
+	list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1], ) = explode("|", $stats_file_reads2[$dd_counta1]);
+}
+print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Kademlia:</b></center></td></tr>\r\n";
+foreach ($stats_file_host2 as $hosted2) {
+	if ($hosted2 == null) {
+	}
+	else {
+	$dd_countb1--;
+	$now2 = $abcde - $stats_file_age2[$dd_countb1];
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted2."\">".$hosted2."</a></td><td bgcolor=\"#ECECEC\">".$now2."</td></tr>\r\n");
+	}
+}
 ?>
 </table>
 </td>
@@ -478,6 +510,33 @@ foreach ($stats_file_host4 as $hosted4) {
 	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$now4."</td></tr>\r\n");
 	}
 }
+if(file_exists("kad/caches/good/store.dat") == false) {
+	$stajtttats = fopen("kad/caches/good/store.dat", "w");
+	flock($stajtttats, LOCK_EX);
+	flock($stajtttats, LOCK_UN);
+	fclose($stajtttats);
+}
+$stats = fopen("kad/caches/good/store.dat", "r+");
+flock($stats, LOCK_EX);
+$stats_file_reads4 = file("kad/caches/good/store.dat");
+flock($stats, LOCK_UN);
+fclose($stats);
+$dd_counta3 = count($stats_file_reads4);
+$dd_countb3 = $dd_counta3;
+while ($dd_counta3 >= 0) {
+	$dd_counta3--;
+	list($stats_file_host4[$dd_counta3], $stats_file_age4[$dd_counta3]) = explode("|", $stats_file_reads4[$dd_counta3]);
+}
+print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Kademlia:</b></center></td></tr>\r\n";
+foreach ($stats_file_host4 as $hosted4) {
+	if ($hosted4 == null) {
+	}
+	else {
+	$dd_countb3--;
+	$now4 = $abcdef - $stats_file_age4[$dd_countb3];
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$now4."</td></tr>\r\n");
+	}
+}
 ?>
 </table>
 <br />
@@ -493,6 +552,12 @@ foreach ($stats_file_host4 as $hosted4) {
 <form method="post" action="">
 <input name="urladd2" type="text" id="urladd2" />
 <input name="urladder2" id="urladder2" type="submit" value="Add A G2 Cache" />
+</form></center>
+<center>
+<label for="urladd3">Add A Kademlia Cache:</label>
+<form method="post" action="">
+<input name="urladd3" type="text" id="urladd3" />
+<input name="urladder3" id="urladder2" type="submit" value="Add A Kad Cache" />
 </form></center>
 </td>
 </tr>
@@ -529,14 +594,23 @@ if ($nickname == true || $sitenamer == true) {
 <?php
 echo ("<tr align=\"left\"><td class=\"color3\"><b>Cache Build: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>\r\n");
 print "<tr align=\"left\"><td class=\"color2\"><b>Networks Enabled: </b><font color=\"#7777FF\">\r\n";
-if ($g1_active == true && $g2_active == true) {
+if ($g1_active == true && $g2_active == true && $kad_active != true) {
 	print "Gnutella and Gnutella2";
 }
-elseif ($g1_active == true && $g2_active == false) {
+elseif ($g1_active == true && $g2_active == false && $kad_active != true) {
 	print "Gnutella";
 }
-elseif ($g1_active == false && $g2_active == true) {
+elseif ($g1_active == false && $g2_active == true && $kad_active != true) {
 	print "Gnutella2";
+}
+elseif ($g1_active == true && $g2_active == true && $kad_active == true) {
+	print "Gnutella, Gnutella2, and Kademlia";
+}
+elseif ($g1_active == true && $g2_active == false && $kad_active == true) {
+	print "Gnutella and Kademlia";
+}
+elseif ($g1_active == false && $g2_active == true && $kad_active == true) {
+	print "Gnutella2 and Kademlia";
 }
 else {
 	print "None :<";
