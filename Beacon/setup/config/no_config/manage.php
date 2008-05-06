@@ -274,6 +274,18 @@ if (filesize("gnutella2/caches/good/store.dat") > $hardlimit2) {
 	flock($writeover2, LOCK_UN);
 	fclose($writeover2);
 }
+if(file_exists("kad/caches/good/store.dat") == false) {
+	$lld = fopen("kad/caches/good/store.dat", "x");
+	flock($lld, LOCK_EX);
+	flock($lld, LOCK_UN);
+	fclose($lld);
+}
+if (filesize("kad/caches/good/store.dat") > $hardlimit2) {
+	$writeover2 = fopen("kad/caches/good/store.dat", "w");
+	flock($writeover2, LOCK_EX);
+	flock($writeover2, LOCK_UN);
+	fclose($writeover2);
+}
 ////////Maximum Size Allowed For Host List
 if ($limit_host_list_settings == false) {
 	$limit_host_list_settings = LIMIT_HOST_LIST;
@@ -299,6 +311,18 @@ if(file_exists("gnutella2/hosts/store.dat") == false) {
 }
 if (filesize("gnutella2/hosts/store.dat") > $hardlimit3) {
 	$writeover4 = fopen("gnutella2/hosts/store.dat", "w");
+	flock($writeover4, LOCK_EX);
+	flock($writeover4, LOCK_UN);
+	fclose($writeover4);
+}
+if(file_exists("kad/hosts/store.dat") == false) {
+	$as = fopen("kad/hosts/store.dat", "x");
+	flock($as, LOCK_EX);
+	flock($as, LOCK_UN);
+	fclose($as);
+}
+if (filesize("kad/hosts/store.dat") > $hardlimit3) {
+	$writeover4 = fopen("kad/hosts/store.dat", "w");
 	flock($writeover4, LOCK_EX);
 	flock($writeover4, LOCK_UN);
 	fclose($writeover4);
