@@ -225,7 +225,7 @@ else {
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
 else {
-	die("WARNING: Invalid Format\r\n");
+	//die("WARNING: Invalid Format\r\n");
 }
 }
 //#############################################################################################END Updates
