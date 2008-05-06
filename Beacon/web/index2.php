@@ -11,7 +11,7 @@
 	}
 	$submitter3 = $_POST["urladd3"];
 	if ($submitter3) {
-		header("Location: http://".$this_cache_detect."?net=kad&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter2);
+		header("Location: http://".$this_cache_detect."?net=kad&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter3);
 		exit;
 	}
 ?>
