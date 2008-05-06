@@ -247,37 +247,33 @@ flock($xio, LOCK_UN);
 fclose($xio);
 if (!empty($xio_scan)) {
 $poroto = explode("|", $xio_scan);
-	list($cacheaddress_settings[0], $g1_settings[0], $g2_settings[0], $thread_settings[0], $timeout_settings[0], $poisoning_settings[0],
-	$flood_settings[0], $retries_allowed_settings[0], $port_nonstandard_settings[0], $fsockopen_settings[0], $limit_g1_hosts_settings[0],
-	$limit_g1_urls_settings[0], $limit_g2_hosts_settings[0], $limit_g2_urls_settings[0], $expire_hosts_settings[0], $expire_urls_settings[0],
-	$limit_ip_list_settings[0], $limit_cache_list_settings[0], $limit_host_list_settings[0], $limit_others_settings[0], $ovr_settings[0],
-	$web_front_settings[0], $stats_settings[0], $personal_settings[0], $nickname_settings[0], $site_settings[0]) = $poroto;
-	echo($red1." Cache Address - ".$cacheaddress_settings[0].$red2);
-	echo($red1." Gnutella Enabled? - ".$g1_settings[0].$red2);
-	echo($red1." Gnutella2 Enabled? - ".$g2_settings[0].$red2);
-	echo($red1." Single Thread Limit? - ".$thread_settings[0].$red2);
-	echo($red1." Timeout For Fsockopen In Seconds - ".$timeout_settings[0].$red2);
-	echo($red1." Protection From Poisoning? - ".$poisoning_settings[0].$red2);
-	echo($red1." Protection From Flooding? - ".$flood_settings[0].$red2);
-	echo($red1." Limit Before Flood Detected - ".$retries_allowed_settings[0].$red2);
-	echo($red1." Can Beacon Connect To Non-Port 80 Caches? - ".$port_nonstandard_settings[0].$red2);
-	echo($red1." Fsockopen Enabled? - ".$fsockopen_settings[0].$red2);
-	echo($red1." Lisitng Limit For Gnutella Hosts - ".$limit_g1_hosts_settings[0].$red2);
-	echo($red1." Lisitng Limit For Gnutella URLs - ".$limit_g1_urls_settings[0].$red2);
-	echo($red1." Lisitng Limit For Gnutella2 Hosts - ".$limit_g2_hosts_settings[0].$red2);
-	echo($red1." Lisitng Limit For Gnutella2 URLs - ".$limit_g2_urls_settings[0].$red2);
-	echo($red1." Time In Hours Before Host Expire? - ".$expire_hosts_settings[0].$red2);
-	echo($red1." Time In Hours Before URL Expire? - ".$expire_urls_settings[0].$red2);
-	echo($red1." Max. Size (Kilobytes) For The IP List? - ".$limit_ip_list_settings[0].$red2);
-	echo($red1." Max. Size (Kilobytes) For The Cache Lists? - ".$limit_cache_list_settings[0].$red2);
-	echo($red1." Max. Size (Kilobytes) For The Host Lists? - ".$limit_host_list_settings[0].$red2);
-	echo($red1." Max. Size (Kilobytes) For The Other Lists? - ".$limit_others_settings[0].$red2);
-	echo($red1." Enable The ovr=1 Variable? - ".$ovr_settings[0].$red2);
-	echo($red1." Enable The Web Front? - ".$web_front_settings[0].$red2);
-	echo($red1." Enable The Stats For Beacon Cache? - ".$stats_settings[0].$red2);
-	echo($red1." Enable Personal Info? - ".$personal_settings[0].$red2);
-	echo($red1." What's Your Nickname? - ".$nickname_settings[0].$red2);
-	echo($red1." What's Your Personal Website? - ".$site_settings[0].$red2);
+$listerj = $poroto;
+	echo($red1." Cache Address - ".$listerj[0].$red2);
+	echo($red1." Gnutella Enabled? - ".$listerj[1].$red2);
+	echo($red1." Gnutella2 Enabled? - ".$listerj[2].$red2);
+	echo($red1." Single Thread Limit? - ".$listerj[3].$red2);
+	echo($red1." Timeout For Fsockopen In Seconds - ".$listerj[4].$red2);
+	echo($red1." Protection From Poisoning? - ".$listerj[5].$red2);
+	echo($red1." Protection From Flooding? - ".$listerj[6].$red2);
+	echo($red1." Limit Before Flood Detected - ".$listerj[7].$red2);
+	echo($red1." Can Beacon Connect To Non-Port 80 Caches? - ".$listerj[8].$red2);
+	echo($red1." Fsockopen Enabled? - ".$listerj[9].$red2);
+	echo($red1." Lisitng Limit For Gnutella Hosts - ".$listerj[10].$red2);
+	echo($red1." Lisitng Limit For Gnutella URLs - ".$listerj[11].$red2);
+	echo($red1." Lisitng Limit For Gnutella2 Hosts - ".$listerj[12].$red2);
+	echo($red1." Lisitng Limit For Gnutella2 URLs - ".$listerj[13].$red2);
+	echo($red1." Time In Hours Before Host Expire? - ".$listerj[14].$red2);
+	echo($red1." Time In Hours Before URL Expire? - ".$listerj[15].$red2);
+	echo($red1." Max. Size (Kilobytes) For The IP List? - ".$listerj[16].$red2);
+	echo($red1." Max. Size (Kilobytes) For The Cache Lists? - ".$listerj[17].$red2);
+	echo($red1." Max. Size (Kilobytes) For The Host Lists? - ".$listerj[18].$red2);
+	echo($red1." Max. Size (Kilobytes) For The Other Lists? - ".$listerj[19].$red2);
+	echo($red1." Enable The ovr=1 Variable? - ".$listerj[20].$red2);
+	echo($red1." Enable The Web Front? - ".$listerj[21].$red2);
+	echo($red1." Enable The Stats For Beacon Cache? - ".$listerj[22].$red2);
+	echo($red1." Enable Personal Info? - ".$listerj[23].$red2);
+	echo($red1." What's Your Nickname? - ".$listerj[24].$red2);
+	echo($red1." What's Your Personal Website? - ".$listerj[25].$red2);
 }
 	?>
 </body>

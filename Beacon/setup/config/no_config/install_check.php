@@ -12,36 +12,32 @@ flock($xio, LOCK_UN);
 fclose($xio);
 if (!empty($xio_scan)) {
 $poroto = explode("|", $xio_scan);
-	list($cacheaddress_settings1[0], $g1_settings1[0], $g2_settings1[0], $thread_settings1[0], $timeout_settings1[0], $poisoning_settings1[0],
-	$flood_settings1[0], $retries_allowed_settings1[0], $port_nonstandard_settings1[0], $fsockopen_settings1[0], $limit_g1_hosts_settings1[0],
-	$limit_g1_urls_settings1[0], $limit_g2_hosts_settings1[0], $limit_g2_urls_settings1[0], $expire_hosts_settings1[0], $expire_urls_settings1[0],
-	$limit_ip_list_settings1[0], $limit_cache_list_settings1[0], $limit_host_list_settings1[0], $limit_others_settings1[0], $ovr_settings1[0],
-	$web_front_settings1[0], $stats_settings1[0], $personal_settings1[0], $nickname_settings1[0], $site_settings1[0]) = $poroto;
-$cacheaddress_settings = $cacheaddress_settings1[0];
-$g1_settings = $g1_settings1[0];
-$g2_settings = $g2_settings1[0];
-$thread_settings = $thread_settings1[0];
-$timeout_settings = $timeout_settings1[0];
-$poisoning_settings = $poisoning_settings1[0];
-$flood_settings = $flood_settings1[0];
-$retries_allowed_settings = $retries_allowed_settings1[0];
-$port_nonstandard_settings = $port_nonstandard_settings1[0];
-$fsockopen_settings = $fsockopen_settings1[0];
-$limit_g1_hosts_settings = $limit_g1_hosts_settings1[0];
-$limit_g1_urls_settings = $limit_g1_urls_settings1[0];
-$limit_g2_hosts_settings = $limit_g2_hosts_settings1[0];
-$limit_g2_urls_settings = $limit_g2_urls_settings1[0];
-$expire_hosts_settings = $expire_hosts_settings1[0];
-$expire_urls_settings = $expire_urls_settings1[0];
-$limit_ip_list_settings = $limit_ip_list_settings1[0];
-$limit_cache_list_settings = $limit_cache_list_settings1[0];
-$limit_host_list_settings = $limit_host_list_settings1[0];
-$limit_others_settings = $limit_others_settings1[0];
-$ovr_settings = $ovr_settings1[0];
-$web_front_settings = $web_front_settings1[0];
-$stats_settings = $stats_settings1[0];
-$personal_settings = $personal_settings1[0];
-$nickname_settings = $nickname_settings1[0];
-$site_settings = $site_settings1[0];
+$listerj = $poroto;
+$cacheaddress_settings = $listerj[0];
+$g1_settings = $listerj[1];
+$g2_settings = $listerj[2];
+$thread_settings = $listerj[3];
+$timeout_settings = $listerj[4];
+$poisoning_settings = $listerj[5];
+$flood_settings = $listerj[6];
+$retries_allowed_settings = $listerj[7];
+$port_nonstandard_settings = $listerj[8];
+$fsockopen_settings = $listerj[9];
+$limit_g1_hosts_settings = $listerj[10];
+$limit_g1_urls_settings = $listerj[11];
+$limit_g2_hosts_settings = $listerj[12];
+$limit_g2_urls_settings = $listerj[13];
+$expire_hosts_settings = $listerj[14];
+$expire_urls_settings = $listerj[15];
+$limit_ip_list_settings = $listerj[16];
+$limit_cache_list_settings = $listerj[17];
+$limit_host_list_settings = $listerj[18];
+$limit_others_settings = $listerj[]19;
+$ovr_settings = $listerj[20];
+$web_front_settings = $listerj[21];
+$stats_settings = $listerj[22];
+$personal_settings = $listerj[23];
+$nickname_settings = $listerj[24];
+$site_settings = $listerj[25];
 }
 ?>
