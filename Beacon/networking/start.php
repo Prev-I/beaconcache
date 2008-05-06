@@ -16,6 +16,9 @@ if ($g1_active == true) {
 if ($g2_active == true) {
 	$g2_callout = "gnutella2";						//Gnutella2 Enabled
 }
+if ($kad_active == true) {
+	$kad_callout = "kad";							//Kademlia Enabled
+}
 /////////////////////////////////////////////////
 //Current Folder:
 $curr_location = $_SERVER["PHP_SELF"];				//Folder of gwc.php

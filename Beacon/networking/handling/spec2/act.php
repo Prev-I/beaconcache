@@ -65,24 +65,24 @@ if ($ff_count == true) {			//Give Error
 	$ip_bad = true;
 }
 if ($ff_count == false && $ip_inprocessing == true) {
-	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out, $expire_hosts_num);
+	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
 	if ($ok_safer == true) {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", ""));
 	}
 	else {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", ""));
 	}
 }
 elseif ($ip_alrd == true) {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "ip_already"));
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already"));
 	save_warning();
 }
 elseif ($ip_bad == true) {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
 }
 else {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
 }
 }
@@ -212,29 +212,29 @@ if ($cache_url_inprocessing == false) {
 		$existed_alittle = true;
 }
 if ($d_count == false && $cache_url_inprocessing != false) {
-	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
+	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	if ($ok_safer == true) {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", ""));
 	}
 	else {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", ""));
 	}
 }
 elseif ($already_updated == true) {
 	if ($ok_safer == true) {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", ""));
 	}
 	else {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "already"));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already"));
 	}
 	save_warning();
 }
 elseif ($existed_alittle == true) {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
 }
 else {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
@@ -300,24 +300,24 @@ if ($q_count == true) {		//Error
 		$ip_bad == true;
 }
 if ($q_count == false && $ip_inprocessing == true) {
-	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $cluster_out, $expire_hosts_num);
+	host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
 	if ($ok_safer == true) {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", ""));
 	}
 	else {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", ""));
 	}
 }
 elseif ($ip_alrd == true) {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "ip_already"));
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already"));
 	save_warning();
 }
 elseif ($ip_bad == true) {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
 }
 else {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
 }
 }
@@ -452,29 +452,269 @@ if ($cache_url_inprocessing == false) {
 		$existed_alittle = true;
 }
 if ($c_count == false && $cache_url_inprocessing != false) {
-	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella2_host, $limit_g1_urls_num, $limit_g2_urls_num, $expire_urls_num);
+	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella2_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	if ($ok_safer == true) {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", ""));
 	}
 	else {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", ""));
 	}
 }
 elseif ($already_updated == true) {
 	if ($ok_safer == true) {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok_safe", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", ""));
 	}
 	else {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "ok", "already"));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already"));
 	}
 	save_warning();
 }
 elseif ($existed_alittle == true) {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
 }
 else {
-	echo (output_info($which_gnutella, $g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
+	save_warning();
+}
+	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
+}
+else {
+	die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
+}
+}
+//########################
+////////////////////Kad Updates:
+//########################
+elseif ($which_gnutella == "kad" && $g2_callout == "kad") {
+$timer_kad_host = time();
+//##############IP Check:
+if ($ip_inprocessing == true) {
+/////IP File Check:
+if (file_exists("kad/hosts/store.dat") == false) {
+	$creation1 = fopen("kad/hosts/store.dat", "x");
+	flock($creation1, LOCK_EX);
+	flock($creation1, LOCK_UN);
+	fclose($creation1);
+}
+////////IP Variable Poisoning Protection:
+if ($poisoning_active == true) {
+	$ip_dissasib = explode(":", $ip_inprocessing);
+	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
+		$q_count++;
+		write_poison();
+	}
+}
+list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
+if ($ip_check[0] == false) {			//Checking For The IP Number
+	$q_count++;
+}
+if ($ip_check_port[0] == false) {		//Checking For The Port Number
+	$q_count++;
+}
+else {
+	if(is_numeric($ip_check_port) == false) {
+		$q_count++;
+	}
+}
+//Checking For Duplicates
+$control_reader = fopen("kad/hosts/store.dat", "r+");
+flock($control_reader, LOCK_EX);
+$double_checker = file("kad/hosts/store.dat");
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
+list($double_cip, ) = explode(":", $ip_inprocessing);
+for ($double_check22 = $limit_g2_hosts_num; $double_check22 >= 0; $double_check22--) {
+	list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
+	list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+	if ($double_che_ipper[$double_check22] == $double_cip) {
+		$q_count++;
+		$ip_alrd = true;
+	}
+	else {
+	}
+}
+//Wrap-Up
+if ($q_count == true) {		//Error
+		$ip_inprocessing = false;
+		$ip_bad == true;
+}
+if ($q_count == false && $ip_inprocessing == true) {
+	host_save($which_gnutella, $ip_inprocessing, $timer_kad_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
+	if ($ok_safer == true) {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", ""));
+	}
+	else {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", ""));
+	}
+}
+elseif ($ip_alrd == true) {
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already"));
+	save_warning();
+}
+elseif ($ip_bad == true) {
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
+	save_warning();
+}
+else {
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
+	save_warning();
+}
+}
+if ($cache_url_inprocessing == true) {
+//##############URL Check:
+//URL File Check:
+if (file_exists("kad/caches/good/store.dat") == false) {
+	$creation6 = fopen("kad/caches/good/store.dat", "x");
+	flock($creation6, LOCK_EX);
+	flock($creation6, LOCK_UN);
+	fclose($creation6);
+}
+//Checking For Duplicates:
+$control_reader = fopen("kad/caches/good/store.dat", "r+");
+flock($control_reader, LOCK_EX);
+$double_checker = file("kad/caches/good/store.dat");
+flock($control_reader, LOCK_UN);
+fclose($control_reader);
+$this_cache_detect2 = "http://".$this_cache_detect;
+if (!empty($double_checker)) {
+for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22--) {
+	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
+	if ($cache_url_inprocessing == true && $double_chek_ipper[$double_check22] == true) {
+		$url_check_stri1 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing);
+		$url_check_stri2 = stristr($cache_url_inprocessing, $double_chek_ipper[$double_check22]);
+	}
+	if ($url_check_stri1 == true || $url_check_stri2 == true) {
+		$c_count++;
+		$already_updated = true;
+	}
+	else {
+	}
+}
+}
+if (stristr($this_cache_detect2, $cache_url_inprocessing) == true || stristr($cache_url_inprocessing, $this_cache_detect2) == true) {
+	$c_count++;
+	$already_updated = true;
+}
+if ($c_count == true) {
+	$no_connecting = true;
+}
+//URL Connection Test:
+if (strstr($cache_url_inprocessing, "nyud.net") == true) {
+	$cache_url_inprocessing = false;
+}
+if (strstr($cache_url_inprocessing, "http://") == true) {
+	$cache_url_arr = explode("://", $cache_url_inprocessing);
+}
+else {
+	$c_count++;
+	$cache_url_inprocessing = false;
+	$no_connecting = true;
+}
+if (strstr($cache_url_arr[1], "/") == true) {
+	$folder_slash_num = strpos($cache_url_arr[1], "/");						//Where The Folder Begins...
+	$url_final = substr($cache_url_arr[1], 0, $folder_slash_num);			//Getting The Main Site Address
+	$folder_carry_later = substr($cache_url_arr[1], $folder_slash_num);		//Getting The Main Site Folder Address
+}
+else {
+	$url_final = $cache_url_arr[1];
+}
+if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
+	$c_count++;
+	$cache_url_inprocessing = false;
+	$no_connecting = true;
+}
+else {
+}
+if (strpos($url_final, ":") == true) {
+	$url_final_check = explode(":", $url_final);
+	$url_final = $url_final_check[0];
+}
+if ($url_final_check[1] == false) {
+	$cache_check_port = 80;
+}
+elseif ($url_final_check[1] != 80 && $port_nonstandard == false) {
+	$no_connecting = true;
+}
+else {
+	$cache_check_port = $url_final_check[1];
+}
+$url_final = "".$url_final;
+if ($no_connecting == false && $fsockopen_active == true) {
+	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
+}
+if ($connecting == false && $fsockopen_active == true) {	
+	$cache_url_inprocessing = false;
+	$c_count++;
+	$existed_alittle = true;
+}
+elseif ($fsockopen_active == false) {
+	$cache_url_inprocessing = $cache_url_inprocessing;
+}
+else {	//If Connected, Will Try To See If It's A Cache Or Not	
+	$folder_carry_later = $folder_carry_later."?ping=1&client=TEST&version=".$very_short_name."&net=kad";	//Adding The Ping Command
+	$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
+	$cacheping .= "Host: ".$url_final."\r\n";
+	$cacheping .= "Connection: Close"."\r\n\r\n";
+	fwrite($connecting, $cacheping);		//Sending The Data
+	while(!feof($connecting)) {
+		$conngets .= fgets($connecting);	//Getting The Data
+	}
+	$success_q = strstr($conngets, "PONG");
+	$success_q2 = stristr($conngets, "i|pong");
+	$success_q3 = stristr($conngets, "kad");
+	$success_q4 = stristr($conngets, "GhostWhiteCrab");
+	$success_q5 = stristr($conngets, "GWebCache");
+	$success_q6 = stristr($conngets, "CheaterCache");
+	$success_q7 = stristr($conngets, "PHPGnuCacheII");
+	$success_kill = stristr($conngets, "i|net-not-supported");
+	$success_kill2 = stristr($conngets, "ERROR: Network not supported");
+	$success_mute = stristr($conngets, "MWebCache");
+	if ($success_q == true || $success_q2 == true) {	//"PONG" and "i|pong" detect...
+		if ($success_q3 == false && $success_q4 == false && $success_q5 == false && $success_q6 == false && $success_q7 == false && $success_mute == true) {
+			$c_count++;
+			$existed_alittle = true;
+		}
+		if ($success_kill == true || $success_kill2 == true) {		//"net-not-supported" detect...
+			$c_count++;
+			$existed_alittle = true;
+		}
+	}
+	else {												//NOT A GWebCache...
+		$c_count++;
+		$existed_alittle = true;
+	}
+	fclose($connecting);
+}
+//Wrap-Up
+if ($cache_url_inprocessing == false) {
+		$c_count++;
+		$existed_alittle = true;
+}
+if ($c_count == false && $cache_url_inprocessing != false) {
+	good_url_save($which_gnutella, $cache_url_inprocessing, $timer_kad_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+	if ($ok_safer == true) {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", ""));
+	}
+	else {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", ""));
+	}
+}
+elseif ($already_updated == true) {
+	if ($ok_safer == true) {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", ""));
+	}
+	else {
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already"));
+	}
+	save_warning();
+}
+elseif ($existed_alittle == true) {
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
+	save_warning();
+}
+else {
+	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
@@ -724,6 +964,122 @@ else {
 	echo ("i|nothing");
 }
 }
+//########################
+////////////////////Kad Requests:
+//########################
+elseif ($which_gnutella == "kad" && $kad_callout == "kad") {
+$time_rd2 = time();
+$reader5_reader = fopen("kad/hosts/store.dat", "r+");
+flock($reader5_reader, LOCK_EX);
+$getting_hosts_kad = file("kad/hosts/store.dat");
+flock($reader5_reader, LOCK_UN);
+fclose($reader5_reader);
+$reader6_reader = fopen("kad/hosts/store.dat", "r+");
+flock($reader6_reader, LOCK_EX);
+$getting_caches_kad = file("kad/caches/good/store.dat");
+flock($reader6_reader, LOCK_UN);
+fclose($reader6_reader);
+$gh = count($getting_hosts_kad);
+$gh_gh = count($getting_caches_kad);
+while ($gh >= 0) {
+	list($kad_ip_hosts_read[$gh], $kad_age_hosts_read[$gh], $cluster_outputs[$gh]) = explode("|", $getting_hosts_kad[$gh]);
+	$kad_age_hosts_diff[$gh] = $time_rd2 - $kad_age_hosts_read[$gh];
+	$gh--;
+}
+while ($gh_gh >= 0) {
+	list($kad_url_caches_read[$gh_gh], $kad_age_caches_read[$gh_gh]) = explode("|", $getting_caches_kad[$gh_gh]);
+	$kad_age_caches_diff[$gh_gh] = $time_rd2 - $kad_age_caches_read[$gh_gh];
+	$gh_gh--;
+}
+if ($hostfile == true || $urlfile == true) {
+	if ($hostfile == true) {	//Seeing if the hostfile request was given
+//##############Outputting Hosts:
+		for ($i = 0; $i <= $limit_kad_hosts_num;) {
+			if ($kad_ip_hosts_read[0] == null) {
+				$pong_kad_output .= "i|nothing\r\n";
+				$pong_kad_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No kad hosts exist!
+			}
+			if ($kad_ip_hosts_read[$i] == null) {
+				$i = $limit_kad_hosts_num;	//To prevent CPU wastage! :P
+			}
+			if ($kad_ip_hosts_read[$i] != null) {
+				if ($cluster_outputs[$i] == false) {
+					$pong_kad_output .= output_host($kad_ip_hosts_read[$i], $kad_age_hosts_diff[$i], false);
+					$pong_kad_output .= "\r\n";
+				}
+				elseif ($cluster_outputs[$i] == true) {
+					$pong_kad_output .= output_host($kad_ip_hosts_read[$i], $kad_age_hosts_diff[$i], $cluster_outputs[$i]);
+				}
+				$save_cpu_time_3 = $i;	//To prevent CPU wastage during cleaning! :P
+			}
+			$i++;
+		}
+	}
+	if ($urlfile == true) {	//Seeing if the urlfile request was given
+//##############Outputting Caches:
+		for ($j = 0; $j <= $limit_kad_urls_num;) {
+			if ($kad_url_caches_read[0] == null) {
+				$pong_kad_output .= "i|nothing\r\n";
+				$pong_kad_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No kad alt. caches exist!
+			}
+			if ($kad_url_caches_read[$j] == null) {
+				$j = $limit_kad_urls_num;	//To prevent CPU wastage! :P
+			}
+			if ($kad_url_caches_read[$j] != null) {
+				$pong_kad_output .= output_url($kad_url_caches_read[$j], $kad_age_caches_diff[$j]);
+				$pong_kad_output .= "\r\n";
+				$save_cpu_time_4 = $j;	//To prevent CPU wastage during cleaning! :P
+			}
+			$j++;
+		}
+	}
+}
+else {
+//##############Outputting Hosts And Caches:
+for ($i = 0; $i <= $limit_kad_hosts_num;) {
+		if ($kad_ip_hosts_read[0] == null) {
+			$pong_kad_output .= "i|nothing\r\n";
+			$pong_kad_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No kad hosts exist!
+		}
+		if ($kad_ip_hosts_read[$i] == null) {
+			$i = $limit_kad_hosts_num;	//To prevent CPU wastage! :P
+		}
+		if ($kad_ip_hosts_read[$i] != null) {
+			if ($cluster_outputs[$i] == false) {
+				$pong_kad_output .= output_host($kad_ip_hosts_read[$i], $kad_age_hosts_diff[$i], false);
+				$pong_kad_output .= "\r\n";
+			}
+			elseif ($cluster_outputs[$i] == true) {
+				$pong_kad_output .= output_host($kad_ip_hosts_read[$i], $kad_age_hosts_diff[$i], $cluster_outputs[$i]);
+			}
+			$save_cpu_time_3 = $i;	//To prevent CPU wastage during cleaning! :P
+		}
+		$i++;
+	}
+for ($j = 0; $j <= $limit_kad_urls_num;) {
+		if ($kad_url_caches_read[0] == null) {
+			$pong_kad_output .= "i|nothing\r\n";
+			$pong_kad_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No kad alt. caches exist!
+		}
+		if ($kad_url_caches_read[$j] == null) {
+			$j = $limit_kad_urls_num;	//To prevent CPU wastage! :P
+		}
+		if ($kad_url_caches_read[$j] != null) {
+			$pong_kad_output .= output_url($kad_url_caches_read[$j], $kad_age_caches_diff[$j]);
+			$pong_kad_output .= "\r\n";
+			$save_cpu_time_4 = $j;	//To prevent CPU wastage during cleaning! :P
+		}
+		$j++;
+	}
+}
+//##############Outputting Result:
+if ($pong_kad_output != null || $pong_kad_output == true) {
+	echo ($pong_kad_output);
+}
+else {
+	echo ("i|nothing");
+}
+}
 else {
 	die("ERROR: Network not supported\r\n"."i|net-not-supported\r\n");
 }
@@ -756,8 +1112,11 @@ if ($add_support == true) {
 	if ($g1_callout == true) {
 		$supp_output_detailing = "i|support|".$g1_callout."\r\n";
 	}
-	if ($g2_callout == true) {
-		$supp_output_detailing .= "i|support|".$g2_callout."\r\n";
+	if ($kad_callout == true) {
+		$supp_output_detailing .= "i|support|".$kad_callout."\r\n";
+	}
+	if ($kad_callout == true) {
+		$supp_output_detailing .= "i|support|".$kad_callout."\r\n";
 	}
 	$supp_output_detailing .= "i|compression|"."none"."\r\n";
 	$supp_output_detailing .= "i|compression|"."none"."\r\n";

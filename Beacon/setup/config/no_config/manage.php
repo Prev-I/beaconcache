@@ -42,6 +42,20 @@ switch ($g2_settings) {
 	default:
 		$g2_active = false;
 }
+//Kad:
+if ($kad_settings == false) {
+	$kad_settings = KAD;
+}
+switch ($kad_settings) {
+	case "yes":
+		$kad_active = true;
+		break;
+	case "no":
+		$kad_active = false;
+		break;
+	default:
+		$kad_active = false;
+}
 ////////UDP Check:
 if ($udp_settings == false) {
 	$udp_settings = UDP;
@@ -171,6 +185,26 @@ if ($limit_g2_urls_settings >= 1 && $limit_g2_urls_settings <= 50) {
 }
 else {
 	$limit_g2_urls_num = "10";
+}
+////////Number Of Kad Hosts Out Check:
+if ($limit_kad_hosts_settings == false) {
+	$limit_kad_hosts_settings = LIMIT_KAD_HOSTS;
+}
+if ($limit_kad_hosts_settings >= 1 && $limit_kad_hosts_settings <= 100) {
+	$limit_kad_hosts_num = $limit_kad_hosts_settings;
+}
+else {
+	$limit_kad_hosts_num = "25";
+}
+////////Number Of Kad URLs Out Check:
+if ($limit_kad_urls_settings == false) {
+	$limit_kad_urls_settings = LIMIT_KAD_URLS;
+}
+if ($limit_kad_urls_settings >= 1 && $limit_kad_urls_settings <= 50) {
+	$limit_kad_urls_num = $limit_kad_urls_settings;
+}
+else {
+	$limit_kad_urls_num = "10";
 }
 ////////Max. Number Of Hours For Hosts Before Expire:
 if ($expire_hosts_settings == false) {

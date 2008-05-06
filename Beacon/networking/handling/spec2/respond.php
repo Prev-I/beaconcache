@@ -6,19 +6,28 @@
 //#output responses.
 //###########
 //////////////////I - Informational Response:
-function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $info_field_2, $info_field_3) {
+function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_ver, $info_field_1, $info_field_2, $info_field_3) {
 ///Pong
 	if ($info_field_1 == "pong") {
 	//Version Pong
 		if ($info_field_2 == "version") {
-			if ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2") {
+			if ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue != "kad") {
 			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."\r\n";
 			}
-			elseif ($g1_iftrue == "gnutella" && $g2_iftrue != "gnutella2") {
+			elseif ($g1_iftrue == "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue != "kad") {
 			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."\r\n";
 			}
-			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2") {
+			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue != "kad") {
 			$output .= "i|pong|".$cache_ver."|".$g2_iftrue."\r\n";
+			}
+			elseif ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
+			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."-".$kad_iftrue."\r\n";
+			}
+			elseif ($g1_iftrue == "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue == "kad") {
+			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$kad_iftrue."\r\n";
+			}
+			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
+			$output .= "i|pong|".$cache_ver."|".$g2_iftrue."-".$kad_iftrue."\r\n";
 			}
 		}
 		else {
