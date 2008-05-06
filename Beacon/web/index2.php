@@ -379,7 +379,6 @@ while ($dd_counta >= 0) {
 }
 if ($g1_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>\r\n";
-}
 foreach ($stats_file_host as $hosted) {
 	if ($hosted == null) {
 	}
@@ -388,6 +387,7 @@ foreach ($stats_file_host as $hosted) {
 	$now = $abcde - $stats_file_age[$dd_countb];
 	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted."\">".$hosted."</a></td><td bgcolor=\"#ECECEC\">".$now."</td></tr>\r\n");
 	}
+}
 }
 if(file_exists("gnutella2/hosts/store.dat") == false) {
 	$stadarwats2 = fopen("gnutella2/hosts/store.dat", "w");
@@ -408,7 +408,6 @@ while ($dd_counta1 >= 0) {
 }
 if ($g2_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
-}
 foreach ($stats_file_host2 as $hosted2) {
 	if ($hosted2 == null) {
 	}
@@ -417,6 +416,7 @@ foreach ($stats_file_host2 as $hosted2) {
 	$now2 = $abcde - $stats_file_age2[$dd_countb1];
 	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a></td><td bgcolor=\"#ECECEC\">".$now2."</td></tr>\r\n");
 	}
+}
 }
 if(file_exists("kad/hosts/store.dat") == false) {
 	$stadarwats2 = fopen("kad/hosts/store.dat", "w");
@@ -437,7 +437,6 @@ while ($dd_counta6 >= 0) {
 }
 if ($kad_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Kademlia:</b></center></td></tr>\r\n";
-}
 foreach ($stats_file_host6 as $hosted6) {
 	if ($hosted6 == null) {
 	}
@@ -446,6 +445,7 @@ foreach ($stats_file_host6 as $hosted6) {
 	$now6 = $abcde - $stats_file_age6[$dd_countb6];
 	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted6."\">".$hosted6."</a></td><td bgcolor=\"#ECECEC\">".$now6."</td></tr>\r\n");
 	}
+}
 }
 ?>
 </table>
@@ -481,7 +481,6 @@ while ($dd_counta2 >= 0) {
 }
 if ($g1_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella:</b></center></td></tr>\r\n";
-}
 foreach ($stats_file_host3 as $hosted3) {
 	if ($hosted3 == null) {
 	}
@@ -490,6 +489,7 @@ foreach ($stats_file_host3 as $hosted3) {
 	$now3 = $abcdef - $stats_file_age3[$dd_countb2];
 	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$now3."</td></tr>\r\n");
 	}
+}
 }
 if(file_exists("gnutella2/caches/good/store.dat") == false) {
 	$stajtttats = fopen("gnutella2/caches/good/store.dat", "w");
@@ -510,7 +510,6 @@ while ($dd_counta3 >= 0) {
 }
 if ($g2_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
-}
 foreach ($stats_file_host4 as $hosted4) {
 	if ($hosted4 == null) {
 	}
@@ -519,6 +518,7 @@ foreach ($stats_file_host4 as $hosted4) {
 	$now4 = $abcdef - $stats_file_age4[$dd_countb3];
 	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$now4."</td></tr>\r\n");
 	}
+}
 }
 if(file_exists("kad/caches/good/store.dat") == false) {
 	$stajtttats = fopen("kad/caches/good/store.dat", "w");
@@ -539,7 +539,6 @@ while ($dd_counta5 >= 0) {
 }
 if ($kad_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"2\"><center><b>Kademlia:</b></center></td></tr>\r\n";
-}
 foreach ($stats_file_host5 as $hosted5) {
 	if ($hosted5 == null) {
 	}
@@ -548,6 +547,7 @@ foreach ($stats_file_host5 as $hosted5) {
 	$now5 = $abcdef - $stats_file_age5[$dd_countb5];
 	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted5."\">".$hosted5."</a></td><td bgcolor=\"#ECECEC\">".$now5."</td></tr>\r\n");
 	}
+}
 }
 ?>
 </table>
