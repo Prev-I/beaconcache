@@ -12,7 +12,11 @@ Requirements:
 ----------------
 Directions:
 ----------------
-1) Go to setup/config/settings.php
+1) Go to your cache's folder address (no gwc.php)
+	- And type after it: installer.php
+		- Configure your cache's options there.
+		- Then DELETE it, so others can't access it. :D
+1 Alternate) Go to setup/config/settings.php
 	- Configure all the cache settings from there.
 		- Poisoning protection IS important to enable in order to prevent scammers from screwing with your cache.
 			- Yes, scammers do exist!
@@ -20,8 +24,7 @@ Directions:
 		- Plus, don't forget to add your cache's full address :P	
 2) Upload your cache.
 3) Go to http://skulls.sourceforge.net/submit.php and put your cache's full address in. <- *********************************************
-- OR - Go to any Beacon Cache and put your cache's full address in the URL submit boxes that apply. <- *********************************************
-*(In later versions I will implement an auto-bootstrap to other caches).
+- OR - Go to any Beacon Cache and put your cache's full address in the URL submit boxes (on network info page)that apply. <- *********************************************
 -----------------------------------
 To update Beacon Cache to a newer version:
 -----------------------------------
