@@ -86,7 +86,6 @@ if ($start_install == true) {
 		$final_installer_write .= "|";
 	$submitter26 = $_POST["site"];
 		$final_installer_write .= $submitter26;
-		$final_installer_write .= "\r\n";
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -248,36 +247,32 @@ flock($xio, LOCK_UN);
 fclose($xio);
 if (!empty($xio_scan) == true) {
 $poroto = explode("|", $xio_scan);
-$poroto_counter = count($poroto);
-for ($poroto_counter2 = 0; $poroto_counter2 <= $poroto_counter; $poroto_counter2++) {
-	$listerj[$poroto_counter2] = $poroto[$poroto_counter2];
-}
-	echo($red1." Cache Address - ".$listerj[0].$red2);
-	echo($red1." Gnutella Enabled? - ".$listerj[1].$red2);
-	echo($red1." Gnutella2 Enabled? - ".$listerj[2].$red2);
-	echo($red1." Single Thread Limit? - ".$listerj[3].$red2);
-	echo($red1." Timeout For Fsockopen In Seconds - ".$listerj[4].$red2);
-	echo($red1." Protection From Poisoning? - ".$listerj[5].$red2);
-	echo($red1." Protection From Flooding? - ".$listerj[6].$red2);
-	echo($red1." Limit Before Flood Detected - ".$listerj[7].$red2);
-	echo($red1." Can Beacon Connect To Non-Port 80 Caches? - ".$listerj[8].$red2);
-	echo($red1." Fsockopen Enabled? - ".$listerj[9].$red2);
-	echo($red1." Lisitng Limit For Gnutella Hosts - ".$listerj[10].$red2);
-	echo($red1." Lisitng Limit For Gnutella URLs - ".$listerj[11].$red2);
-	echo($red1." Lisitng Limit For Gnutella2 Hosts - ".$listerj[12].$red2);
-	echo($red1." Lisitng Limit For Gnutella2 URLs - ".$listerj[13].$red2);
-	echo($red1." Time In Hours Before Host Expire? - ".$listerj[14].$red2);
-	echo($red1." Time In Hours Before URL Expire? - ".$listerj[15].$red2);
-	echo($red1." Max. Size (Kilobytes) For The IP List? - ".$listerj[16].$red2);
-	echo($red1." Max. Size (Kilobytes) For The Cache Lists? - ".$listerj[17].$red2);
-	echo($red1." Max. Size (Kilobytes) For The Host Lists? - ".$listerj[18].$red2);
-	echo($red1." Max. Size (Kilobytes) For The Other Lists? - ".$listerj[19].$red2);
-	echo($red1." Enable The ovr=1 Variable? - ".$listerj[20].$red2);
-	echo($red1." Enable The Web Front? - ".$listerj[21].$red2);
-	echo($red1." Enable The Stats For Beacon Cache? - ".$listerj[22].$red2);
-	echo($red1." Enable Personal Info? - ".$listerj[23].$red2);
-	echo($red1." What's Your Nickname? - ".$listerj[24].$red2);
-	echo($red1." What's Your Personal Website? - ".$listerj[25].$red2);
+	echo($red1." Cache Address - ".$poroto[0].$red2);
+	echo($red1." Gnutella Enabled? - ".$poroto[1].$red2);
+	echo($red1." Gnutella2 Enabled? - ".$poroto[2].$red2);
+	echo($red1." Single Thread Limit? - ".$poroto[3].$red2);
+	echo($red1." Timeout For Fsockopen In Seconds - ".$poroto[4].$red2);
+	echo($red1." Protection From Poisoning? - ".$poroto[5].$red2);
+	echo($red1." Protection From Flooding? - ".$poroto[6].$red2);
+	echo($red1." Limit Before Flood Detected - ".$poroto[7].$red2);
+	echo($red1." Can Beacon Connect To Non-Port 80 Caches? - ".$poroto[8].$red2);
+	echo($red1." Fsockopen Enabled? - ".$poroto[9].$red2);
+	echo($red1." Lisitng Limit For Gnutella Hosts - ".$poroto[10].$red2);
+	echo($red1." Lisitng Limit For Gnutella URLs - ".$poroto[11].$red2);
+	echo($red1." Lisitng Limit For Gnutella2 Hosts - ".$poroto[12].$red2);
+	echo($red1." Lisitng Limit For Gnutella2 URLs - ".$poroto[13].$red2);
+	echo($red1." Time In Hours Before Host Expire? - ".$poroto[14].$red2);
+	echo($red1." Time In Hours Before URL Expire? - ".$poroto[15].$red2);
+	echo($red1." Max. Size (Kilobytes) For The IP List? - ".$poroto[16].$red2);
+	echo($red1." Max. Size (Kilobytes) For The Cache Lists? - ".$poroto[17].$red2);
+	echo($red1." Max. Size (Kilobytes) For The Host Lists? - ".$poroto[18].$red2);
+	echo($red1." Max. Size (Kilobytes) For The Other Lists? - ".$poroto[19].$red2);
+	echo($red1." Enable The ovr=1 Variable? - ".$poroto[20].$red2);
+	echo($red1." Enable The Web Front? - ".$poroto[21].$red2);
+	echo($red1." Enable The Stats For Beacon Cache? - ".$poroto[22].$red2);
+	echo($red1." Enable Personal Info? - ".$poroto[23].$red2);
+	echo($red1." What's Your Nickname? - ".$poroto[24].$red2);
+	echo($red1." What's Your Personal Website? - ".$poroto[25].$red2);
 }
 	?>
 </body>
