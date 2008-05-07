@@ -431,6 +431,7 @@ if ($start_install == true) {
 	</div>
 	<br />
 	<?php
+if ($start_install == true) {
 $red1 = "<div align=\"left\"><font color=\"red\">SET: ";
 $red2 = "</font></div>";
 $xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "r+");
@@ -467,6 +468,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Enable Personal Info? - ".$poroto[23].$red2);
 	echo($red1." What's Your Nickname? - ".$poroto[24].$red2);
 	echo($red1." What's Your Personal Website? - ".$poroto[25].$red2);
+	}
 }
 	?>
 </body>
