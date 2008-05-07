@@ -1,8 +1,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <!--Begin XHTML Sequence-->
 <?php
-if(file_exists("no_config/installer/vars_set_here.dat") == false) {
-	$xio = fopen("no_config/installer/vars_set_here.dat", "x");
+if(file_exists("setup/config/no_config/installer/vars_set_here.dat") == false) {
+	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "x");
 	flock($xio, LOCK_EX);
 	flock($xio, LOCK_UN);
 	fclose($xio);
@@ -86,7 +86,8 @@ if ($start_install == true) {
 		$final_installer_write .= "|";
 	$submitter26 = $_POST["site"];
 		$final_installer_write .= $submitter26;
-	$xio = fopen("no_config/installer/vars_set_here.dat", "w+");
+		$final_installer_write .= "\r\n";
+		$xio = fopen("no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
 	flock($xio, LOCK_UN);
@@ -240,12 +241,12 @@ if ($start_install == true) {
 	<?php
 $red1 = "<div align=\"left\"><font color=\"red\">SET: ";
 $red2 = "</font></div>";
-$xio = fopen("no_config/installer/vars_set_here.dat", "r+");
+$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "r+");
 flock($xio, LOCK_EX);
-$xio_scan = file("no_config/installer/vars_set_here.dat");
+$xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
 flock($xio, LOCK_UN);
 fclose($xio);
-if (!empty($xio_scan)) {
+if (!empty($xio_scan) == true) {
 $poroto = explode("|", $xio_scan);
 $listerj = $poroto;
 	echo($red1." Cache Address - ".$listerj[0].$red2);

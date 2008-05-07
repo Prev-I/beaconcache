@@ -10,7 +10,7 @@ flock($xio, LOCK_EX);
 $xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
 flock($xio, LOCK_UN);
 fclose($xio);
-if (!empty($xio_scan)) {
+if (!empty($xio_scan) == true) {
 $poroto = explode("|", $xio_scan);
 $listerj = $poroto;
 $cacheaddress_settings = $listerj[0];
