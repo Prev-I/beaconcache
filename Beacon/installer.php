@@ -86,6 +86,9 @@ if ($start_install == true) {
 		$final_installer_write .= "|";
 	$submitter26 = $_POST["site"];
 		$final_installer_write .= $submitter26;
+		$final_installer_write .= "|";
+	$submitter27 = $_POST["kad"];
+		$final_installer_write .= $submitter27;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -445,6 +448,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Cache Address - ".$poroto[0].$red2);
 	echo($red1." Gnutella Enabled? - ".$poroto[1].$red2);
 	echo($red1." Gnutella2 Enabled? - ".$poroto[2].$red2);
+	echo($red1." Kademlia Enabled? - ".$poroto[26].$red2);
 	echo($red1." Single Thread Limit? - ".$poroto[3].$red2);
 	echo($red1." Timeout For Fsockopen In Seconds - ".$poroto[4].$red2);
 	echo($red1." Protection From Poisoning? - ".$poroto[5].$red2);

@@ -16,6 +16,7 @@ $poroto = explode("|", $xio_scan2);
 $cacheaddress_settings = $poroto[0];
 $g1_settings = $poroto[1];
 $g2_settings = $poroto[2];
+$kad_settings = $poroto[26];
 $thread_settings = $poroto[3];
 $timeout_settings = $poroto[4];
 $poisoning_settings = $poroto[5];
