@@ -12,7 +12,10 @@ flock($xio, LOCK_UN);
 fclose($xio);
 if (!empty($xio_scan) == true) {
 $poroto = explode("|", $xio_scan);
-$listerj = $poroto;
+$poroto_counter = count($poroto);
+for ($poroto_counter2 = 0; $poroto_counter2 <= $poroto_counter; $poroto_counter2++) {
+	list($listerj[$poroto_counter2]) = $poroto[$poroto_counter2];
+}
 $cacheaddress_settings = $listerj[0];
 $g1_settings = $listerj[1];
 $g2_settings = $listerj[2];
