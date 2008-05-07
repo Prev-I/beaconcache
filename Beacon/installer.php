@@ -216,7 +216,7 @@ if ($start_install == true) {
 							<label for="stats">Should the stats be shown?:</label>
 							<input type="text" name="stats" value="yes" />
 							<br />
-							<label for="personal">Should the cache display personal info:</label>
+							<label for="personal">Should the cache display personal info?:</label>
 							<input type="text" name="personal" value="yes" />
 							<br />
 							<label for="nickname">What's your name?:</label>
@@ -250,7 +250,7 @@ if (!empty($xio_scan) == true) {
 $poroto = explode("|", $xio_scan);
 $poroto_counter = count($poroto);
 for ($poroto_counter2 = 0; $poroto_counter2 <= $poroto_counter; $poroto_counter2++) {
-	list($listerj[$poroto_counter2]) = $poroto[$poroto_counter2];
+	$listerj[$poroto_counter2] = $poroto[$poroto_counter2];
 }
 	echo($red1." Cache Address - ".$listerj[0].$red2);
 	echo($red1." Gnutella Enabled? - ".$listerj[1].$red2);
