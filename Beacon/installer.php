@@ -89,6 +89,12 @@ if ($start_install == true) {
 		$final_installer_write .= "|";
 	$submitter27 = $_POST["kad"];
 		$final_installer_write .= $submitter27;
+		$final_installer_write .= "|";
+	$submitter28 = $_POST["kad_hosts"];
+		$final_installer_write .= $submitter28;
+		$final_installer_write .= "|";
+	$submitter29 = $_POST["kad_urls"];
+		$final_installer_write .= $submitter29;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -310,6 +316,26 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<label for="kad_hosts">Max. Kademlia hosts:</label>
+							<input type="text" name="kad_hosts" value="<?php 
+							if ($poroto[27] == true) {	
+								echo($poroto[27]); 
+							}
+							else {
+								echo("25");
+							}
+							?>" />
+							<br />
+							<label for="kad_urls">Max. Kademlia URLs:</label>
+							<input type="text" name="kad_urls" value="<?php 
+							if ($poroto[28] == true) {	
+								echo($poroto[28]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
+							<br />
 							<label for="expire_hosts">How many hours should a host be in the cache for?:</label>
 							<input type="text" name="expire_hosts" value="<?php 
 							if ($poroto[14] == true) {	
@@ -470,6 +496,8 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Lisitng Limit For Gnutella URLs - ".$poroto[11].$red2);
 	echo($red1." Lisitng Limit For Gnutella2 Hosts - ".$poroto[12].$red2);
 	echo($red1." Lisitng Limit For Gnutella2 URLs - ".$poroto[13].$red2);
+	echo($red1." Lisitng Limit For Kademlia Hosts - ".$poroto[27].$red2);
+	echo($red1." Lisitng Limit For Kademlia URLs - ".$poroto[28].$red2);
 	echo($red1." Time In Hours Before Host Expire? - ".$poroto[14].$red2);
 	echo($red1." Time In Hours Before URL Expire? - ".$poroto[15].$red2);
 	echo($red1." Max. Size (Kilobytes) For The IP List? - ".$poroto[16].$red2);

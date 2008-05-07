@@ -541,7 +541,7 @@ else {
 if ($site_settings == false) {
 	$site_settings = SITE;
 }
-if ($site_settings != false) {
+if ($site_settings != false && $site_settings != "http://") {
 	$sitenamer = $site_settings;
 }
 else {
