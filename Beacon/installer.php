@@ -190,6 +190,16 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<label for="kad">Enable Kademlia:</label>
+							<input type="text" name="kad" value="<?php 
+							if ($poroto[26] == true) {	
+								echo($poroto[26]); 
+							}
+							else {
+								echo("no");
+							}
+							?>" />
+							<br />
 							<label for="single_thread">One thread limit:</label>
 							<input type="text" name="single_thread" value="<?php 
 							if ($poroto[3] == true) {	
