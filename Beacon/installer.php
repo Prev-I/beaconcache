@@ -87,7 +87,7 @@ if ($start_install == true) {
 	$submitter26 = $_POST["site"];
 		$final_installer_write .= $submitter26;
 		$final_installer_write .= "\r\n";
-		$xio = fopen("no_config/installer/vars_set_here.dat", "w+");
+	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
 	flock($xio, LOCK_UN);
