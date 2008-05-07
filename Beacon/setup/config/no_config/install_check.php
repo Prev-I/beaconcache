@@ -8,10 +8,11 @@ if(file_exists("setup/config/no_config/installer/vars_set_here.dat") == false) {
 $xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "r+");
 flock($xio, LOCK_EX);
 $xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
+$xio_scan2 = $xio_scan[0];
 flock($xio, LOCK_UN);
 fclose($xio);
 if (!empty($xio_scan) == true) {
-$poroto = explode("|", $xio_scan);
+$poroto = explode("|", $xio_scan2);
 $cacheaddress_settings = $poroto[0];
 $g1_settings = $poroto[1];
 $g2_settings = $poroto[2];

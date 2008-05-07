@@ -243,10 +243,11 @@ $red2 = "</font></div>";
 $xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "r+");
 flock($xio, LOCK_EX);
 $xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
+$xio_scan2 = $xio_scan[0];
 flock($xio, LOCK_UN);
 fclose($xio);
 if (!empty($xio_scan) == true) {
-$poroto = explode("|", $xio_scan);
+$poroto = explode("|", $xio_scan2);
 	echo($red1." Cache Address - ".$poroto[0].$red2);
 	echo($red1." Gnutella Enabled? - ".$poroto[1].$red2);
 	echo($red1." Gnutella2 Enabled? - ".$poroto[2].$red2);
