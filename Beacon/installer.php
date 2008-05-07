@@ -145,84 +145,277 @@ if ($start_install == true) {
 				<td bgcolor="#FFFFFF">
 					<br />
 					<div align="left">	
+					<?php
+					$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "r+");
+					flock($xio, LOCK_EX);
+					$xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
+					$xio_scan2 = $xio_scan[0];
+					flock($xio, LOCK_UN);
+					fclose($xio);
+					if (!empty($xio_scan) == true) {
+						$poroto = explode("|", $xio_scan2);
+					}
+					?>
 						<form method="post" action="?installed=1">
 							<label for="cache_address">Cache Address:</label>
-							<input type="text" name="cache_address" value="http://" />
+							<input type="text" name="cache_address" value="<?php 
+							if ($poroto[0] == true) {	
+								echo($poroto[0]); 
+							}
+							else {
+								echo("http://");
+							}
+							?>" />
 							<br />
 							<label for="gnutella">Enable Gnutella:</label>
-							<input type="text" name="gnutella" value="yes" />
+							<input type="text" name="gnutella" value="<?php 
+							if ($poroto[1] == true) {	
+								echo($poroto[1]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
 							<br />
 							<label for="gnutella2">Enable Gnutella2:</label>
-							<input type="text" name="gnutella2" value="yes" />
+							<input type="text" name="gnutella2" value="<?php 
+							if ($poroto[2] == true) {	
+								echo($poroto[2]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
 							<br />
 							<label for="single_thread">One thread limit:</label>
-							<input type="text" name="single_thread" value="no" />
+							<input type="text" name="single_thread" value="<?php 
+							if ($poroto[3] == true) {	
+								echo($poroto[3]); 
+							}
+							else {
+								echo("no");
+							}
+							?>" />
 							<br />
 							<label for="timeout">Max. fsockopen timeout:</label>
-							<input type="text" name="timeout" value="10" />
+							<input type="text" name="timeout" value="<?php 
+							if ($poroto[4] == true) {	
+								echo($poroto[4]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
 							<br />
 							<label for="poison">Prevent non-matching IP updates:</label>
-							<input type="text" name="poison" value="yes" />
+							<input type="text" name="poison" value="<?php 
+							if ($poroto[5] == true) {	
+								echo($poroto[5]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
 							<br />
 							<label for="flood">Enable max. connects limit:</label>
-							<input type="text" name="flood" value="yes" />
+							<input type="text" name="flood" value="<?php 
+							if ($poroto[6] == true) {	
+								echo($poroto[6]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
 							<br />
 							<label for="max_connects">Max. connects allowed from a client per hour:</label>
-							<input type="text" name="max_connects" value="10" />
+							<input type="text" name="max_connects" value="<?php 
+							if ($poroto[7] == true) {	
+								echo($poroto[7]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
 							<br />
 							<label for="other_port">Can the cache connect to non-port 80 caches?:</label>
-							<input type="text" name="other_port" value="yes" />
+							<input type="text" name="other_port" value="<?php 
+							if ($poroto[8] == true) {	
+								echo($poroto[8]); 
+							}
+							else {
+								echo("no");
+							}
+							?>" />
 							<br />
 							<label for="fsockopen">Enable fsockopen:</label>
-							<input type="text" name="fsockopen" value="yes" />
+							<input type="text" name="fsockopen" value="<?php 
+							if ($poroto[9] == true) {	
+								echo($poroto[9]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
 							<br />
 							<label for="g1_hosts">Max. Gnutella hosts:</label>
-							<input type="text" name="g1_hosts" value="40" />
+							<input type="text" name="g1_hosts" value="<?php 
+							if ($poroto[10] == true) {	
+								echo($poroto[10]); 
+							}
+							else {
+								echo("40");
+							}
+							?>" />
 							<br />
 							<label for="g1_urls">Max. Gnutella URLs:</label>
-							<input type="text" name="g1_urls" value="10" />
+							<input type="text" name="g1_urls" value="<?php 
+							if ($poroto[11] == true) {	
+								echo($poroto[11]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
 							<br />
 							<label for="g2_hosts">Max. Gnutella2 hosts:</label>
-							<input type="text" name="g2_hosts" value="25" />
+							<input type="text" name="g2_hosts" value="<?php 
+							if ($poroto[12] == true) {	
+								echo($poroto[12]); 
+							}
+							else {
+								echo("25");
+							}
+							?>" />
 							<br />
 							<label for="g2_urls">Max. Gnutella2 URLs:</label>
-							<input type="text" name="g2_urls" value="10" />
+							<input type="text" name="g2_urls" value="<?php 
+							if ($poroto[13] == true) {	
+								echo($poroto[13]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
 							<br />
 							<label for="expire_hosts">How many hours should a host be in the cache for?:</label>
-							<input type="text" name="expire_hosts" value="6" />
+							<input type="text" name="expire_hosts" value="<?php 
+							if ($poroto[14] == true) {	
+								echo($poroto[14]); 
+							}
+							else {
+								echo("6");
+							}
+							?>" />
 							<br />
 							<label for="expire_urls">How many hours should a URL be in the cache for?:</label>
-							<input type="text" name="expire_urls" value="24" />
+							<input type="text" name="expire_urls" value="<?php 
+							if ($poroto[15] == true) {	
+								echo($poroto[15]); 
+							}
+							else {
+								echo("24");
+							}
+							?>" />
 							<br />
 							<label for="limit_ip_list">Max. size of the IP tracking list:</label>
-							<input type="text" name="limit_ip_list" value="15" />
+							<input type="text" name="limit_ip_list" value="<?php 
+							if ($poroto[16] == true) {	
+								echo($poroto[16]); 
+							}
+							else {
+								echo("15");
+							}
+							?>" />
 							<br />
 							<label for="limit_cache_list">Max. size of the URL lists:</label>
-							<input type="text" name="limit_cache_list" value="5" />
+							<input type="text" name="limit_cache_list" value="<?php 
+							if ($poroto[17] == true) {	
+								echo($poroto[17]); 
+							}
+							else {
+								echo("5");
+							}
+							?>" />
 							<br />
 							<label for="limit_host_list">Max. size of the host lists:</label>
-							<input type="text" name="limit_host_list" value="10" />
+							<input type="text" name="limit_host_list" value="<?php 
+							if ($poroto[18] == true) {	
+								echo($poroto[18]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
 							<br />
 							<label for="limit_other_list">Max. size of the other lists:</label>
-							<input type="text" name="limit_other_list" value="20" />
+							<input type="text" name="limit_other_list" value="<?php 
+							if ($poroto[19] == true) {	
+								echo($poroto[19]); 
+							}
+							else {
+								echo("20");
+							}
+							?>" />
 							<br />
 							<label for="override">Should the override variable ovr=1 exist?:</label>
-							<input type="text" name="override" value="yes" />
+							<input type="text" name="override" value="<?php 
+							if ($poroto[20] == true) {	
+								echo($poroto[20]); 
+							}
+							else {
+								echo("no");
+							}
+							?>" />
 							<br />
 							<label for="web_front">Should the web front exist?:</label>
-							<input type="text" name="web_front" value="yes" />
+							<input type="text" name="web_front" value="<?php 
+							if ($poroto[21] == true) {	
+								echo($poroto[21]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
 							<br />
 							<label for="stats">Should the stats be shown?:</label>
-							<input type="text" name="stats" value="yes" />
+							<input type="text" name="stats" value="<?php 
+							if ($poroto[22] == true) {	
+								echo($poroto[22]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
 							<br />
 							<label for="personal">Should the cache display personal info?:</label>
-							<input type="text" name="personal" value="yes" />
+							<input type="text" name="personal" value="<?php 
+							if ($poroto[23] == true) {	
+								echo($poroto[23]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
 							<br />
 							<label for="nickname">What's your name?:</label>
-							<input type="text" name="nickname" value="" />
+							<input type="text" name="nickname" value="<?php 
+							if ($poroto[24] == true) {	
+								echo($poroto[24]); 
+							}
+							else {
+								echo("");
+							}
+							?>" />
 							<br />
 							<label for="site">What's your personal own site link?:</label>
-							<input type="text" name="site" value="http://" />
+							<input type="text" name="site" value="<?php 
+							if ($poroto[25] == true) {	
+								echo($poroto[25]); 
+							}
+							else {
+								echo("http://");
+							}
+							?>" />
 							<br />
 							<input type="submit" value="Save Settings" />
 						</form>
