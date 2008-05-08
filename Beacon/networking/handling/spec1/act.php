@@ -162,7 +162,6 @@ if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
 if ($connecting == false && $fsockopen_active == true) {	
-	$cache_url_inprocessing = false;
 	$d_count++;
 	$existed_alittle = true;
 }
@@ -184,13 +183,20 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$success_kill = stristr($conngets, "i|net-not-supported");
 	$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 	$success_mute = stristr($conngets, "MWebCache");
+	$bad_html1 = strstr($conngets, "<html");
+	$bad_html2 = strstr($conngets, "<head>");
+	$bad_html3 = strstr($conngets, "<font");
+	$bad_html4 = strstr($conngets, "<script");
+	$bad_html5 = strstr($conngets, "<body");
 	if ($success_q == false && $success_q2 == false) {
-		$cache_url_inprocessing = false;
 		$d_count++;
 		$existed_alittle = true;
 	}
 	elseif ($success_q3 == true || $success_kill == true || $success_kill2 == true || $success_mute == true) {
-		$cache_url_inprocessing = false;
+		$d_count++;
+		$existed_alittle = true;
+	}
+	elseif ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true) {
 		$d_count++;
 		$existed_alittle = true;
 	}
@@ -304,8 +310,17 @@ stats_write_extended();	//Extended Feature Requests Stats
 	$stats_total = file("info/statistics/requests_total.dat");
 	flock($rer5statew_rde, LOCK_UN);
 	fclose($rer5statew_rde);
+	if ($stats_total[0] == false) {
+		$stats_total[0] = "0";
+	}
 	$stats_hour = stats_hour();
+	if ($stats_hour == false) {
+		$stats_hour = "0";
+	}
 	$stats_update = stats_update();
+	if ($stats_update == false) {
+		$stats_update = "0";
+	}
 	$pong_g1_output .= $stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update."\r\n";	//Outputting Stats
 }
 //##############Outputting Result:
