@@ -10,7 +10,7 @@
 /////////////////////////////////////////////////
 ////////////////////////////Cache Name And Version
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
-define("CACHE_VERSION",	"0.2.2.0.2");					//Version number of this cache.
+define("CACHE_VERSION",	"0.2.2.3");					//Version number of this cache.
 define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
 define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION."".CACHE_BUILD);	//Name And Version Number Combined
 $this_cache = CACHE_NAME;							//Just The Name
@@ -31,6 +31,7 @@ require "networking/handling/universal_vars.php";	//Script That Inputs Variables
 require "networking/handling/spec1/respond.php";	//Ping - Pong Response Resources Script for GWebCache Spec. 1
 require "networking/handling/spec2/respond.php";	//Ping - Pong Response Resources Script for GWebCache Spec. 2
 require "networking/handling/write.php";			//Writing-To-File Resources Script
+require "logs/logging.php";							//Error Logging-To-File Resources Script
 /////////////////////////////////////////////////
 ///Get Which Network To Serve.
 $which_gnutella = var_net();						//Spec. 2 Variable!

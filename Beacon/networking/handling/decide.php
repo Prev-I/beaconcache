@@ -125,6 +125,13 @@ if ($client == false && $cache_spec != "none") {
 	elseif ($cache_spec == "1") {
 		die("WARNING: Invalid client");
 	}
+	if ($which_gnutella == false) {
+		$which_gnutellaaaa = "Gnutella";
+	}
+	else {
+		$which_gnutellaaaa = $which_gnutella;
+	}
+	log_major("No Client Name Detected / NET: ".$which_gnutellaaaa." / Specification: ".$cache_spec." / IP detected: ".$incoming_ip);
 }
 ////////Clustering Info For Spec. 2
 if ($cache_spec == "2") {

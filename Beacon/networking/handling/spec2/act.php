@@ -21,6 +21,7 @@ if ($poisoning_active == true) {
 	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 		$ff_count++;
 		write_poison();
+		log_major("Poisoning detected / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 	}
 }
 /////IP File Check:
@@ -75,14 +76,17 @@ if ($ff_count == false && $ip_inprocessing == true) {
 }
 elseif ($ip_alrd == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already"));
+	log_minor("IP Updated Already / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 	save_warning();
 }
 elseif ($ip_bad == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
+	log_minor("IP BAD / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 	save_warning();
 }
 else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
+	log_minor("IP BAD / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 	save_warning();
 }
 }
@@ -236,14 +240,17 @@ elseif ($already_updated == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already"));
 	}
 	save_warning();
+	log_minor("URL Updated Already / NET: ".$which_gnutella." / Specification: 2 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 elseif ($existed_alittle == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
+	log_minor("URL BAD / NET: ".$which_gnutella." / Specification: 2 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
+	log_minor("URL BAD / NET: ".$which_gnutella." / Specification: 2 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
@@ -271,6 +278,7 @@ if ($poisoning_active == true) {
 	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 		$q_count++;
 		write_poison();
+		log_major("Poisoning detected / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 	}
 }
 list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
@@ -319,14 +327,17 @@ if ($q_count == false && $ip_inprocessing == true) {
 elseif ($ip_alrd == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already"));
 	save_warning();
+	log_minor("IP Updated Already / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 }
 elseif ($ip_bad == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
+	log_minor("IP BAD / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 }
 else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
+	log_minor("IP BAD / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 }
 }
 if ($cache_url_inprocessing == true) {
@@ -486,14 +497,17 @@ elseif ($already_updated == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already"));
 	}
 	save_warning();
+	log_minor("URL Updated Already / NET: ".$which_gnutella." / Specification: 2 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 elseif ($existed_alittle == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
+	log_minor("URL BAD / NET: ".$which_gnutella." / Specification: 2 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
+	log_minor("URL BAD / NET: ".$which_gnutella." / Specification: 2 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
@@ -521,6 +535,7 @@ if ($poisoning_active == true) {
 	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 		$q_count++;
 		write_poison();
+		log_major("Poisoning detected / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 	}
 }
 list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
@@ -569,14 +584,17 @@ if ($q_count == false && $ip_inprocessing == true) {
 elseif ($ip_alrd == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already"));
 	save_warning();
+	log_minor("IP Updated Already / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 }
 elseif ($ip_bad == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
+	log_minor("IP BAD / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 }
 else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
+	log_minor("IP BAD / NET: ".$which_gnutella." / Specification: 2 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 }
 }
 if ($cache_url_inprocessing == true) {
@@ -736,14 +754,17 @@ elseif ($already_updated == true) {
 		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already"));
 	}
 	save_warning();
+	log_minor("URL Updated Already / NET: ".$which_gnutella." / Specification: 2 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 elseif ($existed_alittle == true) {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
+	log_minor("URL BAD / NET: ".$which_gnutella." / Specification: 2 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 else {
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
+	log_minor("URL BAD / NET: ".$which_gnutella." / Specification: 2 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }

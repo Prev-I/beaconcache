@@ -27,6 +27,7 @@ if ($poisoning_active == true) {
 	if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 		$o_count++;
 		write_poison();
+		log_major("Poisoning detected / NET: Gnutella / Specification: 1 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 	}
 }
 list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
@@ -68,14 +69,17 @@ if ($o_count == false && $ip_inprocessing == true) {
 elseif ($ip_alrd == true) {
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "ip_already"));
 	save_warning();
+	log_minor("IP Updated Already / NET: Gnutella / Specification: 1 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 }
 elseif ($ip_bad == true) {
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
+	log_minor("IP BAD / NET: Gnutella / Specification: 1 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 }
 else {
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 	save_warning();
+	log_minor("IP BAD / NET: Gnutella / Specification: 1 / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 }
 }
 if ($cache_url_inprocessing == true) {
@@ -218,16 +222,19 @@ elseif ($already_updated == true) {
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));	
 	//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "already"));	Disabled for retarded clients that don't connect ever again after failure :P
 	save_warning();
+	log_minor("URL Updated Already / NET: ".$which_gnutella." / Specification: 1 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 elseif ($existed_alittle == true) {
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 	//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));		Disabled for retarded clients that don't connect ever again after failure :P
 	save_warning();
+	log_minor("URL BAD / NET: ".$which_gnutella." / Specification: 1 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 else {
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 	//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));		Disabled for retarded clients that don't connect ever again after failure :P
 	save_warning();
+	log_minor("URL BAD / NET: ".$which_gnutella." / Specification: 1 / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }

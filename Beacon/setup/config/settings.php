@@ -38,8 +38,8 @@ define("LIMIT_OTHER",		"20");	//How big shall the other files not listed be (In 
 define("OVERRIDE",			"no");	//Should the override command exist? (Variable ovr=1 for the URL)
 /////////////////////////////////////////////////
 ///Logging:
-define("MAJOR_ERRORS",		"yes");	//Should this cache log major errors? !!!NOT YET IMPLEMENTED!!!
-define("MINOR_ERRORS",		"yes");	//Should this cache log minor errors? !!!NOT YET IMPLEMENTED!!!
+define("MAJOR_ERRORS",		"yes");	//Should this cache log major errors?
+define("MINOR_ERRORS",		"yes");	//Should this cache log minor errors?
 /////////////////////////////////////////////////
 ///Extra Info:
 define("WEB_FRONT",			"yes");	//If "yes" this cache will display the web front.
