@@ -126,7 +126,9 @@ if ($d_count == true) {
 }
 //URL Connection Test:
 if (strstr($cache_url_inprocessing, "nyud.net") == true) {
-	$cache_url_inprocessing = false;
+	$d_count++;
+	$existed_alittle = true;
+	$no_connecting = true;
 }
 if (strstr($cache_url_inprocessing, "http://") == true) {
 	$cache_url_arr = explode("://", $cache_url_inprocessing);
@@ -146,7 +148,6 @@ else {
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$d_count++;
-	$cache_url_inprocessing = false;
 	$existed_alittle = true;
 	$no_connecting = true;
 }
@@ -170,7 +171,6 @@ if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
 if ($connecting == false && $fsockopen_active == true) {	
-	$cache_url_inprocessing = false;
 	$d_count++;
 	$existed_alittle = true;
 }
@@ -203,12 +203,10 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 		$existed_alittle = true;
 	}
 	elseif ($success_q3 == true || $success_kill == true || $success_kill2 == true || $success_mute == true) {
-		$cache_url_inprocessing = false;
 		$d_count++;
 		$existed_alittle = true;
 	}
 	elseif ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true) {
-		$cache_url_inprocessing = false;
 		$d_count++;
 		$existed_alittle = true;
 	}
@@ -371,14 +369,16 @@ if ($c_count == true) {
 }
 //URL Connection Test:
 if (strstr($cache_url_inprocessing, "nyud.net") == true) {
-	$cache_url_inprocessing = false;
+	$c_count++;
+	$existed_alittle = true;
+	$no_connecting = true;
 }
 if (strstr($cache_url_inprocessing, "http://") == true) {
 	$cache_url_arr = explode("://", $cache_url_inprocessing);
 }
 else {
 	$c_count++;
-	$cache_url_inprocessing = false;
+	$existed_alittle = true;
 	$no_connecting = true;
 }
 if (strstr($cache_url_arr[1], "/") == true) {
@@ -391,7 +391,7 @@ else {
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$c_count++;
-	$cache_url_inprocessing = false;
+	$existed_alittle = true;
 	$no_connecting = true;
 }
 else {
@@ -619,14 +619,16 @@ if ($c_count == true) {
 }
 //URL Connection Test:
 if (strstr($cache_url_inprocessing, "nyud.net") == true) {
-	$cache_url_inprocessing = false;
+	$c_count++;
+	$existed_alittle = true;
+	$no_connecting = true;
 }
 if (strstr($cache_url_inprocessing, "http://") == true) {
 	$cache_url_arr = explode("://", $cache_url_inprocessing);
 }
 else {
 	$c_count++;
-	$cache_url_inprocessing = false;
+	$existed_alittle = true;
 	$no_connecting = true;
 }
 if (strstr($cache_url_arr[1], "/") == true) {
@@ -639,7 +641,7 @@ else {
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$c_count++;
-	$cache_url_inprocessing = false;
+	$existed_alittle = true;
 	$no_connecting = true;
 }
 else {
@@ -662,7 +664,6 @@ if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
 if ($connecting == false && $fsockopen_active == true) {	
-	$cache_url_inprocessing = false;
 	$c_count++;
 	$existed_alittle = true;
 }

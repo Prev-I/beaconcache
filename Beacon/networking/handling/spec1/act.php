@@ -118,7 +118,9 @@ if ($d_count == true) {
 }
 //URL Connection Test:
 if (strstr($cache_url_inprocessing, "nyud.net") == true) {
-	$cache_url_inprocessing = false;
+	$d_count++;
+	$existed_alittle = true;
+	$no_connecting = true;
 }
 if (strstr($cache_url_inprocessing, "http://") == true) {
 	$cache_url_arr = explode("://", $cache_url_inprocessing);
@@ -138,7 +140,6 @@ else {
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$d_count++;
-	$cache_url_inprocessing = false;
 	$existed_alittle = true;
 	$no_connecting = true;
 }
