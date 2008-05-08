@@ -16,7 +16,7 @@ Directions:
 1) Go to your cache's folder address (no gwc.php)
 	- And type after it: installer.php
 		- Configure your cache's options there.
-		- Then DELETE it, so others can't access it.
+		- Then DELETE the installer.php from your server's directory, so others can't access it.
 1 Alternate) Go to setup/config/settings.php
 	- Configure all the cache settings from there.
 		- Poisoning protection IS important to enable in order to prevent scammers from screwing with your cache.
