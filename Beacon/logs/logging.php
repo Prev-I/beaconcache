@@ -2,7 +2,8 @@
 //###########
 ///Logging errors
 //###########
-function log_minor($complaint) {
+function log_minor($log_minor_active, $complaint) {
+if ($log_major_active == true) {
 	if(file_exists("logs/minor_probs.txt") == false) {
 		$xio = fopen("logs/minor_probs.txt", "x");
 		flock($xio, LOCK_EX);
@@ -18,7 +19,9 @@ function log_minor($complaint) {
 		fclose($xio);
 	}
 }
-function log_major($complaint) {
+}
+function log_major($log_major_active, $complaint) {
+if ($log_minor_active == true) {
 	if(file_exists("logs/major_probs.txt") == false) {
 		$xio = fopen("logs/major_probs.txt", "x");
 		flock($xio, LOCK_EX);
@@ -33,5 +36,6 @@ function log_major($complaint) {
 		flock($xio, LOCK_UN);
 		fclose($xio);
 	}
+}
 }
 ?>
