@@ -13,7 +13,7 @@ Requirements:
 ----------------
 Directions:
 ----------------
-1) Go to your cache's folder address (no gwc.php)
+1) Go to your cache's folder address in your internet browser.
 	- And type after it: installer.php
 		- Configure your cache's options there.
 		- Then DELETE the installer.php from your server's directory, so others can't access it.
@@ -23,9 +23,9 @@ Directions:
 			- Yes, scammers do exist!
 		- Flood protection IS highly recommended to prevent cache overloading.
 		- Plus, don't forget to add your cache's full address.
-2) Upload your cache.
-3) Go to http://skulls.sourceforge.net/submit.php and put your cache's full address in. <- *********************************************
-- OR - Go to any Beacon Cache and put your cache's full address in the URL submit boxes (on network info page)that apply. <- *********************************************
+2) Go to any Beacon Cache and put your cache's full address in the URL submit boxes (on network info page)that apply (gwc.php). <- *********************************************
+- OR -
+2 alt) Go to http://skulls.sourceforge.net/submit.php and put your cache's full address in (gwc.php). <- *********************************************
 -----------------------------------
 To update Beacon Cache to a newer version:
 -----------------------------------
