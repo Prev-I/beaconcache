@@ -11,7 +11,7 @@ if ($log_minor_active == true) {
 		fclose($xio);
 	}
 	if (!empty($complaint) == true) {
-		$complaint .= "\r\n";
+		$complaint .= " / Timestamp: ".date("r")."\r\n";
 		$xio = fopen("logs/minor_probs.txt", "a+");
 		flock($xio, LOCK_EX);
 		fwrite($xio, $complaint);
@@ -29,7 +29,7 @@ if ($log_major_active == true) {
 		fclose($xio);
 	}
 	if (!empty($complaint) == true) {
-		$complaint .= "\r\n";
+		$complaint .= " / Timestamp: ".date("r")."\r\n";
 		$xio = fopen("logs/major_probs.txt", "a+");
 		flock($xio, LOCK_EX);
 		fwrite($xio, $complaint);
