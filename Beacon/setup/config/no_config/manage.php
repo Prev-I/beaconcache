@@ -236,9 +236,41 @@ $hardlimit1 = $limit_ip_list_settings * 1024;
 if(file_exists("tracking/store.dat") == false) {
 	$xio = fopen("tracking/store.dat", "x");
 	flock($xio, LOCK_EX);
+	$ip_log_new == true;
 	flock($xio, LOCK_UN);
 	fclose($xio);
 }
+///////////////
+if ($ip_log_new == false) {
+	$expire_ip_tracking = 3300;
+	$control_reader = fopen("tracking/store.dat", "r+");
+	flock($control_reader, LOCK_EX);
+	$obtain_ip_tracking = file("tracking/store.dat");
+	$ip_tracking_counter = count($obtain_ip_tracking);
+	flock($control_reader, LOCK_UN);
+	fclose($control_reader);
+	if ($ip_tracking_counter >= 1) {
+		$marker = 0;
+		$marker2 = 0;
+		foreach ($obtain_ip_tracking as $list_point) {
+			$second_point[$marker] = $list_point;
+			list( , $age[$marker]) = explode("|", $second_point[$marker]);
+			$marker++;
+		}
+		$control_reader2 = fopen("tracking/store.dat", "w+");
+		flock($control_reader2, LOCK_EX);
+		for ($restrict = $marker; $restrict > 0; $restrict--) {
+			$ager[$marker2] = time() - $age[$marker2];
+			if ($ager[$marker2] < $expire_ip_tracking) {
+				fwrite($control_reader2, $second_point[$marker2]);
+			}
+			$marker2++;
+		}
+		flock($control_reader2, LOCK_UN);
+		fclose($control_reader2);
+	}
+}
+///////////////
 if (filesize("tracking/store.dat") > $hardlimit1) {
 	$writeover = fopen("tracking/store.dat", "w");
 	flock($writeover, LOCK_EX);
@@ -327,12 +359,11 @@ if (filesize("kad/hosts/store.dat") > $hardlimit3) {
 	flock($writeover4, LOCK_UN);
 	fclose($writeover4);
 }
-//####################Maximum Size Allowed For Other Files
-if ($limit_others_settings == false) {
-	$limit_others_settings = LIMIT_OTHER;
+////////Maximum Size Allowed For Client Name List
+if ($limit_client_name_settings == false) {
+	$limit_client_name_settings = LIMIT_CLIENT_NAME;
 }
-$hardlimit4 = $limit_others_settings * 1024;
-//#######Client Tracking: 
+$hardlimit4 = $limit_client_name_settings * 1024;
 if(file_exists("info/statistics/client_req.dat") == false) {
 	$acc = fopen("info/statistics/client_req.dat", "x");
 	flock($acc, LOCK_EX);

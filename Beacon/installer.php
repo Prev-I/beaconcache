@@ -66,7 +66,7 @@ if ($start_install == true) {
 	$submitter19 = $_POST["limit_host_list"];
 		$final_installer_write .= $submitter19;
 		$final_installer_write .= "|";
-	$submitter20 = $_POST["limit_other_list"];
+	$submitter20 = $_POST["limit_client_name_list"];
 		$final_installer_write .= $submitter20;
 		$final_installer_write .= "|";
 	$submitter21 = $_POST["override"];
@@ -392,8 +392,8 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="limit_other_list">Max. size of the other lists:</label>
-							<input type="text" name="limit_other_list" value="<?php 
+							<label for="limit_other_list">Max. size of the client name list:</label>
+							<input type="text" name="limit_client_name_list" value="<?php 
 							if ($poroto[19] == true) {	
 								echo($poroto[19]); 
 							}
@@ -529,7 +529,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Max. Size (Kilobytes) For The IP List? - ".$poroto[16].$red2);
 	echo($red1." Max. Size (Kilobytes) For The Cache Lists? - ".$poroto[17].$red2);
 	echo($red1." Max. Size (Kilobytes) For The Host Lists? - ".$poroto[18].$red2);
-	echo($red1." Max. Size (Kilobytes) For The Other Lists? - ".$poroto[19].$red2);
+	echo($red1." Max. Size (Kilobytes) For The Client Name Lists? - ".$poroto[19].$red2);
 	echo($red1." Enable The ovr=1 Variable? - ".$poroto[20].$red2);
 	echo($red1." Log Major Errors? - ".$poroto[29].$red2);
 	echo($red1." Log Minor Errors? - ".$poroto[30].$red2);

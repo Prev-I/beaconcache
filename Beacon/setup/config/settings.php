@@ -33,7 +33,7 @@ define("EXPIRE_URLS",		"24");	//Maximum number of hours a URL can be in the cach
 define("LIMIT_IP_LIST",		"15");	//How big shall the IP tracking list be (In Kilobytes)?
 define("LIMIT_CACHE_LIST",	"5");	//How big shall the cache lists be (In Kilobytes)?
 define("LIMIT_HOST_LIST",	"10");	//How big shall the host lists be (In Kilobytes)?
-define("LIMIT_OTHER",		"20");	//How big shall the other files not listed be (In Kilobytes)?
+define("LIMIT_CLIENT_NAME",	"20");	//How big shall the other files not listed be (In Kilobytes)?
 //Over-ride the max. connects block on manual:
 define("OVERRIDE",			"no");	//Should the override command exist? (Variable ovr=1 for the URL)
 /////////////////////////////////////////////////

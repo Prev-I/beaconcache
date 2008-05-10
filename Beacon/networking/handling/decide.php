@@ -120,18 +120,13 @@ elseif ($cache_spec == "2") {
 ////////Client Variable Judgement:
 if ($client == false && $cache_spec != "none") {
 	if ($cache_spec == "2") {
+		log_major($log_major_active, "Missing Client Name / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 		die("i|warning|Invalid client");
 	}
 	elseif ($cache_spec == "1") {
+		log_major($log_major_active, "Missing Client Name / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 		die("WARNING: Invalid client");
 	}
-	if ($which_gnutella == false) {
-		$which_gnutellaaaa = "Gnutella";
-	}
-	else {
-		$which_gnutellaaaa = $which_gnutella;
-	}
-	log_major("No Client Name Detected / NET: ".$which_gnutellaaaa." / Specification: ".$cache_spec." / IP detected: ".$incoming_ip);
 }
 ////////Clustering Info For Spec. 2
 if ($cache_spec == "2") {
