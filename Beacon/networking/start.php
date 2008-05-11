@@ -3,8 +3,8 @@
 ///Beginning Processing
 //#############
 //Detect PHP Version
-if (phpversion() < "4.3.0") { 
-	die("You need to upgrade your PHP version to at least version 4.3.0");
+if (phpversion() < "5.0.0") { 
+	die("You need to upgrade your PHP version to at least version 5.0.0");
 }
 ///////////////////////Check to see if none of the networks are selected.
 if ($g1_active == false && $g2_active == false && $kad_active == false) {

@@ -215,7 +215,6 @@ else {
 	//Skimming For Client Name:
 	foreach ($cl_ as $clier) {
 	$clier = substr($clier , 0, 4);
-    //$clier = ereg_replace("[^A-Za-z]", "", $clier); //Strips out all but letters (This should NOT be included - numbers matched in a name too + if name doesn't match it's put as unknown anyways :P)
 		switch($clier) {
 
 			case "LIME": {

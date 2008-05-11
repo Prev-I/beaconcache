@@ -119,13 +119,26 @@ elseif ($cache_spec == "2") {
 }
 ////////Client Variable Judgement:
 if ($client == false && $cache_spec != "none") {
+	log_major($log_major_active, "Missing Client Name / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 	if ($cache_spec == "2") {
-		log_major($log_major_active, "Missing Client Name / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 		die("i|warning|Invalid client");
 	}
 	elseif ($cache_spec == "1") {
-		log_major($log_major_active, "Missing Client Name / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 		die("WARNING: Invalid client");
+	}
+}
+////////Validating IP:
+if ($ip_inprocessing == true) {
+	list($ip_tested_agh, ) = explode(":", $ip_inprocessing);
+	$ip_tested_agg = ip2long($ip_tested_agh);
+	if ($ip_tested_agg == false) {
+		log_major($log_major_active, "NOT AN IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / IP detected: ".$incoming_ip);
+		if ($cache_spec == "2") {
+			die("i|warning|Invalid ip");
+		}
+		elseif ($cache_spec == "1") {
+			die("WARNING: Invalid IP");
+		}
 	}
 }
 ////////Clustering Info For Spec. 2
