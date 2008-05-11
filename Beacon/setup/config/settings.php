@@ -30,7 +30,7 @@ define("LIMIT_KAD_URLS",	"10");	//Limit for how many URLs to read off the stored
 define("EXPIRE_HOSTS",		"6");	//Maximum number of hours a host can be in the cache.
 define("EXPIRE_URLS",		"24");	//Maximum number of hours a URL can be in the cache.
 //File Size Limits:
-define("LIMIT_IP_LIST",		"15");	//How big shall the IP tracking list be (In Kilobytes)?
+define("LIMIT_IP_LIST",		"100");	//How big shall the IP tracking list be (In Kilobytes)?
 define("LIMIT_CACHE_LIST",	"5");	//How big shall the cache lists be (In Kilobytes)?
 define("LIMIT_HOST_LIST",	"10");	//How big shall the host lists be (In Kilobytes)?
 define("LIMIT_CLIENT_NAME",	"20");	//How big shall the other files not listed be (In Kilobytes)?
