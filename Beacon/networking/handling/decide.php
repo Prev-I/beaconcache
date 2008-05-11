@@ -130,8 +130,17 @@ if ($client == false && $cache_spec != "none") {
 ////////Validating IP:
 if ($ip_inprocessing == true) {
 	list($ip_tested_agh, ) = explode(":", $ip_inprocessing);
+	$ip_dot_count_a = substr_count($ip_tested_agh, ".");
+	if ($ip_dot_count_a < 3) {
+		if ($cache_spec == "2") {
+			die("i|warning|Invalid ip");
+		}
+		elseif ($cache_spec == "1") {
+			die("WARNING: Invalid IP");
+		}
+	}
 	$ip_tested_agg = ip2long($ip_tested_agh);
-	if ($ip_tested_agg == false) {
+	if ($ip_tested_agg == false || $ip_tested_agg == $ip_tested_agh) {
 		log_major($log_major_active, "NOT AN IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / IP detected: ".$incoming_ip);
 		if ($cache_spec == "2") {
 			die("i|warning|Invalid ip");
