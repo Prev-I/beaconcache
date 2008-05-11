@@ -98,12 +98,18 @@ $double_checker = file("gnutella/caches/good/store.dat");
 flock($control_reader, LOCK_UN);
 fclose($control_reader);
 $this_cache_detect2 = "http://".$this_cache_detect;
+list( , $this_cache_detect3) = explode("://", $this_cache_detect2);
+list($this_cache_detect3, ) = explode(":", $this_cache_detect3);
+list( , $cache_url_inprocessing_porcessed_agg) = explode("://", $cache_url_inprocessing);
+list($cache_url_inprocessing_porcessed_agg, ) = explode(":", $cache_url_inprocessing_porcessed_agg);
 if (!empty($double_checker)) {
 for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
-	if ($cache_url_inprocessing == true && $double_chek_ipper[$double_check22] == true) {
-		$url_check_stri1 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing);
-		$url_check_stri2 = stristr($cache_url_inprocessing, $double_chek_ipper[$double_check22]);
+	list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
+	list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+	if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
+		$url_check_stri1 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
+		$url_check_stri2 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
 	}
 	if ($url_check_stri1 == true || $url_check_stri2 == true) {
 		$d_count++;
@@ -113,7 +119,7 @@ for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22
 	}
 }
 }
-if (stristr($this_cache_detect2, $cache_url_inprocessing) == true || stristr($cache_url_inprocessing, $this_cache_detect2) == true) {
+if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stristr($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
 	$d_count++;
 	$already_updated = true;
 }
