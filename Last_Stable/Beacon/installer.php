@@ -1,0 +1,546 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--Begin XHTML Sequence-->
+<?php
+if(file_exists("setup/config/no_config/installer/vars_set_here.dat") == false) {
+	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "x");
+	flock($xio, LOCK_EX);
+	flock($xio, LOCK_UN);
+	fclose($xio);
+}
+$start_install = $_GET["installed"];
+if ($start_install == true) {
+	$submitter = $_POST["cache_address"];
+		$final_installer_write .= $submitter;
+		$final_installer_write .= "|";
+	$submitter2 = $_POST["gnutella"];
+		$final_installer_write .= $submitter2;
+		$final_installer_write .= "|";
+	$submitter3 = $_POST["gnutella2"];
+		$final_installer_write .= $submitter3;
+		$final_installer_write .= "|";
+	$submitter4 = $_POST["single_thread"];
+		$final_installer_write .= $submitter4;
+		$final_installer_write .= "|";
+	$submitter5 = $_POST["timeout"];
+		$final_installer_write .= $submitter5;
+		$final_installer_write .= "|";
+	$submitter6 = $_POST["poison"];
+		$final_installer_write .= $submitter6;
+		$final_installer_write .= "|";
+	$submitter7 = $_POST["flood"];
+		$final_installer_write .= $submitter7;
+		$final_installer_write .= "|";
+	$submitter8 = $_POST["max_connects"];
+		$final_installer_write .= $submitter8;
+		$final_installer_write .= "|";
+	$submitter9 = $_POST["other_port"];
+		$final_installer_write .= $submitter9;
+		$final_installer_write .= "|";
+	$submitter10 = $_POST["fsockopen"];
+		$final_installer_write .= $submitter10;
+		$final_installer_write .= "|";
+	$submitter11 = $_POST["g1_hosts"];
+		$final_installer_write .= $submitter11;
+		$final_installer_write .= "|";
+	$submitter12 = $_POST["g1_urls"];
+		$final_installer_write .= $submitter12;
+		$final_installer_write .= "|";
+	$submitter13 = $_POST["g2_hosts"];
+		$final_installer_write .= $submitter13;
+		$final_installer_write .= "|";
+	$submitter14 = $_POST["g2_urls"];
+		$final_installer_write .= $submitter14;
+		$final_installer_write .= "|";
+	$submitter15 = $_POST["expire_hosts"];
+		$final_installer_write .= $submitter15;
+		$final_installer_write .= "|";
+	$submitter16 = $_POST["expire_urls"];
+		$final_installer_write .= $submitter16;
+		$final_installer_write .= "|";
+	$submitter17 = $_POST["limit_ip_list"];
+		$final_installer_write .= $submitter17;
+		$final_installer_write .= "|";
+	$submitter18 = $_POST["limit_cache_list"];
+		$final_installer_write .= $submitter18;
+		$final_installer_write .= "|";
+	$submitter19 = $_POST["limit_host_list"];
+		$final_installer_write .= $submitter19;
+		$final_installer_write .= "|";
+	$submitter20 = $_POST["limit_client_name_list"];
+		$final_installer_write .= $submitter20;
+		$final_installer_write .= "|";
+	$submitter21 = $_POST["override"];
+		$final_installer_write .= $submitter21;
+		$final_installer_write .= "|";
+	$submitter22 = $_POST["web_front"];
+		$final_installer_write .= $submitter22;
+		$final_installer_write .= "|";
+	$submitter23 = $_POST["stats"];
+		$final_installer_write .= $submitter23;
+		$final_installer_write .= "|";
+	$submitter24 = $_POST["personal"];
+		$final_installer_write .= $submitter24;
+		$final_installer_write .= "|";
+	$submitter25 = $_POST["nickname"];
+		$final_installer_write .= $submitter25;
+		$final_installer_write .= "|";
+	$submitter26 = $_POST["site"];
+		$final_installer_write .= $submitter26;
+		$final_installer_write .= "|";
+	$submitter27 = $_POST["kad"];
+		$final_installer_write .= $submitter27;
+		$final_installer_write .= "|";
+	$submitter28 = $_POST["kad_hosts"];
+		$final_installer_write .= $submitter28;
+		$final_installer_write .= "|";
+	$submitter29 = $_POST["kad_urls"];
+		$final_installer_write .= $submitter29;
+		$final_installer_write .= "|";
+	$submitter30 = $_POST["log_major"];
+		$final_installer_write .= $submitter30;
+		$final_installer_write .= "|";
+	$submitter31 = $_POST["log_minor"];
+		$final_installer_write .= $submitter31;
+	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
+	flock($xio, LOCK_EX);
+	fwrite($xio, $final_installer_write);
+	flock($xio, LOCK_UN);
+	fclose($xio);
+}
+?>
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<title>Installing <?php echo ($cache_ver); ?></title>
+		<meta name="robots" content="noindex,nofollow,noarchive" />
+		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+		<style type="text/css">
+		a.nulled:link {
+			color: #444444;
+		}
+		a.nulled:visited {
+			color: #444444;
+		}
+		a.nulled:hover {
+			color: #444444;
+		}
+		a.nulled:active {
+			color: #444444;
+		}
+		.color1 {
+			background-color: #FFFFBF;
+		}
+		.color2 {
+			background-color: #FFECDE;
+		}
+		.color3 {
+			background-color: #FFEFEA;
+		}
+		.light1 {
+			background-color: #FFFFDA;
+		}
+		</style>
+	</head>
+	<body bgcolor="#EAFFEA">
+	<br />
+	<div align="center">
+		<table bgcolor="#CCCCCC">
+			<tr align="left">
+				<td class="color1">
+					<font size="+2">
+						<b><span style="color: #0000CC"> Beacon Cache </span><span style="color: #BA0000">Web Cache System</span></b>
+					</font>
+				</td>
+			</tr>
+			<tr align="left">
+				<td class="color2">
+					<b>Installer Guide:</b>
+				</td>
+			</tr>
+			<tr align="left">
+				<td bgcolor="#FFFFFF">
+					<br />
+					<div align="left">	
+					<?php
+					$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "r+");
+					flock($xio, LOCK_EX);
+					$xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
+					$xio_scan2 = $xio_scan[0];
+					flock($xio, LOCK_UN);
+					fclose($xio);
+					if (!empty($xio_scan) == true) {
+						$poroto = explode("|", $xio_scan2);
+					}
+					?>
+						<form method="post" action="?installed=1">
+							<label for="cache_address">Cache Address:</label>
+							<input type="text" name="cache_address" value="<?php 
+							if ($poroto[0] == true) {	
+								echo($poroto[0]); 
+							}
+							else {
+								echo("http://");
+							}
+							?>" />
+							<br />
+							<label for="gnutella">Enable Gnutella:</label>
+							<input type="text" name="gnutella" value="<?php 
+							if ($poroto[1] == true) {	
+								echo($poroto[1]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="gnutella2">Enable Gnutella2:</label>
+							<input type="text" name="gnutella2" value="<?php 
+							if ($poroto[2] == true) {	
+								echo($poroto[2]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="kad">Enable Kademlia:</label>
+							<input type="text" name="kad" value="<?php 
+							if ($poroto[26] == true) {	
+								echo($poroto[26]); 
+							}
+							else {
+								echo("no");
+							}
+							?>" />
+							<br />
+							<label for="single_thread">One thread limit:</label>
+							<input type="text" name="single_thread" value="<?php 
+							if ($poroto[3] == true) {	
+								echo($poroto[3]); 
+							}
+							else {
+								echo("no");
+							}
+							?>" />
+							<br />
+							<label for="timeout">Max. fsockopen timeout:</label>
+							<input type="text" name="timeout" value="<?php 
+							if ($poroto[4] == true) {	
+								echo($poroto[4]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
+							<br />
+							<label for="poison">Prevent non-matching IP updates:</label>
+							<input type="text" name="poison" value="<?php 
+							if ($poroto[5] == true) {	
+								echo($poroto[5]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="flood">Enable max. connects limit:</label>
+							<input type="text" name="flood" value="<?php 
+							if ($poroto[6] == true) {	
+								echo($poroto[6]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="max_connects">Max. connects allowed from a client per hour:</label>
+							<input type="text" name="max_connects" value="<?php 
+							if ($poroto[7] == true) {	
+								echo($poroto[7]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
+							<br />
+							<label for="other_port">Can the cache connect to non-port 80 caches?:</label>
+							<input type="text" name="other_port" value="<?php 
+							if ($poroto[8] == true) {	
+								echo($poroto[8]); 
+							}
+							else {
+								echo("no");
+							}
+							?>" />
+							<br />
+							<label for="fsockopen">Enable fsockopen:</label>
+							<input type="text" name="fsockopen" value="<?php 
+							if ($poroto[9] == true) {	
+								echo($poroto[9]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="g1_hosts">Max. Gnutella hosts:</label>
+							<input type="text" name="g1_hosts" value="<?php 
+							if ($poroto[10] == true) {	
+								echo($poroto[10]); 
+							}
+							else {
+								echo("40");
+							}
+							?>" />
+							<br />
+							<label for="g1_urls">Max. Gnutella URLs:</label>
+							<input type="text" name="g1_urls" value="<?php 
+							if ($poroto[11] == true) {	
+								echo($poroto[11]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
+							<br />
+							<label for="g2_hosts">Max. Gnutella2 hosts:</label>
+							<input type="text" name="g2_hosts" value="<?php 
+							if ($poroto[12] == true) {	
+								echo($poroto[12]); 
+							}
+							else {
+								echo("25");
+							}
+							?>" />
+							<br />
+							<label for="g2_urls">Max. Gnutella2 URLs:</label>
+							<input type="text" name="g2_urls" value="<?php 
+							if ($poroto[13] == true) {	
+								echo($poroto[13]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
+							<br />
+							<label for="kad_hosts">Max. Kademlia hosts:</label>
+							<input type="text" name="kad_hosts" value="<?php 
+							if ($poroto[27] == true) {	
+								echo($poroto[27]); 
+							}
+							else {
+								echo("25");
+							}
+							?>" />
+							<br />
+							<label for="kad_urls">Max. Kademlia URLs:</label>
+							<input type="text" name="kad_urls" value="<?php 
+							if ($poroto[28] == true) {	
+								echo($poroto[28]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
+							<br />
+							<label for="expire_hosts">How many hours should a host be in the cache for?:</label>
+							<input type="text" name="expire_hosts" value="<?php 
+							if ($poroto[14] == true) {	
+								echo($poroto[14]); 
+							}
+							else {
+								echo("6");
+							}
+							?>" />
+							<br />
+							<label for="expire_urls">How many hours should a URL be in the cache for?:</label>
+							<input type="text" name="expire_urls" value="<?php 
+							if ($poroto[15] == true) {	
+								echo($poroto[15]); 
+							}
+							else {
+								echo("24");
+							}
+							?>" />
+							<br />
+							<label for="limit_ip_list">Max. size of the IP tracking list:</label>
+							<input type="text" name="limit_ip_list" value="<?php 
+							if ($poroto[16] == true) {	
+								echo($poroto[16]); 
+							}
+							else {
+								echo("100");
+							}
+							?>" />
+							<br />
+							<label for="limit_cache_list">Max. size of the URL lists:</label>
+							<input type="text" name="limit_cache_list" value="<?php 
+							if ($poroto[17] == true) {	
+								echo($poroto[17]); 
+							}
+							else {
+								echo("5");
+							}
+							?>" />
+							<br />
+							<label for="limit_host_list">Max. size of the host lists:</label>
+							<input type="text" name="limit_host_list" value="<?php 
+							if ($poroto[18] == true) {	
+								echo($poroto[18]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
+							<br />
+							<label for="limit_other_list">Max. size of the client name list:</label>
+							<input type="text" name="limit_client_name_list" value="<?php 
+							if ($poroto[19] == true) {	
+								echo($poroto[19]); 
+							}
+							else {
+								echo("20");
+							}
+							?>" />
+							<br />
+							<label for="override">Should the override variable ovr=1 exist?:</label>
+							<input type="text" name="override" value="<?php 
+							if ($poroto[20] == true) {	
+								echo($poroto[20]); 
+							}
+							else {
+								echo("no");
+							}
+							?>" />
+							<br />
+							<label for="log_major">Log Major Errors?:</label>
+							<input type="text" name="log_major" value="<?php 
+							if ($poroto[29] == true) {	
+								echo($poroto[29]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="log_minor">Log Minor Errors?:</label>
+							<input type="text" name="log_minor" value="<?php 
+							if ($poroto[30] == true) {	
+								echo($poroto[30]); 
+							}
+							else {
+								echo("no");
+							}
+							?>" />
+							<br />
+							<label for="web_front">Should the web front exist?:</label>
+							<input type="text" name="web_front" value="<?php 
+							if ($poroto[21] == true) {	
+								echo($poroto[21]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="stats">Should the stats be shown?:</label>
+							<input type="text" name="stats" value="<?php 
+							if ($poroto[22] == true) {	
+								echo($poroto[22]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="personal">Should the cache display personal info?:</label>
+							<input type="text" name="personal" value="<?php 
+							if ($poroto[23] == true) {	
+								echo($poroto[23]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="nickname">What's your name?:</label>
+							<input type="text" name="nickname" value="<?php 
+							if ($poroto[24] == true) {	
+								echo($poroto[24]); 
+							}
+							else {
+								echo("");
+							}
+							?>" />
+							<br />
+							<label for="site">What's your personal own site link?:</label>
+							<input type="text" name="site" value="<?php 
+							if ($poroto[25] == true) {	
+								echo($poroto[25]); 
+							}
+							else {
+								echo("http://");
+							}
+							?>" />
+							<br />
+							<input type="submit" value="Save Settings" />
+						</form>
+					</div>
+				</td>
+			</tr>
+			<tr align="left">
+				<td class="color1">
+					<font color="#444444"><b>Powered by <a href="http://sourceforge.net/projects/beaconcache/" class="nulled">Beacon Cache</a></b></font>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<br />
+	<?php
+if ($start_install == true) {
+$red1 = "<div align=\"left\"><font color=\"red\">SET: ";
+$red2 = "</font></div>";
+$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "r+");
+flock($xio, LOCK_EX);
+$xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
+$xio_scan2 = $xio_scan[0];
+flock($xio, LOCK_UN);
+fclose($xio);
+if (!empty($xio_scan) == true) {
+$poroto = explode("|", $xio_scan2);
+	echo($red1." Cache Address - ".$poroto[0].$red2);
+	echo($red1." Gnutella Enabled? - ".$poroto[1].$red2);
+	echo($red1." Gnutella2 Enabled? - ".$poroto[2].$red2);
+	echo($red1." Kademlia Enabled? - ".$poroto[26].$red2);
+	echo($red1." Single Thread Limit? - ".$poroto[3].$red2);
+	echo($red1." Timeout For Fsockopen In Seconds - ".$poroto[4].$red2);
+	echo($red1." Protection From Poisoning? - ".$poroto[5].$red2);
+	echo($red1." Protection From Flooding? - ".$poroto[6].$red2);
+	echo($red1." Limit Before Flood Detected - ".$poroto[7].$red2);
+	echo($red1." Can Beacon Connect To Non-Port 80 Caches? - ".$poroto[8].$red2);
+	echo($red1." Fsockopen Enabled? - ".$poroto[9].$red2);
+	echo($red1." Lisitng Limit For Gnutella Hosts - ".$poroto[10].$red2);
+	echo($red1." Lisitng Limit For Gnutella URLs - ".$poroto[11].$red2);
+	echo($red1." Lisitng Limit For Gnutella2 Hosts - ".$poroto[12].$red2);
+	echo($red1." Lisitng Limit For Gnutella2 URLs - ".$poroto[13].$red2);
+	echo($red1." Lisitng Limit For Kademlia Hosts - ".$poroto[27].$red2);
+	echo($red1." Lisitng Limit For Kademlia URLs - ".$poroto[28].$red2);
+	echo($red1." Time In Hours Before Host Expire? - ".$poroto[14].$red2);
+	echo($red1." Time In Hours Before URL Expire? - ".$poroto[15].$red2);
+	echo($red1." Max. Size (Kilobytes) For The IP List? - ".$poroto[16].$red2);
+	echo($red1." Max. Size (Kilobytes) For The Cache Lists? - ".$poroto[17].$red2);
+	echo($red1." Max. Size (Kilobytes) For The Host Lists? - ".$poroto[18].$red2);
+	echo($red1." Max. Size (Kilobytes) For The Client Name Lists? - ".$poroto[19].$red2);
+	echo($red1." Enable The ovr=1 Variable? - ".$poroto[20].$red2);
+	echo($red1." Log Major Errors? - ".$poroto[29].$red2);
+	echo($red1." Log Minor Errors? - ".$poroto[30].$red2);
+	echo($red1." Enable The Web Front? - ".$poroto[21].$red2);
+	echo($red1." Enable The Stats For Beacon Cache? - ".$poroto[22].$red2);
+	echo($red1." Enable Personal Info? - ".$poroto[23].$red2);
+	echo($red1." What's Your Nickname? - ".$poroto[24].$red2);
+	echo($red1." What's Your Personal Website? - ".$poroto[25].$red2);
+	}
+}
+	?>
+</body>
+</html>
+<!--End XHTML Sequence-->
