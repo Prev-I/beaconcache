@@ -47,29 +47,29 @@ $cluster = var_cluster();				//Cluster Variable To Add Info For Each Host
 ////////Spec. 2 Check:
 if ($which_gnutella == true) {
 	$cache_spec = "2";
+	if ($do_ping == true) {
+		$cache_spec = "2";
+	}
+	elseif ($do_request == true) {
+		$cache_spec = "2";
+		if ($cluster == true) {
+			$cache_spec = "2";
+		}
+	}
 }
-elseif ($cluster == true) {
+/*elseif ($multi == true) {
 	$cache_spec = "2";
-}
-elseif ($multi == true) {
-	$cache_spec = "2";
-}
-elseif ($do_request == true) {
-	$cache_spec = "2";
-}
-elseif ($do_ping == true) {
-	$cache_spec = "2";
-}
+}*/
 elseif ($give_info == true) {
 	$cache_spec = "2";
 	if ($which_gnutella == false) {
-		$which_gnutella = "gnutella";
+		$which_gnutella = "NONE";
 	}
 }
 elseif ($add_support == true) {
 	$cache_spec = "2";
 	if ($which_gnutella == false) {
-		$which_gnutella = "gnutella";
+		$which_gnutella = "NONE";
 	}
 }
 ////////Spec. 1 Check:
@@ -81,9 +81,9 @@ elseif ($ip_inprocessing_old == true || $cache_url_inprocessing_old == true) {
 	$cache_spec = "1";
 }
 ////////Spec. 2 Again:
-if ($multi == true) {
+/*if ($multi == true) {
 	$cache_spec = "2";		//For Spec. 2 ping?
-}
+}*/
 ////////If None Yet:
 if ($cache_spec == "1" || $cache_spec == "2") {
 }
