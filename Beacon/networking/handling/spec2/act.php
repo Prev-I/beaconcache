@@ -791,6 +791,7 @@ else {
 }
 }
 else {
+	log_minor($log_minor_active, "NET Disabled / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 	die("ERROR: Network not supported\r\n"."i|net-not-supported\r\n");
 }
 //#############################################################################################END Updates
@@ -1148,6 +1149,7 @@ else {
 }
 }
 else {
+	log_minor($log_minor_active, "NET Disabled / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 	die("ERROR: Network not supported\r\n"."i|net-not-supported\r\n");
 }
 //#############################################################################################END Requests
@@ -1208,6 +1210,7 @@ if ($add_support == true) {
 }
 //WTF - Incomplete Request... :P
 if ($hostfile == false && $urlfile == false && $do_request == false && $statfile == false && $do_ping == false && $give_info == false && $add_support == false && $ping == false) {
+	log_minor($log_minor_active, "Incomplete Request / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 	die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
 }
 }

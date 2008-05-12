@@ -349,10 +349,12 @@ else {
 }
 //Gnutella Disabled...
 else {
+	log_minor($log_minor_active, "NET Disabled / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 	die("ERROR: Network not supported\r\n");
 }
 //WTF - Incomplete Request... :P
 if ($hostfile == false && $urlfile == false && $bffile == false && $statfile == false && $do_ping == false && $ping == false) {
+	log_minor($log_minor_active, "Incomplete Request / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 	die("WARNING: Invalid Format\r\n");
 }
 }
