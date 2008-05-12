@@ -49,12 +49,12 @@ if ($which_gnutella == true) {
 	$cache_spec = "2";
 	if ($do_ping == true) {
 		$cache_spec = "2";
-	}
-	elseif ($do_request == true) {
-		$cache_spec = "2";
 		if ($cluster == true) {
 			$cache_spec = "2";
 		}
+	}
+	elseif ($do_request == true) {
+		$cache_spec = "2";
 	}
 }
 /*elseif ($multi == true) {
