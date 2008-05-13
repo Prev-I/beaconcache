@@ -18,7 +18,7 @@ if ($flood_active == true) {
 			log_major($log_major_active, "Flooding Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 			die(output_info("", "", "", "", "", "update", "warning", "early"));
 		}
-		else {
+		elseif ($cache_spec == "1") {
 			save_warning();
 			log_major($log_major_active, "Flooding Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 			die(output_info_old("", "", "", "update", "warning", "early"));

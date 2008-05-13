@@ -3,7 +3,7 @@
 //Specific:
 $ip_block_list[0] = "0.0.0.0";
 $ip_block_list[1] = "127.0.0.1";
-$ip_block_list[1] = "255.255.255.255";
+$ip_block_list[2] = "255.255.255.255";
 //Almost Specific (11 Characters):
 $ip_block_list_oip[0] = "223.255.255";
 //Almost Specific (10 Characters):
@@ -14,7 +14,6 @@ $ip_block_list_[2] = "38.107.162";
 $ip_block_list_[3] = "38.107.163";
 //Almost Specific (9 Characters):
 /////Spammed Beacon Cache with these:
-//$ip_block_list__[0] = "38.107.16";
 $ip_block_list__[0] = "72.172.87";
 $ip_block_list__[1] = "72.172.88";
 $ip_block_list__[2] = "72.172.89";
