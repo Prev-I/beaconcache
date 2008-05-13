@@ -19,9 +19,6 @@ function log_minor($log_minor_active, $complaint) {
 			fclose($xio);
 		}
 	}
-	if ($log_count >= 1) {
-		$log_count = $log_count - 1;
-	}
 	if ($log_minor_active == true) {
 		if (!empty($complaint) == true) {
 			$complaint .= " / Timestamp: ".date("r")."\r\n";
@@ -49,9 +46,6 @@ function log_major($log_major_active, $complaint) {
 			flock($xio, LOCK_UN);
 			fclose($xio);
 		}
-	}
-	if ($log_count >= 1) {
-		$log_count = $log_count - 1;
 	}
 	if ($log_major_active == true) {
 		if (!empty($complaint) == true) {
