@@ -621,14 +621,18 @@ if ($nickname == true || $sitenamer == true) {
 <?php
 echo ("<tr align=\"left\"><td class=\"color3\"><b>Cache Build: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>\r\n");
 print "<tr align=\"left\"><td class=\"color2\"><b>Networks Enabled: </b><font color=\"#7777FF\">\r\n";
+//Detecting The Networks Enabled:
 if ($g1_active == true && $g2_active == true && $kad_active != true) {
 	print "Gnutella and Gnutella2";
 }
-elseif ($g1_active == true && $g2_active == false && $kad_active != true) {
+elseif ($g1_active == true && $g2_active == false && $kad_active == false) {
 	print "Gnutella";
 }
-elseif ($g1_active == false && $g2_active == true && $kad_active != true) {
+elseif ($g1_active == false && $g2_active == true && $kad_active == false) {
 	print "Gnutella2";
+}
+elseif ($g1_active == false && $g2_active == false && $kad_active == true) {
+	print "Kademlia";
 }
 elseif ($g1_active == true && $g2_active == true && $kad_active == true) {
 	print "Gnutella, Gnutella2, and Kademlia";
