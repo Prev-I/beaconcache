@@ -506,6 +506,11 @@ $xio_scan2 = $xio_scan[0];
 flock($xio, LOCK_UN);
 fclose($xio);
 if (!empty($xio_scan) == true) {
+?>
+<script type="text/javascript">
+alert("Please delete this file (installer.php) to prevent unauthorized access.");
+</script>
+<?php
 $poroto = explode("|", $xio_scan2);
 	echo($red1." Cache Address - ".$poroto[0].$red2);
 	echo($red1." Gnutella Enabled? - ".$poroto[1].$red2);
