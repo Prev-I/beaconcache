@@ -51,36 +51,39 @@ if ($which_gnutella == true) {
 if ($do_request == true) {
 	$cache_spec = "2";
 	if ($which_gnutella == false) {
-		//$which_gnutella = "gnutella";
+		$which_gnutella = "gnutella";
 	}
 }
 if ($do_ping == true) {
 	$cache_spec = "2";
 	if ($which_gnutella == false) {
-		//$which_gnutella = "gnutella";
+		$which_gnutella = "gnutella";
 	}
 }
 if ($cluster == true) {
 	$cache_spec = "2";
 	if ($which_gnutella == false) {
-		//$which_gnutella = "gnutella";
+		$which_gnutella = "gnutella";
 	}
 }
 elseif ($multi == true) {
 	$cache_spec = "2";
+	if ($which_gnutella == false) {
+		$which_gnutella = "gnutella";
+	}
 }
 if ($give_info == true) {
 	$cache_spec = "2";
 	if ($which_gnutella == false) {
-		//$which_gnutella = "gnutella";
-		$which_gnutella = "NONE";
+		$which_gnutella = "gnutella";
+		//$which_gnutella = "NONE";
 	}
 }
 if ($add_support == true) {
 	$cache_spec = "2";
 	if ($which_gnutella == false) {
-		//$which_gnutella = "gnutella";
-		$which_gnutella = "NONE";
+		$which_gnutella = "gnutella";
+		//$which_gnutella = "NONE";
 	}
 }
 ////////Spec. 1 Check:
@@ -91,9 +94,9 @@ if ($ip_inprocessing_old == true || $cache_url_inprocessing_old == true) {
 	$cache_spec = "1";
 }
 ////////Spec. 2 Again:
-if ($multi == true) {
+/*if ($multi == true) {
 	$cache_spec = "2";		//For Spec. 2 ping?
-}
+}*/
 ////////If None Yet:
 if ($cache_spec == "1" || $cache_spec == "2") {
 }
