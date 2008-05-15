@@ -66,9 +66,9 @@ if ($cluster == true) {
 		//$which_gnutella = "gnutella";
 	}
 }
-/*elseif ($multi == true) {
+elseif ($multi == true) {
 	$cache_spec = "2";
-}*/
+}
 if ($give_info == true) {
 	$cache_spec = "2";
 	if ($which_gnutella == false) {
@@ -91,9 +91,9 @@ if ($ip_inprocessing_old == true || $cache_url_inprocessing_old == true) {
 	$cache_spec = "1";
 }
 ////////Spec. 2 Again:
-/*if ($multi == true) {
+if ($multi == true) {
 	$cache_spec = "2";		//For Spec. 2 ping?
-}*/
+}
 ////////If None Yet:
 if ($cache_spec == "1" || $cache_spec == "2") {
 }
