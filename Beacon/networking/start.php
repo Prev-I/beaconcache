@@ -6,6 +6,10 @@
 if (phpversion() < "5.0.0") { 
 	die("You need to upgrade your PHP version to at least version 5.0.0");
 }
+//Installer Detect
+if(file_exists("installer.php") == true) {
+	die("The installer must be deleted before running Beacon Cache.");
+}
 ///////////////////////Check to see if none of the networks are selected.
 if ($g1_active == false && $g2_active == false && $kad_active == false) {
 	die($this_cache." is not in service.");			//No Networks Enabled

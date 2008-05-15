@@ -4,42 +4,43 @@ if ($local_override == false) {
 	include "networking/banning/ip_blocklist.php";
 	$ip_inprocessing_cutout_pre = explode(":", $ip_inprocessing);
 	$ip_inprocessing_cutout = $ip_inprocessing_cutout_pre[0];
-	if ($ip_inprocessing_cutout_pre[0] == true && $ip_inprocessing_cutout_pre[1] == false && $ip_inprocessing == true) {
+//Disabled IP-Checker (Faster, but not ready :()
+	/*if ($ip_inprocessing_cutout_pre[0] == true && $ip_inprocessing_cutout_pre[1] == false && $ip_inprocessing == true) {
 		if ($cache_spec == "2") {
 			save_warning();
 			log_major($log_major_active, "BAD IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-			echo(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
+			die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
 		}
 		elseif ($cache_spec == "1") {
 			save_warning();
 			log_major($log_major_active, "BAD IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-			echo(output_info_old("", "", "", "update", "warning", "rejected_ip"));
+			die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
 		}	
-	}
+	}*/
 //Starting IP Filtration:
 //All Four Parts Of IP:
 	foreach ($ip_block_list as $block1)	{
 		if ($ip_inprocessing_cutout == $block1) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info_old("", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
 			}
 		}
 		if ($incoming_ip == $block1) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("i|warning|BANNED\r\n");
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("WARNING: BANNED\r\n");
 			}
 		}
@@ -49,24 +50,24 @@ if ($local_override == false) {
 		if (substr($ip_inprocessing_cutout, 0, 11) == $block_ioup || $incoming_ip == $block_ioup) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info_old("", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
 			}
 		}
 		if ($incoming_ip == $block_ioup) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("i|warning|BANNED\r\n");
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("WARNING: BANNED\r\n");
 			}
 		}
@@ -76,24 +77,24 @@ if ($local_override == false) {
 		if (substr($ip_inprocessing_cutout, 0, 10) == $block_ || $incoming_ip == $block_) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info_old("", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
 			}
 		}
 		if ($incoming_ip == $block_) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("i|warning|BANNED\r\n");
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("WARNING: BANNED\r\n");
 			}
 		}
@@ -103,24 +104,24 @@ if ($local_override == false) {
 		if (substr($ip_inprocessing_cutout, 0, 9) == $block__ || $incoming_ip == $block__) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info_old("", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
 			}
 		}
 		if ($incoming_ip == $block__) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("i|warning|BANNED\r\n");
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("WARNING: BANNED\r\n");
 			}
 		}
@@ -130,24 +131,24 @@ if ($local_override == false) {
 		if (substr($ip_inprocessing_cutout, 0, 8) == $block_vv || $incoming_ip == $block_vv) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info_old("", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
 			}
 		}
 		if ($incoming_ip == $block_vv) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("i|warning|BANNED\r\n");
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("WARNING: BANNED\r\n");
 			}
 		}
@@ -157,24 +158,24 @@ if ($local_override == false) {
 		if (substr($ip_inprocessing_cutout, 0, 7) == $block2 || $incoming_ip == $block2) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info_old("", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
 			}
 		}
 		if ($incoming_ip == $block2) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("i|warning|BANNED\r\n");
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("WARNING: BANNED\r\n");
 			}
 		}
@@ -184,24 +185,24 @@ if ($local_override == false) {
 		if (substr($ip_inprocessing_cutout, 0, 6) == $block3 || $incoming_ip == $block3) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info_old("", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
 			}
 		}
 		if ($incoming_ip == $block3) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("i|warning|BANNED\r\n");
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("WARNING: BANNED\r\n");
 			}
 		}
@@ -211,24 +212,24 @@ if ($local_override == false) {
 		if (substr($ip_inprocessing_cutout, 0, 5) == $block4 || $incoming_ip == $block4) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info_old("", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
 			}
 		}
 		if ($incoming_ip == $block4) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("i|warning|BANNED\r\n");
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("WARNING: BANNED\r\n");
 			}
 		}
@@ -238,24 +239,24 @@ if ($local_override == false) {
 		if (substr($ip_inprocessing_cutout, 0, 4) == $block5 || $incoming_ip == $block5) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info_old("", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
 			}
 		}
 		if ($incoming_ip == $block5) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("i|warning|BANNED\r\n");
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("WARNING: BANNED\r\n");
 			}
 		}
@@ -265,24 +266,24 @@ if ($local_override == false) {
 		if (substr($ip_inprocessing_cutout, 0, 3) == $block6) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-				echo(output_info_old("", "", "", "update", "warning", "rejected_ip"));
+				log_major($log_major_active, "BANNED IP UPDATE / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
 			}
 		}
 		if ($incoming_ip == $block6) {
 			if ($cache_spec == "2") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("i|warning|BANNED\r\n");
 			}
 			elseif ($cache_spec == "1") {
 				save_warning();
-				log_major($log_major_active, "BANNED IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+				log_major($log_major_active, "BANNED IP INCOMING / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 				die("WARNING: BANNED\r\n");
 			}
 		}
