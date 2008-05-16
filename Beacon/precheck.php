@@ -54,21 +54,23 @@
 					<div align="left">
 					Checking fsosckopen: <?php
 						if (function_exists("fsockopen") == true) {
-							$fsock_test = @fsockopen( "http://google.com", 80);
+							$url_1 = "http://google.com";
+							$url_2 = "http://digg.com";
+							$eighty = 80;
+							$fsock_test = @fsockopen($url_1, $eighty, $errno, $errstr, 60);
 							if ($fsock_test == false) {
-								$fsock_test2 = @fsockopen( "http://yahoo.com", 80);
+								$fsock_test2 = @fsockopen($url_2, $eighty, $errno, $errstr, 60);
 							}
 							if ($fsock_test == true || $fsock_test2 == true) {
 								echo("<font color=\"green\">Operational</font>");
-								fclose($fsock_test);
 							}
-							else {
-								echo("<font color=\"red\">ERROR - You'll need to disable fsockopen in the settings and/or installer.</font>");
+							elseif ($fsock_test == false && $fsock_test2 == false) {
+								echo("<font color=\"red\">ERROR - Failed Ping - You'll need to disable fsockopen in the settings and/or installer.</font>");
 								$problematic = true;
 							}
 						}
 						else {
-							echo("<font color=\"red\">ERROR - You'll need to disable fsockopen in the settings and/or installer.</font>");
+							echo("<font color=\"red\">ERROR - Doesn't Exist - You'll need to disable fsockopen in the settings and/or installer.</font>");
 							$problematic = true;
 						}
 					?>
