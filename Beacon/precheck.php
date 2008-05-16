@@ -54,17 +54,33 @@
 					<div align="left">
 					Checking fsosckopen: <?php
 						if (function_exists("fsockopen") == true) {
-							$url_1 = "http://google.com";
-							$url_2 = "http://digg.com";
+							$url_1 = "google.com";
+							$url_2 = "digg.com";
+							$url_3 = "aol.com";
 							$eighty = 80;
 							$fsock_test = @fsockopen($url_1, $eighty, $errno, $errstr, 60);
 							if ($fsock_test == false) {
 								$fsock_test2 = @fsockopen($url_2, $eighty, $errno, $errstr, 60);
 							}
-							if ($fsock_test == true || $fsock_test2 == true) {
-								echo("<font color=\"green\">Operational</font>");
+							if ($fsock_test2 == false) {
+								$fsock_test3 = @fsockopen($url_3, $eighty, $errno, $errstr, 60);
 							}
-							elseif ($fsock_test == false && $fsock_test2 == false) {
+							if ($fsock_test == true) {
+								echo("<font color=\"green\">Operational</font>");
+								$success_ping = true;
+								fclose($fsock_test);
+							}
+							elseif ($fsock_test2 == true) {
+								echo("<font color=\"green\">Operational</font>");
+								$success_ping = true;
+								fclose($fsock_test2);
+							}
+							elseif ($fsock_test3 == true) {
+								echo("<font color=\"green\">Operational</font>");
+								$success_ping = true;
+								fclose($fsock_test3);
+							}
+							if ($success_ping == false) {
 								echo("<font color=\"red\">ERROR - Failed Ping - You'll need to disable fsockopen in the settings and/or installer.</font>");
 								$problematic = true;
 							}
