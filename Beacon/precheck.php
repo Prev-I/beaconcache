@@ -271,6 +271,7 @@
 						}
 					?>
 					</div>
+					<br />
 				</td>
 			</tr>
 			<tr align="left">
