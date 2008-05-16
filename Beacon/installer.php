@@ -110,7 +110,7 @@ if ($start_install == true) {
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
-		<title>Installing <?php echo ($cache_ver); ?></title>
+		<title>Installing Beacon Cache</title>
 		<meta name="robots" content="noindex,nofollow,noarchive" />
 		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
 		<style type="text/css">

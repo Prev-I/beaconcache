@@ -7,6 +7,7 @@ Requirements:
 1) A dedicated server with a good internet connection.
 2) PHP 5 (or up?) series (Tested with 5.2.5).
 3) No restrictions upon the PHP
+	- Use the precheck.php file to check your cache's runtime requirements!
 	- Make sure it can use the fsockopen command!
 		- An option was made for those without fsockopen.
 	- Make sure it can read / write files to the server's directory.
