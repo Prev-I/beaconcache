@@ -39,7 +39,7 @@ if ($port_checking_arr[1] == false) {		//Checking Given IP For Port Included
 	$ff_count++;
 }
 else {
-	if(is_numeric($port_checking_arr[1]) == false) {
+	if(ctype_digit($port_checking_arr[1]) == false) {
 		$ff_count++;
 	}
 }
@@ -295,7 +295,7 @@ if ($ip_check_port[0] == false) {		//Checking For The Port Number
 	$q_count++;
 }
 else {
-	if(is_numeric($ip_check_port) == false) {
+	if(ctype_digit($ip_check_port) == false) {
 		$q_count++;
 	}
 }
@@ -558,7 +558,7 @@ if ($ip_check_port[0] == false) {		//Checking For The Port Number
 	$q_count++;
 }
 else {
-	if(is_numeric($ip_check_port) == false) {
+	if(ctype_digit($ip_check_port) == false) {
 		$q_count++;
 	}
 }

@@ -38,7 +38,7 @@ if ($ip_check_port[0] == false) {	//Checking For Port Number
 	$o_count++;
 }
 else {
-	if(is_numeric($ip_check_port[0]) == false) {
+	if(ctype_digit($ip_check_port[0]) == false) {
 		$o_count++;
 	}
 }

@@ -90,9 +90,19 @@
 							$problematic = true;
 						}
 					?>
-					<br />
+					<!--<br />
 					Checking is_numeric: <?php
 						if (function_exists("is_numeric") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>-->
+					<br />
+					Checking ctype_digit: <?php
+						if (function_exists("ctype_digit") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {
