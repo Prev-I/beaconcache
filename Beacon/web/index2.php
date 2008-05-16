@@ -580,7 +580,7 @@ if ($kad_active == true) {
 <label for="urladd3">Add A Kademlia Cache:</label>
 <form method="post" action="">
 <input name="urladd3" type="text" id="urladd3" />
-<input name="urladder3" id="urladder2" type="submit" value="Add A Kad Cache" />
+<input name="urladder3" id="urladder3" type="submit" value="Add A Kad Cache" />
 </form>
 </center>
 <?php
