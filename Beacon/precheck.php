@@ -52,7 +52,7 @@
 				<td bgcolor="#FFFFFF">
 					<br />
 					<div align="left">
-					Checking fsosckopen: <?php
+					Checking fsockopen: <?php
 						if (function_exists("fsockopen") == true) {
 							$url_1 = "google.com";
 							$url_2 = "digg.com";
