@@ -24,22 +24,22 @@ if ($poisoning_active == true) {
 		log_major($log_major_active, "Poisoning detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 	}
 }
-/////IP File Check:
 if (file_exists("gnutella/hosts/store.dat") == false) {
 	$creation1 = fopen("gnutella/hosts/store.dat", "x");
 	flock($creation1, LOCK_EX);
 	flock($creation1, LOCK_UN);
 	fclose($creation1);
 }
-$port_checking_arr = explode(":", $ip_inprocessing);
-if ($port_checking_arr[0] == false) {		//Checking Given IP For IP Included
+/////IP Variable Check:
+list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
+if ($ip_check[0] == false) {									//Checking For IP Number
 	$ff_count++;
 }
-if ($port_checking_arr[1] == false) {		//Checking Given IP For Port Included
+if ($ip_check_port[0] == false || $ip_check_port[0] > 65535) {	//Checking For Port Number
 	$ff_count++;
 }
 else {
-	if(ctype_digit($port_checking_arr[1]) == false) {
+	if(ctype_digit($ip_check_port[0]) == false) {
 		$ff_count++;
 	}
 }
@@ -287,15 +287,16 @@ if ($poisoning_active == true) {
 		log_major($log_major_active, "Poisoning detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 	}
 }
+/////IP Variable Check:
 list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
-if ($ip_check[0] == false) {			//Checking For The IP Number
+if ($ip_check[0] == false) {									//Checking For IP Number
 	$q_count++;
 }
-if ($ip_check_port[0] == false) {		//Checking For The Port Number
+if ($ip_check_port[0] == false || $ip_check_port[0] > 65535) {	//Checking For Port Number
 	$q_count++;
 }
 else {
-	if(ctype_digit($ip_check_port) == false) {
+	if(ctype_digit($ip_check_port[0]) == false) {
 		$q_count++;
 	}
 }
@@ -550,15 +551,16 @@ if ($poisoning_active == true) {
 		log_major($log_major_active, "Poisoning detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 	}
 }
+/////IP Variable Check:
 list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
-if ($ip_check[0] == false) {			//Checking For The IP Number
+if ($ip_check[0] == false) {									//Checking For IP Number
 	$q_count++;
 }
-if ($ip_check_port[0] == false) {		//Checking For The Port Number
+if ($ip_check_port[0] == false || $ip_check_port[0] > 65535) {	//Checking For Port Number
 	$q_count++;
 }
 else {
-	if(ctype_digit($ip_check_port) == false) {
+	if(ctype_digit($ip_check_port[0]) == false) {
 		$q_count++;
 	}
 }
@@ -808,11 +810,13 @@ $time_rd1 = time();
 $reader3_reader = fopen("gnutella/hosts/store.dat", "r+");
 flock($reader3_reader, LOCK_EX);
 $getting_hosts_g1 = file("gnutella/hosts/store.dat");
+shuffle($getting_hosts_g1);
 flock($reader3_reader, LOCK_UN);
 fclose($reader3_reader);
 $reader4_reader = fopen("gnutella/hosts/store.dat", "r+");
 flock($reader4_reader, LOCK_EX);
 $getting_caches_g1 = file("gnutella/caches/good/store.dat");
+shuffle($getting_caches_g1);
 flock($reader4_reader, LOCK_UN);
 fclose($reader4_reader);
 $k = count($getting_hosts_g1);
@@ -924,11 +928,13 @@ $time_rd2 = time();
 $reader5_reader = fopen("gnutella2/hosts/store.dat", "r+");
 flock($reader5_reader, LOCK_EX);
 $getting_hosts_g2 = file("gnutella2/hosts/store.dat");
+shuffle($getting_hosts_g2);
 flock($reader5_reader, LOCK_UN);
 fclose($reader5_reader);
 $reader6_reader = fopen("gnutella2/hosts/store.dat", "r+");
 flock($reader6_reader, LOCK_EX);
 $getting_caches_g2 = file("gnutella2/caches/good/store.dat");
+shuffle($getting_caches_g2);
 flock($reader6_reader, LOCK_UN);
 fclose($reader6_reader);
 $gh = count($getting_hosts_g2);
@@ -1040,11 +1046,13 @@ $time_rd2 = time();
 $reader5_reader = fopen("kad/hosts/store.dat", "r+");
 flock($reader5_reader, LOCK_EX);
 $getting_hosts_kad = file("kad/hosts/store.dat");
+shuffle($getting_hosts_kad);
 flock($reader5_reader, LOCK_UN);
 fclose($reader5_reader);
 $reader6_reader = fopen("kad/hosts/store.dat", "r+");
 flock($reader6_reader, LOCK_EX);
 $getting_caches_kad = file("kad/caches/good/store.dat");
+shuffle($getting_caches_kad);
 flock($reader6_reader, LOCK_UN);
 fclose($reader6_reader);
 $gh = count($getting_hosts_kad);
