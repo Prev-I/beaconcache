@@ -101,6 +101,9 @@ if ($start_install == true) {
 		$final_installer_write .= "|";
 	$submitter31 = $_POST["log_minor"];
 		$final_installer_write .= $submitter31;
+		$final_installer_write .= "|";
+	$submitter32 = $_POST["email"];
+		$final_installer_write .= $submitter32;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -472,6 +475,16 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<label for="email">What's your email?:</label>
+							<input type="text" name="email" value="<?php 
+							if ($poroto[31] == true) {	
+								echo($poroto[31]); 
+							}
+							else {
+								echo("");
+							}
+							?>" />
+							<br />
 							<label for="site">What's your personal own site link?:</label>
 							<input type="text" name="site" value="<?php 
 							if ($poroto[25] == true) {	
@@ -542,6 +555,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Enable The Stats For Beacon Cache? - ".$poroto[22].$red2);
 	echo($red1." Enable Personal Info? - ".$poroto[23].$red2);
 	echo($red1." What's Your Nickname? - ".$poroto[24].$red2);
+	echo($red1." What's Your Email? - ".$poroto[31].$red2);
 	echo($red1." What's Your Personal Website? - ".$poroto[25].$red2);
 	}
 }

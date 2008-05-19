@@ -44,5 +44,6 @@ $nickname_settings = $poroto[24];
 $site_settings = $poroto[25];
 $log_major_settings = $poroto[29];
 $log_minor_settings = $poroto[30];
+$email_settings = $poroto[31];
 }
 ?>

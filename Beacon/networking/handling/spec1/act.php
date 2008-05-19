@@ -64,7 +64,25 @@ if ($o_count == true) {	//Error
 	$ip_inprocessing = true;
 }
 if ($o_count == false && $ip_inprocessing == true) {
-	host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num);
+	//If One Thread Allowed....
+	if ($single_thread == true) {
+		$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+		flock($altreader111122, LOCK_EX);
+	}
+	for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
+		list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
+		list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+		if ($double_che_ipper[$double_check22] == $double_cip) {
+			$skipperago = true;
+		}
+	}
+	if ($skipperago != true) {
+		host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num);
+	}
+	if ($single_thread == true) {
+		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+		fclose($altreader111122);
+	}
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 }
 elseif ($ip_alrd == true) {
@@ -196,7 +214,7 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 	$success_mute = stristr($conngets, "MWebCache");
 	$bad_html1 = strstr($conngets, "<html");
-	$bad_html2 = strstr($conngets, "<head>");
+	$bad_html2 = strstr($conngets, "<head");
 	$bad_html3 = strstr($conngets, "<font");
 	$bad_html4 = strstr($conngets, "<script");
 	$bad_html5 = strstr($conngets, "<body");
@@ -222,7 +240,32 @@ if ($cache_url_inprocessing == false) {
 		$existed_alittle = true;
 }
 if ($d_count == false && $cache_url_inprocessing != false) {
-	good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+	//If One Thread Allowed....
+	if ($single_thread == true) {
+		$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+		flock($altreader111122, LOCK_EX);
+	}
+	if (!empty($double_checker)) {
+		for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
+			list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
+			list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
+			list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+			if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
+				$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
+				$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
+			}
+			if ($url_check_stri3 == true || $url_check_stri4 == true) {
+				$skipado = true;
+			}
+		}
+	}
+	if ($skipado == true) {
+		good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+	}
+	if ($single_thread == true) {
+		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+		fclose($altreader111122);
+	}
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 }
 elseif ($already_updated == true) {

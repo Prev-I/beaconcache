@@ -588,8 +588,9 @@ if ($kad_active == true) {
 ?>
 </td>
 </tr>
-</table></td>
-			</tr>
+</table>
+</td>
+</tr>
 		<?php
 		}
 	}
@@ -606,18 +607,37 @@ if ($kad_active == true) {
 				<td bgcolor="#FFFFFF">
 <?php
 if ($personal_active == true) {
-if ($nickname == true || $sitenamer == true) {
-	if ($nickname) {
-		echo("<u>Maintainer:</u> ".$nickname."<br />\r\n");
+	if ($nickname == true || $sitenamer == true || $email == true) {
+		if ($nickname) {
+			echo("<u>Maintainer:</u> ".$nickname."<br />\r\n");
+		}
+		if ($email) {
+			echo("<u>Maintainer's Email:</u> ".$email."\r\n");
+		}
+		if ($sitenamer) {
+			echo("<u>Maintainer's Website:</u> <a href=\"".$sitenamer."\" class=\"nulled\"> Click Here</a><br />\r\n");
+		}
+		if(file_exists("info/running_since.dat") == false) {
+			$aczzgf = fopen("info/running_since.dat", "w");
+			flock($aczzgf, LOCK_EX);
+			$date_running_since = date("r");
+			fwrite($aczzgf, $date_running_since);
+			flock($aczzgf, LOCK_UN);
+			fclose($aczzgf);
+		}
+		if(file_exists("info/running_since.dat") == true) {
+			$aczzgg = fopen("info/running_since.dat", "r+");
+			flock($aczzgg, LOCK_EX);
+			$date_run_sic = file("info/running_since.dat");
+			flock($aczzgg, LOCK_UN);
+			fclose($aczzgg);
+			echo("<u>Running Since:</u> ".$date_run_sic."\r\n");
+		}
 	}
-	if ($sitenamer) {
-		echo("<u>Maintainer's Website:</u> <a href=\"".$sitenamer."\" class=\"nulled\"> Click Here</a><br />\r\n");
-	}
-}
 }
 ?>
-				</td>
-			</tr>
+</td>
+</tr>
 <?php
 echo ("<tr align=\"left\"><td class=\"color3\"><b>Cache Build: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>\r\n");
 print "<tr align=\"left\"><td class=\"color2\"><b>Networks Enabled: </b><font color=\"#7777FF\">\r\n";

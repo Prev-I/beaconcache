@@ -568,6 +568,16 @@ if ($nickname_settings != false) {
 else {
 	$nickname = false;
 }
+//#######Your Email.
+if ($email_settings == false) {
+	$email_settings = NICKNAME;
+}
+if ($email_settings != false) {
+	$email = $email_settings;
+}
+else {
+	$email = false;
+}
 //#######Your Site.
 if ($site_settings == false) {
 	$site_settings = SITE;
