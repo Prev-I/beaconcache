@@ -631,7 +631,7 @@ if ($personal_active == true) {
 			$date_run_sic = file("info/running_since.dat");
 			flock($aczzgg, LOCK_UN);
 			fclose($aczzgg);
-			echo("<u>Running Since:</u> ".$date_run_sic."\r\n");
+			echo("<u>Running Since:</u> ".$date_run_sic[0]."\r\n");
 		}
 	}
 }
