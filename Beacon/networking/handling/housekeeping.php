@@ -80,8 +80,8 @@ if ($expire_host == false) {
 			}
 		}
 		elseif ($which_net == "gnutella2") {
-			$control_reader = fopen("gnutella2/hosts/store.dat", "r+");
-			flock($control_reader, LOCK_EX);
+			$control_reader2 = fopen("gnutella2/hosts/store.dat", "r+");
+			flock($control_reader2, LOCK_EX);
 			$obtain_gnutella = file("gnutella2/hosts/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
 			foreach ($obtain_gnutella as $hold_val) {
@@ -110,21 +110,21 @@ if ($expire_host == false) {
 					$subtract_anti = 0;
 				}
 				$marker2 = $subtract_anti;
-				ftruncate($control_reader, 0);
+				ftruncate($control_reader2, 0);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_host) {
-						fwrite($control_reader, $second_point[$marker2]);
+						fwrite($control_reader2, $second_point[$marker2]);
 					}
 					$marker2++;
 				}
-				flock($control_reader, LOCK_UN);
-				fclose($control_reader);
+				flock($control_reader2, LOCK_UN);
+				fclose($control_reader2);
 			}
 		}
 		elseif ($which_net == "kad") {
-			$control_reader = fopen("kad/hosts/store.dat", "r+");
-			flock($control_reader, LOCK_EX);
+			$control_reader3 = fopen("kad/hosts/store.dat", "r+");
+			flock($control_reader3, LOCK_EX);
 			$obtain_gnutella = file("kad/hosts/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
 			foreach ($obtain_gnutella as $hold_val) {
@@ -153,16 +153,16 @@ if ($expire_host == false) {
 					$subtract_anti = 0;
 				}
 				$marker2 = $subtract_anti;
-				ftruncate($control_reader, 0);
+				ftruncate($control_reader3, 0);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_host) {
-						fwrite($control_reader, $second_point[$marker2]);
+						fwrite($control_reader3, $second_point[$marker2]);
 					}
 					$marker2++;
 				}
-				flock($control_reader, LOCK_UN);
-				fclose($control_reader);
+				flock($control_reader3, LOCK_UN);
+				fclose($control_reader3);
 			}
 		}
 	}
@@ -201,8 +201,8 @@ if ($expire_url == false) {
 //No come at 2:30... xD
 	if ($escape != 1) {
 		if ($which_net == "gnutella") {
-			$control_reader = fopen("gnutella/caches/good/store.dat", "r+");
-			flock($control_reader, LOCK_EX);
+			$control_reader4 = fopen("gnutella/caches/good/store.dat", "r+");
+			flock($control_reader4, LOCK_EX);
 			$obtain_gnutella = file("gnutella/caches/good/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
 			foreach ($obtain_gnutella as $hold_val) {
@@ -231,21 +231,21 @@ if ($expire_url == false) {
 					$subtract_anti = 0;
 				}
 				$marker2 = $subtract_anti;
-				ftruncate($control_reader, 0);
+				ftruncate($control_reader4, 0);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_url) {
-						fwrite($control_reader, $second_point[$marker2]);
+						fwrite($control_reader4, $second_point[$marker2]);
 					}
 					$marker2++;
 				}
-				flock($control_reader, LOCK_UN);
-				fclose($control_reader);
+				flock($control_reader4, LOCK_UN);
+				fclose($control_reader4);
 			}
 		}
 		elseif ($which_net == "gnutella2") {
-			$control_reader = fopen("gnutella2/caches/good/store.dat", "r+");
-			flock($control_reader, LOCK_EX);
+			$control_reader5 = fopen("gnutella2/caches/good/store.dat", "r+");
+			flock($control_reader5, LOCK_EX);
 			$obtain_gnutella = file("gnutella2/caches/good/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
 			foreach ($obtain_gnutella as $hold_val) {
@@ -274,21 +274,21 @@ if ($expire_url == false) {
 					$subtract_anti = 0;
 				}
 				$marker2 = $subtract_anti;
-				ftruncate($control_reader, 0);
+				ftruncate($control_reader5, 0);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_url) {
-						fwrite($control_reader, $second_point[$marker2]);
+						fwrite($control_reader5, $second_point[$marker2]);
 					}
 					$marker2++;
 				}
-				flock($control_reader, LOCK_UN);
-				fclose($control_reader);
+				flock($control_reader5, LOCK_UN);
+				fclose($control_reader5);
 			}
 		}
 		elseif ($which_net == "kad") {
-			$control_reader = fopen("kad/caches/good/store.dat", "r+");
-			flock($control_reader, LOCK_EX);
+			$control_reader6 = fopen("kad/caches/good/store.dat", "r+");
+			flock($control_reader6, LOCK_EX);
 			$obtain_gnutella = file("kad/caches/good/store.dat");
 			$gnutella_counter = count($obtain_gnutella);
 			foreach ($obtain_gnutella as $hold_val) {
@@ -317,16 +317,16 @@ if ($expire_url == false) {
 					$subtract_anti = 0;
 				}
 				$marker2 = $subtract_anti;
-				ftruncate($control_reader, 0);
+				ftruncate($control_reader6, 0);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_url) {
-						fwrite($control_reader, $second_point[$marker2]);
+						fwrite($control_reader6, $second_point[$marker2]);
 					}
 					$marker2++;
 				}
-				flock($control_reader, LOCK_UN);
-				fclose($control_reader);
+				flock($control_reader6, LOCK_UN);
+				fclose($control_reader6);
 			}
 		}
 	}
