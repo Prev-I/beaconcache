@@ -612,7 +612,7 @@ if ($personal_active == true) {
 			echo("<u>Maintainer:</u> ".$nickname."<br />\r\n");
 		}
 		if ($email) {
-			echo("<u>Maintainer's Email:</u> ".$email."\r\n");
+			echo("<u>Maintainer's Email:</u> ".$email."<br />\r\n");
 		}
 		if ($sitenamer) {
 			echo("<u>Maintainer's Website:</u> <a href=\"".$sitenamer."\" class=\"nulled\"> Click Here</a><br />\r\n");
