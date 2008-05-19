@@ -2,6 +2,8 @@
 //##################
 ///GWebCache Spec. 1 Procedure:
 //##################
+$skipado = false; 		//Setting counter...
+$skipperago = false;	//Setting counter...
 if ($cache_spec == "1") {
 save_client($client, $version);
 if ($g1_callout == "gnutella") {
@@ -76,7 +78,7 @@ if ($o_count == false && $ip_inprocessing == true) {
 			$skipperago = true;
 		}
 	}
-	if ($skipperago != true) {
+	if ($skipperago == false) {
 		host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num);
 	}
 	if ($single_thread == true) {
@@ -259,7 +261,7 @@ if ($d_count == false && $cache_url_inprocessing != false) {
 			}
 		}
 	}
-	if ($skipado == true) {
+	if ($skipado == false) {
 		good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
 	if ($single_thread == true) {

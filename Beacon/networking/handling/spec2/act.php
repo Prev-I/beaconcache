@@ -2,6 +2,7 @@
 //##################
 ///GWebCache Spec. 2 Procedure:
 //##################
+$skipapade = false;		//Setting counter...
 if ($cache_spec == "2") {
 save_client($client, $version);
 ///Decide Whether To Accept Ping Or Do A Pong...
@@ -78,7 +79,7 @@ if ($ff_count == false && $ip_inprocessing == true) {
 			}
 		}
 	}
-	if ($skipperago != true) {
+	if ($skipperago == false) {
 		host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
 	}
 	if ($single_thread == true) {
@@ -267,7 +268,7 @@ if ($d_count == false && $cache_url_inprocessing != false) {
 			}
 		}
 	}
-	if ($skipapade != true) {
+	if ($skipapade == false) {
 		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
 	if ($single_thread == true) {
@@ -378,7 +379,7 @@ if ($q_count == false && $ip_inprocessing == true) {
 			}
 		}
 	}
-	if ($skipperago != true) {
+	if ($skipperago == false) {
 		host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
 	}
 	if ($single_thread == true) {
@@ -574,7 +575,7 @@ if ($c_count == false && $cache_url_inprocessing != false) {
 			}
 		}
 	}
-	if ($skipapade != true) {
+	if ($skipapade == false) {
 		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
 	if ($single_thread == true) {
@@ -657,7 +658,7 @@ $double_checker = file("kad/hosts/store.dat");
 flock($control_reader, LOCK_UN);
 fclose($control_reader);
 list($double_cip, ) = explode(":", $ip_inprocessing);
-for ($double_check22 = $limit_g2_hosts_num; $double_check22 >= 0; $double_check22--) {
+for ($double_check22 = $limit_kad_hosts_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
 	list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
 	if ($double_che_ipper[$double_check22] == $double_cip) {
@@ -685,7 +686,7 @@ if ($q_count == false && $ip_inprocessing == true) {
 			}
 		}
 	}
-	if ($skipperago != true) {
+	if ($skipperago == false) {
 		host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
 	}
 	if ($single_thread == true) {
@@ -881,7 +882,7 @@ if ($c_count == false && $cache_url_inprocessing != false) {
 			}
 		}
 	}
-	if ($skipapade != true) {
+	if ($skipapade == false) {
 		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
 	if ($single_thread == true) {
