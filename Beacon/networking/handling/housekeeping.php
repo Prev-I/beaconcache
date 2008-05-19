@@ -71,7 +71,7 @@ if ($expire_host == false) {
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_host) {
-						fwrite($control_reader2, $second_point[$marker2]);
+						fwrite($control_reader, $second_point[$marker2]);
 					}
 					$marker2++;
 				}
@@ -114,7 +114,7 @@ if ($expire_host == false) {
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_host) {
-						fwrite($control_reader2, $second_point[$marker2]);
+						fwrite($control_reader, $second_point[$marker2]);
 					}
 					$marker2++;
 				}
@@ -157,7 +157,7 @@ if ($expire_host == false) {
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_host) {
-						fwrite($control_reader2, $second_point[$marker2]);
+						fwrite($control_reader, $second_point[$marker2]);
 					}
 					$marker2++;
 				}
@@ -235,7 +235,7 @@ if ($expire_url == false) {
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_url) {
-						fwrite($control_reader2, $second_point[$marker2]);
+						fwrite($control_reader, $second_point[$marker2]);
 					}
 					$marker2++;
 				}
@@ -278,7 +278,7 @@ if ($expire_url == false) {
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_url) {
-						fwrite($control_reader2, $second_point[$marker2]);
+						fwrite($control_reader, $second_point[$marker2]);
 					}
 					$marker2++;
 				}
@@ -321,7 +321,7 @@ if ($expire_url == false) {
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
 					if ($ager[$marker2] < $expire_url) {
-						fwrite($control_reader2, $second_point[$marker2]);
+						fwrite($control_reader, $second_point[$marker2]);
 					}
 					$marker2++;
 				}
