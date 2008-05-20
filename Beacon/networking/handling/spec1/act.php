@@ -141,9 +141,11 @@ for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22
 	}
 }
 }
-if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stristr($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
-	$d_count++;
-	$already_updated = true;
+if ($cache_url_inprocessing_porcessed_agg == true) {
+	if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stristr($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
+		$d_count++;
+		$already_updated = true;
+	}
 }
 if ($d_count == true) {
 	$no_connecting = true;
