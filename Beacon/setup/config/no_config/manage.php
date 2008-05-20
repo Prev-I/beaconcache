@@ -206,6 +206,66 @@ if ($limit_kad_urls_settings >= 1 && $limit_kad_urls_settings <= 50) {
 else {
 	$limit_kad_urls_num = "10";
 }
+////////Number Of G1 Hosts Read Out Check:
+if ($output_g1_hosts_settings == false) {
+	$output_g1_hosts_settings = OUTPUT_G1_HOSTS;
+}
+if ($output_g1_hosts_settings >= 1 && $output_g1_hosts_settings <= 100) {
+	$output_g1_hosts_num = $output_g1_hosts_settings;
+}
+else {
+	$output_g1_hosts_num = "25";
+}
+////////Number Of G1 URLs Out Read Check:
+if ($output_g1_urls_settings == false) {
+	$output_g1_urls_settings = OUTPUT_G1_URLS;
+}
+if ($output_g1_urls_settings >= 1 && $output_g1_urls_settings <= 50) {
+	$output_g1_urls_num = $output_g1_urls_settings;
+}
+else {
+	$output_g1_urls_num = "10";
+}
+////////Number Of G2 Hosts Out Read Check:
+if ($output_g2_hosts_settings == false) {
+	$output_g2_hosts_settings = OUTPUT_G2_HOSTS;
+}
+if ($output_g2_hosts_settings >= 1 && $output_g2_hosts_settings <= 100) {
+	$output_g2_hosts_num = $output_g2_hosts_settings;
+}
+else {
+	$output_g2_hosts_num = "25";
+}
+////////Number Of G2 URLs Out Read Check:
+if ($output_g2_urls_settings == false) {
+	$output_g2_urls_settings = OUTPUT_G2_URLS;
+}
+if ($output_g2_urls_settings >= 1 && $output_g2_urls_settings <= 50) {
+	$output_g2_urls_num = $output_g2_urls_settings;
+}
+else {
+	$output_g2_urls_num = "10";
+}
+////////Number Of Kad Hosts Out Read Check:
+if ($output_kad_hosts_settings == false) {
+	$output_kad_hosts_settings = OUTPUT_KAD_HOSTS;
+}
+if ($output_kad_hosts_settings >= 1 && $output_kad_hosts_settings <= 100) {
+	$output_kad_hosts_num = $output_kad_hosts_settings;
+}
+else {
+	$output_kad_hosts_num = "25";
+}
+////////Number Of Kad URLs Out Read Check:
+if ($output_kad_urls_settings == false) {
+	$output_kad_urls_settings = OUTPUT_KAD_URLS;
+}
+if ($output_kad_urls_settings >= 1 && $output_kad_urls_settings <= 50) {
+	$output_kad_urls_num = $output_kad_urls_settings;
+}
+else {
+	$output_kad_urls_num = "10";
+}
 ////////Max. Number Of Hours For Hosts Before Expire:
 if ($expire_hosts_settings == false) {
 	$expire_hosts_settings = EXPIRE_HOSTS;
@@ -228,9 +288,23 @@ else {
 	$expire_urls_num = 48;
 }
 $expire_urls_num = $expire_urls_num * 3600;
+////////Min. Number Of Hours For URLs Before Ban Expires:
+if ($expire_ban_gwc_settings == false) {
+	$expire_ban_gwc_settings = EXPIRE_BAD_GWCS;
+}
+if ($expire_ban_gwc_settings >= 1 && $expire_ban_gwc_settings <= 72) {
+	$delete_gwc_time = $expire_ban_gwc_settings;
+}
+else {
+	$delete_gwc_time = 48;
+}
+$delete_gwc_time = $delete_gwc_time * 3600;
 ////////Maximum Size Allowed For IP List
 if ($limit_ip_list_settings == false) {
 	$limit_ip_list_settings = LIMIT_IP_LIST;
+}
+if ($limit_ip_list_settings == false || $limit_ip_list_settings < 5) {
+	$limit_ip_list_settings = 20;
 }
 $hardlimit1 = $limit_ip_list_settings * 1024;
 if(file_exists("tracking/store.dat") == false) {
@@ -281,6 +355,9 @@ if (filesize("tracking/store.dat") > $hardlimit1) {
 if ($limit_cache_list_settings == false) {
 	$limit_cache_list_settings = LIMIT_CACHE_LIST;
 }
+if ($limit_cache_list_settings == false || $limit_cache_list_settings < 5) {
+	$limit_cache_list_settings = 20;
+}
 $hardlimit2 = $limit_cache_list_settings * 1024;
 if(file_exists("gnutella/caches/good/store.dat") == false) {
 	$iio = fopen("gnutella/caches/good/store.dat", "x");
@@ -322,6 +399,9 @@ if (filesize("kad/caches/good/store.dat") > $hardlimit2) {
 if ($limit_host_list_settings == false) {
 	$limit_host_list_settings = LIMIT_HOST_LIST;
 }
+if ($limit_host_list_settings == false || $limit_host_list_settings < 5) {
+	$limit_host_list_settings = 20;
+}
 $hardlimit3 = $limit_host_list_settings * 1024;
 if(file_exists("gnutella/hosts/store.dat") == false) {
 	$ad = fopen("gnutella/hosts/store.dat", "x");
@@ -362,6 +442,9 @@ if (filesize("kad/hosts/store.dat") > $hardlimit3) {
 ////////Maximum Size Allowed For Client Name List
 if ($limit_client_name_settings == false) {
 	$limit_client_name_settings = LIMIT_CLIENT_NAME;
+}
+if ($limit_client_name_settings == false || $limit_client_name_settings < 5) {
+	$limit_client_name_settings = 20;
 }
 $hardlimit4 = $limit_client_name_settings * 1024;
 if(file_exists("info/statistics/client_req.dat") == false) {

@@ -2,8 +2,6 @@
 //##################
 ///GWebCache Spec. 1 Procedure:
 //##################
-$skipado = false; 		//Setting counter...
-$skipperago = false;	//Setting counter...
 if ($cache_spec == "1") {
 save_client($client, $version);
 if ($g1_callout == "gnutella") {
@@ -193,12 +191,17 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 $url_final = "".$url_final;
+$bad_check = bad_gwc_check($delete_gwc_time, "gnutella", $cache_url_inprocessing);
+if ($bad_check == true) {
+	$no_connecting = true;
+}
 if ($no_connecting == false && $fsockopen_active == true) {
 	$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 }
 if ($connecting == false && $fsockopen_active == true) {	
 	$d_count++;
 	$existed_alittle = true;
+	bad_gwc_add("gnutella", $cache_url_inprocessing);
 }
 elseif ($fsockopen_active == false) {
 	$cache_url_inprocessing = $cache_url_inprocessing;
@@ -335,17 +338,17 @@ while ($k_k >= 0) {
 //##############Outputting Hosts:
 if ($hostfile == true) {	//Seeing if the hostfile request was given
 stats_write_request();	//Requests Stats
-for ($g = 0; $g <= $limit_g1_hosts_num;) {
+for ($g = 0; $g <= $output_g1_hosts_num;) {
 		if ($g1_ip_hosts_read[0] == null) {
 			//echo ("ERROR: No "."gnutella"." hosts detected\r\n");	//No gnutella hosts exist!
 		}
 		if ($g1_ip_hosts_read[$g] == null) {
-			$g = $limit_g1_hosts_num;	//To prevent CPU wastage! :P
+			//$g = $output_g1_hosts_num;	//To prevent CPU wastage! :P
+			break;
 		}
 		if ($g1_ip_hosts_read[$g] != null) {
 			$pong_g1_output .= output_host_old($g1_ip_hosts_read[$g]);	//No Age Added In Spec. 1
 			$pong_g1_output .= "\r\n";
-			$save_cpu_time_1 = $g;	//To prevent CPU wastage during cleaning! :P
 		}
 		$g++;
 	}
@@ -355,17 +358,17 @@ if ($urlfile == true) {	//Seeing if the urlfile request was given
 if ($hostfile == false) {
 	stats_write_request();	//Requests Stats
 }
-for ($w = 0; $w <= $limit_g1_urls_num;) {
+for ($w = 0; $w <= $output_g1_urls_num;) {
 		if ($g1_url_caches_read[0] == null) {
 			//echo ("ERROR: No "."gnutella"." alt. caches detected\r\n");	//No gnutella alt. caches exist!
 		}
 		if ($g1_url_caches_read[$w] == null) {
-			$w = $limit_g1_urls_num;	//To prevent CPU wastage! :P
+			//$w = $output_g1_urls_num;	//To prevent CPU wastage! :P
+			break;
 		}
 		if ($g1_url_caches_read[$w] != null) {
 			$pong_g1_output .= output_url_old($g1_url_caches_read[$w]);	//No Age Added In Spec. 1
 			$pong_g1_output .= "\r\n";
-			$save_cpu_time_2 = $w;	//To prevent CPU wastage during cleaning! :P
 		}
 		$w++;
 	}

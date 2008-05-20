@@ -45,5 +45,12 @@ $site_settings = $poroto[25];
 $log_major_settings = $poroto[29];
 $log_minor_settings = $poroto[30];
 $email_settings = $poroto[31];
+$expire_ban_gwc_settings = $poroto[32];
+$output_g1_hosts_settings = $poroto[33];
+$output_g1_urls_settings = $poroto[34];
+$output_g2_hosts_settings = $poroto[35];
+$output_g2_urls_settings = $poroto[36];
+$output_kad_hosts_settings = $poroto[37];
+$output_kad_urls_settings = $poroto[38];
 }
 ?>

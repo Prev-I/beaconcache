@@ -104,6 +104,27 @@ if ($start_install == true) {
 		$final_installer_write .= "|";
 	$submitter32 = $_POST["email"];
 		$final_installer_write .= $submitter32;
+		$final_installer_write .= "|";
+	$submitter33 = $_POST["ban_gwcs"];
+		$final_installer_write .= $submitter33;
+		$final_installer_write .= "|";
+	$submitter34 = $_POST["g1_hosts_out"];
+		$final_installer_write .= $submitter34;
+		$final_installer_write .= "|";
+	$submitter35 = $_POST["g1_urls_out"];
+		$final_installer_write .= $submitter35;
+		$final_installer_write .= "|";
+	$submitter36 = $_POST["g2_hosts_out"];
+		$final_installer_write .= $submitter36;
+		$final_installer_write .= "|";
+	$submitter37 = $_POST["g2_urls_out"];
+		$final_installer_write .= $submitter37;
+		$final_installer_write .= "|";
+	$submitter38 = $_POST["kad_hosts_out"];
+		$final_installer_write .= $submitter38;
+		$final_installer_write .= "|";
+	$submitter39 = $_POST["kad_urls_out"];
+		$final_installer_write .= $submitter39;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -344,6 +365,68 @@ if ($start_install == true) {
 								echo("10");
 							}
 							?>" />
+							
+							
+							<br />
+							<label for="g1_hosts_out">Max. Gnutella hosts for output:</label>
+							<input type="text" name="g1_hosts_out" value="<?php 
+							if ($poroto[33] == true) {	
+								echo($poroto[33]); 
+							}
+							else {
+								echo("40");
+							}
+							?>" />
+							<br />
+							<label for="g1_urls_out">Max. Gnutella URLs for output:</label>
+							<input type="text" name="g1_urls_out" value="<?php 
+							if ($poroto[34] == true) {	
+								echo($poroto[34]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
+							<br />
+							<label for="g2_hosts_out">Max. Gnutella2 hosts for output:</label>
+							<input type="text" name="g2_hosts_out" value="<?php 
+							if ($poroto[35] == true) {	
+								echo($poroto[35]); 
+							}
+							else {
+								echo("25");
+							}
+							?>" />
+							<br />
+							<label for="g2_urls_out">Max. Gnutella2 URLs for output:</label>
+							<input type="text" name="g2_urls_out" value="<?php 
+							if ($poroto[36] == true) {	
+								echo($poroto[36]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
+							<br />
+							<label for="kad_hosts_out">Max. Kademlia hosts for output:</label>
+							<input type="text" name="kad_hosts_out" value="<?php 
+							if ($poroto[37] == true) {	
+								echo($poroto[37]); 
+							}
+							else {
+								echo("25");
+							}
+							?>" />
+							<br />
+							<label for="kad_urls_out">Max. Kademlia URLs for output:</label>
+							<input type="text" name="kad_urls_out" value="<?php 
+							if ($poroto[38] == true) {	
+								echo($poroto[38]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
 							<br />
 							<label for="expire_hosts">How many hours should a host be in the cache for?:</label>
 							<input type="text" name="expire_hosts" value="<?php 
@@ -359,6 +442,16 @@ if ($start_install == true) {
 							<input type="text" name="expire_urls" value="<?php 
 							if ($poroto[15] == true) {	
 								echo($poroto[15]); 
+							}
+							else {
+								echo("24");
+							}
+							?>" />
+							<br />
+							<label for="ban_gwcs">How many hours should a URL be banned for?:</label>
+							<input type="text" name="ban_gwcs" value="<?php 
+							if ($poroto[32] == true) {	
+								echo($poroto[32]); 
 							}
 							else {
 								echo("24");
@@ -542,8 +635,15 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Lisitng Limit For Gnutella2 URLs - ".$poroto[13].$red2);
 	echo($red1." Lisitng Limit For Kademlia Hosts - ".$poroto[27].$red2);
 	echo($red1." Lisitng Limit For Kademlia URLs - ".$poroto[28].$red2);
+	echo($red1." Output Limit For Gnutella Hosts - ".$poroto[33].$red2);
+	echo($red1." Output Limit For Gnutella URLs - ".$poroto[34].$red2);
+	echo($red1." Output Limit For Gnutella2 Hosts - ".$poroto[35].$red2);
+	echo($red1." Output Limit For Gnutella2 URLs - ".$poroto[36].$red2);
+	echo($red1." Output Limit For Kademlia Hosts - ".$poroto[37].$red2);
+	echo($red1." Output Limit For Kademlia URLs - ".$poroto[38].$red2);
 	echo($red1." Time In Hours Before Host Expire? - ".$poroto[14].$red2);
 	echo($red1." Time In Hours Before URL Expire? - ".$poroto[15].$red2);
+	echo($red1." Time In Hours Minimum To Ban A Cache For? - ".$poroto[32].$red2);
 	echo($red1." Max. Size (Kilobytes) For The IP List? - ".$poroto[16].$red2);
 	echo($red1." Max. Size (Kilobytes) For The Cache Lists? - ".$poroto[17].$red2);
 	echo($red1." Max. Size (Kilobytes) For The Host Lists? - ".$poroto[18].$red2);
