@@ -1011,7 +1011,7 @@ while ($k_k >= 0) {
 if ($hostfile == true || $urlfile == true) {
 	if ($hostfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Hosts:
-		for ($g = 0; $g <= $output_g1_hosts_num;) {
+		for ($g = 0; $g < $output_g1_hosts_num;) {
 			if ($g1_ip_hosts_read[0] == null) {
 				$pong_g1_output .= "i|NO-HOSTS\r\n";
 				$pong_g1_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
@@ -1034,7 +1034,7 @@ if ($hostfile == true || $urlfile == true) {
 	}
 	if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-		for ($w = 0; $w <= $output_g1_urls_num;) {
+		for ($w = 0; $w < $output_g1_urls_num;) {
 			if ($g1_url_caches_read[0] == null) {
 				$pong_g1_output .= "i|NO-URL\r\n";
 				$pong_g1_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
@@ -1053,7 +1053,7 @@ if ($hostfile == true || $urlfile == true) {
 }
 else {
 //##############Outputting Hosts And Caches:
-	for ($g = 0; $g <= $output_g1_hosts_num;) {
+	for ($g = 0; $g < $output_g1_hosts_num;) {
 		if ($g1_ip_hosts_read[0] == null) {
 			$pong_g1_output .= "i|NO-HOSTS\r\n";
 			$pong_g1_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
@@ -1073,7 +1073,7 @@ else {
 		}
 		$g++;
 	}
-	for ($w = 0; $w <= $output_g1_urls_num;) {
+	for ($w = 0; $w < $output_g1_urls_num;) {
 		if ($g1_url_caches_read[0] == null) {
 			$pong_g1_output .= "i|NO-URL\r\n";
 			$pong_g1_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
@@ -1129,7 +1129,7 @@ while ($gh_gh >= 0) {
 if ($hostfile == true || $urlfile == true) {
 	if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-		for ($i = 0; $i <= $output_g2_hosts_num;) {
+		for ($i = 0; $i < $output_g2_hosts_num;) {
 			if ($g2_ip_hosts_read[0] == null) {
 				$pong_g2_output .= "i|NO-HOSTS\r\n";
 				$pong_g2_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
@@ -1152,7 +1152,7 @@ if ($hostfile == true || $urlfile == true) {
 	}
 	if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-		for ($j = 0; $j <= $output_g2_urls_num;) {
+		for ($j = 0; $j < $output_g2_urls_num;) {
 			if ($g2_url_caches_read[0] == null) {
 				$pong_g2_output .= "i|NO-URL\r\n";
 				$pong_g2_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
@@ -1171,7 +1171,7 @@ if ($hostfile == true || $urlfile == true) {
 }
 else {
 //##############Outputting Hosts And Caches:
-for ($i = 0; $i <= $output_g2_hosts_num;) {
+for ($i = 0; $i < $output_g2_hosts_num;) {
 		if ($g2_ip_hosts_read[0] == null) {
 			$pong_g2_output .= "i|NO-HOSTS\r\n";
 			$pong_g2_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
@@ -1191,7 +1191,7 @@ for ($i = 0; $i <= $output_g2_hosts_num;) {
 		}
 		$i++;
 	}
-for ($j = 0; $j <= $output_g2_urls_num;) {
+for ($j = 0; $j < $output_g2_urls_num;) {
 		if ($g2_url_caches_read[0] == null) {
 			$pong_g2_output .= "i|NO-URL\r\n";
 			$pong_g2_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
@@ -1247,7 +1247,7 @@ while ($gh_gh >= 0) {
 if ($hostfile == true || $urlfile == true) {
 	if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-		for ($i = 0; $i <= $output_kad_hosts_num;) {
+		for ($i = 0; $i < $output_kad_hosts_num;) {
 			if ($kad_ip_hosts_read[0] == null) {
 				$pong_kad_output .= "i|NO-HOSTS\r\n";
 				$pong_kad_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No kad hosts exist!
@@ -1270,7 +1270,7 @@ if ($hostfile == true || $urlfile == true) {
 	}
 	if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-		for ($j = 0; $j <= $output_kad_urls_num;) {
+		for ($j = 0; $j < $output_kad_urls_num;) {
 			if ($kad_url_caches_read[0] == null) {
 				$pong_kad_output .= "i|NO-URL\r\n";
 				$pong_kad_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No kad alt. caches exist!
@@ -1289,7 +1289,7 @@ if ($hostfile == true || $urlfile == true) {
 }
 else {
 //##############Outputting Hosts And Caches:
-for ($i = 0; $i <= $output_kad_hosts_num;) {
+for ($i = 0; $i < $output_kad_hosts_num;) {
 		if ($kad_ip_hosts_read[0] == null) {
 			$pong_kad_output .= "i|NO-HOSTS\r\n";
 			$pong_kad_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No kad hosts exist!
@@ -1309,7 +1309,7 @@ for ($i = 0; $i <= $output_kad_hosts_num;) {
 		}
 		$i++;
 	}
-for ($j = 0; $j <= $output_kad_urls_num;) {
+for ($j = 0; $j < $output_kad_urls_num;) {
 		if ($kad_url_caches_read[0] == null) {
 			$pong_kad_output .= "i|NO-URL\r\n";
 			$pong_kad_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No kad alt. caches exist!

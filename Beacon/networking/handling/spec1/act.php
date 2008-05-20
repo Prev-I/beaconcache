@@ -343,7 +343,7 @@ while ($k_k >= 0) {
 //##############Outputting Hosts:
 if ($hostfile == true) {	//Seeing if the hostfile request was given
 stats_write_request();	//Requests Stats
-for ($g = 0; $g <= $output_g1_hosts_num;) {
+for ($g = 0; $g < $output_g1_hosts_num;) {
 		if ($g1_ip_hosts_read[0] == null) {
 			//echo ("ERROR: No "."gnutella"." hosts detected\r\n");	//No gnutella hosts exist!
 		}
@@ -363,7 +363,7 @@ if ($urlfile == true) {	//Seeing if the urlfile request was given
 if ($hostfile == false) {
 	stats_write_request();	//Requests Stats
 }
-for ($w = 0; $w <= $output_g1_urls_num;) {
+for ($w = 0; $w < $output_g1_urls_num;) {
 		if ($g1_url_caches_read[0] == null) {
 			//echo ("ERROR: No "."gnutella"." alt. caches detected\r\n");	//No gnutella alt. caches exist!
 		}
