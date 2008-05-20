@@ -147,6 +147,7 @@ if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true 
 }
 if ($d_count == true) {
 	$no_connecting = true;
+	$for_realz = true;
 }
 //URL Connection Test:
 if (strstr($cache_url_inprocessing, "nyud.net") == true) {
@@ -201,7 +202,9 @@ if ($no_connecting == false && $fsockopen_active == true) {
 if ($connecting == false && $fsockopen_active == true) {	
 	$d_count++;
 	$existed_alittle = true;
-	bad_gwc_add("gnutella", $cache_url_inprocessing);
+	if ($for_realz == false) {
+		bad_gwc_add("gnutella", $cache_url_inprocessing);
+	}
 }
 elseif ($fsockopen_active == false) {
 	$cache_url_inprocessing = $cache_url_inprocessing;
