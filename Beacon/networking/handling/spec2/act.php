@@ -136,7 +136,7 @@ for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 	list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
 	list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-	if ($cache_url_inprocessing == true && $double_chek_ipper[$double_check22] == true) {
+	if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
 		$url_check_stri1 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
 		$url_check_stri2 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
 	}
@@ -148,9 +148,11 @@ for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22
 	}
 }
 }
-if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stristr($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
-	$d_count++;
-	$already_updated = true;
+if ($cache_url_inprocessing_porcessed_agg == true) {
+	if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stristr($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
+		$d_count++;
+		$already_updated = true;
+	}
 }
 if ($d_count == true) {
 	$no_connecting = true;
@@ -268,7 +270,7 @@ if ($d_count == false && $cache_url_inprocessing != false) {
 				list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 				list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
 				list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-				if ($cache_url_inprocessing == true && $double_chek_ipper[$double_check22] == true) {
+				if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
 					$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
 					$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
 				}
@@ -450,7 +452,7 @@ for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 	list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
 	list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-	if ($cache_url_inprocessing == true && $double_chek_ipper[$double_check22] == true) {
+	if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
 		$url_check_stri1 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
 		$url_check_stri2 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
 	}
@@ -462,9 +464,11 @@ for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22
 	}
 }
 }
-if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stristr($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
-	$c_count++;
-	$already_updated = true;
+if ($cache_url_inprocessing_porcessed_agg == true) {
+	if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stristr($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
+		$c_count++;
+		$already_updated = true;
+	}
 }
 if ($c_count == true) {
 	$no_connecting = true;
@@ -589,7 +593,7 @@ if ($c_count == false && $cache_url_inprocessing != false) {
 				list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 				list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
 				list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-				if ($cache_url_inprocessing == true && $double_chek_ipper[$double_check22] == true) {
+				if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
 					$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
 					$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
 				}
@@ -771,7 +775,7 @@ for ($double_check22 = $limit_kad_urls_num; $double_check22 >= 0; $double_check2
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 	list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
 	list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-	if ($cache_url_inprocessing == true && $double_chek_ipper[$double_check22] == true) {
+	if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
 		$url_check_stri1 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
 		$url_check_stri2 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
 	}
@@ -783,9 +787,11 @@ for ($double_check22 = $limit_kad_urls_num; $double_check22 >= 0; $double_check2
 	}
 }
 }
-if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stristr($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
-	$c_count++;
-	$already_updated = true;
+if ($cache_url_inprocessing_porcessed_agg == true) {
+	if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stristr($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
+		$c_count++;
+		$already_updated = true;
+	}
 }
 if ($c_count == true) {
 	$no_connecting = true;
@@ -910,7 +916,7 @@ if ($c_count == false && $cache_url_inprocessing != false) {
 				list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 				list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
 				list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-				if ($cache_url_inprocessing == true && $double_chek_ipper[$double_check22] == true) {
+				if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
 					$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
 					$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
 				}
