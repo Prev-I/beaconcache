@@ -135,7 +135,7 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 				$go_return = true;
 			}
 			if ($url_watch > $delete_time) {
-				$url_combined .= $url_look."|".$url_watch."\r\n";
+				$url_combined .= $url_look."|".$url_watch;
 			}
 		}
 		$control_net = fopen($network."/caches/bad/store.dat", "a+");
