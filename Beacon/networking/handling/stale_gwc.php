@@ -129,6 +129,8 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 		fclose($control_net);
 		foreach ($obtain_net as $url_look) {
 			list($url_look, $url_watch) = explode("|", $url_look);
+			$time_contf = time();
+			$url_watch = $time_contf - $url_watch;
 			if ($url_look == $cache_url_submit) {
 				$go_return = true;
 			}
