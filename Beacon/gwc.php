@@ -31,6 +31,7 @@ require "networking/handling/universal_vars.php";	//Script That Inputs Variables
 require "networking/handling/spec1/respond.php";	//Ping - Pong Response Resources Script for GWebCache Spec. 1
 require "networking/handling/spec2/respond.php";	//Ping - Pong Response Resources Script for GWebCache Spec. 2
 require "networking/handling/write.php";			//Writing-To-File Resources Script
+require "networking/handling/stale_gwc.php";		//Recording Bad GWCs
 require "logs/logging.php";							//Error Logging-To-File Resources Script
 /////////////////////////////////////////////////
 ///Get Which Network To Serve.
