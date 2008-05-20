@@ -125,6 +125,8 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 		$control_net = fopen($network."/caches/bad/store.dat", "r+");
 		flock($control_net, LOCK_EX);
 		$obtain_net = file($network."/caches/bad/store.dat");
+		flock($control_net, LOCK_UN);
+		fclose($control_net);
 		foreach ($obtain_net as $url_look) {
 			list($url_look, $url_watch) = explode("|", $url_look);
 			if ($url_look == $cache_url_submit) {
@@ -134,6 +136,8 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 				$url_combined .= $url_look."|".$url_watch."\r\n";
 			}
 		}
+		$control_net = fopen($network."/caches/bad/store.dat", "a+");
+		flock($control_net, LOCK_EX);
 		ftruncate($control_net, 0);
 		fwrite($control_net, $url_combined);
 		flock($control_net, LOCK_UN);
