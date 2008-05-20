@@ -134,7 +134,7 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 			if ($url_look == $cache_url_submit) {
 				$go_return = true;
 			}
-			if ($url_watch <= $delete_time) {
+			if ($url_watch > $delete_time) {
 				$url_combined .= $url_look."|".$url_watch."\r\n";
 			}
 		}
