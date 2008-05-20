@@ -2,21 +2,21 @@
 function bad_gwc_add($network, $cache_url_submit) {
 	//Checking For The Listing Files
 	if (file_exists("gnutella/caches/bad/store.dat") == false) {
-		$creation3 = fopen("gnutella/bad/good/store.dat", "x");
+		$creation3 = fopen("gnutella/caches/bad/store.dat", "x");
 		flock($creation3, LOCK_EX);
 		flock($creation3, LOCK_UN);
 		fclose($creation3);
 		$existed_g1 = true;
 	}
 	if (file_exists("gnutella2/caches/bad/store.dat") == false) {
-		$creation4 = fopen("gnutella2/bad/good/store.dat", "x");
+		$creation4 = fopen("gnutella2/caches/bad/store.dat", "x");
 		flock($creation4, LOCK_EX);
 		flock($creation4, LOCK_UN);
 		fclose($creation4);
 		$existed_g2 = true;
 	}
 	if (file_exists("kad/caches/bad/store.dat") == false) {
-		$creation5 = fopen("kad/bad/good/store.dat", "x");
+		$creation5 = fopen("kad/caches/bad/store.dat", "x");
 		flock($creation5, LOCK_EX);
 		flock($creation5, LOCK_UN);
 		fclose($creation5);
@@ -103,19 +103,19 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 	}
 	//Checking For The Listing Files
 	if (file_exists("gnutella/caches/bad/store.dat") == false) {
-		$creation3 = fopen("gnutella/bad/good/store.dat", "x");
+		$creation3 = fopen("gnutella/caches/bad/store.dat", "x");
 		flock($creation3, LOCK_EX);
 		flock($creation3, LOCK_UN);
 		fclose($creation3);
 	}
 	if (file_exists("gnutella2/caches/bad/store.dat") == false) {
-		$creation4 = fopen("gnutella2/bad/good/store.dat", "x");
+		$creation4 = fopen("gnutella2/caches/bad/store.dat", "x");
 		flock($creation4, LOCK_EX);
 		flock($creation4, LOCK_UN);
 		fclose($creation4);
 	}
 	if (file_exists("kad/caches/bad/store.dat") == false) {
-		$creation5 = fopen("kad/bad/good/store.dat", "x");
+		$creation5 = fopen("kad/caches/bad/store.dat", "x");
 		flock($creation5, LOCK_EX);
 		flock($creation5, LOCK_UN);
 		fclose($creation5);
