@@ -77,6 +77,9 @@ if ($ff_count == false && $ip_inprocessing == true) {
 			if ($double_che_ipper[$double_check22] == $double_cip) {
 				$skipperago = true;
 			}
+			else {
+				$skipperago = false;
+			}
 		}
 	}
 	if ($skipperago == false) {
@@ -265,6 +268,9 @@ if ($d_count == false && $cache_url_inprocessing != false) {
 				if ($url_check_stri3 == true || $url_check_stri4 == true) {
 					$skipapade = true;
 				}
+				else {
+					$skipapade = false;
+				}
 			}
 		}
 	}
@@ -376,6 +382,9 @@ if ($q_count == false && $ip_inprocessing == true) {
 			list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
 			if ($double_che_ipper[$double_check22] == $double_cip) {
 				$skipperago = true;
+			}
+			else {
+				$skipperago = false;
 			}
 		}
 	}
@@ -572,6 +581,9 @@ if ($c_count == false && $cache_url_inprocessing != false) {
 				if ($url_check_stri3 == true || $url_check_stri4 == true) {
 					$skipapade = true;
 				}
+				else {
+					$skipapade = false;
+				}
 			}
 		}
 	}
@@ -683,6 +695,9 @@ if ($q_count == false && $ip_inprocessing == true) {
 			list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
 			if ($double_che_ipper[$double_check22] == $double_cip) {
 				$skipperago = true;
+			}
+			else {
+				$skipperago = false;
 			}
 		}
 	}
@@ -878,6 +893,9 @@ if ($c_count == false && $cache_url_inprocessing != false) {
 				}
 				if ($url_check_stri3 == true || $url_check_stri4 == true) {
 					$skipapade = true;
+				}
+				else {
+					$skipapade = false;
 				}
 			}
 		}

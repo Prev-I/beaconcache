@@ -77,6 +77,9 @@ if ($o_count == false && $ip_inprocessing == true) {
 		if ($double_che_ipper[$double_check22] == $double_cip) {
 			$skipperago = true;
 		}
+		else {
+			$skipperago = false;
+		}
 	}
 	if ($skipperago == false) {
 		host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num);
@@ -258,6 +261,9 @@ if ($d_count == false && $cache_url_inprocessing != false) {
 			}
 			if ($url_check_stri3 == true || $url_check_stri4 == true) {
 				$skipado = true;
+			}
+			else {
+				$skipado = false;
 			}
 		}
 	}
