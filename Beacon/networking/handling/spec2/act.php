@@ -389,7 +389,7 @@ if ($q_count == false && $ip_inprocessing == true) {
 		}
 	}
 	if ($skipperago == false) {
-		host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
+		host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -588,7 +588,7 @@ if ($c_count == false && $cache_url_inprocessing != false) {
 		}
 	}
 	if ($skipapade == false) {
-		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella2_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -702,7 +702,7 @@ if ($q_count == false && $ip_inprocessing == true) {
 		}
 	}
 	if ($skipperago == false) {
-		host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
+		host_save($which_gnutella, $ip_inprocessing, $timer_kad_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -901,7 +901,7 @@ if ($c_count == false && $cache_url_inprocessing != false) {
 		}
 	}
 	if ($skipapade == false) {
-		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_kad_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
