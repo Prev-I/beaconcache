@@ -752,7 +752,7 @@ list($this_cache_detect3, ) = explode(":", $this_cache_detect3);
 list( , $cache_url_inprocessing_porcessed_agg) = explode("://", $cache_url_inprocessing);
 list($cache_url_inprocessing_porcessed_agg, ) = explode(":", $cache_url_inprocessing_porcessed_agg);
 if (!empty($double_checker)) {
-for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22--) {
+for ($double_check22 = $limit_kad_urls_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 	list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
 	list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
