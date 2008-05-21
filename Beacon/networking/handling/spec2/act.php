@@ -236,7 +236,6 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$bad_html4 = strstr($conngets, "<script");
 	$bad_html5 = strstr($conngets, "<body");
 	if ($success_q == false && $success_q2 == false) {
-		$cache_url_inprocessing = false;
 		$d_count++;
 		$existed_alittle = true;
 	}
