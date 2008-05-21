@@ -179,6 +179,9 @@ if (strstr($cache_url_arr[1], "/") == true) {
 }
 else {
 	$url_final = $cache_url_arr[1];
+	if (substr_count($cache_url_inprocessing, "80") == 1) {
+		$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
+	}
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$d_count++;
@@ -500,6 +503,9 @@ if (strstr($cache_url_arr[1], "/") == true) {
 }
 else {
 	$url_final = $cache_url_arr[1];
+	if (substr_count($cache_url_inprocessing, "80") == 1) {
+		$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
+	}
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$c_count++;
@@ -829,6 +835,9 @@ if (strstr($cache_url_arr[1], "/") == true) {
 }
 else {
 	$url_final = $cache_url_arr[1];
+	if (substr_count($cache_url_inprocessing, "80") == 1) {
+		$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
+	}
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$c_count++;
