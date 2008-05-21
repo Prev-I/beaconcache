@@ -200,8 +200,8 @@ elseif ($url_final_check[1] != 80 && $port_nonstandard == false) {
 else {
 	$cache_check_port = $url_final_check[1];
 }
-if ($url_final_check[1] == "80") {
-	str_replace("80", "", $cache_url_inprocessing);
+if ($url_final_check[1] == 80) {
+	$cache_url_inprocessing = str_replace(":80/", "/", $cache_url_inprocessing);
 }
 $url_final = "".$url_final;
 $bad_check = bad_gwc_check($delete_gwc_time, $which_gnutella, $cache_url_inprocessing);
@@ -521,8 +521,8 @@ elseif ($url_final_check[1] != 80 && $port_nonstandard == false) {
 else {
 	$cache_check_port = $url_final_check[1];
 }
-if ($url_final_check[1] == "80") {
-	str_replace("80", "", $cache_url_inprocessing);
+if ($url_final_check[1] == 80) {
+	$cache_url_inprocessing = str_replace(":80/", "/", $cache_url_inprocessing);
 }
 $url_final = "".$url_final;
 $bad_check = bad_gwc_check($delete_gwc_time, $which_gnutella, $cache_url_inprocessing);
@@ -850,8 +850,8 @@ elseif ($url_final_check[1] != 80 && $port_nonstandard == false) {
 else {
 	$cache_check_port = $url_final_check[1];
 }
-if ($url_final_check[1] == "80") {
-	str_replace("80", "", $cache_url_inprocessing);
+if ($url_final_check[1] == 80) {
+	$cache_url_inprocessing = str_replace(":80/", "/", $cache_url_inprocessing);
 }
 $url_final = "".$url_final;
 $bad_check = bad_gwc_check($delete_gwc_time, $which_gnutella, $cache_url_inprocessing);
