@@ -151,6 +151,26 @@
 						}
 					?>
 					<br />
+					Checking file_exists: <?php
+						if (function_exists("file_exists") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking filesize: <?php
+						if (function_exists("filesize") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking fopen: <?php
 						if (function_exists("fopen") == true) {
 							echo("<font color=\"green\">Operational</font>");
@@ -193,6 +213,16 @@
 					<br />
 					Checking str_ireplace: <?php
 						if (function_exists("str_ireplace") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking str_replace: <?php
+						if (function_exists("str_replace") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {

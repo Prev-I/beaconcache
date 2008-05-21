@@ -588,7 +588,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<input type="submit" value="Save Settings" />
+							<center><input type="submit" value="Save Settings" /></center>
 						</form>
 					</div>
 				</td>
