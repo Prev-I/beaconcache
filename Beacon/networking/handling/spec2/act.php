@@ -211,9 +211,6 @@ if ($no_connecting == false && $fsockopen_active == true) {
 if ($connecting == false && $fsockopen_active == true) {	
 	$d_count++;
 	$existed_alittle = true;
-	if ($for_realz == false) {
-		bad_gwc_add($which_gnutella, $cache_url_inprocessing);
-	}
 }
 elseif ($fsockopen_active == false) {
 	$cache_url_inprocessing = $cache_url_inprocessing;
@@ -308,11 +305,17 @@ elseif ($already_updated == true) {
 	log_minor($log_minor_active, "URL Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 elseif ($existed_alittle == true) {
+	if ($for_realz == false) {
+		bad_gwc_add($which_gnutella, $cache_url_inprocessing);
+	}
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
 	log_minor($log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 else {
+	if ($for_realz == false) {
+		bad_gwc_add($which_gnutella, $cache_url_inprocessing);
+	}
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
 	log_minor($log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
@@ -527,9 +530,6 @@ if ($no_connecting == false && $fsockopen_active == true) {
 if ($connecting == false && $fsockopen_active == true) {	
 	$c_count++;
 	$existed_alittle = true;
-	if ($for_realz == false) {
-		bad_gwc_add($which_gnutella, $cache_url_inprocessing);
-	}
 }
 elseif ($fsockopen_active == false) {
 	$cache_url_inprocessing = $cache_url_inprocessing;
@@ -631,11 +631,17 @@ elseif ($already_updated == true) {
 	log_minor($log_minor_active, "URL Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 elseif ($existed_alittle == true) {
+	if ($for_realz == false) {
+		bad_gwc_add($which_gnutella, $cache_url_inprocessing);
+	}
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
 	log_minor($log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 else {
+	if ($for_realz == false) {
+		bad_gwc_add($which_gnutella, $cache_url_inprocessing);
+	}
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
 	log_minor($log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
@@ -850,9 +856,6 @@ if ($no_connecting == false && $fsockopen_active == true) {
 if ($connecting == false && $fsockopen_active == true) {	
 	$c_count++;
 	$existed_alittle = true;
-	if ($for_realz == false) {
-		bad_gwc_add($which_gnutella, $cache_url_inprocessing);
-	}
 }
 elseif ($fsockopen_active == false) {
 	$cache_url_inprocessing = $cache_url_inprocessing;
@@ -954,11 +957,17 @@ elseif ($already_updated == true) {
 	log_minor($log_minor_active, "URL Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 elseif ($existed_alittle == true) {
+	if ($for_realz == false) {
+		bad_gwc_add($which_gnutella, $cache_url_inprocessing);
+	}
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
 	log_minor($log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 else {
+	if ($for_realz == false) {
+		bad_gwc_add($which_gnutella, $cache_url_inprocessing);
+	}
 	echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url"));
 	save_warning();
 	log_minor($log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);

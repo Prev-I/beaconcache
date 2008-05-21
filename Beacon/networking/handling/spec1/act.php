@@ -204,9 +204,6 @@ if ($no_connecting == false && $fsockopen_active == true) {
 if ($connecting == false && $fsockopen_active == true) {	
 	$d_count++;
 	$existed_alittle = true;
-	if ($for_realz == false) {
-		bad_gwc_add("gnutella", $cache_url_inprocessing);
-	}
 }
 elseif ($fsockopen_active == false) {
 	$cache_url_inprocessing = $cache_url_inprocessing;
@@ -291,12 +288,18 @@ elseif ($already_updated == true) {
 	log_minor($log_minor_active, "URL Updated Already / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 elseif ($existed_alittle == true) {
+	if ($for_realz == false) {
+		bad_gwc_add("gnutella", $cache_url_inprocessing);
+	}
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 	//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));		Disabled for retarded clients that don't connect ever again after failure :P
 	save_warning();
 	log_minor($log_minor_active, "URL BAD / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
 else {
+	if ($for_realz == false) {
+		bad_gwc_add("gnutella", $cache_url_inprocessing);
+	}
 	echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 	//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));		Disabled for retarded clients that don't connect ever again after failure :P
 	save_warning();
