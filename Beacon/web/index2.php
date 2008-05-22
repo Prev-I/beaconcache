@@ -462,6 +462,9 @@ foreach ($stats_file_host6 as $hosted6) {
 </table>
 </td>
 </tr>
+</table>
+</td>
+</tr>
 		<?php
 		}
 	}
@@ -625,6 +628,9 @@ if ($kad_active == true) {
 <?php
 }
 ?>
+</td>
+</tr>
+</table>
 </td>
 </tr>
 </table>
