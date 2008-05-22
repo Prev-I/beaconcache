@@ -242,7 +242,7 @@ if ($start_install == true) {
 								echo($poroto[3]); 
 							}
 							else {
-								echo("no");
+								echo("yes");
 							}
 							?>" />
 							<br />
@@ -292,7 +292,7 @@ if ($start_install == true) {
 								echo($poroto[8]); 
 							}
 							else {
-								echo("no");
+								echo("yes");
 							}
 							?>" />
 							<br />
@@ -384,7 +384,7 @@ if ($start_install == true) {
 								echo($poroto[34]); 
 							}
 							else {
-								echo("10");
+								echo("30");
 							}
 							?>" />
 							<br />
@@ -404,7 +404,7 @@ if ($start_install == true) {
 								echo($poroto[36]); 
 							}
 							else {
-								echo("10");
+								echo("30");
 							}
 							?>" />
 							<br />
@@ -424,7 +424,7 @@ if ($start_install == true) {
 								echo($poroto[38]); 
 							}
 							else {
-								echo("10");
+								echo("30");
 							}
 							?>" />
 							<br />
@@ -464,7 +464,7 @@ if ($start_install == true) {
 								echo($poroto[16]); 
 							}
 							else {
-								echo("100");
+								echo("150");
 							}
 							?>" />
 							<br />
@@ -474,7 +474,7 @@ if ($start_install == true) {
 								echo($poroto[17]); 
 							}
 							else {
-								echo("5");
+								echo("15");
 							}
 							?>" />
 							<br />
@@ -484,7 +484,7 @@ if ($start_install == true) {
 								echo($poroto[18]); 
 							}
 							else {
-								echo("10");
+								echo("30");
 							}
 							?>" />
 							<br />
@@ -494,7 +494,7 @@ if ($start_install == true) {
 								echo($poroto[19]); 
 							}
 							else {
-								echo("20");
+								echo("25");
 							}
 							?>" />
 							<br />
@@ -589,6 +589,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<center><input type="submit" value="Save Settings" /></center>
+							<br />
 						</form>
 					</div>
 				</td>
