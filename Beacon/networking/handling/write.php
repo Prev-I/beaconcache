@@ -110,7 +110,7 @@ else {
 		}
 		$reader3 = fopen("gnutella/caches/good/store.dat", "a");
 		flock($reader3, LOCK_EX);
-		fwrite($reader3, $alt_cache_url."|".$cache_age."\r\n");
+		fwrite($reader3, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."\r\n");
 		flock($reader3, LOCK_UN);
 		fclose($reader3);
 		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
