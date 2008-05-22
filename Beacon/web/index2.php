@@ -23,13 +23,17 @@
 		}
 		$web_stats_on = $_GET["webstats"];
 		$web_supp_on = $_GET["support_2"];
-		$web_network_on = $_GET["netinfo"];
+		$web_network_on_host = $_GET["nethost"];
+		$web_network_on_url = $_GET["neturl"];
 		$web_nothing_on = $_GET["nothing"];
 		if ($web_stats_on) {
 			$display = "1";
 		}
-		elseif ($web_network_on) {
-			$display = "2";
+		elseif ($web_network_on_host) {
+			$display = "2.1";
+		}
+		elseif ($web_network_on_url) {
+			$display = "2.2";
 		}
 		elseif ($web_nothing_on) {
 			$display = "3";
@@ -87,7 +91,8 @@
 			<tr align="left">
 				<td class="light1">
 					<a href="?nothing=1" class="nulled">Main</a> /
-					<a href="?netinfo=1" class="nulled">Network Info</a> /
+					<a href="?nethost=1" class="nulled">Hosts</a> /
+					<a href="?neturl=1" class="nulled">Alternative Caches</a> /
 					<a href="?webstats=1" class="nulled">Cache Stats</a> /
 					<a href="?support_2=1" class="nulled">Support</a>
 				</td>
@@ -336,12 +341,12 @@ echo(read_clients());
 	}
 		?>
 		<?php
-			if ($display == "2") {	//Network Info
+			if ($display == "2.1") {	//Network Info
 			if ($stats_active == true) {
 			?>
 			<tr align="left">
 				<td class="color2">
-					<b>Network Info:</b>
+					<b>Host Listings:</b>
 				</td>
 			</tr>
 			<tr align="left">
@@ -456,6 +461,27 @@ foreach ($stats_file_host6 as $hosted6) {
 ?>
 </table>
 </td>
+</tr>
+		<?php
+		}
+	}
+		?>
+		<?php
+			if ($display == "2.2") {	//Network Info
+			if ($stats_active == true) {
+			?>
+			<tr align="left">
+				<td class="color2">
+					<b>URL Listings:</b>
+				</td>
+			</tr>
+			<tr align="left">
+			<td bgcolor="#FFFFFF">
+			<table>
+			<tr align="left">
+			<td valign="top">
+<table>
+<tr align="left">
 <td valign="top">
 <table>
 <tr align="left">
