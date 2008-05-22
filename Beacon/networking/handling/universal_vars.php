@@ -114,6 +114,11 @@ function var_multi() {
 	$multi_given = $_GET["multi"];
 	return $multi_given;
 }
+///////////The Cache Variable
+function var_cachevar() {
+	$cachevar_given = $_GET["cache"];
+	return $cachevar_given;
+}
 ///////////The Data Variable
 function var_data() {
 	$data_given = $_GET["data"];

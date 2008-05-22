@@ -80,7 +80,7 @@ if ($o_count == false && $ip_inprocessing == true) {
 		}
 	}
 	if ($skipperago == false) {
-		host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num);
+		host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num, $client_engine, $date_sve_reada);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -279,7 +279,7 @@ if ($d_count == false && $cache_url_inprocessing != false) {
 		}
 	}
 	if ($skipado == false) {
-		good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $client_engine, $date_sve_reada);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -340,12 +340,12 @@ fclose($reader2_reader);
 $k = count($getting_hosts_g1);
 $k_k = count($getting_caches_g1);
 while ($k >= 0) {
-	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], ) = explode("|", $getting_hosts_g1[$k]);
+	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], , , ) = explode("|", $getting_hosts_g1[$k]);
 	$g1_age_hosts_diff[$k] = $time_rd1 - $g1_age_hosts_read[$k];
 	$k--;
 }
 while ($k_k >= 0) {
-	list($g1_url_caches_read[$k_k], $g1_age_caches_read[$k_k]) = explode("|", $getting_caches_g1[$k_k]);
+	list($g1_url_caches_read[$k_k], $g1_age_caches_read[$k_k], , ) = explode("|", $getting_caches_g1[$k_k]);
 	$g1_age_caches_diff[$k_k] = $time_rd1 - $g1_age_caches_read[$k_k];
 	$k_k--;
 }

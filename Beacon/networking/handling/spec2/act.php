@@ -82,7 +82,7 @@ if ($ff_count == false && $ip_inprocessing == true) {
 		}
 	}
 	if ($skipperago == false) {
-		host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
+		host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num, $client_engine, $date_sve_reada);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -286,7 +286,7 @@ if ($d_count == false && $cache_url_inprocessing != false) {
 		}
 	}
 	if ($skipapade == false) {
-		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $client_engine, $date_sve_reada);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -406,7 +406,7 @@ if ($q_count == false && $ip_inprocessing == true) {
 		}
 	}
 	if ($skipperago == false) {
-		host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
+		host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num, $client_engine, $date_sve_reada);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -618,7 +618,7 @@ if ($c_count == false && $cache_url_inprocessing != false) {
 		}
 	}
 	if ($skipapade == false) {
-		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella2_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_gnutella2_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $client_engine, $date_sve_reada);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -738,7 +738,7 @@ if ($q_count == false && $ip_inprocessing == true) {
 		}
 	}
 	if ($skipperago == false) {
-		host_save($which_gnutella, $ip_inprocessing, $timer_kad_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num);
+		host_save($which_gnutella, $ip_inprocessing, $timer_kad_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num, $client_engine, $date_sve_reada);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -950,7 +950,7 @@ if ($c_count == false && $cache_url_inprocessing != false) {
 		}
 	}
 	if ($skipapade == false) {
-		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_kad_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		good_url_save($which_gnutella, $cache_url_inprocessing, $timer_kad_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $client_engine, $date_sve_reada);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -1025,12 +1025,15 @@ fclose($reader4_reader);
 $k = count($getting_hosts_g1);
 $k_k = count($getting_caches_g1);
 while ($k >= 0) {
-	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], $cluster_outputs[$k]) = explode("|", $getting_hosts_g1[$k]);
+	list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], $cluster_outputs[$k], , ) = explode("|", $getting_hosts_g1[$k]);
+	if ($cluster_outputs[$k] == "none") {
+		$cluster_outputs[$k] = false;
+	}
 	$g1_age_hosts_diff[$k] = $time_rd1 - $g1_age_hosts_read[$k];
 	$k--;
 }
 while ($k_k >= 0) {
-	list($g1_url_caches_read[$k_k], $g1_age_caches_read[$k_k]) = explode("|", $getting_caches_g1[$k_k]);
+	list($g1_url_caches_read[$k_k], $g1_age_caches_read[$k_k], , ) = explode("|", $getting_caches_g1[$k_k]);
 	$g1_age_caches_diff[$k_k] = $time_rd1 - $g1_age_caches_read[$k_k];
 	$k_k--;
 }
@@ -1143,12 +1146,15 @@ fclose($reader6_reader);
 $gh = count($getting_hosts_g2);
 $gh_gh = count($getting_caches_g2);
 while ($gh >= 0) {
-	list($g2_ip_hosts_read[$gh], $g2_age_hosts_read[$gh], $cluster_outputs[$gh]) = explode("|", $getting_hosts_g2[$gh]);
+	list($g2_ip_hosts_read[$gh], $g2_age_hosts_read[$gh], $cluster_outputs[$gh], , ) = explode("|", $getting_hosts_g2[$gh]);
+	if ($cluster_outputs[$gh] == "none") {
+		$cluster_outputs[$gh] = false;
+	}
 	$g2_age_hosts_diff[$gh] = $time_rd2 - $g2_age_hosts_read[$gh];
 	$gh--;
 }
 while ($gh_gh >= 0) {
-	list($g2_url_caches_read[$gh_gh], $g2_age_caches_read[$gh_gh]) = explode("|", $getting_caches_g2[$gh_gh]);
+	list($g2_url_caches_read[$gh_gh], $g2_age_caches_read[$gh_gh], , ) = explode("|", $getting_caches_g2[$gh_gh]);
 	$g2_age_caches_diff[$gh_gh] = $time_rd2 - $g2_age_caches_read[$gh_gh];
 	$gh_gh--;
 }
@@ -1261,12 +1267,15 @@ fclose($reader6_reader);
 $gh = count($getting_hosts_kad);
 $gh_gh = count($getting_caches_kad);
 while ($gh >= 0) {
-	list($kad_ip_hosts_read[$gh], $kad_age_hosts_read[$gh], $cluster_outputs[$gh]) = explode("|", $getting_hosts_kad[$gh]);
+	list($kad_ip_hosts_read[$gh], $kad_age_hosts_read[$gh], $cluster_outputs[$gh], , ) = explode("|", $getting_hosts_kad[$gh]);
+	if ($cluster_outputs[$gh] == "none") {
+		$cluster_outputs[$gh] = false;
+	}
 	$kad_age_hosts_diff[$gh] = $time_rd2 - $kad_age_hosts_read[$gh];
 	$gh--;
 }
 while ($gh_gh >= 0) {
-	list($kad_url_caches_read[$gh_gh], $kad_age_caches_read[$gh_gh]) = explode("|", $getting_caches_kad[$gh_gh]);
+	list($kad_url_caches_read[$gh_gh], $kad_age_caches_read[$gh_gh], , ) = explode("|", $getting_caches_kad[$gh_gh]);
 	$kad_age_caches_diff[$gh_gh] = $time_rd2 - $kad_age_caches_read[$gh_gh];
 	$gh_gh--;
 }

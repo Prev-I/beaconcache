@@ -10,11 +10,12 @@ $client = var_clientkind();				//Client Name Variable
 $version = var_versionkind();			//Client Version Variable
 $do_ping = var_updates();				//Update Variable
 $ping = var_ping_first();				//Ping String Request
-$leaves = var_leaves();					//Number Of Leaves In A Hub - To be used in later Beacon Cache versions.
 $ip_inprocessing_old = var_ip1();		//Old Update IP
 $ip_inprocessing = var_ip();			//Update IP
 $cache_url_inprocessing_old = var_url1();//Old Update Cache
 $cache_url_inprocessing = var_url();	//Update Cache
+////////Combining Client Name and Version:
+$client_engine = $client." ".$version;
 ////////Very Old IP Updating From Spec. 1?
 if ($ip_inprocessing_old) {
 	$ip_inprocessing = $ip_inprocessing_old;
@@ -29,7 +30,7 @@ $hostfile = var_hostfile();				//Hostfile Variable
 $bfile = var_bfile();					//BFile Variable To Ask For Hosts And URLs
 $gwcs = var_gwcs();						//Exactly Like urlfile, but combined with hostfile (For the support of spec. 3 draft)
 $statfile = var_statfile();				//Statfile Variable To Ask For Stats
-////////Set Hostfile And Urlfile True If Bfile Is True
+////////Set Hostfile And Urlfile True If bfile Is True
 if ($bfile == true) {					
 	$hostfile = "1";
 	$urlfile = "1";
@@ -41,7 +42,9 @@ if ($gwcs == true) {
 ////////Spec. 2 Variables:
 $give_info = var_info();				//Cache Info Variable
 $do_request = var_get();				//Get Variable
-$multi = var_multi();					//Multi Variable
+$multi = var_multi();					//Multi Variable (Skulls Ping)
+$cachevar = var_cachevar();				//Cache Variable (Skulls Ping)
+$leaves = var_leaves();					//Number Of Leaves In A Hub (For Shareaza on G2)
 $add_support = var_support();			//Support Variable
 $cluster = var_cluster();				//Cluster Variable To Add Info For Each Host
 ////////Spec. 2 Check:
@@ -66,7 +69,13 @@ if ($cluster == true) {
 		$which_gnutella = "gnutella";
 	}
 }
-elseif ($multi == true) {
+if ($multi == true) {
+	$cache_spec = "2";
+	if ($which_gnutella == false) {
+		$which_gnutella = "gnutella";
+	}
+}
+if ($cachevar == true) {
 	$cache_spec = "2";
 	if ($which_gnutella == false) {
 		$which_gnutella = "gnutella";
@@ -76,14 +85,12 @@ if ($give_info == true) {
 	$cache_spec = "2";
 	if ($which_gnutella == false) {
 		$which_gnutella = "gnutella";
-		//$which_gnutella = "NONE";
 	}
 }
 if ($add_support == true) {
 	$cache_spec = "2";
 	if ($which_gnutella == false) {
 		$which_gnutella = "gnutella";
-		//$which_gnutella = "NONE";
 	}
 }
 ////////Spec. 1 Check:
@@ -93,10 +100,6 @@ if ($which_gnutella == false) {
 if ($ip_inprocessing_old == true || $cache_url_inprocessing_old == true) {
 	$cache_spec = "1";
 }
-////////Spec. 2 Again:
-/*if ($multi == true) {
-	$cache_spec = "2";		//For Spec. 2 ping?
-}*/
 ////////If None Yet:
 if ($cache_spec == "1" || $cache_spec == "2") {
 }
@@ -194,4 +197,6 @@ if ($cache_spec == "2") {
 		}
 	}
 }
+////////Date feed for the listings:
+$date_sve_reada = date("r");
 ?>
