@@ -53,7 +53,6 @@ define("LIMIT_CLIENT_NAME",	"25");	//How big shall the other files not listed be
 /////////////////////////////////////////////////
 ///Advanced  Control:
 define("UDP",				"yes");	//If "yes" this cache will use and allow UDP packets. (*NOT YET IMPLEMENTED*)
-define("SINGLE_THREAD",		"yes");	//If "yes" this cache will process threads one at a time (*Enable If Corruption Occurs*) - (EX: Duplicate URLs Listed For The Same Network)
 define("OVERRIDE",			"no");	//Should the override command exist? (Variable ovr=1 for the URL) - (*Experts Only*)
 /////////////////////////////////////////////////
 ///Logging Control:

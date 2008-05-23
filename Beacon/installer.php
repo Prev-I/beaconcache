@@ -18,7 +18,7 @@ if ($start_install == true) {
 	$submitter3 = $_POST["gnutella2"];
 		$final_installer_write .= $submitter3;
 		$final_installer_write .= "|";
-	$submitter4 = $_POST["single_thread"];
+	$submitter4 = $_POST["udp"];
 		$final_installer_write .= $submitter4;
 		$final_installer_write .= "|";
 	$submitter5 = $_POST["timeout"];
@@ -236,8 +236,8 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="single_thread">One thread limit:</label>
-							<input type="text" name="single_thread" value="<?php 
+							<label for="udp">Enable UDP:</label>
+							<input type="text" name="udp" value="<?php 
 							if ($poroto[3] == true) {	
 								echo($poroto[3]); 
 							}
@@ -623,7 +623,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Gnutella Enabled? - ".$poroto[1].$red2);
 	echo($red1." Gnutella2 Enabled? - ".$poroto[2].$red2);
 	echo($red1." Kademlia Enabled? - ".$poroto[26].$red2);
-	echo($red1." Single Thread Limit? - ".$poroto[3].$red2);
+	echo($red1." UDP Enabled? - ".$poroto[3].$red2);
 	echo($red1." Timeout For Fsockopen In Seconds - ".$poroto[4].$red2);
 	echo($red1." Protection From Poisoning? - ".$poroto[5].$red2);
 	echo($red1." Protection From Flooding? - ".$poroto[6].$red2);

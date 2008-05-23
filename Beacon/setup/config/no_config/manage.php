@@ -80,8 +80,11 @@ if ($timeout_settings == false || $timeout_settings > 55) {
 else {
 	$timeout_time = $timeout_settings;
 }
-////////Single Thread Check:
-if ($thread_settings == false) {
+////////Single Thread Check (Not Used Anymore):
+////The Settings.php define:
+//define("SINGLE_THREAD",		"yes");	//If "yes" this cache will process threads one at a time (*Enable If Corruption Occurs*) - (EX: Duplicate URLs Listed For The Same Network)
+////The Single Thread Check:
+/*if ($thread_settings == false) {
 	$thread_settings = SINGLE_THREAD;
 }
 switch ($thread_settings) {
@@ -91,9 +94,9 @@ switch ($thread_settings) {
 	case "no":
 		$single_thread = false;
 		break;
-	default:
+	default:*/
 		$single_thread = true;
-}
+//}
 //Creating The "Shared" File...
 if(file_exists("tracking/thread_track.dat") == false) {
 	$createo = fopen("tracking/thread_track.dat", "x");
