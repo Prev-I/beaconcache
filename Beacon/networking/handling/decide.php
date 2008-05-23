@@ -17,12 +17,18 @@ $cache_url_inprocessing = var_url();	//Update Cache
 ////////Combining Client Name and Version:
 $client_engine = $client." ".$version;
 ////////Very Old IP Updating From Spec. 1?
-if ($ip_inprocessing_old) {
+if ($ip_inprocessing_old == true) {
 	$ip_inprocessing = $ip_inprocessing_old;
 }
 ////////Very Old URL Updating From Spec. 1?
-if ($cache_url_inprocessing_old) {
+if ($cache_url_inprocessing_old == true) {
 	$cache_url_inprocessing = $cache_url_inprocessing_old;
+}
+////////GWCs Shouldn't Be Updating An IP.
+if ($client == "TEST") {
+	if ($ip_inprocessing == true) {
+		$ip_inprocessing = false;
+	}
 }
 ////////Spec. 1 Variables:
 $urlfile = var_urlfile();				//Urlfile Variable
