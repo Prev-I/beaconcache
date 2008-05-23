@@ -66,19 +66,24 @@ if ($ff_count == true) {			//Give Error
 	$ip_bad = true;
 }
 if ($ff_count == false && $ip_inprocessing == true) {
-	//If One Thread Allowed....
 	if ($single_thread == true) {
-		$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+		if(file_exists("tracking/thread_track_g1_ip.dat") == false) {
+			$achgssa = fopen("tracking/thread_track_g1_ip.dat", "x");
+			flock($achgssa, LOCK_EX);
+			flock($achgssa, LOCK_UN);
+			fclose($achgssa);
+		}
+		$altreader111122 = fopen("tracking/thread_track_g1_ip.dat", "r+");
 		flock($altreader111122, LOCK_EX);
-		for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
-			list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
-			list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-			if ($double_che_ipper[$double_check22] == $double_cip) {
-				$skipperago = true;
-			}
-			else {
-				$skipperago = false;
-			}
+	}
+	for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
+		list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
+		list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+		if ($double_che_ipper[$double_check22] == $double_cip) {
+			$skipperago = true;
+		}
+		else {
+			$skipperago = false;
 		}
 	}
 	if ($skipperago == false) {
@@ -131,7 +136,7 @@ list( , $this_cache_detect3) = explode("://", $this_cache_detect2);
 list($this_cache_detect3, ) = explode(":", $this_cache_detect3);
 list( , $cache_url_inprocessing_porcessed_agg) = explode("://", $cache_url_inprocessing);
 list($cache_url_inprocessing_porcessed_agg, ) = explode(":", $cache_url_inprocessing_porcessed_agg);
-if (!empty($double_checker)) {
+if (!empty($double_checker) == true) {
 for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 	list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
@@ -263,25 +268,30 @@ if ($cache_url_inprocessing == false) {
 		$existed_alittle = true;
 }
 if ($d_count == false && $cache_url_inprocessing != false) {
-	//If One Thread Allowed....
 	if ($single_thread == true) {
-		$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+		if(file_exists("tracking/thread_track_g1_url.dat") == false) {
+			$achgssa = fopen("tracking/thread_track_g1_url.dat", "x");
+			flock($achgssa, LOCK_EX);
+			flock($achgssa, LOCK_UN);
+			fclose($achgssa);
+		}
+		$altreader111122 = fopen("tracking/thread_track_g1_url.dat", "r+");
 		flock($altreader111122, LOCK_EX);
-		if (!empty($double_checker)) {
-			for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
-				list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
-				list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
-				list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-				if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
-					$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
-					$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
-				}
-				if ($url_check_stri3 == true || $url_check_stri4 == true) {
-					$skipapade = true;
-				}
-				else {
-					$skipapade = false;
-				}
+	}
+	if (!empty($double_checker) == true) {
+		for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
+			list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
+			list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
+			list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+			if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
+				$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
+				$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
+			}
+			if ($url_check_stri3 == true || $url_check_stri4 == true) {
+				$skipapade = true;
+			}
+			else {
+				$skipapade = false;
 			}
 		}
 	}
@@ -390,19 +400,24 @@ if ($q_count == true) {		//Error
 		$ip_bad == true;
 }
 if ($q_count == false && $ip_inprocessing == true) {
-	//If One Thread Allowed....
 	if ($single_thread == true) {
-		$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+		if(file_exists("tracking/thread_track_g2_ip.dat") == false) {
+			$achgssa = fopen("tracking/thread_track_g2_ip.dat", "x");
+			flock($achgssa, LOCK_EX);
+			flock($achgssa, LOCK_UN);
+			fclose($achgssa);
+		}
+		$altreader111122 = fopen("tracking/thread_track_g2_ip.dat", "r+");
 		flock($altreader111122, LOCK_EX);
-		for ($double_check22 = $limit_g2_hosts_num; $double_check22 >= 0; $double_check22--) {
-			list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
-			list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-			if ($double_che_ipper[$double_check22] == $double_cip) {
-				$skipperago = true;
-			}
-			else {
-				$skipperago = false;
-			}
+	}
+	for ($double_check22 = $limit_g2_hosts_num; $double_check22 >= 0; $double_check22--) {
+		list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
+		list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+		if ($double_che_ipper[$double_check22] == $double_cip) {
+			$skipperago = true;
+		}
+		else {
+			$skipperago = false;
 		}
 	}
 	if ($skipperago == false) {
@@ -455,7 +470,7 @@ list( , $this_cache_detect3) = explode("://", $this_cache_detect2);
 list($this_cache_detect3, ) = explode(":", $this_cache_detect3);
 list( , $cache_url_inprocessing_porcessed_agg) = explode("://", $cache_url_inprocessing);
 list($cache_url_inprocessing_porcessed_agg, ) = explode(":", $cache_url_inprocessing_porcessed_agg);
-if (!empty($double_checker)) {
+if (!empty($double_checker) == true) {
 for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 	list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
@@ -595,25 +610,30 @@ if ($cache_url_inprocessing == false) {
 		$existed_alittle = true;
 }
 if ($c_count == false && $cache_url_inprocessing != false) {
-	//If One Thread Allowed....
 	if ($single_thread == true) {
-		$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+		if(file_exists("tracking/thread_track_g2_url.dat") == false) {
+			$achgssa = fopen("tracking/thread_track_g2_url.dat", "x");
+			flock($achgssa, LOCK_EX);
+			flock($achgssa, LOCK_UN);
+			fclose($achgssa);
+		}
+		$altreader111122 = fopen("tracking/thread_track_g2_url.dat", "r+");
 		flock($altreader111122, LOCK_EX);
-		if (!empty($double_checker)) {
-			for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22--) {
-				list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
-				list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
-				list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-				if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
-					$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
-					$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
-				}
-				if ($url_check_stri3 == true || $url_check_stri4 == true) {
-					$skipapade = true;
-				}
-				else {
-					$skipapade = false;
-				}
+	}
+	if (!empty($double_checker) == true) {
+		for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22--) {
+			list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
+			list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
+			list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+			if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
+				$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
+				$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
+			}
+			if ($url_check_stri3 == true || $url_check_stri4 == true) {
+				$skipapade = true;
+			}
+			else {
+				$skipapade = false;
 			}
 		}
 	}
@@ -722,19 +742,24 @@ if ($q_count == true) {		//Error
 		$ip_bad == true;
 }
 if ($q_count == false && $ip_inprocessing == true) {
-	//If One Thread Allowed....
 	if ($single_thread == true) {
-		$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+		if(file_exists("tracking/thread_track_kad_ip.dat") == false) {
+			$achgssa = fopen("tracking/thread_track_kad_ip.dat", "x");
+			flock($achgssa, LOCK_EX);
+			flock($achgssa, LOCK_UN);
+			fclose($achgssa);
+		}
+		$altreader111122 = fopen("tracking/thread_track_kad_ip.dat", "r+");
 		flock($altreader111122, LOCK_EX);
-		for ($double_check22 = $limit_kad_hosts_num; $double_check22 >= 0; $double_check22--) {
-			list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
-			list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-			if ($double_che_ipper[$double_check22] == $double_cip) {
-				$skipperago = true;
-			}
-			else {
-				$skipperago = false;
-			}
+	}
+	for ($double_check22 = $limit_kad_hosts_num; $double_check22 >= 0; $double_check22--) {
+		list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
+		list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+		if ($double_che_ipper[$double_check22] == $double_cip) {
+			$skipperago = true;
+		}
+		else {
+			$skipperago = false;
 		}
 	}
 	if ($skipperago == false) {
@@ -787,7 +812,7 @@ list( , $this_cache_detect3) = explode("://", $this_cache_detect2);
 list($this_cache_detect3, ) = explode(":", $this_cache_detect3);
 list( , $cache_url_inprocessing_porcessed_agg) = explode("://", $cache_url_inprocessing);
 list($cache_url_inprocessing_porcessed_agg, ) = explode(":", $cache_url_inprocessing_porcessed_agg);
-if (!empty($double_checker)) {
+if (!empty($double_checker) == true) {
 for ($double_check22 = $limit_kad_urls_num; $double_check22 >= 0; $double_check22--) {
 	list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
 	list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
@@ -927,25 +952,30 @@ if ($cache_url_inprocessing == false) {
 		$existed_alittle = true;
 }
 if ($c_count == false && $cache_url_inprocessing != false) {
-	//If One Thread Allowed....
 	if ($single_thread == true) {
-		$altreader111122 = fopen("tracking/thread_track.dat", "r+");	//File With A Lock Can Be Processed By Only One Thread. :P
+		if(file_exists("tracking/thread_track_kad_url.dat") == false) {
+			$achgssa = fopen("tracking/thread_track_kad_url.dat", "x");
+			flock($achgssa, LOCK_EX);
+			flock($achgssa, LOCK_UN);
+			fclose($achgssa);
+		}
+		$altreader111122 = fopen("tracking/thread_track_kad_url.dat", "r+");
 		flock($altreader111122, LOCK_EX);
-		if (!empty($double_checker)) {
-			for ($double_check22 = $limit_kad_urls_num; $double_check22 >= 0; $double_check22--) {
-				list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
-				list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
-				list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-				if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
-					$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
-					$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
-				}
-				if ($url_check_stri3 == true || $url_check_stri4 == true) {
-					$skipapade = true;
-				}
-				else {
-					$skipapade = false;
-				}
+	}
+	if (!empty($double_checker) == true) {
+		for ($double_check22 = $limit_kad_urls_num; $double_check22 >= 0; $double_check22--) {
+			list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
+			list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
+			list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
+			if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
+				$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
+				$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
+			}
+			if ($url_check_stri3 == true || $url_check_stri4 == true) {
+				$skipapade = true;
+			}
+			else {
+				$skipapade = false;
 			}
 		}
 	}

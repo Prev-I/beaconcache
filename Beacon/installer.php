@@ -588,6 +588,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<br />
 							<center><input type="submit" value="Save Settings" /></center>
 							<br />
 						</form>
