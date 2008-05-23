@@ -97,13 +97,13 @@ switch ($thread_settings) {
 	default:*/
 		$single_thread = true;
 //}
-//Creating The "Shared" File...
-if(file_exists("tracking/thread_track.dat") == false) {
+//Creating The "Shared" File... (Obsolete)
+/*if(file_exists("tracking/thread_track.dat") == false) {
 	$createo = fopen("tracking/thread_track.dat", "x");
 	flock($createo, LOCK_EX);
 	flock($createo, LOCK_UN);
 	fclose($createo);
-}
+}*/
 ////////Poisoning Check:
 if ($poisoning_settings == false) {
 	$poisoning_settings = POISONING;
