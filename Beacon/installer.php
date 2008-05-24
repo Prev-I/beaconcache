@@ -444,7 +444,7 @@ if ($start_install == true) {
 								echo($poroto[15]); 
 							}
 							else {
-								echo("3");
+								echo("8");
 							}
 							?>" />
 							<br />

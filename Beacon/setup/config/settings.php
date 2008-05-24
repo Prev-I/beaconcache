@@ -42,7 +42,7 @@ define("OUTPUT_KAD_URLS",	"10");	//Limit for how many URLs to read off the store
 /////////////////////////////////////////////////
 ///Expire  Control:
 define("EXPIRE_HOSTS",		"6");	//Maximum number of hours a host can be in the cache.
-define("EXPIRE_URLS",		"3");	//Maximum number of hours a URL can be in the cache.
+define("EXPIRE_URLS",		"8");	//Maximum number of hours a URL can be in the cache.
 define("EXPIRE_BAD_GWCS",	"24");	//Minimum number of hours a URL can be blocked.
 /////////////////////////////////////////////////
 ///File Size Limits Control:
