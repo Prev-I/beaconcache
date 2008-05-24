@@ -175,7 +175,7 @@
 						function canwrite_question($errno, $errstr) { 
 							echo("<b>ERROR: Beacon Cache Detected A PHP Write-To-File Failure:</b> [".$errno."] ".$errstr."<br />\r\n");
 							echo("Please enable Beacon Cache to write to file"."<br />\r\n");
-							echo("Thank you - Beacon Cache Development Team".."<br />\r\n");
+							echo("Thank you - Beacon Cache Development Team"."<br />\r\n");
 						}
 						set_error_handler("canwrite_question");	
 						if (function_exists("fopen") == true) {
