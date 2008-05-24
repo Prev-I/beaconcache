@@ -172,8 +172,26 @@
 					?>
 					<br />
 					Checking fopen: <?php
+						function canwrite_question($errno, $errstr) { 
+							echo("<b>ERROR: Beacon Cache Detected A PHP Write-To-File Failure:</b> [".$errno."] ".$errstr."\r\n");
+							echo("Please enable Beacon Cache to write to file");
+							echo("Thank you - Beacon Cache Development Team");
+						}
+						set_error_handler("canwrite_question");	
 						if (function_exists("fopen") == true) {
-							echo("<font color=\"green\">Operational</font>");
+							if(file_exists("test.dat") == false) {
+								$acc = fopen("test.dat", "x");
+								flock($acc, LOCK_EX);
+								flock($acc, LOCK_UN);
+								fclose($acc);
+							}
+							if (file_exists("test.dat") == true) {
+								echo("<font color=\"green\">Operational</font>");
+							}
+							else {
+								echo("<font color=\"red\">ERROR</font>");
+								$problematic = true;
+							}
 						}
 						else {
 							echo("<font color=\"red\">ERROR</font>");

@@ -464,13 +464,13 @@ if (filesize("kad/hosts/store.dat") > $hardlimit3) {
 	fclose($writeover4);
 }
 ////////Maximum Size Allowed For Client Name List
-if ($limit_client_name_settings == false) {
-	$limit_client_name_settings = LIMIT_CLIENT_NAME;
+if ($limit_other_lists_settings == false) {
+	$limit_other_lists_settings = LIMIT_OTHER;
 }
-if ($limit_client_name_settings == false || $limit_client_name_settings < 5) {
-	$limit_client_name_settings = 20;
+if ($limit_other_lists_settings == false || $limit_other_lists_settings < 5) {
+	$limit_other_lists_settings = 20;
 }
-$hardlimit4 = $limit_client_name_settings * 1024;
+$hardlimit4 = $limit_other_lists_settings * 1024;
 if(file_exists("info/statistics/client_req.dat") == false) {
 	$acc = fopen("info/statistics/client_req.dat", "x");
 	flock($acc, LOCK_EX);

@@ -25,19 +25,19 @@ define("OTHER_PORTS",		"yes");	//Can The Cache Contact Non-Port 80 Caches? (Fire
 define("TIMEOUT",			"10");	//Timeout For Connecting Out To Given GWCs.
 /////////////////////////////////////////////////
 ///Cache Storage Control:
-define("LIMIT_G1_HOSTS",	"40");	//Limit for how many hosts to store.
+define("LIMIT_G1_HOSTS",	"50");	//Limit for how many hosts to store.
 define("LIMIT_G1_URLS",		"30");	//Limit for how many URLs to store.
-define("LIMIT_G2_HOSTS",	"25");	//Limit for how many hosts to store.
+define("LIMIT_G2_HOSTS",	"40");	//Limit for how many hosts to store.
 define("LIMIT_G2_URLS",		"30");	//Limit for how many URLs to store.
 define("LIMIT_KAD_HOSTS",	"25");	//Limit for how many hosts to store.
 define("LIMIT_KAD_URLS",	"30");	//Limit for how many URLs to store.
 /////////////////////////////////////////////////
 ///Cache Output Limits Control:
-define("OUTPUT_G1_HOSTS",	"40");	//Limit for how many hosts to read off the stored file.
+define("OUTPUT_G1_HOSTS",	"30");	//Limit for how many hosts to read off the stored file.
 define("OUTPUT_G1_URLS",	"10");	//Limit for how many URLs to read off the stored file.
-define("OUTPUT_G2_HOSTS",	"25");	//Limit for how many hosts to read off the stored file.
+define("OUTPUT_G2_HOSTS",	"20");	//Limit for how many hosts to read off the stored file.
 define("OUTPUT_G2_URLS",	"10");	//Limit for how many URLs to read off the stored file.
-define("OUTPUT_KAD_HOSTS",	"25");	//Limit for how many hosts to read off the stored file.
+define("OUTPUT_KAD_HOSTS",	"20");	//Limit for how many hosts to read off the stored file.
 define("OUTPUT_KAD_URLS",	"10");	//Limit for how many URLs to read off the stored file.
 /////////////////////////////////////////////////
 ///Expire  Control:
@@ -46,10 +46,10 @@ define("EXPIRE_URLS",		"8");	//Maximum number of hours a URL can be in the cache
 define("EXPIRE_BAD_GWCS",	"24");	//Minimum number of hours a URL can be blocked.
 /////////////////////////////////////////////////
 ///File Size Limits Control:
-define("LIMIT_IP_LIST",		"150");	//How big shall the IP tracking list be (In Kilobytes)?
-define("LIMIT_CACHE_LIST",	"15");	//How big shall the cache lists be (In Kilobytes)?
-define("LIMIT_HOST_LIST",	"30");	//How big shall the host lists be (In Kilobytes)?
-define("LIMIT_CLIENT_NAME",	"25");	//How big shall the other files not listed be (In Kilobytes)?
+define("LIMIT_IP_LIST",		"1500");//How big shall the IP tracking list be (In Kilobytes)?
+define("LIMIT_CACHE_LIST",	"125");	//How big shall the cache lists be (In Kilobytes)?
+define("LIMIT_HOST_LIST",	"250");	//How big shall the host lists be (In Kilobytes)?
+define("LIMIT_OTHER",		"1000");//How big shall the other files not listed be (In Kilobytes)?
 /////////////////////////////////////////////////
 ///Advanced  Control:
 define("UDP",				"yes");	//If "yes" this cache will use and allow UDP packets. (*NOT YET IMPLEMENTED*)

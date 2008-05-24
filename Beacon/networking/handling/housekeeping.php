@@ -234,8 +234,14 @@ if ($expire_url == false) {
 				ftruncate($control_reader4, 0);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
+					if ($engine[$marker2] == "BCON") {
+						$expire_url = $expire_url * 3;
+					}
 					if ($ager[$marker2] < $expire_url) {
 						fwrite($control_reader4, $second_point[$marker2]);
+					}
+					if ($engine[$marker2] == "BCON") {
+						$expire_url = $expire_url / 3;
 					}
 					$marker2++;
 				}
@@ -277,8 +283,14 @@ if ($expire_url == false) {
 				ftruncate($control_reader5, 0);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
+					if ($engine[$marker2] == "BCON") {
+						$expire_url = $expire_url * 3;
+					}
 					if ($ager[$marker2] < $expire_url) {
 						fwrite($control_reader5, $second_point[$marker2]);
+					}
+					if ($engine[$marker2] == "BCON") {
+						$expire_url = $expire_url / 3;
 					}
 					$marker2++;
 				}
@@ -320,8 +332,14 @@ if ($expire_url == false) {
 				ftruncate($control_reader6, 0);
 				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
 					$ager[$marker2] = time() - $age[$marker2];
+					if ($engine[$marker2] == "BCON") {
+						$expire_url = $expire_url * 3;
+					}
 					if ($ager[$marker2] < $expire_url) {
 						fwrite($control_reader6, $second_point[$marker2]);
+					}
+					if ($engine[$marker2] == "BCON") {
+						$expire_url = $expire_url / 3;
 					}
 					$marker2++;
 				}
