@@ -214,6 +214,7 @@ if ($expire_url == false) {
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
 					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker]) = explode("|", $second_point[$marker]);
+					$engine[$marker] = substr($engine[$marker], 0, 4);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
 							$url_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
@@ -263,6 +264,7 @@ if ($expire_url == false) {
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
 					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker]) = explode("|", $second_point[$marker]);
+					$engine[$marker] = substr($engine[$marker], 0, 4);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
 							$url_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
@@ -312,6 +314,7 @@ if ($expire_url == false) {
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
 					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker]) = explode("|", $second_point[$marker]);
+					$engine[$marker] = substr($engine[$marker], 0, 4);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
 							$url_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
