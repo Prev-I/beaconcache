@@ -322,7 +322,7 @@ if ($start_install == true) {
 								echo($poroto[11]); 
 							}
 							else {
-								echo("10");
+								echo("30");
 							}
 							?>" />
 							<br />
@@ -342,7 +342,7 @@ if ($start_install == true) {
 								echo($poroto[13]); 
 							}
 							else {
-								echo("10");
+								echo("30");
 							}
 							?>" />
 							<br />
@@ -362,7 +362,7 @@ if ($start_install == true) {
 								echo($poroto[28]); 
 							}
 							else {
-								echo("10");
+								echo("30");
 							}
 							?>" />
 							
@@ -384,7 +384,7 @@ if ($start_install == true) {
 								echo($poroto[34]); 
 							}
 							else {
-								echo("30");
+								echo("10");
 							}
 							?>" />
 							<br />
@@ -404,7 +404,7 @@ if ($start_install == true) {
 								echo($poroto[36]); 
 							}
 							else {
-								echo("30");
+								echo("10");
 							}
 							?>" />
 							<br />
@@ -424,7 +424,7 @@ if ($start_install == true) {
 								echo($poroto[38]); 
 							}
 							else {
-								echo("30");
+								echo("10");
 							}
 							?>" />
 							<br />
@@ -444,7 +444,7 @@ if ($start_install == true) {
 								echo($poroto[15]); 
 							}
 							else {
-								echo("24");
+								echo("3");
 							}
 							?>" />
 							<br />
@@ -514,7 +514,7 @@ if ($start_install == true) {
 								echo($poroto[29]); 
 							}
 							else {
-								echo("yes");
+								echo("no");
 							}
 							?>" />
 							<br />

@@ -42,7 +42,7 @@ define("OUTPUT_KAD_URLS",	"10");	//Limit for how many URLs to read off the store
 /////////////////////////////////////////////////
 ///Expire  Control:
 define("EXPIRE_HOSTS",		"6");	//Maximum number of hours a host can be in the cache.
-define("EXPIRE_URLS",		"24");	//Maximum number of hours a URL can be in the cache.
+define("EXPIRE_URLS",		"3");	//Maximum number of hours a URL can be in the cache.
 define("EXPIRE_BAD_GWCS",	"24");	//Minimum number of hours a URL can be blocked.
 /////////////////////////////////////////////////
 ///File Size Limits Control:
@@ -56,8 +56,8 @@ define("UDP",				"yes");	//If "yes" this cache will use and allow UDP packets. (
 define("OVERRIDE",			"no");	//Should the override command exist? (Variable ovr=1 for the URL) - (*Experts Only*)
 /////////////////////////////////////////////////
 ///Logging Control:
-define("MAJOR_ERRORS",		"yes");	//Should this cache log major errors?
-define("MINOR_ERRORS",		"yes");	//Should this cache log minor errors?
+define("MAJOR_ERRORS",		"no");	//Should this cache log major errors?
+define("MINOR_ERRORS",		"no");	//Should this cache log minor errors?
 /////////////////////////////////////////////////
 ///Extra Info:
 define("WEB_FRONT",			"yes");	//If "yes" this cache will display the web front.
