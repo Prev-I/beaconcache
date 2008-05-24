@@ -53,6 +53,7 @@
 					<br />
 					<div align="left">
 					Checking fsockopen: <?php
+						$problematic = false;
 						if (function_exists("fsockopen") == true) {
 							$url_1 = "google.com";
 							$url_2 = "digg.com";
