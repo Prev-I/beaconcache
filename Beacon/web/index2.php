@@ -14,6 +14,47 @@
 		header("Location: http://".$this_cache_detect."?net=kad&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter3);
 		exit;
 	}
+function replace_code($name) {
+	$name = str_ireplace("LIME" , "Limewire", $name);
+	$name = str_ireplace("BEAR" , "Bearshare", $name);
+	$name = str_ireplace("RAZA" , "Shareaza", $name);
+	$name = str_ireplace("RAZB" , "Shareaza Beta", $name);
+	$name = str_ireplace("RZCB" , "Shareazaplus", $name);
+	$name = str_ireplace("SNOW" , "Frostwire", $name);
+	$name = str_ireplace("MRPH" , "Morpheus", $name);
+	$name = str_ireplace("COCO" , "Cocognut", $name);
+	$name = str_ireplace("PHEX" , "Phex", $name);
+	$name = str_ireplace("MESH" , "iMesh", $name);
+	$name = str_ireplace("GOLD" , "Ares Gold", $name);
+	$name = str_ireplace("MLDK" , "MLDonkey", $name);
+	$name = str_ireplace("MUTE" , "Mutella", $name);
+	$name = str_ireplace("MTLL" , "Mutella", $name);
+	$name = str_ireplace("GIFT" , "giFT", $name);
+	$name = str_ireplace("QTEL" , "Qtella", $name);
+	$name = str_ireplace("GNUC" , "Gnucleus", $name);
+	$name = str_ireplace("GDNA" , "GnucDNA", $name);
+	$name = str_ireplace("AGIO" , "Adagio", $name);
+	$name = str_ireplace("iswi" , "iSwipe", $name);
+	$name = str_ireplace("ACQL" , "Acqlite", $name);
+	$name = str_ireplace("ACQX" , "Acquisition", $name);
+	$name = str_ireplace("GTKG" , "GTK Gnutella", $name);
+	$name = str_ireplace("TFLS" , "TrustyFiles", $name);
+	$name = str_ireplace("FSCP" , "Star Control", $name);
+	$name = str_ireplace("KIWI" , "Kiwi Alpha", $name);
+	$name = str_ireplace("SWAP" , "Swapper", $name);
+	$name = str_ireplace("MNAP" , "MyNapster", $name);
+	$name = str_ireplace("JTEL" , "JTella", $name);
+	$name = str_ireplace("GCII" , "PHPGnuCacheII", $name);
+	$name = str_ireplace("CHTC" , "CheaterCache", $name);
+	$name = str_ireplace("TEST PGDBScan" , "Jon Atkins GWC Scan", $name);
+	$name = str_ireplace("TEST 1" , "GWC Skulls", $name);
+	$name = str_ireplace("TEST" , "GWC", $name);
+	$name = str_ireplace("CANN" , "Skulls Mod", $name);
+	$name = str_ireplace("BAZK" , "Bazooka", $name);
+	$name = str_ireplace("SKLL" , "Skulls", $name);
+	$name = str_ireplace("BCON" , "Beacon's URL-ADD", $name);
+	return $name;
+}
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <!--Begin XHTML Sequence-->
@@ -387,7 +428,7 @@ $dd_countb = $dd_counta;
 while ($dd_counta >= 0) {
 	$dd_counta--;
 	list($stats_file_host[$dd_counta], $stats_file_age[$dd_counta], , $host1_engine[$dd_counta], $host1_date[$dd_counta]) = explode("|", $stats_file_reads1[$dd_counta]);
-}
+	$host1_engine[$dd_counta] = replace_code($host1_engine[$dd_counta]);
 if ($g1_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"4\"><center><b>Gnutella:</b></center></td></tr>\r\n";
 foreach ($stats_file_host as $hosted) {
@@ -416,6 +457,7 @@ $dd_countb1 = $dd_counta1;
 while ($dd_counta1 >= 0) {
 	$dd_counta1--;
 	list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1], , $host2_engine[$dd_counta1], $host2_date[$dd_counta1]) = explode("|", $stats_file_reads2[$dd_counta1]);
+	$host2_engine[$dd_counta1] = replace_code($host2_engine[$dd_counta1]);
 }
 if ($g2_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"4\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
@@ -445,6 +487,7 @@ $dd_countb6 = $dd_counta6;
 while ($dd_counta6 >= 0) {
 	$dd_counta6--;
 	list($stats_file_host6[$dd_counta6], $stats_file_age6[$dd_counta6], , $host6_engine[$dd_counta6], $host6_date[$dd_counta6]) = explode("|", $stats_file_reads6[$dd_counta6]);
+	$host6_engine[$dd_counta6] = replace_code($host6_engine[$dd_counta6]);
 }
 if ($kad_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"4\"><center><b>Kademlia:</b></center></td></tr>\r\n";
@@ -520,6 +563,7 @@ $dd_countb2 = $dd_counta2;
 while ($dd_counta2 >= 0) {
 	$dd_counta2--;
 	list($stats_file_host3[$dd_counta2], $stats_file_age3[$dd_counta2], $host3_engine[$dd_counta2], $host3_date[$dd_counta2]) = explode("|", $stats_file_reads3[$dd_counta2]);
+	$host3_engine[$dd_counta2] = replace_code($host3_engine[$dd_counta2]);
 }
 if ($g1_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"4\"><center><b>Gnutella:</b></center></td></tr>\r\n";
@@ -549,6 +593,7 @@ $dd_countb3 = $dd_counta3;
 while ($dd_counta3 >= 0) {
 	$dd_counta3--;
 	list($stats_file_host4[$dd_counta3], $stats_file_age4[$dd_counta3], $host4_engine[$dd_counta3], $host4_date[$dd_counta3]) = explode("|", $stats_file_reads4[$dd_counta3]);
+	$host4_engine[$dd_counta3] = replace_code($host4_engine[$dd_counta3]);
 }
 if ($g2_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"4\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
@@ -578,6 +623,7 @@ $dd_countb5 = $dd_counta5;
 while ($dd_counta5 >= 0) {
 	$dd_counta5--;
 	list($stats_file_host5[$dd_counta5], $stats_file_age5[$dd_counta5], $host5_engine[$dd_counta5], $host5_date[$dd_counta5]) = explode("|", $stats_file_reads5[$dd_counta5]);
+	$host5_engine[$dd_counta5] = replace_code($host5_engine[$dd_counta5]);
 }
 if ($kad_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"4\"><center><b>Kademlia:</b></center></td></tr>\r\n";
