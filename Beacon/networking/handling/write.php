@@ -29,7 +29,7 @@ else {
 		}
 		flock($altreader1, LOCK_UN);
 		fclose($altreader1);
-		control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+		//control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
 	}
 //##############Processing Gnutella2
 	elseif ($gnutella_typing == "gnutella2") {
@@ -49,7 +49,7 @@ else {
 		}
 		flock($reader2, LOCK_UN);
 		fclose($reader2);
-		control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+		//control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
 	}
 //##############Processing Kad
 	elseif ($gnutella_typing == "kad") {
@@ -69,7 +69,7 @@ else {
 		}
 		flock($reader2, LOCK_UN);
 		fclose($reader2);
-		control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+		//control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
 	}
 //##############Processing Spec. 1 (Gnutella) 
 //##############Not In Use By Code - First Block For Both Specs.!!!! (DISABLED)
@@ -85,7 +85,7 @@ else {
 		fwrite($altreader1, $host."|".$host_age."|none|".$engine."|".$date_stamp."\r\n");
 		flock($altreader1, LOCK_UN);
 		fclose($altreader1);
-		control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+		//control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
 	}
 }
 }
@@ -113,7 +113,7 @@ else {
 		fwrite($reader3, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."\r\n");
 		flock($reader3, LOCK_UN);
 		fclose($reader3);
-		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		//control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
 //##############Processing Gnutella2
 	elseif ($gnutella_typing2 == "gnutella2") {
@@ -123,12 +123,12 @@ else {
 			flock($create4, LOCK_UN);
 			fclose($create4);
 		}
-	$reader4 = fopen("gnutella2/caches/good/store.dat", "a");
-	flock($reader4, LOCK_EX);
-	fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."\r\n");
-	flock($reader4, LOCK_UN);
-	fclose($reader4);
-	control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		$reader4 = fopen("gnutella2/caches/good/store.dat", "a");
+		flock($reader4, LOCK_EX);
+		fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."\r\n");
+		flock($reader4, LOCK_UN);
+		fclose($reader4);
+		//control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
 //##############Processing Kad
 	elseif ($gnutella_typing2 == "kad") {
@@ -143,7 +143,7 @@ else {
 		fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."\r\n");
 		flock($reader4, LOCK_UN);
 		fclose($reader4);
-		control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		//control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
 //##############Processing Spec. 1 (Gnutella) 
 //##############Not In Use By Code - First Block For Both Specs.!!!! (DISABLED)
@@ -159,7 +159,7 @@ else {
 		fwrite($reader3, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."\r\n");
 		flock($reader3, LOCK_UN);
 		fclose($reader3);
-		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		//control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
 }
 }
