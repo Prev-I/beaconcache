@@ -241,11 +241,13 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$success_kill = stristr($conngets, "i|net-not-supported");
 	$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 	$success_mute = stristr($conngets, "MWebCache");
-	$bad_html1 = strstr($conngets, "<html");
-	$bad_html2 = strstr($conngets, "<head");
-	$bad_html3 = strstr($conngets, "<font");
-	$bad_html4 = strstr($conngets, "<script");
-	$bad_html5 = strstr($conngets, "<body");
+	$bad_html1 = stristr($conngets, "<html");
+	$bad_html2 = stristr($conngets, "<head");
+	$bad_html3 = stristr($conngets, "<font");
+	$bad_html4 = stristr($conngets, "<script");
+	$bad_html5 = stristr($conngets, "<body");
+	$blowup1 = stristr($conngets, "warning");
+	$blowup2 = stristr($conngets, "error");
 	if ($success_q == false && $success_q2 == false) {
 		$d_count++;
 		$existed_alittle = true;
@@ -254,7 +256,7 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 		$d_count++;
 		$existed_alittle = true;
 	}
-	elseif ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true) {
+	elseif ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
 		$d_count++;
 		$existed_alittle = true;
 	}
@@ -579,11 +581,13 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$success_kill = stristr($conngets, "i|net-not-supported");
 	$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 	$success_mute = stristr($conngets, "MWebCache");
-	$bad_html1 = strstr($conngets, "<html");
-	$bad_html2 = strstr($conngets, "<head");
-	$bad_html3 = strstr($conngets, "<font");
-	$bad_html4 = strstr($conngets, "<script");
-	$bad_html5 = strstr($conngets, "<body");
+	$bad_html1 = stristr($conngets, "<html");
+	$bad_html2 = stristr($conngets, "<head");
+	$bad_html3 = stristr($conngets, "<font");
+	$bad_html4 = stristr($conngets, "<script");
+	$bad_html5 = stristr($conngets, "<body");
+	$blowup1 = stristr($conngets, "warning");
+	$blowup2 = stristr($conngets, "error");
 	if ($success_q == true || $success_q2 == true) {	//"PONG" and "i|pong" detect...
 		if ($success_q3 == false && $success_q4 == false && $success_q5 == false && $success_q6 == false && $success_q7 == false && $success_mute == true) {
 			$c_count++;
@@ -593,7 +597,7 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 			$c_count++;
 			$existed_alittle = true;
 		}
-		if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true) {
+		if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
 			$c_count++;
 			$existed_alittle = true;
 		}
@@ -921,11 +925,13 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$success_kill = stristr($conngets, "i|net-not-supported");
 	$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 	$success_mute = stristr($conngets, "MWebCache");
-	$bad_html1 = strstr($conngets, "<html");
-	$bad_html2 = strstr($conngets, "<head");
-	$bad_html3 = strstr($conngets, "<font");
-	$bad_html4 = strstr($conngets, "<script");
-	$bad_html5 = strstr($conngets, "<body");
+	$bad_html1 = stristr($conngets, "<html");
+	$bad_html2 = stristr($conngets, "<head");
+	$bad_html3 = stristr($conngets, "<font");
+	$bad_html4 = stristr($conngets, "<script");
+	$bad_html5 = stristr($conngets, "<body");
+	$blowup1 = stristr($conngets, "warning");
+	$blowup2 = stristr($conngets, "error");
 	if ($success_q == true || $success_q2 == true) {	//"PONG" and "i|pong" detect...
 		if ($success_q3 == false && $success_q4 == false && $success_q5 == false && $success_q6 == false && $success_q7 == false && $success_mute == true) {
 			$c_count++;
@@ -935,7 +941,7 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 			$c_count++;
 			$existed_alittle = true;
 		}
-		if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true) {
+		if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
 			$c_count++;
 			$existed_alittle = true;
 		}
