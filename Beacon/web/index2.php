@@ -429,6 +429,7 @@ while ($dd_counta >= 0) {
 	$dd_counta--;
 	list($stats_file_host[$dd_counta], $stats_file_age[$dd_counta], , $host1_engine[$dd_counta], $host1_date[$dd_counta]) = explode("|", $stats_file_reads1[$dd_counta]);
 	$host1_engine[$dd_counta] = replace_code($host1_engine[$dd_counta]);
+}
 if ($g1_active == true) {
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"4\"><center><b>Gnutella:</b></center></td></tr>\r\n";
 foreach ($stats_file_host as $hosted) {
