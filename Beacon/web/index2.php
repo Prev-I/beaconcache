@@ -44,15 +44,17 @@ function replace_code($name) {
 	$name = str_ireplace("SWAP" , "Swapper", $name);
 	$name = str_ireplace("MNAP" , "MyNapster", $name);
 	$name = str_ireplace("JTEL" , "JTella", $name);
-	$name = str_ireplace("GCII" , "PHPGnuCacheII", $name);
-	$name = str_ireplace("CHTC" , "CheaterCache", $name);
+	$name = str_ireplace("GCII" , "GWC / PHPGnuCacheII", $name);
+	$name = str_ireplace("CHTC" , "GWC / CheaterCache", $name);
 	$name = str_ireplace("TEST PGDBScan" , "Jon Atkins GWC Scan", $name);
-	$name = str_ireplace("TEST 1" , "GWC Skulls", $name);
-	$name = str_ireplace("TEST" , "GWC", $name);
+	$name = str_ireplace("TEST 1" , "GWC / Skulls", $name);
+	$name = str_ireplace("TEST BCON" , "GWC / Beacon Cache", $name);
+	$name = str_ireplace("TEST" , "GWC / ", $name);
+	$name = str_ireplace("bazooka" , " Bazooka ", $name);
 	$name = str_ireplace("CANN" , "Skulls Mod", $name);
-	$name = str_ireplace("BAZK" , "Bazooka", $name);
-	$name = str_ireplace("SKLL" , "Skulls", $name);
-	$name = str_ireplace("BCON" , "Beacon's URL-ADD", $name);
+	$name = str_ireplace("BAZK" , "GWC / Bazooka", $name);
+	$name = str_ireplace("SKLL" , "GWC / Skulls", $name);
+	$name = str_ireplace("BCON" , "URL-ADD / Beacon Cache", $name);
 	return $name;
 }
 ?>
