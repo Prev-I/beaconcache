@@ -3,7 +3,7 @@
 ///Writing to file functions
 //#############
 ///#########################Saving The Hosts:
-function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $clustering_in, $timeout_list, $engine, $date_stamp) {
+function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $clustering_in, $timeout_list, $engine, $date_stamp, $leafy) {
 if ($timeout_list == false) {
 	$timeout_list = 86400;
 }
@@ -22,10 +22,10 @@ else {
 		$altreader1 = fopen("gnutella/hosts/store.dat", "a");
 		flock($altreader1, LOCK_EX);
 		if ($clustering_in == false) {
-			fwrite($altreader1, $host."|".$host_age."|none|".$engine."|".$date_stamp."\r\n");
+			fwrite($altreader1, $host."|".$host_age."|none|".$engine."|".$date_stamp."|".$leafy."\r\n");
 		}
 		elseif ($clustering_in == true && $clustering_in != null) {
-			fwrite($altreader1, $host."|".$host_age."|".$clustering_in."|".$engine."|".$date_stamp."\r\n");
+			fwrite($altreader1, $host."|".$host_age."|".$clustering_in."|".$engine."|".$date_stamp."|".$leafy."\r\n");
 		}
 		flock($altreader1, LOCK_UN);
 		fclose($altreader1);
@@ -42,10 +42,10 @@ else {
 		$reader2 = fopen("gnutella2/hosts/store.dat", "a");
 		flock($reader2, LOCK_EX);
 		if ($clustering_in == false) {
-			fwrite($reader2, $host."|".$host_age."|none|".$engine."|".$date_stamp."\r\n");
+			fwrite($reader2, $host."|".$host_age."|none|".$engine."|".$date_stamp."|".$leafy."\r\n");
 		}
 		elseif ($clustering_in == true && $clustering_in != null) {
-			fwrite($reader2, $host."|".$host_age."|".$clustering_in."|".$engine."|".$date_stamp."\r\n");
+			fwrite($reader2, $host."|".$host_age."|".$clustering_in."|".$engine."|".$date_stamp."|".$leafy."\r\n");
 		}
 		flock($reader2, LOCK_UN);
 		fclose($reader2);
@@ -62,10 +62,10 @@ else {
 		$reader2 = fopen("kad/hosts/store.dat", "a");
 		flock($reader2, LOCK_EX);
 		if ($clustering_in == false) {
-			fwrite($reader2, $host."|".$host_age."|none|".$engine."|".$date_stamp."\r\n");
+			fwrite($reader2, $host."|".$host_age."|none|".$engine."|".$date_stamp."|".$leafy."\r\n");
 		}
 		elseif ($clustering_in == true && $clustering_in != null) {
-			fwrite($reader2, $host."|".$host_age."|".$clustering_in."|".$engine."|".$date_stamp."\r\n");
+			fwrite($reader2, $host."|".$host_age."|".$clustering_in."|".$engine."|".$date_stamp."|".$leafy."\r\n");
 		}
 		flock($reader2, LOCK_UN);
 		fclose($reader2);
@@ -82,7 +82,7 @@ else {
 		}
 		$altreader1 = fopen("gnutella/hosts/store.dat", "a");
 		flock($altreader1, LOCK_EX);
-		fwrite($altreader1, $host."|".$host_age."|none|".$engine."|".$date_stamp."\r\n");
+		fwrite($altreader1, $host."|".$host_age."|none|".$engine."|".$date_stamp."|".$leafy."\r\n");
 		flock($altreader1, LOCK_UN);
 		fclose($altreader1);
 		//control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
@@ -92,7 +92,7 @@ else {
 //##############
 ///#########################Saving The Good URLs:
 //##############
-function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $timeout_list2, $engine, $date_stamp) {
+function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $timeout_list2, $engine, $date_stamp, $pong_http_response) {
 if ($timeout_list2 == false) {
 	$timeout_list2 = 86400;
 }
@@ -110,7 +110,7 @@ else {
 		}
 		$reader3 = fopen("gnutella/caches/good/store.dat", "a");
 		flock($reader3, LOCK_EX);
-		fwrite($reader3, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."\r\n");
+		fwrite($reader3, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
 		flock($reader3, LOCK_UN);
 		fclose($reader3);
 		//control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
@@ -125,7 +125,7 @@ else {
 		}
 		$reader4 = fopen("gnutella2/caches/good/store.dat", "a");
 		flock($reader4, LOCK_EX);
-		fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."\r\n");
+		fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
 		flock($reader4, LOCK_UN);
 		fclose($reader4);
 		//control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
@@ -140,7 +140,7 @@ else {
 		}
 		$reader4 = fopen("kad/caches/good/store.dat", "a");
 		flock($reader4, LOCK_EX);
-		fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."\r\n");
+		fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
 		flock($reader4, LOCK_UN);
 		fclose($reader4);
 		//control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
@@ -156,7 +156,7 @@ else {
 		}
 		$reader3 = fopen("gnutella/caches/good/store.dat", "a");
 		flock($reader3, LOCK_EX);
-		fwrite($reader3, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."\r\n");
+		fwrite($reader3, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
 		flock($reader3, LOCK_UN);
 		fclose($reader3);
 		//control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);

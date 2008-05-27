@@ -85,7 +85,7 @@ if ($o_count == false && $ip_inprocessing == true) {
 		}
 	}
 	if ($skipperago == false) {
-		host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num, $client_engine, $date_sve_reada);
+		host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -226,7 +226,17 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	$cacheping .= "Connection: Close"."\r\n\r\n";
 	fwrite($connecting, $cacheping);		//Sending The Data
 	while(!feof($connecting)) {
-		$conngets .= fgets($connecting);	//Getting The Data
+		$parse_median = fgets($connecting);	//Getting The Data
+		$conngets .= $parse_median;
+		if (strstr($parse_median, "PONG") == true) {
+			$pong_found = str_replace("PONG", "", $parse_median);
+		}
+		elseif (stristr($parse_median, "i|pong") == true) {
+			$pong_found = str_ireplace("i|pong", "", $parse_median);
+		}
+		else {
+			$pong_found = "[Unknown]";
+		}
 	}
 	$success_q = strstr($conngets, "PONG");
 	$success_q2 = stristr($conngets, "i|pong");
@@ -291,7 +301,7 @@ if ($d_count == false && $cache_url_inprocessing != false) {
 		}
 	}
 	if ($skipado == false) {
-		good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $client_engine, $date_sve_reada);
+		good_url_save("gnutella", $cache_url_inprocessing, $timer_gnutella_host3, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $client_engine, $date_sve_reada, $pong_found);
 	}
 	if ($single_thread == true) {
 		flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...

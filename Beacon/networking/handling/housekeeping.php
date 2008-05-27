@@ -49,7 +49,7 @@ if ($expire_host == false) {
 				$marker2 = 0;
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker]) = explode("|", $second_point[$marker]);
+					list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker], $leaflets[$marker]) = explode("|", $second_point[$marker]);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
 							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
@@ -92,7 +92,7 @@ if ($expire_host == false) {
 				$marker2 = 0;
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker]) = explode("|", $second_point[$marker]);
+					list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker], $leaflets[$marker]) = explode("|", $second_point[$marker]);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
 							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
@@ -135,7 +135,7 @@ if ($expire_host == false) {
 				$marker2 = 0;
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker]) = explode("|", $second_point[$marker]);
+					list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker], $leaflets[$marker]) = explode("|", $second_point[$marker]);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
 							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
@@ -213,7 +213,7 @@ if ($expire_url == false) {
 				$marker2 = 0;
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker]) = explode("|", $second_point[$marker]);
+					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker], $pong_http_cache_engine[$marker]) = explode("|", $second_point[$marker]);
 					$engine[$marker] = substr($engine[$marker], 0, 4);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
@@ -263,7 +263,7 @@ if ($expire_url == false) {
 				$marker2 = 0;
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker]) = explode("|", $second_point[$marker]);
+					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker], $pong_http_cache_engine[$marker]) = explode("|", $second_point[$marker]);
 					$engine[$marker] = substr($engine[$marker], 0, 4);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
@@ -313,7 +313,7 @@ if ($expire_url == false) {
 				$marker2 = 0;
 				foreach ($obtain_gnutella as $list_point) {
 					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker]) = explode("|", $second_point[$marker]);
+					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker], $pong_http_cache_engine[$marker]) = explode("|", $second_point[$marker]);
 					$engine[$marker] = substr($engine[$marker], 0, 4);
 					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
 						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {

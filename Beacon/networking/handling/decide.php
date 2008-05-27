@@ -203,6 +203,13 @@ if ($cache_spec == "2") {
 		}
 	}
 }
+////////Number Of Leaves Per Hub.
+if ($leaves == true) {
+	$leaves = "(".$leaves.")";
+}
+elseif ($leaves == false) {
+	$leaves = "(?)";
+}
 ////////Date feed for the listings:
 $date_sve_reada = date("r");
 ?>
