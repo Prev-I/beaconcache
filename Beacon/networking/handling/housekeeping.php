@@ -352,18 +352,56 @@ if ($expire_url == false) {
 		}
 	}
 }
-if ($cache_spec == "1" || $cache_spec == "2") {
+//////////////Specification 1 Listings Rebuild:
+if ($cache_spec == "1") {
+	if ($hostfile == true || $ip_inprocessing == true) {
+		control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+	}
+	if ($urlfile == true || $cache_url_inprocessing == true) {
+		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+	}
+}
+//////////////Specification 2 Listings Rebuild:
+///Rebuild On Request:
+if ($cache_spec == "2" && $do_request == true) {
 	if ($which_gnutella == "gnutella") {
 		control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
 		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
-	if ($which_gnutella == "gnutella2") {
+	elseif ($which_gnutella == "gnutella2") {
 		control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
 		control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
 	}
-	if ($which_gnutella == "kad") {
+	elseif ($which_gnutella == "kad") {
 		control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
 		control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+	}
+}
+///Rebuild On Update:
+elseif ($cache_spec == "2" && $do_ping == true) {
+	if ($which_gnutella == "gnutella") {
+		if ($ip_inprocessing == true) {
+			control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+		}
+		if ($cache_url_inprocessing == true) {
+			control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		}
+	}
+	elseif ($which_gnutella == "gnutella2") {
+		if ($ip_inprocessing == true) {
+			control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+		}
+		if ($cache_url_inprocessing == true) {
+			control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		}
+	}
+	elseif ($which_gnutella == "kad") {
+		if ($ip_inprocessing == true) {
+			control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+		}
+		if ($cache_url_inprocessing == true) {
+			control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		}
 	}
 }
 ?>
