@@ -239,8 +239,10 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 			if (strstr($parse_median, "PONG") == true) {
 				$pong_found = str_replace("PONG", "", $parse_median);
 			}
-			elseif (stristr($parse_median, "i|pong") == true) {
-				$pong_found = str_ireplace("i|pong", "", $parse_median);
+			elseif (stristr($parse_median, "i|pong|") == true) {
+				$pong_found = str_ireplace("i|pong|", "", $parse_median);
+				$breakpoint_pong = strpos($pong_found, "|");
+				$pong_found = substr($pong_found, 0, $breakpoint_pong);
 			}
 		}
 	}
@@ -584,8 +586,10 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 			if (strstr($parse_median, "PONG") == true) {
 				$pong_found = str_replace("PONG", "", $parse_median);
 			}
-			elseif (stristr($parse_median, "i|pong") == true) {
-				$pong_found = str_ireplace("i|pong", "", $parse_median);
+			elseif (stristr($parse_median, "i|pong|") == true) {
+				$pong_found = str_ireplace("i|pong|", "", $parse_median);
+				$breakpoint_pong = strpos($pong_found, "|");
+				$pong_found = substr($pong_found, 0, $breakpoint_pong);
 			}
 		}
 	}
@@ -937,8 +941,10 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 			if (strstr($parse_median, "PONG") == true) {
 				$pong_found = str_replace("PONG", "", $parse_median);
 			}
-			elseif (stristr($parse_median, "i|pong") == true) {
-				$pong_found = str_ireplace("i|pong", "", $parse_median);
+			elseif (stristr($parse_median, "i|pong|") == true) {
+				$pong_found = str_ireplace("i|pong|", "", $parse_median);
+				$breakpoint_pong = strpos($pong_found, "|");
+				$pong_found = substr($pong_found, 0, $breakpoint_pong);
 			}
 		}
 	}
