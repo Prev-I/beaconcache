@@ -5,9 +5,9 @@ For first time Beacon Cache users:
 Requirements:
 ----------------
 1) A dedicated server with a good internet connection.
-2) PHP 5 (or up?) series (Tested with 5.2.5).
+2) PHP 5 (or up?) series (Tested with 5.2.6).
 3) No restrictions upon the PHP
-	- Use the precheck.php file to check your cache's runtime requirements!
+	- Use the precheck.php file (inside the setup folder) to check your cache's runtime requirements!
 	- Make sure it can use the fsockopen command!
 		- An option was made for those without fsockopen.
 	- Make sure it can read / write files to the server's directory.
@@ -24,9 +24,9 @@ Directions:
 			- Yes, scammers do exist!
 		- Flood protection IS highly recommended to prevent cache overloading.
 		- Plus, don't forget to add your cache's full address.
-2) Go to any Beacon Cache and put your cache's full address in the URL submit boxes (on network info page)that apply (gwc.php). <- *********************************************
+2) Go to any Beacon Cache and put your cache's full address in the URL submit boxes (on network info page)that apply (gwc.php). <- *******
 - OR -
-2 alt) Go to http://skulls.sourceforge.net/submit.php and put your cache's full address in (gwc.php). <- *********************************************
+2 alt) Go to http://skulls.sourceforge.net/submit.php and put your cache's full address in (gwc.php). <- *******
 -----------------------------------
 To update Beacon Cache to a newer version:
 -----------------------------------

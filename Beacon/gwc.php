@@ -10,7 +10,7 @@
 /////////////////////////////////////////////////
 ////////////////////////////Cache Name And Version
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
-define("CACHE_VERSION",	"0.3.3.2");					//Version number of this cache.
+define("CACHE_VERSION",	"0.3.3.3");					//Version number of this cache.
 define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
 define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION."".CACHE_BUILD);	//Name And Version Number Combined
 $this_cache = CACHE_NAME;							//Just The Name
@@ -27,11 +27,11 @@ require "networking/start.php";						//Beginning Processing
 //Grabbing URL Variables
 require "networking/handling/universal_vars.php";	//Script That Inputs Variables From The Client By URL variable "Grab"
 /////////////////////////////////////////////////
-//Functions For Responding To Spec. Outputs
+//Loading Core GWC Functions:
 require "networking/handling/spec1/respond.php";	//Ping - Pong Response Resources Script for GWebCache Spec. 1
 require "networking/handling/spec2/respond.php";	//Ping - Pong Response Resources Script for GWebCache Spec. 2
 require "networking/handling/write.php";			//Writing-To-File Resources Script
-require "networking/handling/stale_gwc.php";		//Recording Bad GWCs
+require "networking/handling/stale_gwc.php";		//Records Bad GWCs
 require "logs/logging.php";							//Error Logging-To-File Resources Script
 /////////////////////////////////////////////////
 ///Get Which Network To Serve.
