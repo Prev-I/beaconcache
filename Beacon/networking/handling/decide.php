@@ -53,6 +53,10 @@ $cachevar = var_cachevar();				//Cache Variable (Skulls Ping)
 $leaves = var_leaves();					//Number Of Leaves In A Hub (For Shareaza on G2)
 $add_support = var_support();			//Support Variable
 $cluster = var_cluster();				//Cluster Variable To Add Info For Each Host
+////////KAD Alternate Name Workaround:
+if ($which_gnutella == "kademlia") {
+		$which_gnutella = "kad";
+	}
 ////////Spec. 2 Check:
 if ($which_gnutella == true) {
 	$cache_spec = "2";
