@@ -228,9 +228,9 @@ else {	//If Connected, Will Try To See If It's A Cache Or Not
 	while(!feof($connecting)) {
 		$parse_median = fgets($connecting);	//Getting The Data
 		$conngets .= $parse_median;
-		if (strstr($parse_median, "PONG") == true || stristr($parse_median, "i|pong") == true) {
-			if (strstr($parse_median, "PONG") == true) {
-				$pong_found = str_replace("PONG", "", $parse_median);
+		if (strstr($parse_median, "PONG ") == true || stristr($parse_median, "i|pong") == true) {
+			if (strstr($parse_median, "PONG ") == true) {
+				$pong_found = str_replace("PONG ", "", $parse_median);
 			}
 			elseif (stristr($parse_median, "i|pong|") == true) {
 				$pong_found = str_ireplace("i|pong|", "", $parse_median);

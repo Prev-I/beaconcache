@@ -15,6 +15,7 @@
 		exit;
 	}
 function replace_code($name) {
+	$name2 = $name;
 	$name = str_ireplace("LIME" , "Limewire", $name);
 	$name = str_ireplace("BEAR" , "Bearshare", $name);
 	$name = str_ireplace("RAZA" , "Shareaza", $name);
@@ -47,7 +48,7 @@ function replace_code($name) {
 	$name = str_ireplace("GCII" , "GWC / PHPGnuCacheII", $name);
 	$name = str_ireplace("CHTC" , "GWC / CheaterCache", $name);
 	$name = str_ireplace("TEST PGDBScan" , "Jon Atkins GWC Scan", $name);
-	$name = str_ireplace("TEST 1" , "GWC / Skulls", $name);
+	$name = str_ireplace("TEST 1" , "GWC Test Ping", $name);
 	$name = str_ireplace("TEST BCON" , "GWC / Beacon Cache", $name);
 	$name = str_ireplace("TEST" , "GWC / ", $name);
 	$name = str_ireplace("bazooka" , " Bazooka ", $name);
@@ -55,6 +56,22 @@ function replace_code($name) {
 	$name = str_ireplace("BAZK" , "GWC / Bazooka", $name);
 	$name = str_ireplace("SKLL" , "GWC / Skulls", $name);
 	$name = str_ireplace("BCON" , "URL-ADD / Beacon Cache", $name);
+	if ($name2 == $name) {
+		if (isset($_SERVER["HTTP_USER_AGENT"]) == true) {
+			$user_gnut_agent = $_SERVER["HTTP_USER_AGENT"];
+			$user_hold = strlen($user_gnut_agent);
+			$user_find = stristr($user_gnut_agent, "mozilla");
+			$user_find2 = stristr($user_gnut_agent, "gecko");
+			if ($user_hold < 20 && $user_find == false && $user_find2 == false) {
+				$name = $user_gnut_agent;
+			}
+			if ($user_hold < 20) {
+				if ($user_find == true || $user_find2 == true) {
+					$name = "Web Browser";
+				}
+			}
+		}
+	}
 	return $name;
 }
 ?>
@@ -403,7 +420,7 @@ echo(read_clients());
 <u><b>Host Detect  (leaves):</b></u>
 </td>
 <td bgcolor="#DDDDFF">
-<u><b>Age(Sec.):</b></u>
+<u><b>Age(H:M:S):</b></u>
 </td>
 <td bgcolor="#DDDDFF">
 <u><b>Client Engine:</b></u>
@@ -440,7 +457,18 @@ foreach ($stats_file_host as $hosted) {
 	else {
 	$dd_countb--;
 	$now = $abcde - $stats_file_age[$dd_countb];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted."\">".$hosted." ".$leavod1[$dd_countb]."</a></td><td bgcolor=\"#ECECEC\">".$now."</td><td bgcolor=\"#ECECEC\">".$host1_engine[$dd_countb]."</td><td bgcolor=\"#ECECEC\">".$host1_date[$dd_countb]."</td></tr>\r\n");
+	$now_hour = $now / 3600;
+	$now_hour = floor($now_hour);
+	if ($now - ($now_hour * 3600) >= 0) {
+		$now_minute_handle = $now - ($now_hour * 3600);
+	}
+	$now_minute = $now_minute_handle / 60;
+	$now_minute = floor($now_minute);
+	if ($now_minute_handle - ($now_minute * 60) >= 0) {
+		$now_second = $now_minute_handle - ($now_minute * 60);
+	}
+	$webfront_livetme = $now_hour.":".$now_minute.":".$now_second;
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted."\">".$hosted."</a> ".$leavod1[$dd_countb]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme."</td><td bgcolor=\"#ECECEC\">".$host1_engine[$dd_countb]."</td><td bgcolor=\"#ECECEC\">".$host1_date[$dd_countb]."</td></tr>\r\n");
 	}
 }
 }
@@ -470,7 +498,18 @@ foreach ($stats_file_host2 as $hosted2) {
 	else {
 	$dd_countb1--;
 	$now2 = $abcde - $stats_file_age2[$dd_countb1];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2." ".$leavod2[$dd_countb1]."</a></td><td bgcolor=\"#ECECEC\">".$now2."</td><td bgcolor=\"#ECECEC\">".$host2_engine[$dd_countb1]."</td><td bgcolor=\"#ECECEC\">".$host2_date[$dd_countb1]."</td></tr>\r\n");
+	$now_hour = $now2 / 3600;
+	$now_hour = floor($now_hour);
+	if ($now2 - ($now_hour * 3600) >= 0) {
+		$now_minute_handle = $now2 - ($now_hour * 3600);
+	}
+	$now_minute = $now_minute_handle / 60;
+	$now_minute = floor($now_minute);
+	if ($now_minute_handle - ($now_minute * 60) >= 0) {
+		$now_second = $now_minute_handle - ($now_minute * 60);
+	}
+	$webfront_livetme2 = $now_hour.":".$now_minute.":".$now_second;
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a> ".$leavod2[$dd_countb1]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme2."</td><td bgcolor=\"#ECECEC\">".$host2_engine[$dd_countb1]."</td><td bgcolor=\"#ECECEC\">".$host2_date[$dd_countb1]."</td></tr>\r\n");
 	}
 }
 }
@@ -500,7 +539,18 @@ foreach ($stats_file_host6 as $hosted6) {
 	else {
 	$dd_countb6--;
 	$now6 = $abcde - $stats_file_age6[$dd_countb6];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted6."\">".$hosted6." ".$leavod6[$dd_countb6]."</a></td><td bgcolor=\"#ECECEC\">".$now6."</td><td bgcolor=\"#ECECEC\">".$host6_engine[$dd_countb6]."</td><td bgcolor=\"#ECECEC\">".$host6_date[$dd_countb6]."</td></tr>\r\n");
+	$now_hour = $now6 / 3600;
+	$now_hour = floor($now_hour);
+	if ($now6 - ($now_hour * 3600) >= 0) {
+		$now_minute_handle = $now6 - ($now_hour * 3600);
+	}
+	$now_minute = $now_minute_handle / 60;
+	$now_minute = floor($now_minute);
+	if ($now_minute_handle - ($now_minute * 60) >= 0) {
+		$now_second = $now_minute_handle - ($now_minute * 60);
+	}
+	$webfront_livetme3 = $now_hour.":".$now_minute.":".$now_second;
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted6."\">".$hosted6."</a> ".$leavod6[$dd_countb6]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme3."</td><td bgcolor=\"#ECECEC\">".$host6_engine[$dd_countb6]."</td><td bgcolor=\"#ECECEC\">".$host6_date[$dd_countb6]."</td></tr>\r\n");
 	}
 }
 }
@@ -538,7 +588,7 @@ foreach ($stats_file_host6 as $hosted6) {
 <u><b>URL Detect:</b></u>
 </td>
 <td bgcolor="#DDDDFF">
-<u><b>Age(Sec.):</b></u>
+<u><b>Age(H:M:S):</b></u>
 </td>
 <td bgcolor="#DDDDFF">
 <u><b>
@@ -580,7 +630,18 @@ foreach ($stats_file_host3 as $hosted3) {
 	else {
 	$dd_countb2--;
 	$now3 = $abcdef - $stats_file_age3[$dd_countb2];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$now3."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_engine[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_date[$dd_countb2]."</td></tr>\r\n");
+	$now_hour = $now3 / 3600;
+	$now_hour = floor($now_hour);
+	if ($now3 - ($now_hour * 3600) >= 0) {
+		$now_minute_handle = $now3 - ($now_hour * 3600);
+	}
+	$now_minute = $now_minute_handle / 60;
+	$now_minute = floor($now_minute);
+	if ($now_minute_handle - ($now_minute * 60) >= 0) {
+		$now_second = $now_minute_handle - ($now_minute * 60);
+	}
+	$webfront_livetme4 = $now_hour.":".$now_minute.":".$now_second;
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme4."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_engine[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_date[$dd_countb2]."</td></tr>\r\n");
 	}
 }
 }
@@ -610,7 +671,18 @@ foreach ($stats_file_host4 as $hosted4) {
 	else {
 	$dd_countb3--;
 	$now4 = $abcdef - $stats_file_age4[$dd_countb3];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$now4."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus1[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_engine[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_date[$dd_countb3]."</td></tr>\r\n");
+	$now_hour = $now4 / 3600;
+	$now_hour = floor($now_hour);
+	if ($now4 - ($now_hour * 3600) >= 0) {
+		$now_minute_handle = $now4 - ($now_hour * 3600);
+	}
+	$now_minute = $now_minute_handle / 60;
+	$now_minute = floor($now_minute);
+	if ($now_minute_handle - ($now_minute * 60) >= 0) {
+		$now_second = $now_minute_handle - ($now_minute * 60);
+	}
+	$webfront_livetme5 = $now_hour.":".$now_minute.":".$now_second;
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme5."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus1[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_engine[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_date[$dd_countb3]."</td></tr>\r\n");
 	}
 }
 }
@@ -640,7 +712,18 @@ foreach ($stats_file_host5 as $hosted5) {
 	else {
 	$dd_countb5--;
 	$now5 = $abcdef - $stats_file_age5[$dd_countb5];
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted5."\">".$hosted5."</a></td><td bgcolor=\"#ECECEC\">".$now5."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus2[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_engine[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_date[$dd_countb5]."</td></tr>\r\n");
+	$now_hour = $now5 / 3600;
+	$now_hour = floor($now_hour);
+	if ($now5 - ($now_hour * 3600) >= 0) {
+		$now_minute_handle = $now5 - ($now_hour * 3600);
+	}
+	$now_minute = $now_minute_handle / 60;
+	$now_minute = floor($now_minute);
+	if ($now_minute_handle - ($now_minute * 60) >= 0) {
+		$now_second = $now_minute_handle - ($now_minute * 60);
+	}
+	$webfront_livetme6 = $now_hour.":".$now_minute.":".$now_second;
+	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted5."\">".$hosted5."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme6."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus2[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_engine[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_date[$dd_countb5]."</td></tr>\r\n");
 	}
 }
 }
