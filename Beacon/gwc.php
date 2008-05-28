@@ -3,14 +3,14 @@
 //Beacon Cache
 //Copyright 2008 - The Beacon Cache Development Team 
 //- Grant Galitz (Coolg1026)(Project Admin)
-//- Will Erwin (Werwin)(Code Reviewer / Concept Of Patterns Help)
+//- Will Erwin (Werwin)(Past Helper)
 //Tested on PHP 5.2.6
 //Run this script at your own risk! xD
 //##########################
 /////////////////////////////////////////////////
 ////////////////////////////Cache Name And Version
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
-define("CACHE_VERSION",	"0.3.4.2");					//Version number of this cache.
+define("CACHE_VERSION",	"0.3.4.3");					//Version number of this cache.
 define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
 define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION."".CACHE_BUILD);	//Name And Version Number Combined
 $this_cache = CACHE_NAME;							//Just The Name
