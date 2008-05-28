@@ -461,7 +461,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="url_add_extend">How many hours should a <u>manually</u> URL be in the cache for?:</label>
+							<label for="url_add_extend">How many hours should a <u>manually added</u> URL be in the cache for?:</label>
 							<input type="text" name="url_add_extend" value="<?php 
 							if ($poroto[39] == true) {	
 								echo($poroto[39]); 
