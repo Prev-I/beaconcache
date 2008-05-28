@@ -52,5 +52,6 @@ $output_g2_hosts_settings = $poroto[35];
 $output_g2_urls_settings = $poroto[36];
 $output_kad_hosts_settings = $poroto[37];
 $output_kad_urls_settings = $poroto[38];
+$extend_url_add = $poroto[39];
 }
 ?>

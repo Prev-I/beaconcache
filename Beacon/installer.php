@@ -125,6 +125,9 @@ if ($start_install == true) {
 		$final_installer_write .= "|";
 	$submitter39 = $_POST["kad_urls_out"];
 		$final_installer_write .= $submitter39;
+		$final_installer_write .= "|";
+	$submitter40 = $_POST["url_add_extend"];
+		$final_installer_write .= $submitter40;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -458,6 +461,16 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<label for="url_add_extend">How many hours should a <u>manually</u> URL be in the cache for?:</label>
+							<input type="text" name="url_add_extend" value="<?php 
+							if ($poroto[39] == true) {	
+								echo($poroto[39]); 
+							}
+							else {
+								echo("24");
+							}
+							?>" />
+							<br />
 							<label for="limit_ip_list">Max. size of the IP tracking list:</label>
 							<input type="text" name="limit_ip_list" value="<?php 
 							if ($poroto[16] == true) {	
@@ -645,6 +658,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Output Limit For Kademlia URLs - ".$poroto[38].$red2);
 	echo($red1." Time In Hours Before Host Expire? - ".$poroto[14].$red2);
 	echo($red1." Time In Hours Before URL Expire? - ".$poroto[15].$red2);
+	echo($red1." Time In Hours Before Manually Added URL Expire? - ".$poroto[39].$red2);
 	echo($red1." Time In Hours Minimum To Ban A Cache For? - ".$poroto[32].$red2);
 	echo($red1." Max. Size (Kilobytes) For The IP List? - ".$poroto[16].$red2);
 	echo($red1." Max. Size (Kilobytes) For The Cache Lists? - ".$poroto[17].$red2);

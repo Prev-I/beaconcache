@@ -214,6 +214,9 @@ if ($leaves == true) {
 elseif ($leaves == false) {
 	$leaves = "(?)";
 }
+//////////////Initalizing Some Variables:
+////////Creating Pong Variable:
+$pong_found = false;
 ////////Date feed for the listings:
 $date_sve_reada = date("r");
 ?>

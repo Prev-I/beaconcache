@@ -312,7 +312,7 @@ else {
 	$expire_urls_num = 48;
 }
 $expire_urls_num = $expire_urls_num * 3600;
-////////Min. Number Of Hours For URLs Before Ban Expires:
+////////Number Of Hours For URLs Before Ban Expires:
 if ($expire_ban_gwc_settings == false) {
 	$expire_ban_gwc_settings = EXPIRE_BAD_GWCS;
 }
@@ -323,6 +323,17 @@ else {
 	$delete_gwc_time = 48;
 }
 $delete_gwc_time = $delete_gwc_time * 3600;
+////////Number Of Hours For URLs Added Manually Before Expire:
+if ($extend_url_add == false) {
+	$extend_url_add = EXTEND_ADDS;
+}
+if ($extend_url_add >= 1 && $extend_url_add <= 72) {
+	$extend_url = $extend_url_add;
+}
+else {
+	$extend_url = 48;
+}
+$extend_url = $extend_url * 3600;
 ////////Maximum Size Allowed For IP List
 if ($limit_ip_list_settings == false) {
 	$limit_ip_list_settings = LIMIT_IP_LIST;
@@ -390,10 +401,10 @@ if(file_exists("gnutella/caches/good/store.dat") == false) {
 	fclose($iio);
 }
 if (filesize("gnutella/caches/good/store.dat") > $hardlimit2) {
-	$writeover1 = fopen("gnutella/caches/good/store.dat", "w");
-	flock($writeover2, LOCK_EX);
-	flock($writeover2, LOCK_UN);
-	fclose($writeover1);
+	$writeovergf = fopen("gnutella/caches/good/store.dat", "w");
+	flock($writeovergf, LOCK_EX);
+	flock($writeovergf, LOCK_UN);
+	fclose($writeovergf);
 }
 if(file_exists("gnutella2/caches/good/store.dat") == false) {
 	$lld = fopen("gnutella2/caches/good/store.dat", "x");
@@ -418,6 +429,43 @@ if (filesize("kad/caches/good/store.dat") > $hardlimit2) {
 	flock($writeover2, LOCK_EX);
 	flock($writeover2, LOCK_UN);
 	fclose($writeover2);
+}
+
+if(file_exists("gnutella/caches/bad/store.dat") == false) {
+	$iiow = fopen("gnutella/caches/bad/store.dat", "x");
+	flock($iiow, LOCK_EX);
+	flock($iiow, LOCK_UN);
+	fclose($iiow);
+}
+if (filesize("gnutella/caches/bad/store.dat") > $hardlimit2) {
+	$writeover1ww = fopen("gnutella/caches/bad/store.dat", "w");
+	flock($writeover1ww, LOCK_EX);
+	flock($writeover1ww, LOCK_UN);
+	fclose($writeover1ww);
+}
+if(file_exists("gnutella2/caches/bad/store.dat") == false) {
+	$lldqq = fopen("gnutella2/caches/bad/store.dat", "x");
+	flock($lldqq, LOCK_EX);
+	flock($lldqq, LOCK_UN);
+	fclose($lldqq);
+}
+if (filesize("gnutella2/caches/bad/store.dat") > $hardlimit2) {
+	$writeover2xx = fopen("gnutella2/caches/bad/store.dat", "w");
+	flock($writeover2xx, LOCK_EX);
+	flock($writeover2xx, LOCK_UN);
+	fclose($writeover2xx);
+}
+if(file_exists("kad/caches/bad/store.dat") == false) {
+	$lldla = fopen("kad/caches/bad/store.dat", "x");
+	flock($lldla, LOCK_EX);
+	flock($lldla, LOCK_UN);
+	fclose($lldla);
+}
+if (filesize("kad/caches/bad/store.dat") > $hardlimit2) {
+	$writeover2kk = fopen("kad/caches/bad/store.dat", "w");
+	flock($writeover2kk, LOCK_EX);
+	flock($writeover2kk, LOCK_UN);
+	fclose($writeover2kk);
 }
 ////////Maximum Size Allowed For Host List
 if ($limit_host_list_settings == false) {

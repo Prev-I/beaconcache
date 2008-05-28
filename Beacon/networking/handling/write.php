@@ -8,7 +8,6 @@ if ($timeout_list == false) {
 	$timeout_list = 86400;
 }
 if ($host == false) {
-//##############HOST List still under max. level set.
 }
 else {
 //##############Processing Gnutella
@@ -97,7 +96,6 @@ if ($timeout_list2 == false) {
 	$timeout_list2 = 86400;
 }
 if ($alt_cache_url == false) {
-//##############URL List still under max. level set.
 }
 else {
 //##############Processing Gnutella
@@ -113,7 +111,7 @@ else {
 		fwrite($reader3, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
 		flock($reader3, LOCK_UN);
 		fclose($reader3);
-		//control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		//control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
 	}
 //##############Processing Gnutella2
 	elseif ($gnutella_typing2 == "gnutella2") {
@@ -128,7 +126,7 @@ else {
 		fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
 		flock($reader4, LOCK_UN);
 		fclose($reader4);
-		//control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		//control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
 	}
 //##############Processing Kad
 	elseif ($gnutella_typing2 == "kad") {
@@ -143,7 +141,7 @@ else {
 		fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
 		flock($reader4, LOCK_UN);
 		fclose($reader4);
-		//control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		//control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
 	}
 //##############Processing Spec. 1 (Gnutella) 
 //##############Not In Use By Code - First Block For Both Specs.!!!! (DISABLED)
@@ -159,7 +157,7 @@ else {
 		fwrite($reader3, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
 		flock($reader3, LOCK_UN);
 		fclose($reader3);
-		//control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num);
+		//control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
 	}
 }
 }
