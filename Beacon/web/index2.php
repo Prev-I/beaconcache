@@ -56,22 +56,6 @@ function replace_code($name) {
 	$name = str_ireplace("BAZK" , "GWC / Bazooka", $name);
 	$name = str_ireplace("SKLL" , "GWC / Skulls", $name);
 	$name = str_ireplace("BCON" , "URL-ADD / Beacon Cache", $name);
-	if ($name2 == $name) {
-		if (isset($_SERVER["HTTP_USER_AGENT"]) == true) {
-			$user_gnut_agent = $_SERVER["HTTP_USER_AGENT"];
-			$user_hold = strlen($user_gnut_agent);
-			$user_find = stristr($user_gnut_agent, "mozilla");
-			$user_find2 = stristr($user_gnut_agent, "gecko");
-			if ($user_hold < 20 && $user_find == false && $user_find2 == false) {
-				$name = $user_gnut_agent;
-			}
-			if ($user_hold < 20) {
-				if ($user_find == true || $user_find2 == true) {
-					$name = "Web Browser";
-				}
-			}
-		}
-	}
 	return $name;
 }
 ?>
