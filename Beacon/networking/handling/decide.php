@@ -183,63 +183,22 @@ if ($ip_inprocessing == true) {
 	}
 }
 ////////Blocking Browser Updates(IE, Firefox, etc.):
-function browser_check($client_tdfc) {
-	$name2 = $name;
-	$name = str_ireplace("LIME" , "Limewire", $name);
-	$name = str_ireplace("BEAR" , "Bearshare", $name);
-	$name = str_ireplace("RAZA" , "Shareaza", $name);
-	$name = str_ireplace("RAZB" , "Shareaza Beta", $name);
-	$name = str_ireplace("RZCB" , "Shareazaplus", $name);
-	$name = str_ireplace("SNOW" , "Frostwire", $name);
-	$name = str_ireplace("MRPH" , "Morpheus", $name);
-	$name = str_ireplace("COCO" , "Cocognut", $name);
-	$name = str_ireplace("PHEX" , "Phex", $name);
-	$name = str_ireplace("MESH" , "iMesh", $name);
-	$name = str_ireplace("GOLD" , "Ares Gold", $name);
-	$name = str_ireplace("MLDK" , "MLDonkey", $name);
-	$name = str_ireplace("MUTE" , "Mutella", $name);
-	$name = str_ireplace("MTLL" , "Mutella", $name);
-	$name = str_ireplace("GIFT" , "giFT", $name);
-	$name = str_ireplace("QTEL" , "Qtella", $name);
-	$name = str_ireplace("GNUC" , "Gnucleus", $name);
-	$name = str_ireplace("GDNA" , "GnucDNA", $name);
-	$name = str_ireplace("AGIO" , "Adagio", $name);
-	$name = str_ireplace("iswi" , "iSwipe", $name);
-	$name = str_ireplace("ACQL" , "Acqlite", $name);
-	$name = str_ireplace("ACQX" , "Acquisition", $name);
-	$name = str_ireplace("GTKG" , "GTK Gnutella", $name);
-	$name = str_ireplace("TFLS" , "TrustyFiles", $name);
-	$name = str_ireplace("FSCP" , "Star Control", $name);
-	$name = str_ireplace("KIWI" , "Kiwi Alpha", $name);
-	$name = str_ireplace("SWAP" , "Swapper", $name);
-	$name = str_ireplace("MNAP" , "MyNapster", $name);
-	$name = str_ireplace("JTEL" , "JTella", $name);
-	$name = str_ireplace("GCII" , "GWC / PHPGnuCacheII", $name);
-	$name = str_ireplace("CHTC" , "GWC / CheaterCache", $name);
-	$name = str_ireplace("TEST PGDBScan" , "Jon Atkins GWC Scan", $name);
-	$name = str_ireplace("TEST 1" , "GWC Test Ping", $name);
-	$name = str_ireplace("TEST BCON" , "GWC / Beacon Cache", $name);
-	$name = str_ireplace("TEST" , "GWC / ", $name);
-	$name = str_ireplace("bazooka" , " Bazooka ", $name);
-	$name = str_ireplace("CANN" , "Skulls Mod", $name);
-	$name = str_ireplace("BAZK" , "GWC / Bazooka", $name);
-	$name = str_ireplace("SKLL" , "GWC / Skulls", $name);
-	$name = str_ireplace("BCON" , "URL-ADD / Beacon Cache", $name);
+function browser_check() {
 	$name_browsed = false;
-	if ($name2 == $name) {
-		if (isset($_SERVER["HTTP_USER_AGENT"]) == true) {
-			$user_gnut_agent = $_SERVER["HTTP_USER_AGENT"];
-			//$user_hold = strlen($user_gnut_agent);
-			$user_find = stristr($user_gnut_agent, "mozilla");
-			$user_find2 = stristr($user_gnut_agent, "gecko");
-			if ($user_find == true || $user_find2 == true) {
-				$name_browsed = true;
-			}
+	if (isset($_SERVER["HTTP_USER_AGENT"]) == true) {
+		$user_gnut_agent = $_SERVER["HTTP_USER_AGENT"];
+		$user_find = stristr($user_gnut_agent, "mozilla");
+		$user_find2 = stristr($user_gnut_agent, "gecko");
+		$user_find3 = stristr($user_gnut_agent, "MSIE");
+		$user_find4 = stristr($user_gnut_agent, "windows");
+		$user_find5 = stristr($user_gnut_agent, "firefox");
+		if ($user_find == true || $user_find2 == true || $user_find3 == true || $user_find4 == true || $user_find5 == true) {
+			$name_browsed = true;
 		}
 	}
 	return $name_browsed;
 }
-$browser_decider = browser_check($client);
+$browser_decider = browser_check();
 if ($browser_decider == true) {
 	if ($ip_inprocessing == true) {
 		save_warning();
