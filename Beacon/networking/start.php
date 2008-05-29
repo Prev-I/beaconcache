@@ -53,7 +53,7 @@ elseif ($curr_port != 80) {
 if($cacheaddress != "" && $cacheaddress != "http://") {
 	$cache_me = explode("://", $cacheaddress);
 	if($this_cache_detect != $cache_me[1]) {
-		header("HTTP/1.0 301 Moved Permanently");	//"The Cache Address Has Been Moved" Response
+		header("HTTP/1.1 301 Moved Permanently");	//"The Cache Address Has Been Moved" Response
 		header("Location: ".$cacheaddress);
 		die();
 	}

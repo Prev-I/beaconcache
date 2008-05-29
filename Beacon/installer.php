@@ -633,6 +633,9 @@ alert("Please delete this file (installer.php) to prevent unauthorized access.")
 </script>
 <?php
 $poroto = explode("|", $xio_scan2);
+	echo("<div align=\"center\"><form method=\"link\" action=\"setup/precheck.php\">\r\n");
+	echo("<input type=\"submit\" value=\"Continue To Precheck\">\r\n");
+	echo("</form></div>");
 	echo($red1." Cache Address - ".$poroto[0].$red2);
 	echo($red1." Gnutella Enabled? - ".$poroto[1].$red2);
 	echo($red1." Gnutella2 Enabled? - ".$poroto[2].$red2);
