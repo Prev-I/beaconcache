@@ -149,7 +149,14 @@ function local_override() {
 }
 ///////////Skimming GET Variables Of PHP Escape Codes:
 function remove_escapes($task_str) {
-	$task_str = preg_replace("/(\r|\n|\v|\t)/i", "", $task_str);
+	//$task_str = preg_replace("/(\r|\n|\v|\t\0)/i", "", $task_str);	//Eh, I don't want to work with the complex Regex engine... - too lazy! :P
+	$task_str = str_ireplace("\r", "", $task_str);
+	$task_str = str_ireplace("\n", "", $task_str);
+	$task_str = str_ireplace("\0", "", $task_str);
+	$task_str = str_ireplace("\v", "", $task_str);
+	$task_str = str_ireplace("\f", "", $task_str);
+	$task_str = str_ireplace("\t", "", $task_str);
+	$task_str = str_ireplace("|", "", $task_str);
 	return $task_str;
 }
 ?>

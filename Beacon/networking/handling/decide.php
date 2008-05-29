@@ -154,6 +154,35 @@ if ($client == false && $cache_spec != "none") {
 		die("WARNING: Invalid client");
 	}
 }
+////////Validating URL Against Local Addresses:
+if ($cache_url_inprocessing == true) {
+	if (strstr($cache_url_inprocessing, "0.0.0.0") == true) {
+		$null_that_url = true;
+	}
+	elseif (strstr($cache_url_inprocessing, "127.0.0.1") == true) {
+		$null_that_url = true;
+	}
+	elseif (stristr($cache_url_inprocessing, "localhost") == true) {
+		$null_that_url = true;
+	}
+	elseif (strstr($cache_url_inprocessing, "192.168.") == true) {
+		$null_that_url = true;
+	}
+	else {
+		$null_that_url = false;
+	}
+	if ($null_that_url == true) {
+		save_warning();
+		if ($cache_spec == "2") {
+			log_major($log_major_active, "BAD URL (ATTEMPTED LOOPBACK / LOCAL) / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing);
+			die("i|warning|Invalid URL");
+		}
+		elseif ($cache_spec == "1") {
+			log_major($log_major_active, "BAD URL (ATTEMPTED LOOPBACK / LOCAL) / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing);
+			die("WARNING: Invalid URL");
+		}
+	}
+}
 ////////Validating IP:
 if ($ip_inprocessing == true) {
 	list($ip_tested_agh, ) = explode(":", $ip_inprocessing);
