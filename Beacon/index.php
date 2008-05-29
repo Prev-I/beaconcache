@@ -26,7 +26,7 @@ if ($curr_port == 80) {
 elseif ($curr_port != 80) {
 	$this_cache_detect = $curr_name.":".$curr_port.$curr_location;
 }
-header("HTTP/1.0 301 Moved Permanently");	//"The Cache Address Has Been Moved" Response
+header("HTTP/1.1 301 Moved Permanently");	//"The Cache Address Has Been Moved" Response
 header("Location: "."http://".$this_cache_detect);
 die();
 ?>

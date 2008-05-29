@@ -371,6 +371,12 @@
 					?>
 					</div>
 					<br />
+					<?php
+						echo("<div align=\"center\"><form method=\"link\" action=\"refer.php\">\r\n");
+						echo("<input type=\"submit\" value=\"Continue To Your Cache\">\r\n");
+						echo("</form></div>\r\n");
+					?>
+					<br />
 				</td>
 			</tr>
 			<tr align="left">
