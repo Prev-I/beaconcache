@@ -20,11 +20,13 @@ function var_info() {
 ///////////The Client Variable For The Client Name:
 function var_clientkind() {
 	$clientsee = $_GET["client"];
+	$clientsee = remove_escapes($clientsee);
 	return $clientsee;
 }
 ///////////The Version Variable For The Client Version:
 function var_versionkind() {
 	$versionsee = $_GET["version"];
+	$versionsee = remove_escapes($versionsee);
 	return $versionsee;
 }
 ///////////The Net Variable To Tell Which Network To Communicate With:
@@ -35,6 +37,7 @@ function var_net() {
 ///////////The URL Variable For Caches
 function var_url() {
 	$url_cache_given = $_GET["url"];
+	$url_cache_given = remove_escapes($url_cache_given);
 	return $url_cache_given;
 }
 ///////////The Support Variable For Cache Details
@@ -62,21 +65,25 @@ function var_leaves() {
 	else {
 		$leaves_given3 = $leaves_given2;
 	}
+	$leaves_given3 = remove_escapes($leaves_given3);
 	return $leaves_given3;
 }
 ///////////The IP Variable For Hosts
 function var_ip() {
 	$ip_client_given = $_GET["ip"];
+	$ip_client_given = remove_escapes($ip_client_given);
 	return $ip_client_given;
 }
 ///////////The URL Variable For Caches
 function var_url1() {
 	$url1_cache_given = $_GET["url1"];
+	$url1_cache_given = remove_escapes($url1_cache_given);
 	return $url1_cache_given;
 }
 ///////////The IP Variable For Hosts
 function var_ip1() {
 	$ip1_client_given = $_GET["ip1"];
+	$ip1_client_given = remove_escapes($ip1_client_given);
 	return $ip1_client_given;
 }
 ///////////The Ping Variable For HELLO
@@ -127,6 +134,7 @@ function var_data() {
 ///////////The Cluster Variable
 function var_cluster() {
 	$cluster_given = $_GET["cluster"];
+	$cluster_given = remove_escapes($cluster_given);
 	return $cluster_given;
 }
 ///////////Local IP Block Over-Ride
@@ -138,5 +146,10 @@ function local_override() {
 		$loc_ovr = false;
 	}
 	return $loc_ovr;
+}
+///////////Skimming GET Variables Of PHP Escape Codes:
+function remove_escapes($task_str) {
+	$task_str = preg_replace("/(\r|\n|\v|\t)/i", "", $task_str);
+	return $task_str;
 }
 ?>
