@@ -66,7 +66,7 @@ if ($start_install == true) {
 	$submitter19 = $_POST["limit_host_list"];
 		$final_installer_write .= $submitter19;
 		$final_installer_write .= "|";
-	$submitter20 = $_POST["limit_client_name_list"];
+	$submitter20 = $_POST["limit_other_list"];
 		$final_installer_write .= $submitter20;
 		$final_installer_write .= "|";
 	$submitter21 = $_POST["override"];
@@ -501,8 +501,8 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="limit_other_list">Max. size of the client name list:</label>
-							<input type="text" id="limit_client_name_list" name="limit_client_name_list" value="<?php 
+							<label for="limit_other_list">Max. size of other lists:</label>
+							<input type="text" id="limit_other_list" name="limit_other_list" value="<?php 
 							if ($poroto[19] == true) {	
 								echo($poroto[19]); 
 							}
