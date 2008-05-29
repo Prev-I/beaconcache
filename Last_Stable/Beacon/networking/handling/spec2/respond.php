@@ -1,0 +1,113 @@
+<?php
+//////////////////
+//###########
+//#This page is for
+//#determining the
+//#output responses.
+//###########
+//////////////////I - Informational Response:
+function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_ver, $info_field_1, $info_field_2, $info_field_3) {
+///Pong
+	if ($info_field_1 == "pong") {
+	//Version Pong
+		if ($info_field_2 == "version") {
+			if ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue != "kad") {
+			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."\r\n";
+			}
+			elseif ($g1_iftrue == "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue != "kad") {
+			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."\r\n";
+			}
+			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue != "kad") {
+			$output .= "i|pong|".$cache_ver."|".$g2_iftrue."\r\n";
+			}
+			elseif ($g1_iftrue != "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue == "kad") {
+			$output .= "i|pong|".$cache_ver."|".$kad_iftrue."\r\n";
+			}
+			elseif ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
+			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."-".$kad_iftrue."\r\n";
+			}
+			elseif ($g1_iftrue == "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue == "kad") {
+			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$kad_iftrue."\r\n";
+			}
+			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
+			$output .= "i|pong|".$cache_ver."|".$g2_iftrue."-".$kad_iftrue."\r\n";
+			}
+		}
+		else {
+		}
+	}
+///Update
+	elseif ($info_field_1 == "update") {
+	//OK
+		if ($info_field_2 == "ok") {
+			if ($info_field_3 == "already") {	//URL Already In The Cache
+				$output .= "i|update|"."OK"."|URL already updated"."\r\n";
+			}
+			elseif ($info_field_3 == "ip_already") {	//URL Already In The Cache
+				$output .= "i|update|"."OK"."|IP already updated"."\r\n";
+			}
+			else {
+				$output .= "i|update|"."OK"."\r\n";
+			}
+		}
+		if ($info_field_2 == "ok_safe") {
+			$output = "OK"."\r\n";
+		}
+	//WARNINGS
+		elseif ($info_field_2 == "warning") {
+			if ($info_field_3 == "early") {
+				$output .= "i|warning|You came back too early"."\r\n";	//Too Early
+			}
+			elseif ($info_field_3 == "rejected_ip") {	//Rejected IP
+				$output .= "i|update|warning|bad host"."\r\n";
+			}
+			elseif ($info_field_3 == "rejected_url") {	//Rejected URL
+				$output .= "i|update|warning|bad url"."\r\n";
+			}
+			else {
+			}
+		}
+		else {
+		}
+	}
+	else {
+	}
+return $output;
+}
+//////////////////U - URLs:
+function output_url($alt_cache, $age) {
+if ($alt_cache) {
+	$output = "u|".$alt_cache;
+	if ($age == true) {
+		$output.= "|".$age;		//Adding The Age.
+	}
+	else {
+		$output.= "|"."1";	//Defaults To The Age Of 1 Second If None Present.
+	}
+return $output;
+}
+}
+//////////////////H - Hosts:
+function output_host($host, $age, $cluster) {
+if ($host) {
+	$output = "h|".$host;
+	if ($cluster == false) {
+		if ($age == true) {
+			$output.= "|".$age;		//Adding The Age.
+		}
+		else {
+			$output.= "|"."1";		//Defaults To The Age Of 1 Second If None Present.
+		}
+	}
+	elseif ($cluster == true) {
+		if ($age == true) {
+			$output.= "|".$age."|".$cluster;		//Adding The Age.
+		}
+		else {
+			$output.= "|"."1"."|".$cluster;			//Defaults To The Age Of 1 Second If None Present.
+		}
+	}
+return $output;
+}
+}
+?>
