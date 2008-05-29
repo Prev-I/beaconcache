@@ -200,7 +200,7 @@ if ($start_install == true) {
 					?>
 						<form method="post" action="?installed=1">
 							<label for="cache_address">Cache Address:</label>
-							<input type="text" name="cache_address" value="<?php 
+							<input type="text" id="cache_address" name="cache_address" value="<?php 
 							if ($poroto[0] == true) {	
 								echo($poroto[0]); 
 							}
@@ -210,7 +210,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="gnutella">Enable Gnutella:</label>
-							<input type="text" name="gnutella" value="<?php 
+							<input type="text" id="gnutella" name="gnutella" value="<?php 
 							if ($poroto[1] == true) {	
 								echo($poroto[1]); 
 							}
@@ -220,7 +220,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="gnutella2">Enable Gnutella2:</label>
-							<input type="text" name="gnutella2" value="<?php 
+							<input type="text" id="gnutella2" name="gnutella2" value="<?php 
 							if ($poroto[2] == true) {	
 								echo($poroto[2]); 
 							}
@@ -230,7 +230,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="kad">Enable Kademlia:</label>
-							<input type="text" name="kad" value="<?php 
+							<input type="text" id="kad" name="kad" value="<?php 
 							if ($poroto[26] == true) {	
 								echo($poroto[26]); 
 							}
@@ -240,7 +240,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="udp">Enable UDP:</label>
-							<input type="text" name="udp" value="<?php 
+							<input type="text" id="udp" name="udp" value="<?php 
 							if ($poroto[3] == true) {	
 								echo($poroto[3]); 
 							}
@@ -250,7 +250,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="timeout">Max. fsockopen timeout:</label>
-							<input type="text" name="timeout" value="<?php 
+							<input type="text" id="timeout" name="timeout" value="<?php 
 							if ($poroto[4] == true) {	
 								echo($poroto[4]); 
 							}
@@ -260,7 +260,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="poison">Prevent non-matching IP updates:</label>
-							<input type="text" name="poison" value="<?php 
+							<input type="text" id="poison" name="poison" value="<?php 
 							if ($poroto[5] == true) {	
 								echo($poroto[5]); 
 							}
@@ -270,7 +270,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="flood">Enable max. connects limit:</label>
-							<input type="text" name="flood" value="<?php 
+							<input type="text" id="flood" name="flood" value="<?php 
 							if ($poroto[6] == true) {	
 								echo($poroto[6]); 
 							}
@@ -280,7 +280,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="max_connects">Max. connects allowed from a client per hour:</label>
-							<input type="text" name="max_connects" value="<?php 
+							<input type="text" id="max_connects" name="max_connects" value="<?php 
 							if ($poroto[7] == true) {	
 								echo($poroto[7]); 
 							}
@@ -290,7 +290,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="other_port">Can the cache connect to non-port 80 caches?:</label>
-							<input type="text" name="other_port" value="<?php 
+							<input type="text" id="other_port" name="other_port" value="<?php 
 							if ($poroto[8] == true) {	
 								echo($poroto[8]); 
 							}
@@ -300,7 +300,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="fsockopen">Enable fsockopen:</label>
-							<input type="text" name="fsockopen" value="<?php 
+							<input type="text" id="fsockopen" name="fsockopen" value="<?php 
 							if ($poroto[9] == true) {	
 								echo($poroto[9]); 
 							}
@@ -310,7 +310,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="g1_hosts">Max. Gnutella hosts:</label>
-							<input type="text" name="g1_hosts" value="<?php 
+							<input type="text" id="g1_hosts" name="g1_hosts" value="<?php 
 							if ($poroto[10] == true) {	
 								echo($poroto[10]); 
 							}
@@ -320,7 +320,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="g1_urls">Max. Gnutella URLs:</label>
-							<input type="text" name="g1_urls" value="<?php 
+							<input type="text" id="g1_urls" name="g1_urls" value="<?php 
 							if ($poroto[11] == true) {	
 								echo($poroto[11]); 
 							}
@@ -330,7 +330,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="g2_hosts">Max. Gnutella2 hosts:</label>
-							<input type="text" name="g2_hosts" value="<?php 
+							<input type="text" id="g2_hosts" name="g2_hosts" value="<?php 
 							if ($poroto[12] == true) {	
 								echo($poroto[12]); 
 							}
@@ -340,7 +340,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="g2_urls">Max. Gnutella2 URLs:</label>
-							<input type="text" name="g2_urls" value="<?php 
+							<input type="text" id="g2_urls" name="g2_urls" value="<?php 
 							if ($poroto[13] == true) {	
 								echo($poroto[13]); 
 							}
@@ -350,7 +350,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="kad_hosts">Max. Kademlia hosts:</label>
-							<input type="text" name="kad_hosts" value="<?php 
+							<input type="text" id="kad_hosts" name="kad_hosts" value="<?php 
 							if ($poroto[27] == true) {	
 								echo($poroto[27]); 
 							}
@@ -359,8 +359,8 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="kad_urls">Max. Kademlia URLs:</label>
-							<input type="text" name="kad_urls" value="<?php 
+							<label for="kad_urls">Max. Kad URLs:</label>
+							<input type="text" id="kad_urls" name="kad_urls" value="<?php 
 							if ($poroto[28] == true) {	
 								echo($poroto[28]); 
 							}
@@ -372,7 +372,7 @@ if ($start_install == true) {
 							
 							<br />
 							<label for="g1_hosts_out">Max. Gnutella hosts for output:</label>
-							<input type="text" name="g1_hosts_out" value="<?php 
+							<input type="text" id="g1_hosts_out" name="g1_hosts_out" value="<?php 
 							if ($poroto[33] == true) {	
 								echo($poroto[33]); 
 							}
@@ -382,7 +382,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="g1_urls_out">Max. Gnutella URLs for output:</label>
-							<input type="text" name="g1_urls_out" value="<?php 
+							<input type="text" id="g1_urls_out" name="g1_urls_out" value="<?php 
 							if ($poroto[34] == true) {	
 								echo($poroto[34]); 
 							}
@@ -392,7 +392,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="g2_hosts_out">Max. Gnutella2 hosts for output:</label>
-							<input type="text" name="g2_hosts_out" value="<?php 
+							<input type="text" id="g2_hosts_out" name="g2_hosts_out" value="<?php 
 							if ($poroto[35] == true) {	
 								echo($poroto[35]); 
 							}
@@ -402,7 +402,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="g2_urls_out">Max. Gnutella2 URLs for output:</label>
-							<input type="text" name="g2_urls_out" value="<?php 
+							<input type="text" id="g2_urls_out" name="g2_urls_out" value="<?php 
 							if ($poroto[36] == true) {	
 								echo($poroto[36]); 
 							}
@@ -412,7 +412,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="kad_hosts_out">Max. Kademlia hosts for output:</label>
-							<input type="text" name="kad_hosts_out" value="<?php 
+							<input type="text" id="kad_hosts_out" name="kad_hosts_out" value="<?php 
 							if ($poroto[37] == true) {	
 								echo($poroto[37]); 
 							}
@@ -422,7 +422,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="kad_urls_out">Max. Kademlia URLs for output:</label>
-							<input type="text" name="kad_urls_out" value="<?php 
+							<input type="text" id="kad_urls_out" name="kad_urls_out" value="<?php 
 							if ($poroto[38] == true) {	
 								echo($poroto[38]); 
 							}
@@ -432,7 +432,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="expire_hosts">How many hours should a host be in the cache for?:</label>
-							<input type="text" name="expire_hosts" value="<?php 
+							<input type="text" id="expire_hosts" name="expire_hosts" value="<?php 
 							if ($poroto[14] == true) {	
 								echo($poroto[14]); 
 							}
@@ -442,7 +442,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="expire_urls">How many hours should a URL be in the cache for?:</label>
-							<input type="text" name="expire_urls" value="<?php 
+							<input type="text" id="expire_urls" name="expire_urls" value="<?php 
 							if ($poroto[15] == true) {	
 								echo($poroto[15]); 
 							}
@@ -452,7 +452,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="ban_gwcs">How many hours should a URL be banned for?:</label>
-							<input type="text" name="ban_gwcs" value="<?php 
+							<input type="text" id="ban_gwcs" name="ban_gwcs" value="<?php 
 							if ($poroto[32] == true) {	
 								echo($poroto[32]); 
 							}
@@ -462,7 +462,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="url_add_extend">How many hours should a <u>manually added</u> URL be in the cache for?:</label>
-							<input type="text" name="url_add_extend" value="<?php 
+							<input type="text" id="url_add_extend" name="url_add_extend" value="<?php 
 							if ($poroto[39] == true) {	
 								echo($poroto[39]); 
 							}
@@ -472,7 +472,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="limit_ip_list">Max. size of the IP tracking list:</label>
-							<input type="text" name="limit_ip_list" value="<?php 
+							<input type="text" id="limit_ip_list" name="limit_ip_list" value="<?php 
 							if ($poroto[16] == true) {	
 								echo($poroto[16]); 
 							}
@@ -482,7 +482,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="limit_cache_list">Max. size of the URL lists:</label>
-							<input type="text" name="limit_cache_list" value="<?php 
+							<input type="text" id="limit_cache_list" name="limit_cache_list" value="<?php 
 							if ($poroto[17] == true) {	
 								echo($poroto[17]); 
 							}
@@ -492,7 +492,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="limit_host_list">Max. size of the host lists:</label>
-							<input type="text" name="limit_host_list" value="<?php 
+							<input type="text" id="limit_host_list" name="limit_host_list" value="<?php 
 							if ($poroto[18] == true) {	
 								echo($poroto[18]); 
 							}
@@ -502,7 +502,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="limit_other_list">Max. size of the client name list:</label>
-							<input type="text" name="limit_client_name_list" value="<?php 
+							<input type="text" id="limit_client_name_list" name="limit_client_name_list" value="<?php 
 							if ($poroto[19] == true) {	
 								echo($poroto[19]); 
 							}
@@ -512,7 +512,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="override">Should the override variable ovr=1 exist?:</label>
-							<input type="text" name="override" value="<?php 
+							<input type="text" id="override" name="override" value="<?php 
 							if ($poroto[20] == true) {	
 								echo($poroto[20]); 
 							}
@@ -522,7 +522,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="log_major">Log Major Errors?:</label>
-							<input type="text" name="log_major" value="<?php 
+							<input type="text" id="log_major" name="log_major" value="<?php 
 							if ($poroto[29] == true) {	
 								echo($poroto[29]); 
 							}
@@ -532,7 +532,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="log_minor">Log Minor Errors?:</label>
-							<input type="text" name="log_minor" value="<?php 
+							<input type="text" id="log_minor" name="log_minor" value="<?php 
 							if ($poroto[30] == true) {	
 								echo($poroto[30]); 
 							}
@@ -542,7 +542,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="web_front">Should the web front exist?:</label>
-							<input type="text" name="web_front" value="<?php 
+							<input type="text" id="web_front" name="web_front" value="<?php 
 							if ($poroto[21] == true) {	
 								echo($poroto[21]); 
 							}
@@ -552,7 +552,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="stats">Should the stats be shown?:</label>
-							<input type="text" name="stats" value="<?php 
+							<input type="text" id="stats" name="stats" value="<?php 
 							if ($poroto[22] == true) {	
 								echo($poroto[22]); 
 							}
@@ -562,7 +562,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="personal">Should the cache display personal info?:</label>
-							<input type="text" name="personal" value="<?php 
+							<input type="text" id="personal" name="personal" value="<?php 
 							if ($poroto[23] == true) {	
 								echo($poroto[23]); 
 							}
@@ -572,7 +572,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="nickname">What's your name?:</label>
-							<input type="text" name="nickname" value="<?php 
+							<input type="text" id="nickname" name="nickname" value="<?php 
 							if ($poroto[24] == true) {	
 								echo($poroto[24]); 
 							}
@@ -582,7 +582,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="email">What's your email?:</label>
-							<input type="text" name="email" value="<?php 
+							<input type="text" id="email" name="email" value="<?php 
 							if ($poroto[31] == true) {	
 								echo($poroto[31]); 
 							}
@@ -592,7 +592,7 @@ if ($start_install == true) {
 							?>" />
 							<br />
 							<label for="site">What's your personal own site link?:</label>
-							<input type="text" name="site" value="<?php 
+							<input type="text" id="site" name="site" value="<?php 
 							if ($poroto[25] == true) {	
 								echo($poroto[25]); 
 							}
@@ -651,8 +651,8 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Lisitng Limit For Gnutella URLs - ".$poroto[11].$red2);
 	echo($red1." Lisitng Limit For Gnutella2 Hosts - ".$poroto[12].$red2);
 	echo($red1." Lisitng Limit For Gnutella2 URLs - ".$poroto[13].$red2);
-	echo($red1." Lisitng Limit For Kademlia Hosts - ".$poroto[27].$red2);
-	echo($red1." Lisitng Limit For Kademlia URLs - ".$poroto[28].$red2);
+	echo($red1." Lisitng Limit For Kad Hosts - ".$poroto[27].$red2);
+	echo($red1." Lisitng Limit For Kad URLs - ".$poroto[28].$red2);
 	echo($red1." Output Limit For Gnutella Hosts - ".$poroto[33].$red2);
 	echo($red1." Output Limit For Gnutella URLs - ".$poroto[34].$red2);
 	echo($red1." Output Limit For Gnutella2 Hosts - ".$poroto[35].$red2);

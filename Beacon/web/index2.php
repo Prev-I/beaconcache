@@ -516,7 +516,7 @@ while ($dd_counta6 >= 0) {
 	$host6_engine[$dd_counta6] = replace_code($host6_engine[$dd_counta6]);
 }
 if ($kad_active == true) {
-	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>KAD:</b></center></td></tr>\r\n";
+	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Kad:</b></center></td></tr>\r\n";
 foreach ($stats_file_host6 as $hosted6) {
 	if ($hosted6 == null) {
 	}
@@ -689,7 +689,7 @@ while ($dd_counta5 >= 0) {
 	$host5_engine[$dd_counta5] = replace_code($host5_engine[$dd_counta5]);
 }
 if ($kad_active == true) {
-	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>KAD:</b></center></td></tr>\r\n";
+	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Kad:</b></center></td></tr>\r\n";
 foreach ($stats_file_host5 as $hosted5) {
 	if ($hosted5 == null) {
 	}
@@ -739,7 +739,7 @@ if ($g2_active == true) {
 if ($kad_active == true) {
 ?>
 <center>
-<label for="urladd3">Add A KAD Cache:</label>
+<label for="urladd3">Add A Kad Cache:</label>
 <form method="post" action="">
 <input name="urladd3" type="text" id="urladd3" />
 <input name="urladder3" id="urladder3" type="submit" value="Add A Kad Cache" />
@@ -817,16 +817,16 @@ elseif ($g1_active == false && $g2_active == true && $kad_active == false) {
 	print "Gnutella2";
 }
 elseif ($g1_active == false && $g2_active == false && $kad_active == true) {
-	print "KAD";
+	print "Kad";
 }
 elseif ($g1_active == true && $g2_active == true && $kad_active == true) {
-	print "Gnutella, Gnutella2, and KAD";
+	print "Gnutella, Gnutella2, and Kad";
 }
 elseif ($g1_active == true && $g2_active == false && $kad_active == true) {
-	print "Gnutella and KAD";
+	print "Gnutella and Kad";
 }
 elseif ($g1_active == false && $g2_active == true && $kad_active == true) {
-	print "Gnutella2 and KAD";
+	print "Gnutella2 and Kad";
 }
 else {
 	print "None :<";
