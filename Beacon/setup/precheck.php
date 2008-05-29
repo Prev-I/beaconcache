@@ -260,6 +260,16 @@
 						}
 					?>
 					<br />
+					Checking floor: <?php
+						if (function_exists("floor") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking fgets: <?php
 						if (function_exists("fgets") == true) {
 							echo("<font color=\"green\">Operational</font>");
