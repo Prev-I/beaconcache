@@ -372,8 +372,8 @@
 					</div>
 					<br />
 					<?php
-						echo("<div align=\"center\"><form method=\"link\" action=\"refer.php\">\r\n");
-						echo("<input type=\"submit\" value=\"Continue To Your Cache\">\r\n");
+						echo("<div align=\"center\"><form method=\"post\" action=\"refer.php\">\r\n");
+						echo("<input type=\"submit\" value=\"Continue To Your Cache\" />\r\n");
 						echo("</form></div>\r\n");
 					?>
 					<br />
