@@ -187,6 +187,23 @@ if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.
 	$no_connecting = true;
 }
 else {
+	$last_dot = strripos($cache_url_arr[1], ".");
+	$last_slash = strripos($cache_url_arr[1], "/");
+	$last_questionmark = strripos($cache_url_arr[1], "?");
+	if ($last_dot == true && $last_slash == true && $last_questionmark == true) {
+		if ($last_dot > $last_slash) {
+			if ($last_questionmark > $last_dot) {
+				$d_count++;
+				$existed_alittle = true;
+				$no_connecting = true;
+			}
+		}
+		elseif ($last_questionmark > $last_slash) {
+			$d_count++;
+			$existed_alittle = true;
+			$no_connecting = true;
+		}
+	}
 }
 if (strpos($url_final, ":") == true) {
 	$url_final_check = explode(":", $url_final);

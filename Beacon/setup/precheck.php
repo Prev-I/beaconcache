@@ -250,6 +250,16 @@
 						}
 					?>
 					<br />
+					Checking strripos: <?php
+						if (function_exists("strripos") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking rtrim: <?php
 						if (function_exists("rtrim") == true) {
 							echo("<font color=\"green\">Operational</font>");
