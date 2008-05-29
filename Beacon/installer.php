@@ -666,7 +666,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Max. Size (Kilobytes) For The IP List? - ".$poroto[16].$red2);
 	echo($red1." Max. Size (Kilobytes) For The Cache Lists? - ".$poroto[17].$red2);
 	echo($red1." Max. Size (Kilobytes) For The Host Lists? - ".$poroto[18].$red2);
-	echo($red1." Max. Size (Kilobytes) For The Client Name Lists? - ".$poroto[19].$red2);
+	echo($red1." Max. Size (Kilobytes) For The Other Lists? - ".$poroto[19].$red2);
 	echo($red1." Enable The ovr=1 Variable? - ".$poroto[20].$red2);
 	echo($red1." Log Major Errors? - ".$poroto[29].$red2);
 	echo($red1." Log Minor Errors? - ".$poroto[30].$red2);
