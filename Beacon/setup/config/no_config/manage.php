@@ -12,6 +12,66 @@ if ($cacheaddress_settings == false || $cacheaddress_settings == "http://") {
 else {
 	$cacheaddress = $cacheaddress_settings;
 }
+////////###Network Folder Check: 
+//Gnutella:
+if(file_exists("gnutella") == false) {
+	mkdir("gnutella");
+}
+if(file_exists("gnutella/hosts") == false) {
+	mkdir("gnutella/hosts");
+}
+if(file_exists("gnutella/caches") == false) {
+	mkdir("gnutella/caches");
+}
+if(file_exists("gnutella/caches/good") == false) {
+	mkdir("gnutella/caches/good");
+}
+if(file_exists("gnutella/caches/bad") == false) {
+	mkdir("gnutella/caches/bad");
+}
+//Gnutella2:
+if(file_exists("gnutella2") == false) {
+	mkdir("gnutella2");
+}
+if(file_exists("gnutella2/hosts") == false) {
+	mkdir("gnutella2/hosts");
+}
+if(file_exists("gnutella2/caches") == false) {
+	mkdir("gnutella2/caches");
+}
+if(file_exists("gnutella2/caches/good") == false) {
+	mkdir("gnutella2/caches/good");
+}
+if(file_exists("gnutella2/caches/bad") == false) {
+	mkdir("gnutella2/caches/bad");
+}
+//Kad:
+if(file_exists("kad") == false) {
+	mkdir("kad");
+}
+if(file_exists("kad/hosts") == false) {
+	mkdir("kad/hosts");
+}
+if(file_exists("kad/caches") == false) {
+	mkdir("kad/caches");
+}
+if(file_exists("kad/caches/good") == false) {
+	mkdir("kad/caches/good");
+}
+if(file_exists("kad/caches/bad") == false) {
+	mkdir("kad/caches/bad");
+}
+////////Checking For Stats Folders:
+if(file_exists("info") == false) {
+	mkdir("info");
+}
+if(file_exists("info/statistics") == false) {
+	mkdir("info/statistics");
+}
+////////Installer Folder Check:
+if(file_exists("setup/config/no_config/installer") == false) {
+	mkdir("setup/config/no_config/installer");
+}
 ////////###Network Variables Check:
 ////////Networks Check:
 //Gnutella:
@@ -21,21 +81,6 @@ if ($g1_settings == false) {
 switch ($g1_settings) {
 	case "yes":
 		$g1_active = true;
-		if(file_exists("gnutella") == false) {
-			mkdir("gnutella");
-		}
-		if(file_exists("gnutella/hosts") == false) {
-			mkdir("gnutella/hosts");
-		}
-		if(file_exists("gnutella/caches") == false) {
-			mkdir("gnutella/caches");
-		}
-		if(file_exists("gnutella/caches/good") == false) {
-			mkdir("gnutella/caches/good");
-		}
-		if(file_exists("gnutella/caches/bad") == false) {
-			mkdir("gnutella/caches/bad");
-		}
 		break;
 	case "no":
 		$g1_active = false;
@@ -50,21 +95,6 @@ if ($g2_settings == false) {
 switch ($g2_settings) {
 	case "yes":
 		$g2_active = true;
-		if(file_exists("gnutella2") == false) {
-			mkdir("gnutella2");
-		}
-		if(file_exists("gnutella2/hosts") == false) {
-			mkdir("gnutella2/hosts");
-		}
-		if(file_exists("gnutella2/caches") == false) {
-			mkdir("gnutella2/caches");
-		}
-		if(file_exists("gnutella2/caches/good") == false) {
-			mkdir("gnutella2/caches/good");
-		}
-		if(file_exists("gnutella2/caches/bad") == false) {
-			mkdir("gnutella2/caches/bad");
-		}
 		break;
 	case "no":
 		$g2_active = false;
@@ -79,21 +109,6 @@ if ($kad_settings == false) {
 switch ($kad_settings) {
 	case "yes":
 		$kad_active = true;
-		if(file_exists("kad") == false) {
-			mkdir("kad");
-		}
-		if(file_exists("kad/hosts") == false) {
-			mkdir("kad/hosts");
-		}
-		if(file_exists("kad/caches") == false) {
-			mkdir("kad/caches");
-		}
-		if(file_exists("kad/caches/good") == false) {
-			mkdir("kad/caches/good");
-		}
-		if(file_exists("kad/caches/bad") == false) {
-			mkdir("kad/caches/bad");
-		}
 		break;
 	case "no":
 		$kad_active = false;
@@ -555,13 +570,6 @@ if (filesize("kad/hosts/store.dat") > $hardlimit3) {
 	flock($writeover4, LOCK_EX);
 	flock($writeover4, LOCK_UN);
 	fclose($writeover4);
-}
-////////Checking For Stats Folders:
-if(file_exists("info") == false) {
-	mkdir("info");
-}
-if(file_exists("info/statistics") == false) {
-	mkdir("info/statistics");
 }
 ////////Maximum Size Allowed For Other Lists:
 if ($limit_other_lists_settings == false) {
