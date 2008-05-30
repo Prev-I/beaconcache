@@ -68,10 +68,6 @@ if(file_exists("info") == false) {
 if(file_exists("info/statistics") == false) {
 	mkdir("info/statistics");
 }
-////////Installer Folder Check:
-if(file_exists("setup/config/no_config/installer") == false) {
-	mkdir("setup/config/no_config/installer");
-}
 ////////###Network Variables Check:
 ////////Networks Check:
 //Gnutella:
