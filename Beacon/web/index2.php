@@ -785,7 +785,7 @@ if ($personal_active == true) {
 		if(file_exists("info/running_since.dat") == false) {
 			$aczzgf = fopen("info/running_since.dat", "w");
 			flock($aczzgf, LOCK_EX);
-			$date_running_since = date("r");
+			$date_running_since = date("m/d/Y g:i:s A");
 			fwrite($aczzgf, $date_running_since);
 			flock($aczzgf, LOCK_UN);
 			fclose($aczzgf);

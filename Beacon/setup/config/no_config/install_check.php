@@ -1,4 +1,7 @@
 <?php
+if(file_exists("setup/config/no_config/installer") == false) {
+	mkdir("setup/config/no_config/installer");
+}
 if(file_exists("setup/config/no_config/installer/vars_set_here.dat") == false) {
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "x");
 	flock($xio, LOCK_EX);

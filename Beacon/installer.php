@@ -229,7 +229,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="kad">Enable Kademlia:</label>
+							<label for="kad">Enable Kad:</label>
 							<input type="text" id="kad" name="kad" value="<?php 
 							if ($poroto[26] == true) {	
 								echo($poroto[26]); 
@@ -349,7 +349,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="kad_hosts">Max. Kademlia hosts:</label>
+							<label for="kad_hosts">Max. Kad hosts:</label>
 							<input type="text" id="kad_hosts" name="kad_hosts" value="<?php 
 							if ($poroto[27] == true) {	
 								echo($poroto[27]); 
@@ -411,7 +411,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="kad_hosts_out">Max. Kademlia hosts for output:</label>
+							<label for="kad_hosts_out">Max. Kad hosts for output:</label>
 							<input type="text" id="kad_hosts_out" name="kad_hosts_out" value="<?php 
 							if ($poroto[37] == true) {	
 								echo($poroto[37]); 
@@ -421,7 +421,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="kad_urls_out">Max. Kademlia URLs for output:</label>
+							<label for="kad_urls_out">Max. Kad URLs for output:</label>
 							<input type="text" id="kad_urls_out" name="kad_urls_out" value="<?php 
 							if ($poroto[38] == true) {	
 								echo($poroto[38]); 
@@ -639,7 +639,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Cache Address - ".$poroto[0].$red2);
 	echo($red1." Gnutella Enabled? - ".$poroto[1].$red2);
 	echo($red1." Gnutella2 Enabled? - ".$poroto[2].$red2);
-	echo($red1." Kademlia Enabled? - ".$poroto[26].$red2);
+	echo($red1." Kad Enabled? - ".$poroto[26].$red2);
 	echo($red1." UDP Enabled? - ".$poroto[3].$red2);
 	echo($red1." Timeout For Fsockopen In Seconds - ".$poroto[4].$red2);
 	echo($red1." Protection From Poisoning? - ".$poroto[5].$red2);
@@ -657,8 +657,8 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Output Limit For Gnutella URLs - ".$poroto[34].$red2);
 	echo($red1." Output Limit For Gnutella2 Hosts - ".$poroto[35].$red2);
 	echo($red1." Output Limit For Gnutella2 URLs - ".$poroto[36].$red2);
-	echo($red1." Output Limit For Kademlia Hosts - ".$poroto[37].$red2);
-	echo($red1." Output Limit For Kademlia URLs - ".$poroto[38].$red2);
+	echo($red1." Output Limit For Kad Hosts - ".$poroto[37].$red2);
+	echo($red1." Output Limit For Kad URLs - ".$poroto[38].$red2);
 	echo($red1." Time In Hours Before Host Expire? - ".$poroto[14].$red2);
 	echo($red1." Time In Hours Before URL Expire? - ".$poroto[15].$red2);
 	echo($red1." Time In Hours Before Manually Added URL Expire? - ".$poroto[39].$red2);

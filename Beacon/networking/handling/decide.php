@@ -203,7 +203,7 @@ if ($ip_inprocessing == true) {
 		save_warning();
 		if ($cache_spec == "2") {
 			log_major($log_major_active, "NOT AN IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-			die("i|warning|Invalid ip");
+			die("i|warning|Invalid IP");
 		}
 		elseif ($cache_spec == "1") {
 			log_major($log_major_active, "NOT AN IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
@@ -228,7 +228,7 @@ function browser_check() {
 	return $name_browsed;
 }
 $browser_decider = browser_check();
-if ($browser_decider == true) {
+if ($browser_decider == true && $local_override == false) {
 	if ($ip_inprocessing == true) {
 		save_warning();
 		log_major($log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
@@ -261,15 +261,19 @@ if ($cache_spec == "2") {
 	}
 }
 ////////Number Of Leaves Per Hub.
-if ($leaves == true) {
+if ($leaves == true && ctype_digit($leaves) == true) {
 	$leaves = "(".$leaves.")";
 }
 elseif ($leaves == false) {
-	$leaves = "(?)";
+	$leaves = "";
+	//$leaves = "(?)";			//Not until G1 Supports Leaf #'s.
+}
+else {
+	$leaves = "(ERR)";	//WTF?
 }
 //////////////Initalizing Some Variables:
-////////Creating Pong Variable:
-$pong_found = false;
+////////Creating Pong Variable (Replaced with name unless fsockopen() was disabled):
+$pong_found = "[Unknown]";
 ////////Date feed for the listings:
-$date_sve_reada = date("r");
+$date_sve_reada = date("m/d/Y g:i:s A");
 ?>
