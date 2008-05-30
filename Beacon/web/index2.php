@@ -48,9 +48,9 @@ function replace_code($name) {
 	$name = str_ireplace("GCII" , "GWC / PHPGnuCacheII", $name);
 	$name = str_ireplace("CHTC" , "GWC / CheaterCache", $name);
 	$name = str_ireplace("TEST PGDBScan" , "Jon Atkins GWC Scan", $name);
-	$name = str_ireplace("TEST 1" , "GWC Test Ping", $name);
+	$name = str_ireplace("TEST 1" , "GWC Ping", $name);
 	$name = str_ireplace("TEST BCON" , "GWC / Beacon Cache", $name);
-	$name = str_ireplace("TEST" , "GWC / ", $name);
+	$name = str_ireplace("TEST" , "GWC Ping", $name);
 	$name = str_ireplace("bazooka" , " Bazooka ", $name);
 	$name = str_ireplace("CANN" , "Skulls Mod", $name);
 	$name = str_ireplace("BAZK" , "GWC / Bazooka", $name);
