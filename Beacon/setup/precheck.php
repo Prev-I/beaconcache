@@ -152,6 +152,16 @@
 						}
 					?>
 					<br />
+					Checking mkdir: <?php
+						if (function_exists("mkdir") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking file_exists: <?php
 						if (function_exists("file_exists") == true) {
 							echo("<font color=\"green\">Operational</font>");
