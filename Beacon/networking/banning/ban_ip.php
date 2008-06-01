@@ -1,4 +1,8 @@
 <?php
+////////Checking For Partial Execution:
+if ($gwc_php != "yes") {
+	die("Partial Execution NOT Allowed");
+}
 //Filtering some bad IP updates out:
 if ($local_override == false) {
 	include "networking/banning/ip_blocklist.php";

@@ -3,20 +3,21 @@
 //Beacon Cache
 //Copyright 2008 - The Beacon Cache Development Team 
 //- Grant Galitz (Coolg1026)(Project Admin)
-//- Will Erwin (Werwin)(Past Helper)
+//- Will Erwin (Werwin)(Past Help)
 //Tested on PHP 5.2.6
 //Run this script at your own risk! xD
 //##########################
 /////////////////////////////////////////////////
 ////////////////////////////Cache Name And Version
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
-define("CACHE_VERSION",	"0.3.5.1.2");				//Version number of this cache.
+define("CACHE_VERSION",	"0.3.5.1.3");				//Version number of this cache.
 define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
 define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION."".CACHE_BUILD);	//Name And Version Number Combined
 $this_cache = CACHE_NAME;							//Just The Name
 $just_cache_vs = CACHE_VERSION;						//Just The Version
 $cache_ver = CACHE_FULL;							//Name And Version Number
 $very_short_name = "BCON";							//Vendor Code For This Cache
+$gwc_php = "yes";									//To Prevent Partial Executions
 /////////////////////////////////////////////////
 //Settings...
 require "setup/config/settings.php";				//Settings Script

@@ -2,6 +2,10 @@
 //##################
 ///GWebCache Spec. 1 Procedure:
 //##################
+////////Checking For Partial Execution:
+if ($gwc_php != "yes") {
+	die("Partial Execution NOT Allowed");
+}
 if ($cache_spec == "1") {
 save_client($client, $version);
 if ($g1_callout == "gnutella") {

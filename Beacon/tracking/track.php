@@ -1,4 +1,8 @@
 <?php
+////////Checking For Partial Execution:
+if ($gwc_php != "yes") {
+	die("Partial Execution NOT Allowed");
+}
 //####Flooding Check:
 if ($cache_spec == "1" || $cache_spec == "2") {
 	$ip_track_1 = too_early($incoming_ip, $retries_allowed);	//Tracking only clients that are here for the cache...

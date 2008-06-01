@@ -76,7 +76,7 @@ return $output;
 }
 //////////////////U - URLs:
 function output_url($alt_cache, $age) {
-if ($alt_cache) {
+if ($alt_cache == true) {
 	$output = "u|".$alt_cache;
 	if ($age == true) {
 		$output.= "|".$age;		//Adding The Age.
@@ -89,7 +89,7 @@ return $output;
 }
 //////////////////H - Hosts:
 function output_host($host, $age, $cluster) {
-if ($host) {
+if ($host == true) {
 	$output = "h|".$host;
 	if ($cluster == false) {
 		if ($age == true) {

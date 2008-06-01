@@ -8,12 +8,12 @@ function stats_write_update() {
 		flock($stats1, LOCK_UN);
 		fclose($stats1);
 	}
-		$stats_aa = time();
-		$stats_1 = fopen("info/statistics/updates_hour.dat", "a");
-		flock($stats_1, LOCK_EX);
-		fwrite($stats_1, $stats_aa."\r\n");
-		flock($stats_1, LOCK_UN);
-		fclose($stats_1);
+	$stats_aa = time();
+	$stats_1 = fopen("info/statistics/updates_hour.dat", "a");
+	flock($stats_1, LOCK_EX);
+	fwrite($stats_1, $stats_aa."\r\n");
+	flock($stats_1, LOCK_UN);
+	fclose($stats_1);
 }
 //Writing the number of requests total and per-hour:
 function stats_write_request() {
@@ -23,26 +23,26 @@ function stats_write_request() {
 		flock($stats2, LOCK_UN);
 		fclose($stats2);
 	}
-		$stats_2 = fopen("info/statistics/requests_total.dat", "r+");
-		flock($stats_2, LOCK_EX);
-		$stats2_counter_first = file("info/statistics/requests_total.dat");
-		ftruncate($stats_2, 0);
-		$stats2_counter_result = $stats2_counter_first[0] + 1;
-		fwrite($stats_2, $stats2_counter_result);
-		flock($stats_2, LOCK_UN);
-		fclose($stats_2);
+	$stats_2 = fopen("info/statistics/requests_total.dat", "r+");
+	flock($stats_2, LOCK_EX);
+	$stats2_counter_first = file("info/statistics/requests_total.dat");
+	ftruncate($stats_2, 0);
+	$stats2_counter_result = $stats2_counter_first[0] + 1;
+	fwrite($stats_2, $stats2_counter_result);
+	flock($stats_2, LOCK_UN);
+	fclose($stats_2);
 	if(file_exists("info/statistics/requests_hour.dat") == false) {
 		$stats3 = fopen("info/statistics/requests_hour.dat", "x");
 		flock($stats3, LOCK_EX);
 		flock($stats3, LOCK_UN);
 		fclose($stats3);
 	}
-		$stats_ab = time();
-		$stats_3 = fopen("info/statistics/requests_hour.dat", "a");
-		flock($stats_3, LOCK_EX);
-		fwrite($stats_3, $stats_ab."\r\n");
-		flock($stats_3, LOCK_UN);
-		fclose($stats_3);
+	$stats_ab = time();
+	$stats_3 = fopen("info/statistics/requests_hour.dat", "a");
+	flock($stats_3, LOCK_EX);
+	fwrite($stats_3, $stats_ab."\r\n");
+	flock($stats_3, LOCK_UN);
+	fclose($stats_3);
 }
 function stats_write_extended() {
 	if(file_exists("info/statistics/extended_total.dat") == false) {
@@ -51,14 +51,14 @@ function stats_write_extended() {
 		flock($stats2, LOCK_UN);
 		fclose($stats2);
 	}
-		$stats_2 = fopen("info/statistics/extended_total.dat", "r+");
-		flock($stats_2, LOCK_EX);
-		$stats2_counter_first = file("info/statistics/extended_total.dat");
-		ftruncate($stats_2, 0);
-		$stats2_counter_result = $stats2_counter_first[0] + 1;
-		fwrite($stats_2, $stats2_counter_result);
-		flock($stats_2, LOCK_UN);
-		fclose($stats_2);
+	$stats_2 = fopen("info/statistics/extended_total.dat", "r+");
+	flock($stats_2, LOCK_EX);
+	$stats2_counter_first = file("info/statistics/extended_total.dat");
+	ftruncate($stats_2, 0);
+	$stats2_counter_result = $stats2_counter_first[0] + 1;
+	fwrite($stats_2, $stats2_counter_result);
+	flock($stats_2, LOCK_UN);
+	fclose($stats_2);
 }
 //Writing the number of specs. requested each:
 function write_spec($speccer) {
@@ -149,47 +149,47 @@ function write_poison() {
 ////Reading The Stats
 //Read-out the number of requests an hour:
 function stats_hour() {
-if(file_exists("info/statistics/requests_hour.dat") == false) {
+	if(file_exists("info/statistics/requests_hour.dat") == false) {
 		$stats_qq = fopen("info/statistics/requests_hour.dat", "x");
 		flock($stats_qq, LOCK_EX);
 		flock($stats_qq, LOCK_UN);
 		fclose($stats_qq);
 	}
-$w_satapa_q = fopen("info/statistics/requests_hour.dat", "r+");
-flock($w_satapa_q, LOCK_EX);
-$stats_real_time = time();
-$stats_reading_hour = file("info/statistics/requests_hour.dat");
-flock($w_satapa_q, LOCK_UN);
-fclose($w_satapa_q);
-foreach ($stats_reading_hour as $time_stats) {
-$full_time_alloc = $stats_real_time - $time_stats;
-if ($full_time_alloc <= 3600) {
-	$stats_return_hour++;
-}
-}
-return $stats_return_hour;
+	$w_satapa_q = fopen("info/statistics/requests_hour.dat", "r+");
+	flock($w_satapa_q, LOCK_EX);
+	$stats_real_time = time();
+	$stats_reading_hour = file("info/statistics/requests_hour.dat");
+	flock($w_satapa_q, LOCK_UN);
+	fclose($w_satapa_q);
+	foreach ($stats_reading_hour as $time_stats) {
+		$full_time_alloc = $stats_real_time - $time_stats;
+		if ($full_time_alloc <= 3600) {
+			$stats_return_hour++;
+		}
+	}
+	return $stats_return_hour;
 }
 //Read-out the number of updates an hour:
 function stats_update() {
-if(file_exists("info/statistics/updates_hour.dat") == false) {
+	if(file_exists("info/statistics/updates_hour.dat") == false) {
 		$stats_pp = fopen("info/statistics/updates_hour.dat", "x");
 		flock($stats_pp, LOCK_EX);
 		flock($stats_pp, LOCK_UN);
 		fclose($stats_pp);
 	}
-$w_satapa_q = fopen("info/statistics/updates_hour.dat", "r+");
-flock($w_satapa_q, LOCK_EX);
-$stats_real_time = time();
-$stats_reading_update = file("info/statistics/updates_hour.dat");
-flock($w_satapa_q, LOCK_UN);
-fclose($w_satapa_q);
-foreach ($stats_reading_update as $time_stats2) {
-$full_time_alloc2 = $stats_real_time - $time_stats2;
-if ($full_time_alloc2 <= 3600) {
-	$stats_return_update++;
-}
-}
-return $stats_return_update;
+	$w_satapa_q = fopen("info/statistics/updates_hour.dat", "r+");
+	flock($w_satapa_q, LOCK_EX);
+	$stats_real_time = time();
+	$stats_reading_update = file("info/statistics/updates_hour.dat");
+	flock($w_satapa_q, LOCK_UN);
+	fclose($w_satapa_q);
+	foreach ($stats_reading_update as $time_stats2) {
+		$full_time_alloc2 = $stats_real_time - $time_stats2;
+		if ($full_time_alloc2 <= 3600) {
+			$stats_return_update++;
+		}
+	}
+	return $stats_return_update;
 }
 //Read-out the clients detected:
 function read_clients() {
@@ -208,261 +208,258 @@ function read_clients() {
 	while($cli_counter >= 0) {
 		list($cl_[$cli_counter], $ver[$cli_counter]) = explode("|", $all_clients[$cli_counter]);
 		$cli_counter--;
-		}
-if (empty($all_clients)) {
-}
-else {
+	}
+	if (empty($all_clients) != true) {
 	//Skimming For Client Name:
-	foreach ($cl_ as $clier) {
-	$clier = substr($clier , 0, 4);
-		switch($clier) {
-
-			case "LIME": {
-				$lime++;
-				$total++;
-				break;
+		foreach ($cl_ as $clier) {
+			$clier = substr($clier , 0, 4);
+			switch($clier) {
+				case "LIME": {
+					$lime++;
+					$total++;
+					break;
+				}
+				case "BEAR": {
+					$bear++;
+					$total++;
+					break;
+				}
+				case "RAZA": {
+					$raza++;
+					$total++;
+					break;
+				}
+				case "RAZB": {
+					$razb++;
+					$total++;
+					break;
+				}
+				case "RZCB": {
+					$rzcb++;
+					$total++;
+					break;
+				}
+				case "SNOW": {
+					$snow++;
+					$total++;
+					break;
+				}
+				case "MRPH": {
+					$mrph++;
+					$total++;
+					break;
+				}
+				case "COCO": {
+					$coco++;
+					$total++;
+					break;
+				}
+				case "PHEX": {
+					$phex++;
+					$total++;
+					break;
+				}
+				case "MESH": {
+					$mesh++;
+					$total++;
+					break;
+				}
+				case "GOLD": {
+					$gold++;
+					$total++;
+					break;
+				}
+				case "MLDK": {
+					$mldk++;
+					$total++;
+					break;
+				}
+				case "MUTE": {
+					$mute++;
+					$total++;
+					break;
+				}
+				case "MTLL": {
+					$mtll++;
+					$total++;
+					break;
+				}
+				case "GIFT": {
+					$gift++;
+					$total++;
+					break;
+				}
+				case "QTEL": {
+					$qtel++;
+					$total++;
+					break;
+				}
+				case "GNUC": {
+					$gnuc++;
+					$total++;
+					break;
+				}
+				case "GNUT": {
+					$gnut++;
+					$total++;
+					break;
+				}
+				case "GDNA": {
+					$gdna++;
+					$total++;
+					break;
+				}
+				case "AGIO": {
+					$agio++;
+					$total++;
+					break;
+				}
+				case "iswi": {
+					$iswi++;
+					$total++;
+					break;
+				}
+				case "ACQL": {
+					$acql++;
+					$total++;
+					break;
+				}
+				case "ACQX": {
+					$acql++;
+					$total++;
+					break;
+				}
+				case "GTKG": {
+					$gtkg++;
+					$total++;
+					break;
+				}
+				case "TFLS": {
+					$tfls++;
+					$total++;
+					break;
+				}
+				case "FSCP": {
+					$fscp++;
+					$total++;
+					break;
+				}
+				case "KIWI": {
+					$kiwi++;
+					$total++;
+					break;
+				}
+				case "SWAP": {
+					$swap++;
+					$total++;
+					break;
+				}
+				case "MNAP": {
+					$mnap++;
+					$total++;
+					break;
+				}
+				case "JTEL": {
+					$jtel++;
+					$total++;
+					break;
+				}
+				case "ARES": {
+					$ares++;
+					$total++;
+					break;
+				}
+				case "AP2P": {
+					$ap2p++;
+					$total++;
+					break;
+				}
+				case "GCII": {	//PHPGnuCacheII GWC
+					$test++;
+					$total++;
+					break;
+				}
+				case "CHTC": {	//CheaterCache GWC
+					$test++;
+					$total++;
+					break;
+				}
+				case "TEST": {	//Other GWCs
+					$test++;
+					$total++;
+					break;
+				}
+				case "SKLL": {	//Skulls GWC
+					$test++;
+					$total++;
+					break;
+				}
+				case "BAZK": {	//Bazooka GWC
+					$test++;
+					$total++;
+					break;
+				}
+				case "CANN": {	//Skulls clone...
+					$test++;
+					$total++;
+					break;
+				}
+				case "PGDB": {	//Just in case the format is changed for the scanner :D
+					$pgdb++;
+					$total++;
+					break;
+				}
+				case "BCON": {	//Beacon Cache GWC Self-Input
+					$url_submit++;
+					$total++;
+					break;
+				}
+				case "AENE": {	//Aenea GWC Scanner
+					$aene++;
+					$total++;
+					break;
+				}
+				case " ": {
+					break;
+				}
+				case "\r\n": {
+					break;
+				}
+				case "": {
+					break;
+				}
+				case null: {
+					break;
+				}
+				default: {
+					$unknown++;
+					$total++;
+				}
 			}
-			case "BEAR": {
-				$bear++;
-				$total++;
-				break;
-			}
-			case "RAZA": {
-				$raza++;
-				$total++;
-				break;
-			}
-			case "RAZB": {
-				$razb++;
-				$total++;
-				break;
-			}
-			case "RZCB": {
-				$rzcb++;
-				$total++;
-				break;
-			}
-			case "SNOW": {
-				$snow++;
-				$total++;
-				break;
-			}
-			case "MRPH": {
-				$mrph++;
-				$total++;
-				break;
-			}
-			case "COCO": {
-				$coco++;
-				$total++;
-				break;
-			}
-			case "PHEX": {
-				$phex++;
-				$total++;
-				break;
-			}
-			case "MESH": {
-				$mesh++;
-				$total++;
-				break;
-			}
-			case "GOLD": {
-				$gold++;
-				$total++;
-				break;
-			}
-			case "MLDK": {
-				$mldk++;
-				$total++;
-				break;
-			}
-			case "MUTE": {
-				$mute++;
-				$total++;
-				break;
-			}
-			case "MTLL": {
-				$mtll++;
-				$total++;
-				break;
-			}
-			case "GIFT": {
-				$gift++;
-				$total++;
-				break;
-			}
-			case "QTEL": {
-				$qtel++;
-				$total++;
-				break;
-			}
-			case "GNUC": {
-				$gnuc++;
-				$total++;
-				break;
-			}
-			case "GNUT": {
-				$gnut++;
-				$total++;
-				break;
-			}
-			case "GDNA": {
-				$gdna++;
-				$total++;
-				break;
-			}
-			case "AGIO": {
-				$agio++;
-				$total++;
-				break;
-			}
-			case "iswi": {
-				$iswi++;
-				$total++;
-				break;
-			}
-			case "ACQL": {
-				$acql++;
-				$total++;
-				break;
-			}
-			case "ACQX": {
-				$acql++;
-				$total++;
-				break;
-			}
-			case "GTKG": {
-				$gtkg++;
-				$total++;
-				break;
-			}
-			case "TFLS": {
-				$tfls++;
-				$total++;
-				break;
-			}
-			case "FSCP": {
-				$fscp++;
-				$total++;
-				break;
-			}
-			case "KIWI": {
-				$kiwi++;
-				$total++;
-				break;
-			}
-			case "SWAP": {
-				$swap++;
-				$total++;
-				break;
-			}
-			case "MNAP": {
-				$mnap++;
-				$total++;
-				break;
-			}
-			case "JTEL": {
-				$jtel++;
-				$total++;
-				break;
-			}
-			case "AMP3": {
-				$amp3++;
-				$total++;
-				break;
-			}
-			case "AP2P": {
-				$ap2p++;
-				$total++;
-				break;
-			}
-			case "GCII": {	//PHPGnuCacheII GWC
-				$test++;
-				$total++;
-				break;
-			}
-			case "CHTC": {	//CheaterCache GWC
-				$test++;
-				$total++;
-				break;
-			}
-			case "TEST": {	//Other GWCs
-				$test++;
-				$total++;
-				break;
-			}
-			case "SKLL": {	//Skulls GWC
-				$test++;
-				$total++;
-				break;
-			}
-			case "BAZK": {	//Bazooka GWC
-				$test++;
-				$total++;
-				break;
-			}
-			case "CANN": {	//Skulls clone...
-				$test++;
-				$total++;
-				break;
-			}
-			case "PGDB": {	//Just in case the format is changed for the scanner :D
+		}
+	}
+	//Skimming For GWC Scanner and Beacon Cache within the TEST name:
+	if (empty($all_clients) != true) {
+		foreach ($ver as $veriois) {
+			$veriois = substr($veriois , 0, 4);
+			if ($veriois == "PGDB") {
 				$pgdb++;
-				$total++;
-				break;
 			}
-			case "BCON": {	//Beacon Cache GWC Self-Input
-				break;
-			}
-			case "AENE": {	//Aenea GWC Scanner
-				$aene++;
-				$total++;
-				break;
-			}
-			case " ": {
-				break;
-			}
-			case "\r\n": {
-				break;
-			}
-			case "": {
-				break;
-			}
-			case null: {
-				break;
-			}
-			default: {
-				$unknown++;
-				$total++;
+			if ($veriois == "BCON") {
+				$bcon++;
 			}
 		}
 	}
-}
-//Skimming For GWC Scanner and Beacon Cache within the TEST name:
-if (empty($all_clients)) {
-}
-else {
-	foreach ($ver as $veriois) {
-		$veriois = substr($veriois , 0, 4);
-		if ($veriois == "PGDB") {
-			$pgdb++;
-		}
-		if ($veriois == "BCON") {
-			$bcon++;
-		}
+	$test = $test - $pgdb;			//Because the scanner is seen as a GWCache too.
+	$test = $test - $bcon;			//Because Beacon Cache pings differently than its self-input.
+	$mute = $mtll + $mute;			//Mutella Vendor Code Combine...
+	if ($test <= 0) {
+		$test = false;				//To Kill The Ghost "0"
 	}
-}
-$test = $test - $pgdb;			//Because the scanner is seen as a GWCache too.
-$test = $test - $bcon;			//Because Beacon Cache pings differently than its self-input.
-$mute = $mtll + $mute;			//Mutella Vendor Code Combine...
-if ($test <= 0) {
-	$test = false;				//To Kill The Ghost "0"
-}
-if ($mute <= 0) {
-	$mute = false;				//To Kill The Ghost "0"
-}
-//Client Unique Requests Output Combine:
+	if ($mute <= 0) {
+		$mute = false;				//To Kill The Ghost "0"
+	}
+	//Client Unique Requests Output Combine:
 	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.limewire.com/\">Limewire</a>:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://en.wikipedia.org/wiki/BearShare\">Bearshare</a>:</td><td bgcolor=\"#ECECEC\"> ".$bear."</td></tr>\r\n";
@@ -492,14 +489,15 @@ if ($mute <= 0) {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gtk-gnutella.sourceforge.net/en/?page=news\">GTK Gnutella</a>:</td><td bgcolor=\"#ECECEC\"> ".$gtkg."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://acqlite.sourceforge.net/\">Acqlite</a>:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.acquisitionp2p.com/\">Acquisition</a>:</td><td bgcolor=\"#ECECEC\"> ".$acqx."</td></tr>\r\n";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://aresgalaxy.sourceforge.net/\">Ares</a>:</td><td bgcolor=\"#ECECEC\"> ".$ares."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Star Control:</td><td bgcolor=\"#ECECEC\"> ".$fscp."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AMP3:</td><td bgcolor=\"#ECECEC\"> ".$amp3."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AP2P:</td><td bgcolor=\"#ECECEC\"> ".$ap2p."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gcachescan.jonatkins.com/\">GWC Scan</a>:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://crawler.trillinux.org/\">Aenea Hub Scan</a>:</td><td bgcolor=\"#ECECEC\"> ".$aene."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://sourceforge.net/projects/beaconcache/\">Beacon Cache</a>:</td><td bgcolor=\"#ECECEC\"> ".$bcon."</td></tr>\r\n";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">URL Submit:</td><td bgcolor=\"#ECECEC\"> ".$url_submit."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Unknown:</td><td bgcolor=\"#ECECEC\"> ".$unknown."</td></tr>\r\n";
-return $clientlist;
+	return $clientlist;
 }
 ?>

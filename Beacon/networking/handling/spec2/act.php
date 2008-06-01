@@ -2,6 +2,10 @@
 //##################
 ///GWebCache Spec. 2 Procedure:
 //##################
+////////Checking For Partial Execution:
+if ($gwc_php != "yes") {
+	die("Partial Execution NOT Allowed");
+}
 if ($cache_spec == "2") {
 save_client($client, $version);
 ///Decide Whether To Accept Ping Or Do A Pong...

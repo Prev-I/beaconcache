@@ -51,14 +51,14 @@ return $output;
 }
 //////////////////U - URLs:
 function output_url_old($alt_cache) {
-if ($alt_cache) {
+if ($alt_cache == true) {
 	$output = $alt_cache;
 return $output;
 }
 }
 //////////////////H - Hosts:
 function output_host_old($host) {
-if ($host) {
+if ($host == true) {
 	$output = $host;
 	}
 return $output;

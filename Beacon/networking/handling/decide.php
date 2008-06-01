@@ -2,6 +2,10 @@
 //##################
 ///GWebCache Spec. Decision Point:
 //##################
+////////Checking For Partial Execution:
+if ($gwc_php != "yes") {
+	die("Partial Execution NOT Allowed");
+}
 ////////Universal Variables:
 if ($ovr_active) {
 $local_override = local_override();		//Block Override Variable

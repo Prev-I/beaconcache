@@ -2,6 +2,10 @@
 //#############
 ///Ponging The Cache Name
 //#############
+////////Checking For Partial Execution:
+if ($gwc_php != "yes") {
+	die("Partial Execution NOT Allowed");
+}
 if ($ping == "1") {
 	stats_write_extended();	//Extended Feature Requests Stats
 	if ($which_gnutella == false && $cache_spec == "1" && $g1_callout == "gnutella") {

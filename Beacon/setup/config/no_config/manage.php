@@ -2,6 +2,10 @@
 ////////###########################
 ////////This script checks the values in the settings.php file.
 ////////###########################
+////////Checking For Partial Execution:
+if ($gwc_php != "yes") {
+	die("Partial Execution NOT Allowed");
+}
 ////////Cache Address:
 if ($cacheaddress_settings == false) {
 	$cacheaddress_settings = CACHE_ADDRESS;

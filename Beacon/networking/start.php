@@ -2,6 +2,10 @@
 //#############
 ///Beginning Processing
 //#############
+////////Checking For Partial Execution:
+if ($gwc_php != "yes") {
+	die("Partial Execution NOT Allowed");
+}
 //Detect PHP Version
 if (phpversion() < "5.0.0") { 
 	die("You need to upgrade your PHP version to at least version 5.0.0");
@@ -17,11 +21,20 @@ if ($g1_active == false && $g2_active == false && $kad_active == false) {
 if ($g1_active == true) {
 	$g1_callout = "gnutella";						//Gnutella Enabled
 }
+else {
+	$g1_callout = false;							//Gnutella Disabled
+}
 if ($g2_active == true) {
 	$g2_callout = "gnutella2";						//Gnutella2 Enabled
 }
+else {
+	$g2_callout = false;							//Gnutella2 Disabled
+}
 if ($kad_active == true) {
 	$kad_callout = "kad";							//Kademlia Enabled
+}
+else {
+	$kad_callout = false;							//Kad Enabled
 }
 /////////////////////////////////////////////////
 //Current Folder:
