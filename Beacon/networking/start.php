@@ -31,10 +31,10 @@ else {
 	$g2_callout = false;							//Gnutella2 Disabled
 }
 if ($kad_active == true) {
-	$kad_callout = "kad";							//Kademlia Enabled
+	$kad_callout = "kad";							//Kad Enabled
 }
 else {
-	$kad_callout = false;							//Kad Enabled
+	$kad_callout = false;							//Kad Disabled
 }
 /////////////////////////////////////////////////
 //Current Folder:
