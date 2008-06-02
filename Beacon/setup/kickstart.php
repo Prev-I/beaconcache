@@ -10,11 +10,12 @@ $curr_location = $_SERVER["PHP_SELF"];				//Folder of gwc.php
 $curr_location = str_ireplace("setup/kickstart.php", "", $curr_location);
 //Server Name Detect:
 if ($_SERVER["SERVER_NAME"] != false) {
-	$curr_name = $_SERVER["SERVER_NAME"];
+	//$curr_name = $_SERVER["SERVER_NAME"];
 }
 else {
-	$curr_name = $_SERVER["HTTP_HOST"];
+	//$curr_name = $_SERVER["HTTP_HOST"];
 }
+$curr_name = "";
 //Server Port Detect:
 if ($_SERVER["SERVER_PORT"] != false) {
 	$curr_port = $_SERVER["SERVER_PORT"];
