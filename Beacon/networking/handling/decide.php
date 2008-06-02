@@ -25,6 +25,7 @@ $bfile = var_bfile();					//BFile Variable To Ask For Hosts And URLs
 $gwcs = var_gwcs();						//Exactly Like urlfile, but combined with hostfile (For the support of spec. 3 draft)
 $statfile = var_statfile();				//Statfile Variable To Ask For Stats
 ////////Spec. 2 Variables:
+$which_gnutella = var_net();			//Spec. 2 Network Variable
 $do_ping = var_updates();				//Update Variable
 $give_info = var_info();				//Cache Info Variable
 $do_request = var_get();				//Get Variable

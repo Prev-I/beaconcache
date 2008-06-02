@@ -36,9 +36,6 @@ require "networking/handling/stale_gwc.php";		//Records Bad GWCs Script
 require "logs/logging.php";							//Error Logging-To-File Resources Script
 require "networking/handling/connect.php";			//GWC Retry Script
 /////////////////////////////////////////////////
-///Get Which Network To Serve.
-$which_gnutella = var_net();						//Spec. 2 Variable!
-/////////////////////////////////////////////////
 //Stats
 include "tracking/stats.php";						//Counting Stats
 /////////////////////////////////////////////////
