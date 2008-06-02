@@ -116,7 +116,7 @@ if ($ip_inprocessing_old == true || $cache_url_inprocessing_old == true) {
 	$cache_spec = "1";
 }
 ////////If None Yet:
-if ($cache_spec != "1" || $cache_spec != "2") {
+if ($cache_spec != "1" && $cache_spec != "2") {
 	$cache_spec = "1";
 }
 //#################################Post Specification Check Variable Handling:
