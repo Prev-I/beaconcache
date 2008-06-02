@@ -234,6 +234,7 @@ if ($expire_url == false) {
 					if ($success_connection == true) {
 						$age[$marker] = time();
 					}
+					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
 					$marker++;
 				}
 				if ($gnutella_counter > $g1_max_url_size) {
@@ -292,6 +293,7 @@ if ($expire_url == false) {
 					if ($success_connection == true) {
 						$age[$marker] = time();
 					}
+					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
 					$marker++;
 				}
 				if ($gnutella_counter > $g2_max_url_size) {
@@ -350,6 +352,7 @@ if ($expire_url == false) {
 					if ($success_connection == true) {
 						$age[$marker] = time();
 					}
+					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
 					$marker++;
 				}
 				if ($gnutella_counter > $kad_max_url_size) {

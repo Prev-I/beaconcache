@@ -78,7 +78,7 @@ function connect_retry($network, $cache_url_inprocessing, $fsockopen_active, $po
 			$existed_alittle = true;
 		}
 		elseif ($fsockopen_active == false) {
-			$cache_url_inprocessing = $cache_url_inprocessing;
+			$cache_url_inprocessing = false;
 		}
 		else {	//If Connected, Will Try To See If It's A Cache Or Not	
 			$folder_carry_later = $folder_carry_later."?ping=1&client=TEST&version=".$very_short_name."&net=".$network;	//Adding The Ping Command
