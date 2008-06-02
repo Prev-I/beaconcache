@@ -26,7 +26,7 @@ if(file_exists("kad/hosts/store.dat") == false) {
 //Including the write-to-file function:
 require "networking/handling/write.php";
 //GWC Connect Script:
-require "networking/handling/connect.php";
+//require "networking/handling/connect.php";
 ///////////Skimming GET Variables Of PHP Escape Codes:
 function remove_escapes($task_str) {
 	$task_str = str_ireplace("\r", "", $task_str);
@@ -90,7 +90,16 @@ function remove_escapes($task_str) {
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
 					<br />
-					<div align="left">	
+					<div align="left">
+						<b>Insert Target URL:</b>
+						<br />
+						<form method="post" action="?kick=1">
+						<input type="text" id="url" name="url" value="http://">
+						<br />
+						<br />
+						<center><input type="submit" value="Kickstart!!" /></center>
+						</form>
+						<br />
 					</div>
 				</td>
 			</tr>
