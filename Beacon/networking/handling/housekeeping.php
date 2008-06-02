@@ -235,6 +235,7 @@ if ($expire_url == false) {
 					if ($success_connection == true) {
 						$age[$marker] = time();
 					}
+					$success_connection = false;
 					$engine[$marker] = $engine2[$marker];
 					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
 					$marker++;
@@ -296,6 +297,7 @@ if ($expire_url == false) {
 					if ($success_connection == true) {
 						$age[$marker] = time();
 					}
+					$success_connection = false;
 					$engine[$marker] = $engine2[$marker];
 					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
 					$marker++;
@@ -357,6 +359,7 @@ if ($expire_url == false) {
 					if ($success_connection == true) {
 						$age[$marker] = time();
 					}
+					$success_connection = false;
 					$engine[$marker] = $engine2[$marker];
 					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
 					$marker++;
