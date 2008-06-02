@@ -119,8 +119,6 @@ if ($cache_spec != "1" || $cache_spec != "2") {
 	$cache_spec = "1";
 }
 //#################################Post Specification Check Variable Handling:
-////////Variable Validation:
-require "networking/handling/validation.php";	//Validating Some Variable...
 ////////For The Spec. 1 Updating Without The Update Variable:
 if ($do_ping == false && $do_request == false && $cache_spec == "1") {
 	if ($cache_url_inprocessing == true || $ip_inprocessing == true) {
@@ -140,6 +138,8 @@ if ($client == false && $ping == false && $version == false && $hostfile == fals
 		$cache_spec = "none";
 	}
 }
+////////Variable Validation:
+require "networking/handling/validation.php";	//Validating Some Variable...
 ////////Clustering Info For Spec. 2
 if ($cache_spec == "2") {
 	if ($cluster == true) {
