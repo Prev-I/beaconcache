@@ -330,6 +330,26 @@
 						}
 					?>
 					<br />
+					Checking die: <?php
+						if (function_exists("die") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking exit: <?php
+						if (function_exists("exit") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking substr: <?php
 						if (function_exists("substr") == true) {
 							echo("<font color=\"green\">Operational</font>");
