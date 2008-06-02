@@ -11,7 +11,7 @@
 ////////////////////////////Cache Name And Version
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
 define("CACHE_VERSION",	"0.3.6.0");					//Version number of this cache.
-define("CACHE_BUILD",	"RC4");						//Is this cache alpha or beta?
+define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
 define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION." ".CACHE_BUILD);	//Name And Version Number Combined
 $this_cache = CACHE_NAME;							//Just The Name
 $just_cache_vs = CACHE_VERSION;						//Just The Version
@@ -34,7 +34,6 @@ require "networking/handling/spec2/respond.php";	//Ping - Pong Response Resource
 require "networking/handling/write.php";			//Writing-To-File Resources Script
 require "networking/handling/stale_gwc.php";		//Records Bad GWCs Script
 require "logs/logging.php";							//Error Logging-To-File Resources Script
-require "networking/handling/connect.php";			//GWC Retry Script
 /////////////////////////////////////////////////
 //Stats
 include "tracking/stats.php";						//Counting Stats
