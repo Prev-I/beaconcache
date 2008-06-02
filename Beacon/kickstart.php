@@ -7,7 +7,7 @@
 /////////Finding Beacon's Central Folder:
 //Current Folder:
 $curr_location = $_SERVER["PHP_SELF"];				//Folder of gwc.php
-$curr_location = str_ireplace("setup/kickstart.php", "", $curr_location);
+$curr_location = str_ireplace("/kickstart.php", "", $curr_location);
 //Server Name Detect:
 if ($_SERVER["SERVER_NAME"] != false) {
 	//$curr_name = $_SERVER["SERVER_NAME"];
