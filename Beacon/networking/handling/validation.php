@@ -1,4 +1,31 @@
 <?php
+//#####################
+//##Extension Of Variable Validation:
+//#####################
+////////Blocking Browser Updates(IE, Firefox, etc.):
+function browser_check() {
+	$name_browsed = false;
+	if (isset($_SERVER["HTTP_USER_AGENT"]) == true) {
+		$user_gnut_agent = $_SERVER["HTTP_USER_AGENT"];
+		$user_find = stristr($user_gnut_agent, "mozilla");
+		$user_find2 = stristr($user_gnut_agent, "gecko");
+		$user_find3 = stristr($user_gnut_agent, "MSIE");
+		$user_find4 = stristr($user_gnut_agent, "windows");
+		$user_find5 = stristr($user_gnut_agent, "firefox");
+		if ($user_find == true || $user_find2 == true || $user_find3 == true || $user_find4 == true || $user_find5 == true) {
+			$name_browsed = true;
+		}
+	}
+	return $name_browsed;
+}
+$browser_decider = browser_check();
+if ($browser_decider == true && $local_override == false) {
+	if ($ip_inprocessing == true) {
+		save_warning();
+		log_major($log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+		die("WARNING: Web Browsers Not Allowed To Update An IP");
+	}
+}
 ////////Client Variable Judgement:
 if ($client == false && $cache_spec != "none") {
 	save_warning();
@@ -66,30 +93,6 @@ if ($ip_inprocessing == true) {
 			log_major($log_major_active, "NOT AN IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 			die("WARNING: Invalid IP");
 		}
-	}
-}
-////////Blocking Browser Updates(IE, Firefox, etc.):
-function browser_check() {
-	$name_browsed = false;
-	if (isset($_SERVER["HTTP_USER_AGENT"]) == true) {
-		$user_gnut_agent = $_SERVER["HTTP_USER_AGENT"];
-		$user_find = stristr($user_gnut_agent, "mozilla");
-		$user_find2 = stristr($user_gnut_agent, "gecko");
-		$user_find3 = stristr($user_gnut_agent, "MSIE");
-		$user_find4 = stristr($user_gnut_agent, "windows");
-		$user_find5 = stristr($user_gnut_agent, "firefox");
-		if ($user_find == true || $user_find2 == true || $user_find3 == true || $user_find4 == true || $user_find5 == true) {
-			$name_browsed = true;
-		}
-	}
-	return $name_browsed;
-}
-$browser_decider = browser_check();
-if ($browser_decider == true && $local_override == false) {
-	if ($ip_inprocessing == true) {
-		save_warning();
-		log_major($log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-		die("WARNING: Web Browsers Not Allowed To Update An IP");
 	}
 }
 ?>

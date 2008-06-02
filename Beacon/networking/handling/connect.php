@@ -1,5 +1,8 @@
 <?php
-function connect_retry($network, $cache_url_inprocessing, $fsockopen_active, $port_nonstandard, $timeout_time) {
+//#################
+//##Connect to URLs.
+//#################
+function connect_try($network, $cache_url_inprocessing, $fsockopen_active, $port_nonstandard, $timeout_time) {
 	if($network == "gnutella" || $network == "gnutella2" || $network == "kad") {
 		if (strstr($cache_url_inprocessing, "nyud.net") == true) {
 			$d_count++;

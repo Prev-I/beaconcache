@@ -140,7 +140,7 @@ if ($client == false && $ping == false && $version == false && $hostfile == fals
 	}
 }
 ////////Variable Validation:
-require "networking/handling/validation.php";	//Validating Some Variable...
+include "networking/handling/validation.php";	//Validating Some Variable...
 ////////Clustering Info For Spec. 2
 if ($cache_spec == "2") {
 	if ($cluster == true) {

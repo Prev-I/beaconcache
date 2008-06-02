@@ -172,7 +172,7 @@ if ($expire_host == false) {
 	}
 }
 //Checking URL Listings...
-function control_url($which_net, $g1_max_url_size, $g2_max_url_size, $kad_max_url_size, $expire_url, $extended, $fsockopen_active, $port_nonstandard, $timeout_time) {
+function control_url($which_net, $g1_max_url_size, $g2_max_url_size, $kad_max_url_size, $expire_url, $extended) {
 if ($expire_url == false) {
 	$expire_url = 86400;
 }
@@ -228,16 +228,6 @@ if ($expire_url == false) {
 							$age[$marker] = 1;
 						}
 					}
-					$agero[$marker] = time() - $age[$marker];
-					if ($agero[$marker] >= $expire_url) {
-						$success_connection = connect_retry($which_net, $third_point[$marker], $fsockopen_active, $port_nonstandard, $timeout_time);
-					}
-					if ($success_connection == true) {
-						$age[$marker] = time();
-					}
-					$success_connection = false;
-					$engine[$marker] = $engine2[$marker];
-					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
 					$marker++;
 				}
 				if ($gnutella_counter > $g1_max_url_size) {
@@ -290,16 +280,6 @@ if ($expire_url == false) {
 							$age[$marker] = 1;
 						}
 					}
-					$agero[$marker] = time() - $age[$marker];
-					if ($agero[$marker] >= $expire_url) {
-						$success_connection = connect_retry($which_net, $third_point[$marker], $fsockopen_active, $port_nonstandard, $timeout_time);
-					}
-					if ($success_connection == true) {
-						$age[$marker] = time();
-					}
-					$success_connection = false;
-					$engine[$marker] = $engine2[$marker];
-					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
 					$marker++;
 				}
 				if ($gnutella_counter > $g2_max_url_size) {
@@ -352,16 +332,6 @@ if ($expire_url == false) {
 							$age[$marker] = 1;
 						}
 					}
-					$agero[$marker] = time() - $age[$marker];
-					if ($agero[$marker] >= $expire_url) {
-						$success_connection = connect_retry($which_net, $third_point[$marker], $fsockopen_active, $port_nonstandard, $timeout_time);
-					}
-					if ($success_connection == true) {
-						$age[$marker] = time();
-					}
-					$success_connection = false;
-					$engine[$marker] = $engine2[$marker];
-					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
 					$marker++;
 				}
 				if ($gnutella_counter > $kad_max_url_size) {
@@ -398,7 +368,7 @@ if ($cache_spec == "1" && $g1_callout == "gnutella") {
 		control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
 	}
 	if ($urlfile == true || $cache_url_inprocessing == true) {
-		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url, $fsockopen_active, $port_nonstandard, $timeout_time);
+		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
 	}
 }
 //////////////Specification 2 Listings Rebuild:
@@ -406,15 +376,15 @@ if ($cache_spec == "1" && $g1_callout == "gnutella") {
 if ($cache_spec == "2" && $do_request == true) {
 	if ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
 		control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
-		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url, $fsockopen_active, $port_nonstandard, $timeout_time);
+		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
 	}
 	elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
 		control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
-		control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url, $fsockopen_active, $port_nonstandard, $timeout_time);
+		control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
 	}
 	elseif ($which_gnutella == "kad" && $kad_callout == "kad") {
 		control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
-		control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url, $fsockopen_active, $port_nonstandard, $timeout_time);
+		control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
 	}
 }
 ///Rebuild On Update:
@@ -424,7 +394,7 @@ elseif ($cache_spec == "2" && $do_ping == true) {
 			control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
 		}
 		if ($cache_url_inprocessing == true) {
-			control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url, $fsockopen_active, $port_nonstandard, $timeout_time);
+			control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
 		}
 	}
 	elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
@@ -432,7 +402,7 @@ elseif ($cache_spec == "2" && $do_ping == true) {
 			control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
 		}
 		if ($cache_url_inprocessing == true) {
-			control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url, $fsockopen_active, $port_nonstandard, $timeout_time);
+			control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
 		}
 	}
 	elseif ($which_gnutella == "kad" && $kad_callout == "kad") {
@@ -440,7 +410,7 @@ elseif ($cache_spec == "2" && $do_ping == true) {
 			control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
 		}
 		if ($cache_url_inprocessing == true) {
-			control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url, $fsockopen_active, $port_nonstandard, $timeout_time);
+			control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
 		}
 	}
 }

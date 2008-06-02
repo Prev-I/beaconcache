@@ -1,4 +1,9 @@
 <?php
+//#################
+//##Updating BAD URL Listings:
+//Used to track bad URLs.
+//And to limit bad URL reconnects.
+//#################
 function bad_gwc_add($network, $cache_url_submit) {
 	//Checking For The Listing Files
 	if (file_exists("gnutella/caches/bad/store.dat") == false) {
