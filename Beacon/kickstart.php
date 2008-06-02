@@ -4,55 +4,29 @@
 //###################
 //Kickstart Script:
 //###################
-/////////Finding Beacon's Central Folder:
-//Current Folder:
-$curr_location = $_SERVER["PHP_SELF"];				//Folder of gwc.php
-$curr_location = str_ireplace("/kickstart.php", "", $curr_location);
-//Server Name Detect:
-if ($_SERVER["SERVER_NAME"] != false) {
-	//$curr_name = $_SERVER["SERVER_NAME"];
-}
-else {
-	//$curr_name = $_SERVER["HTTP_HOST"];
-}
-$curr_name = "";
-//Server Port Detect:
-if ($_SERVER["SERVER_PORT"] != false) {
-	$curr_port = $_SERVER["SERVER_PORT"];
-}
-else {
-	$curr_port = 80;
-}
-//Server Address Detect:
-if ($curr_port == 80) {
-	$this_cache_detect = $curr_name.$curr_location;
-}
-elseif ($curr_port != 80) {
-	$this_cache_detect = $curr_name.":".$curr_port.$curr_location;
-}
 //Making sure files exist...
-if(file_exists($this_cache_detect."gnutella/hosts/store.dat") == false) {
-	$altcreate = fopen($this_cache_detect."gnutella/hosts/store.dat", "x");
+if(file_exists("gnutella/hosts/store.dat") == false) {
+	$altcreate = fopen("gnutella/hosts/store.dat", "x");
 	flock($altcreate, LOCK_EX);
 	flock($altcreate, LOCK_UN);
 	fclose($altcreate);
 }
-if(file_exists($this_cache_detect."gnutella2/hosts/store.dat") == false) {
-	$altcreate2 = fopen($this_cache_detect."gnutella2/hosts/store.dat", "x");
+if(file_exists("gnutella2/hosts/store.dat") == false) {
+	$altcreate2 = fopen("gnutella2/hosts/store.dat", "x");
 	flock($altcreate2, LOCK_EX);
 	flock($altcreate2, LOCK_UN);
 	fclose($altcreate2);
 }
-if(file_exists($this_cache_detect."kad/hosts/store.dat") == false) {
-	$altcreate2 = fopen($this_cache_detect."kad/hosts/store.dat", "x");
+if(file_exists("kad/hosts/store.dat") == false) {
+	$altcreate2 = fopen("kad/hosts/store.dat", "x");
 	flock($altcreate2, LOCK_EX);
 	flock($altcreate2, LOCK_UN);
 	fclose($altcreate2);
 }
 //Including the write-to-file function:
-require $this_cache_detect."networking/handling/write.php";
+require "networking/handling/write.php";
 //GWC Connect Script:
-require $this_cache_detect."networking/handling/connect.php";
+require "networking/handling/connect.php";
 ///////////Skimming GET Variables Of PHP Escape Codes:
 function remove_escapes($task_str) {
 	$task_str = str_ireplace("\r", "", $task_str);
