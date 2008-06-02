@@ -230,10 +230,10 @@ if ($expire_url == false) {
 					}
 					$agero[$marker] = time() - $age[$marker];
 					if ($agero[$marker] >= $expire_url) {
-						//$success_connection = connect_retry($which_net, $third_point[$marker], $fsockopen_active, $port_nonstandard);
+						$success_connection = connect_retry($which_net, $third_point[$marker], $fsockopen_active, $port_nonstandard);
 					}
 					if ($success_connection == true) {
-						//$age[$marker] = time();
+						$age[$marker] = time();
 					}
 					$engine[$marker] = $engine2[$marker];
 					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
@@ -291,10 +291,10 @@ if ($expire_url == false) {
 					}
 					$agero[$marker] = time() - $age[$marker];
 					if ($agero[$marker] >= $expire_url) {
-						//$success_connection = connect_retry($which_net, $third_point[$marker], $fsockopen_active, $port_nonstandard);
+						$success_connection = connect_retry($which_net, $third_point[$marker], $fsockopen_active, $port_nonstandard);
 					}
 					if ($success_connection == true) {
-						//$age[$marker] = time();
+						$age[$marker] = time();
 					}
 					$engine[$marker] = $engine2[$marker];
 					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
@@ -352,10 +352,10 @@ if ($expire_url == false) {
 					}
 					$agero[$marker] = time() - $age[$marker];
 					if ($agero[$marker] >= $expire_url) {
-						//$success_connection = connect_retry($which_net, $third_point[$marker], $fsockopen_active, $port_nonstandard);
+						$success_connection = connect_retry($which_net, $third_point[$marker], $fsockopen_active, $port_nonstandard);
 					}
 					if ($success_connection == true) {
-						//$age[$marker] = time();
+						$age[$marker] = time();
 					}
 					$engine[$marker] = $engine2[$marker];
 					$second_point[$marker] = $third_point[$marker]."|".$age[$marker]."|".$engine[$marker]."|".$date_sve[$marker]."|".$pong_http_cache_engine[$marker];
