@@ -12,7 +12,7 @@
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
 define("CACHE_VERSION",	"0.3.6.0");					//Version number of this cache.
 define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
-define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION." ".CACHE_BUILD);	//Name And Version Number Combined
+define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION."".CACHE_BUILD);	//Name And Version Number Combined
 $this_cache = CACHE_NAME;							//Just The Name
 $just_cache_vs = CACHE_VERSION;						//Just The Version
 $cache_ver = CACHE_FULL;							//Name And Version Number
