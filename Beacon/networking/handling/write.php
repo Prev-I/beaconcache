@@ -173,9 +173,8 @@ function too_early($incoming_judge, $connect_times) {
 	foreach($tracker_a as $full_track) {
 		list($curr_now_ip, $age_read) = explode("|", $full_track);
 		$diff_age = $age_now - $age_read;
-		if ($diff_age < "3600") {
+		if ($diff_age < 3300) {
 			if ($curr_now_ip == $incoming_judge) {
-				$truth = "yes";
 				$counter++;
 			}
 		}

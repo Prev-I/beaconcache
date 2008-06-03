@@ -119,6 +119,7 @@ else {
 	log_minor($log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 	save_warning();
 }
+echo ("i|update|period|".$expire_hosts_num."\r\n");
 }
 if ($cache_url_inprocessing == true) {
 //##############URL Check:
@@ -369,10 +370,8 @@ else {
 	save_warning();
 	log_minor($log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
+//echo ("i|update|period|".$expire_urls_num."\r\n");
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
-}
-else {
-	//die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
 }
 }
 //########################
@@ -483,6 +482,7 @@ else {
 	save_warning();
 	log_minor($log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 }
+echo ("i|update|period|".$expire_hosts_num."\r\n");
 }
 if ($cache_url_inprocessing == true) {
 //##############URL Check:
@@ -741,10 +741,8 @@ else {
 	save_warning();
 	log_minor($log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
+//echo ("i|update|period|".$expire_urls_num."\r\n");
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
-}
-else {
-	//die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
 }
 }
 //########################
@@ -855,6 +853,7 @@ else {
 	save_warning();
 	log_minor($log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 }
+echo ("i|update|period|".$expire_hosts_num."\r\n");
 }
 if ($cache_url_inprocessing == true) {
 //##############URL Check:
@@ -1113,10 +1112,8 @@ else {
 	save_warning();
 	log_minor($log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 }
+//echo ("i|update|period|".$expire_urls_num."\r\n");
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
-}
-else {
-	//die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
 }
 }
 else {
@@ -1244,7 +1241,7 @@ else {
 }
 //##############Outputting Result:
 if ($pong_g1_output != null || $pong_g1_output == true) {
-	echo ($pong_g1_output);
+	echo ($pong_g1_output."i|access|period|3300\r\n");
 }
 else {
 	echo ("i|nothing\r\n");
@@ -1365,7 +1362,7 @@ for ($j = 0; $j < $output_g2_urls_num;) {
 }
 //##############Outputting Result:
 if ($pong_g2_output != null || $pong_g2_output == true) {
-	echo ($pong_g2_output);
+	echo ($pong_g2_output."i|access|period|3300\r\n");
 }
 else {
 	echo ("i|nothing");
@@ -1486,7 +1483,7 @@ for ($j = 0; $j < $output_kad_urls_num;) {
 }
 //##############Outputting Result:
 if ($pong_kad_output != null || $pong_kad_output == true) {
-	echo ($pong_kad_output);
+	echo ($pong_kad_output."i|access|period|3300\r\n");
 }
 else {
 	echo ("i|nothing");
