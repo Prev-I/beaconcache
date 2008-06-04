@@ -52,7 +52,7 @@ function replace_code($name) {
 	$name = str_ireplace("TEST PGDBScan" , "<a href=\"http://gcachescan.jonatkins.com/\">Jon Atkins GWC Scan</a>", $name);
 	$name = str_ireplace("TEST BCON" , "GWC / <a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
 	$name = str_ireplace("TESTBazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka GWC</a>", $name);
-	$name = str_ireplace("CANN" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a> Mod", $name);
+	$name = str_ireplace("CANN" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a> Mod / Cannon", $name);
 	$name = str_ireplace("BAZK" , "GWC / <a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
 	$name = str_ireplace("SKLL" , "GWC / <a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
 	$name = str_ireplace("BCON" , "URL-ADD / <a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
@@ -70,7 +70,7 @@ function replace_ping_code($name) {
 	$name = str_ireplace("Beacon Cache" , "<a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
 	$name = str_ireplace("Bazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
 	$name = str_ireplace("Skulls" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
-	$name = str_ireplace("Cannon" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a> Mod", $name);
+	$name = str_ireplace("Cannon" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a> Mod / Cannon", $name);
 	//Returning Output:
 	return $name;
 }
