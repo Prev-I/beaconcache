@@ -16,7 +16,7 @@
 	}
 function replace_code($name) {
 	//Client Name Conversion:
-	$name = str_ireplace("LIME" , "<a href=\"http://limewire.com/\">Limewire</a>", $name);
+	$name = str_ireplace("LIME" , "<a href=\"http://limewire.com/\">LimeWire</a>", $name);
 	$name = str_ireplace("BEAR" , "<a href=\"http://en.wikipedia.org/wiki/BearShare\">BearShare</a>", $name);
 	$name = str_ireplace("RAZA" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza</a>", $name);
 	$name = str_ireplace("RAZB" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza Beta</a>", $name);
