@@ -430,7 +430,7 @@ if ($ip_log_new == false) {
 		for ($restrict = $marker; $restrict > 0; $restrict--) {
 			$ager[$marker2] = time() - $age[$marker2];
 			if ($ager[$marker2] < $expire_ip_tracking) {
-				fwrite($control_reader2, $second_point[$marker2]);
+				fwrite($control_reader, $second_point[$marker2]);
 			}
 			$marker2++;
 		}
