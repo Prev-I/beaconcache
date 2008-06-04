@@ -416,19 +416,17 @@ if ($ip_log_new == false) {
 	flock($control_reader, LOCK_EX);
 	$obtain_ip_tracking = file("tracking/store.dat");
 	$ip_tracking_counter = count($obtain_ip_tracking);
-	flock($control_reader, LOCK_UN);
-	fclose($control_reader);
 	if ($ip_tracking_counter >= 1) {
 		$marker = 0;
 		$marker2 = 0;
 		foreach ($obtain_ip_tracking as $list_point) {
 			$second_point[$marker] = $list_point;
-			//$second_point[$marker] = rtrim($second_point[$marker]);
+			$second_point[$marker] = rtrim($second_point[$marker]);
+			$second_point[$marker] .= "\r\n";
 			list( , $age[$marker]) = explode("|", $second_point[$marker]);
 			$marker++;
 		}
-		$control_reader2 = fopen("tracking/store.dat", "w+");
-		flock($control_reader2, LOCK_EX);
+		ftruncate($control_reader, 0);
 		for ($restrict = $marker; $restrict > 0; $restrict--) {
 			$ager[$marker2] = time() - $age[$marker2];
 			if ($ager[$marker2] < $expire_ip_tracking) {
@@ -436,9 +434,9 @@ if ($ip_log_new == false) {
 			}
 			$marker2++;
 		}
-		flock($control_reader2, LOCK_UN);
-		fclose($control_reader2);
 	}
+	flock($control_reader, LOCK_UN);
+	fclose($control_reader);
 }
 ///////////////
 if (filesize("tracking/store.dat") > $hardlimit1) {

@@ -165,6 +165,8 @@ function too_early($incoming_judge, $connect_times) {
 	flock($reader10, LOCK_EX);
 	$age_now = time();
 	$counter = 0;
+	$incoming_judge = rtrim($incoming_judge);
+	$age_now = rtrim($age_now);
 	$incoming_full = $incoming_judge."|".$age_now."\r\n";
 	fwrite($reader10, $incoming_full);
 	$tracker_a = file("tracking/store.dat");
