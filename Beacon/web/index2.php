@@ -63,11 +63,12 @@ function replace_code($name) {
 	return $name;
 }
 function replace_ping_code($name) {
+	//GWC Name Conversion:
 	$name = str_ireplace("PHPGnuCacheII" , "<a href=\"http://gwcii.sourceforge.net/\">PHPGnuCacheII</a>", $name);
 	$name = str_ireplace("Beacon Cache" , "<a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
-	$name = str_ireplace("Cannon" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a> Mod", $name);
 	$name = str_ireplace("Bazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
 	$name = str_ireplace("Skulls" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
+	$name = str_ireplace("Cannon" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a> Mod", $name);
 	//Returning Output:
 	return $name;
 }
