@@ -64,6 +64,7 @@ function replace_code($name) {
 }
 function replace_ping_code($name) {
 	//GWC Name Conversion:
+	$name = str_ireplace("PgGWC" , "<a href=\"http://gwc.monnsta.net/\">PgGWC</a>", $name);
 	$name = str_ireplace("GWebCache" , "<a href=\"http://www.gnucleus.com/gwebcache/\">GWebCache</a>", $name);
 	$name = str_ireplace("PHPGnuCacheII" , "<a href=\"http://gwcii.sourceforge.net/\">PHPGnuCacheII</a>", $name);
 	$name = str_ireplace("Beacon Cache" , "<a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
