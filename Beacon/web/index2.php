@@ -15,7 +15,6 @@
 		exit;
 	}
 function replace_code($name) {
-	$name2 = $name;
 	//Client Name Conversion:
 	$name = str_ireplace("LIME" , "<a href=\"http://limewire.com/\">Limewire</a>", $name);
 	$name = str_ireplace("BEAR" , "<a href=\"http://en.wikipedia.org/wiki/BearShare\">BearShare</a>", $name);
@@ -60,6 +59,15 @@ function replace_code($name) {
 	$name = str_ireplace("TEST 1" , "GWC Ping", $name);
 	//Defaulting GWC Ping Conversion:
 	$name = str_ireplace("TEST" , "GWC Ping", $name);
+	//Returning Output:
+	return $name;
+}
+function replace_ping_code($name) {
+	$name = str_ireplace("PHPGnuCacheII" , "<a href=\"http://gwcii.sourceforge.net/\">PHPGnuCacheII</a>", $name);
+	$name = str_ireplace("Beacon Cache" , "<a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
+	$name = str_ireplace("Cannon" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a> Mod", $name);
+	$name = str_ireplace("Bazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
+	$name = str_ireplace("Skulls" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
 	//Returning Output:
 	return $name;
 }
@@ -630,6 +638,7 @@ foreach ($stats_file_host3 as $hosted3) {
 		$now_second = $now_minute_handle - ($now_minute * 60);
 	}
 	$webfront_livetme4 = $now_hour.":".$now_minute.":".$now_second;
+	$pong_hits_4_jesus[$dd_countb2] = replace_ping_code($pong_hits_4_jesus[$dd_countb2]);
 	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme4."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_engine[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_date[$dd_countb2]."</td></tr>\r\n");
 	}
 }
@@ -671,6 +680,7 @@ foreach ($stats_file_host4 as $hosted4) {
 		$now_second = $now_minute_handle - ($now_minute * 60);
 	}
 	$webfront_livetme5 = $now_hour.":".$now_minute.":".$now_second;
+	$pong_hits_4_jesus1[$dd_countb3] = replace_ping_code($pong_hits_4_jesus1[$dd_countb3]);
 	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme5."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus1[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_engine[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_date[$dd_countb3]."</td></tr>\r\n");
 	}
 }
@@ -712,6 +722,7 @@ foreach ($stats_file_host5 as $hosted5) {
 		$now_second = $now_minute_handle - ($now_minute * 60);
 	}
 	$webfront_livetme6 = $now_hour.":".$now_minute.":".$now_second;
+	$pong_hits_4_jesus2[$dd_countb5] = replace_ping_code($pong_hits_4_jesus2[$dd_countb5]);
 	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted5."\">".$hosted5."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme6."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus2[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_engine[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_date[$dd_countb5]."</td></tr>\r\n");
 	}
 }
