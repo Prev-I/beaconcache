@@ -16,46 +16,51 @@
 	}
 function replace_code($name) {
 	$name2 = $name;
-	$name = str_ireplace("LIME" , "Limewire", $name);
-	$name = str_ireplace("BEAR" , "Bearshare", $name);
-	$name = str_ireplace("RAZA" , "Shareaza", $name);
-	$name = str_ireplace("RAZB" , "Shareaza Beta", $name);
-	$name = str_ireplace("RZCB" , "Shareazaplus", $name);
-	$name = str_ireplace("SNOW" , "Frostwire", $name);
-	$name = str_ireplace("MRPH" , "Morpheus", $name);
-	$name = str_ireplace("COCO" , "Cocognut", $name);
-	$name = str_ireplace("PHEX" , "Phex", $name);
-	$name = str_ireplace("MESH" , "iMesh", $name);
-	$name = str_ireplace("GOLD" , "Ares Gold", $name);
-	$name = str_ireplace("MLDK" , "MLDonkey", $name);
-	$name = str_ireplace("MUTE" , "Mutella", $name);
-	$name = str_ireplace("MTLL" , "Mutella", $name);
-	$name = str_ireplace("GIFT" , "giFT", $name);
-	$name = str_ireplace("QTEL" , "Qtella", $name);
-	$name = str_ireplace("GNUC" , "Gnucleus", $name);
-	$name = str_ireplace("GDNA" , "GnucDNA", $name);
-	$name = str_ireplace("AGIO" , "Adagio", $name);
-	$name = str_ireplace("iswi" , "iSwipe", $name);
-	$name = str_ireplace("ACQL" , "Acqlite", $name);
-	$name = str_ireplace("ACQX" , "Acquisition", $name);
-	$name = str_ireplace("GTKG" , "GTK Gnutella", $name);
-	$name = str_ireplace("TFLS" , "TrustyFiles", $name);
+	//Client Name Conversion:
+	$name = str_ireplace("LIME" , "<a href=\"http://limewire.com/\">Limewire</a>", $name);
+	$name = str_ireplace("BEAR" , "<a href=\"http://en.wikipedia.org/wiki/BearShare\">BearShare</a>", $name);
+	$name = str_ireplace("RAZA" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza</a>", $name);
+	$name = str_ireplace("RAZB" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza Beta</a>", $name);
+	$name = str_ireplace("RZCB" , "<a href=\"http://shareazaplus.sourceforge.net/\">Shareazaplus</a>", $name);
+	$name = str_ireplace("SNOW" , "<a href=\"http://www.frostwire.com/\">Frostwire</a>", $name);
+	$name = str_ireplace("MMMM" , "<a href=\"http://www.morpheus.com/\">Morpheus</a>", $name);
+	$name = str_ireplace("MRPH" , "<a href=\"http://www.morpheus.com/\">Morpheus</a>", $name);
+	$name = str_ireplace("COCO" , "<a href=\"http://www.alpha-programming.co.uk/software/cocognut/\">CocoGnut</a>", $name);
+	$name = str_ireplace("PHEX" , "<a href=\"http://www.phex.org\">Phex</a>", $name);
+	$name = str_ireplace("MESH" , "<a href=\"http://en.wikipedia.org/wiki/IMesh\">iMesh</a>", $name);
+	$name = str_ireplace("GOLD" , "<a href=\"http://www.aresgold.com/\">Ares Gold</a>", $name);
+	$name = str_ireplace("MLDK" , "<a href=\"http://mldonkey.sourceforge.net/Main_Page\">MLDonkey</a>", $name);
+	$name = str_ireplace("MUTE" , "<a href=\"http://mutella.sourceforge.net/\">Mutella</a>", $name);
+	$name = str_ireplace("MTLL" , "<a href=\"http://mutella.sourceforge.net/\">Mutella</a>", $name);
+	$name = str_ireplace("GIFT" , "<a href=\"http://gift.sourceforge.net/\">giFT</a>", $name);
+	$name = str_ireplace("QTEL" , "<a href=\"http://qtella.sourceforge.net/\">Qtella</a>", $name);
+	$name = str_ireplace("GNUC" , "<a href=\"http://www.gnucleus.com/Gnucleus/\">Gnucleus </a>", $name);	//Client And Version All In Client Variable
+	$name = str_ireplace("GDNA" , "<a href=\"http://www.gnucleus.com/GnucDNA/\">GnucDNA</a>", $name);
+	$name = str_ireplace("AGIO" , "<a href=\"http://sourceforge.net/projects/agio\">Adagio</a>", $name);
+	$name = str_ireplace("iswip" , "<a href=\"http://www.hillmanminx.net/iswipe/\">iSwipe </a>", $name);	//Client And Version All In Client Variable
+	$name = str_ireplace("ACQL" , "<a href=\"http://acqlite.sourceforge.net/\">Acqlite</a>", $name);
+	$name = str_ireplace("ACQX" , "<a href=\"http://www.acquisitionx.com/\">Acquisition</a>", $name);
+	$name = str_ireplace("GTKG" , "<a href=\"http://gtk-gnutella.sourceforge.net/en/?page=news\">GTK Gnutella</a>", $name);
+	$name = str_ireplace("TFLS" , "<a href=\"http://www.trustyfiles.com/\">TrustyFiles</a>", $name);
 	$name = str_ireplace("FSCP" , "Star Control", $name);
-	$name = str_ireplace("KIWI" , "Kiwi Alpha", $name);
-	$name = str_ireplace("SWAP" , "Swapper", $name);
-	$name = str_ireplace("MNAP" , "MyNapster", $name);
-	$name = str_ireplace("JTEL" , "JTella", $name);
-	$name = str_ireplace("GCII" , "GWC / PHPGnuCacheII", $name);
+	$name = str_ireplace("KIWI" , "<a href=\"http://www.kiwialpha.com/\">Kiwi Alpha</a>", $name);
+	$name = str_ireplace("SWAP" , "<a href=\"http://www.revolutionarystuff.com/swapper/\">Swapper</a>", $name);
+	$name = str_ireplace("MNAP" , "<a href=\"http://mynapster.sourceforge.net/\">MyNapster</a>", $name);
+	$name = str_ireplace("JTEL" , "<a href=\"http://jtella.sourceforge.net/\">JTella</a>", $name);
+	//GWC Name Conversion:
+	$name = str_ireplace("GCII" , "GWC / <a href=\"http://gwcii.sourceforge.net/\">PHPGnuCacheII</a>", $name);
 	$name = str_ireplace("CHTC" , "GWC / CheaterCache", $name);
-	$name = str_ireplace("TEST PGDBScan" , "Jon Atkins GWC Scan", $name);
+	$name = str_ireplace("TEST PGDBScan" , "<a href=\"http://gcachescan.jonatkins.com/\">Jon Atkins GWC Scan</a>", $name);
+	$name = str_ireplace("TEST BCON" , "GWC / <a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
+	$name = str_ireplace("TESTBazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka GWC</a>", $name);
+	$name = str_ireplace("CANN" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a> Mod", $name);
+	$name = str_ireplace("BAZK" , "GWC / <a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
+	$name = str_ireplace("SKLL" , "GWC / <a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
+	$name = str_ireplace("BCON" , "URL-ADD / <a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
 	$name = str_ireplace("TEST 1" , "GWC Ping", $name);
-	$name = str_ireplace("TEST BCON" , "GWC / Beacon Cache", $name);
+	//Defaulting GWC Ping Conversion:
 	$name = str_ireplace("TEST" , "GWC Ping", $name);
-	$name = str_ireplace("bazooka" , " Bazooka ", $name);
-	$name = str_ireplace("CANN" , "Skulls Mod", $name);
-	$name = str_ireplace("BAZK" , "GWC / Bazooka", $name);
-	$name = str_ireplace("SKLL" , "GWC / Skulls", $name);
-	$name = str_ireplace("BCON" , "URL-ADD / Beacon Cache", $name);
+	//Returning Output:
 	return $name;
 }
 ?>
