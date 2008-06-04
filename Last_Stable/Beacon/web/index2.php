@@ -431,128 +431,125 @@ echo(read_clients());
 </tr>
 <?php
 $abcde = time();
-if(file_exists("gnutella/hosts/store.dat") == false) {
-	$stadarwats = fopen("gnutella/hosts/store.dat", "w");
-	flock($stadarwats, LOCK_EX);
-	flock($stadarwats, LOCK_UN);
-	fclose($stadarwats);
-}
-$stats = fopen("gnutella/hosts/store.dat", "r+");
-flock($stats, LOCK_EX);
-$stats_file_reads1 = file("gnutella/hosts/store.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-$dd_counta = count($stats_file_reads1);
-$dd_countb = $dd_counta;
-while ($dd_counta >= 0) {
-	$dd_counta--;
-	list($stats_file_host[$dd_counta], $stats_file_age[$dd_counta], , $host1_engine[$dd_counta], $host1_date[$dd_counta], $leavod1[$dd_counta]) = explode("|", $stats_file_reads1[$dd_counta]);
-	$host1_engine[$dd_counta] = replace_code($host1_engine[$dd_counta]);
-}
 if ($g1_active == true) {
+	control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+	if(file_exists("gnutella/hosts/store.dat") == false) {
+		$stadarwats = fopen("gnutella/hosts/store.dat", "w");
+		flock($stadarwats, LOCK_EX);
+		flock($stadarwats, LOCK_UN);
+		fclose($stadarwats);
+	}
+	$stats = fopen("gnutella/hosts/store.dat", "r+");
+	flock($stats, LOCK_EX);
+	$stats_file_reads1 = file("gnutella/hosts/store.dat");
+	flock($stats, LOCK_UN);
+	fclose($stats);
+	$dd_counta = count($stats_file_reads1);
+	$dd_countb = $dd_counta;
+	while ($dd_counta >= 0) {
+		$dd_counta--;
+		list($stats_file_host[$dd_counta], $stats_file_age[$dd_counta], , $host1_engine[$dd_counta], $host1_date[$dd_counta], $leavod1[$dd_counta]) = explode("|", $stats_file_reads1[$dd_counta]);
+		$host1_engine[$dd_counta] = replace_code($host1_engine[$dd_counta]);
+	}
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella:</b></center></td></tr>\r\n";
-foreach ($stats_file_host as $hosted) {
-	if ($hosted == null) {
+	foreach ($stats_file_host as $hosted) {
+		if ($hosted != null) {
+			$dd_countb--;
+			$now = $abcde - $stats_file_age[$dd_countb];
+			$now_hour = $now / 3600;
+			$now_hour = floor($now_hour);
+			if ($now - ($now_hour * 3600) >= 0) {
+				$now_minute_handle = $now - ($now_hour * 3600);
+			}
+			$now_minute = $now_minute_handle / 60;
+			$now_minute = floor($now_minute);
+			if ($now_minute_handle - ($now_minute * 60) >= 0) {
+				$now_second = $now_minute_handle - ($now_minute * 60);
+			}
+			$webfront_livetme = $now_hour.":".$now_minute.":".$now_second;
+			echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted."\">".$hosted."</a> ".$leavod1[$dd_countb]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme."</td><td bgcolor=\"#ECECEC\">".$host1_engine[$dd_countb]."</td><td bgcolor=\"#ECECEC\">".$host1_date[$dd_countb]."</td></tr>\r\n");
+		}
 	}
-	else {
-	$dd_countb--;
-	$now = $abcde - $stats_file_age[$dd_countb];
-	$now_hour = $now / 3600;
-	$now_hour = floor($now_hour);
-	if ($now - ($now_hour * 3600) >= 0) {
-		$now_minute_handle = $now - ($now_hour * 3600);
-	}
-	$now_minute = $now_minute_handle / 60;
-	$now_minute = floor($now_minute);
-	if ($now_minute_handle - ($now_minute * 60) >= 0) {
-		$now_second = $now_minute_handle - ($now_minute * 60);
-	}
-	$webfront_livetme = $now_hour.":".$now_minute.":".$now_second;
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted."\">".$hosted."</a> ".$leavod1[$dd_countb]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme."</td><td bgcolor=\"#ECECEC\">".$host1_engine[$dd_countb]."</td><td bgcolor=\"#ECECEC\">".$host1_date[$dd_countb]."</td></tr>\r\n");
-	}
-}
-}
-if(file_exists("gnutella2/hosts/store.dat") == false) {
-	$stadarwats2 = fopen("gnutella2/hosts/store.dat", "w");
-	flock($stadarwats2, LOCK_EX);
-	flock($stadarwats2, LOCK_UN);
-	fclose($stadarwats2);
-}
-$stats = fopen("gnutella2/hosts/store.dat", "r+");
-flock($stats, LOCK_EX);
-$stats_file_reads2 = file("gnutella2/hosts/store.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-$dd_counta1 = count($stats_file_reads2);
-$dd_countb1 = $dd_counta1;
-while ($dd_counta1 >= 0) {
-	$dd_counta1--;
-	list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1], , $host2_engine[$dd_counta1], $host2_date[$dd_counta1], $leavod2[$dd_counta1]) = explode("|", $stats_file_reads2[$dd_counta1]);
-	$host2_engine[$dd_counta1] = replace_code($host2_engine[$dd_counta1]);
 }
 if ($g2_active == true) {
+	control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+	if(file_exists("gnutella2/hosts/store.dat") == false) {
+		$stadarwats2 = fopen("gnutella2/hosts/store.dat", "w");
+		flock($stadarwats2, LOCK_EX);
+		flock($stadarwats2, LOCK_UN);
+		fclose($stadarwats2);
+	}
+	$stats = fopen("gnutella2/hosts/store.dat", "r+");
+	flock($stats, LOCK_EX);
+	$stats_file_reads2 = file("gnutella2/hosts/store.dat");
+	flock($stats, LOCK_UN);
+	fclose($stats);
+	$dd_counta1 = count($stats_file_reads2);
+	$dd_countb1 = $dd_counta1;
+	while ($dd_counta1 >= 0) {
+		$dd_counta1--;
+		list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1], , $host2_engine[$dd_counta1], $host2_date[$dd_counta1], $leavod2[$dd_counta1]) = explode("|", $stats_file_reads2[$dd_counta1]);
+		$host2_engine[$dd_counta1] = replace_code($host2_engine[$dd_counta1]);
+	}
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
-foreach ($stats_file_host2 as $hosted2) {
-	if ($hosted2 == null) {
+	foreach ($stats_file_host2 as $hosted2) {
+		if ($hosted2 != null) {
+			$dd_countb1--;
+			$now2 = $abcde - $stats_file_age2[$dd_countb1];
+			$now_hour = $now2 / 3600;
+			$now_hour = floor($now_hour);
+			if ($now2 - ($now_hour * 3600) >= 0) {
+				$now_minute_handle = $now2 - ($now_hour * 3600);
+			}
+			$now_minute = $now_minute_handle / 60;
+			$now_minute = floor($now_minute);
+			if ($now_minute_handle - ($now_minute * 60) >= 0) {
+				$now_second = $now_minute_handle - ($now_minute * 60);
+			}
+			$webfront_livetme2 = $now_hour.":".$now_minute.":".$now_second;
+			echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a> ".$leavod2[$dd_countb1]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme2."</td><td bgcolor=\"#ECECEC\">".$host2_engine[$dd_countb1]."</td><td bgcolor=\"#ECECEC\">".$host2_date[$dd_countb1]."</td></tr>\r\n");
+		}
 	}
-	else {
-	$dd_countb1--;
-	$now2 = $abcde - $stats_file_age2[$dd_countb1];
-	$now_hour = $now2 / 3600;
-	$now_hour = floor($now_hour);
-	if ($now2 - ($now_hour * 3600) >= 0) {
-		$now_minute_handle = $now2 - ($now_hour * 3600);
-	}
-	$now_minute = $now_minute_handle / 60;
-	$now_minute = floor($now_minute);
-	if ($now_minute_handle - ($now_minute * 60) >= 0) {
-		$now_second = $now_minute_handle - ($now_minute * 60);
-	}
-	$webfront_livetme2 = $now_hour.":".$now_minute.":".$now_second;
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a> ".$leavod2[$dd_countb1]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme2."</td><td bgcolor=\"#ECECEC\">".$host2_engine[$dd_countb1]."</td><td bgcolor=\"#ECECEC\">".$host2_date[$dd_countb1]."</td></tr>\r\n");
-	}
-}
-}
-if(file_exists("kad/hosts/store.dat") == false) {
-	$stadarwats2 = fopen("kad/hosts/store.dat", "w");
-	flock($stadarwats2, LOCK_EX);
-	flock($stadarwats2, LOCK_UN);
-	fclose($stadarwats2);
-}
-$stats = fopen("kad/hosts/store.dat", "r+");
-flock($stats, LOCK_EX);
-$stats_file_reads6 = file("kad/hosts/store.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-$dd_counta6 = count($stats_file_reads6);
-$dd_countb6 = $dd_counta6;
-while ($dd_counta6 >= 0) {
-	$dd_counta6--;
-	list($stats_file_host6[$dd_counta6], $stats_file_age6[$dd_counta6], , $host6_engine[$dd_counta6], $host6_date[$dd_counta6], $leavod6[$dd_counta6]) = explode("|", $stats_file_reads6[$dd_counta6]);
-	$host6_engine[$dd_counta6] = replace_code($host6_engine[$dd_counta6]);
 }
 if ($kad_active == true) {
+	control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+	if(file_exists("kad/hosts/store.dat") == false) {
+		$stadarwats2 = fopen("kad/hosts/store.dat", "w");
+		flock($stadarwats2, LOCK_EX);
+		flock($stadarwats2, LOCK_UN);
+		fclose($stadarwats2);
+	}
+	$stats = fopen("kad/hosts/store.dat", "r+");
+	flock($stats, LOCK_EX);
+	$stats_file_reads6 = file("kad/hosts/store.dat");
+	flock($stats, LOCK_UN);
+	fclose($stats);
+	$dd_counta6 = count($stats_file_reads6);
+	$dd_countb6 = $dd_counta6;
+	while ($dd_counta6 >= 0) {
+		$dd_counta6--;
+		list($stats_file_host6[$dd_counta6], $stats_file_age6[$dd_counta6], , $host6_engine[$dd_counta6], $host6_date[$dd_counta6], $leavod6[$dd_counta6]) = explode("|", $stats_file_reads6[$dd_counta6]);
+		$host6_engine[$dd_counta6] = replace_code($host6_engine[$dd_counta6]);
+	}
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Kad:</b></center></td></tr>\r\n";
-foreach ($stats_file_host6 as $hosted6) {
-	if ($hosted6 == null) {
+	foreach ($stats_file_host6 as $hosted6) {
+		if ($hosted6 != null) {
+			$dd_countb6--;
+			$now6 = $abcde - $stats_file_age6[$dd_countb6];
+			$now_hour = $now6 / 3600;
+			$now_hour = floor($now_hour);
+			if ($now6 - ($now_hour * 3600) >= 0) {
+				$now_minute_handle = $now6 - ($now_hour * 3600);
+			}
+			$now_minute = $now_minute_handle / 60;
+			$now_minute = floor($now_minute);
+			if ($now_minute_handle - ($now_minute * 60) >= 0) {
+				$now_second = $now_minute_handle - ($now_minute * 60);
+			}
+			$webfront_livetme3 = $now_hour.":".$now_minute.":".$now_second;
+			echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted6."\">".$hosted6."</a> ".$leavod6[$dd_countb6]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme3."</td><td bgcolor=\"#ECECEC\">".$host6_engine[$dd_countb6]."</td><td bgcolor=\"#ECECEC\">".$host6_date[$dd_countb6]."</td></tr>\r\n");
+		}
 	}
-	else {
-	$dd_countb6--;
-	$now6 = $abcde - $stats_file_age6[$dd_countb6];
-	$now_hour = $now6 / 3600;
-	$now_hour = floor($now_hour);
-	if ($now6 - ($now_hour * 3600) >= 0) {
-		$now_minute_handle = $now6 - ($now_hour * 3600);
-	}
-	$now_minute = $now_minute_handle / 60;
-	$now_minute = floor($now_minute);
-	if ($now_minute_handle - ($now_minute * 60) >= 0) {
-		$now_second = $now_minute_handle - ($now_minute * 60);
-	}
-	$webfront_livetme3 = $now_hour.":".$now_minute.":".$now_second;
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted6."\">".$hosted6."</a> ".$leavod6[$dd_countb6]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme3."</td><td bgcolor=\"#ECECEC\">".$host6_engine[$dd_countb6]."</td><td bgcolor=\"#ECECEC\">".$host6_date[$dd_countb6]."</td></tr>\r\n");
-	}
-}
 }
 ?>
 </table>
@@ -604,131 +601,128 @@ Submission By:</b></u>
 </tr>
 <?php
 $abcdef = time();
-if(file_exists("gnutella/caches/good/store.dat") == false) {
-	$stahgfgfgfgfgfgfg = fopen("gnutella/caches/good/store.dat", "w");
-	flock($stahgfgfgfgfgfgfg, LOCK_EX);
-	flock($stahgfgfgfgfgfgfg, LOCK_UN);
-	fclose($stahgfgfgfgfgfgfg);
-}
-$stats = fopen("gnutella/caches/good/store.dat", "r+");
-flock($stats, LOCK_EX);
-$stats_file_reads3 = file("gnutella/caches/good/store.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-$dd_counta2 = count($stats_file_reads3);
-$dd_countb2 = $dd_counta2;
-while ($dd_counta2 >= 0) {
-	$dd_counta2--;
-	list($stats_file_host3[$dd_counta2], $stats_file_age3[$dd_counta2], $host3_engine[$dd_counta2], $host3_date[$dd_counta2], $pong_hits_4_jesus[$dd_counta2]) = explode("|", $stats_file_reads3[$dd_counta2]);
-	$host3_engine[$dd_counta2] = replace_code($host3_engine[$dd_counta2]);
-}
 if ($g1_active == true) {
+	control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
+	if(file_exists("gnutella/caches/good/store.dat") == false) {
+		$stahgfgfgfgfgfgfg = fopen("gnutella/caches/good/store.dat", "w");
+		flock($stahgfgfgfgfgfgfg, LOCK_EX);
+		flock($stahgfgfgfgfgfgfg, LOCK_UN);
+		fclose($stahgfgfgfgfgfgfg);
+	}
+	$stats = fopen("gnutella/caches/good/store.dat", "r+");
+	flock($stats, LOCK_EX);
+	$stats_file_reads3 = file("gnutella/caches/good/store.dat");
+	flock($stats, LOCK_UN);
+	fclose($stats);
+	$dd_counta2 = count($stats_file_reads3);
+	$dd_countb2 = $dd_counta2;
+	while ($dd_counta2 >= 0) {
+		$dd_counta2--;
+		list($stats_file_host3[$dd_counta2], $stats_file_age3[$dd_counta2], $host3_engine[$dd_counta2], $host3_date[$dd_counta2], $pong_hits_4_jesus[$dd_counta2]) = explode("|", $stats_file_reads3[$dd_counta2]);
+		$host3_engine[$dd_counta2] = replace_code($host3_engine[$dd_counta2]);
+	}
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella:</b></center></td></tr>\r\n";
-foreach ($stats_file_host3 as $hosted3) {
-	if ($hosted3 == null) {
+	foreach ($stats_file_host3 as $hosted3) {
+		if ($hosted3 != null) {
+			$dd_countb2--;
+			$now3 = $abcdef - $stats_file_age3[$dd_countb2];
+			$now_hour = $now3 / 3600;
+			$now_hour = floor($now_hour);
+			if ($now3 - ($now_hour * 3600) >= 0) {
+				$now_minute_handle = $now3 - ($now_hour * 3600);
+			}
+			$now_minute = $now_minute_handle / 60;
+			$now_minute = floor($now_minute);
+			if ($now_minute_handle - ($now_minute * 60) >= 0) {
+				$now_second = $now_minute_handle - ($now_minute * 60);
+			}
+			$webfront_livetme4 = $now_hour.":".$now_minute.":".$now_second;
+			$pong_hits_4_jesus[$dd_countb2] = replace_ping_code($pong_hits_4_jesus[$dd_countb2]);
+			echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme4."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_engine[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_date[$dd_countb2]."</td></tr>\r\n");
+		}
 	}
-	else {
-	$dd_countb2--;
-	$now3 = $abcdef - $stats_file_age3[$dd_countb2];
-	$now_hour = $now3 / 3600;
-	$now_hour = floor($now_hour);
-	if ($now3 - ($now_hour * 3600) >= 0) {
-		$now_minute_handle = $now3 - ($now_hour * 3600);
-	}
-	$now_minute = $now_minute_handle / 60;
-	$now_minute = floor($now_minute);
-	if ($now_minute_handle - ($now_minute * 60) >= 0) {
-		$now_second = $now_minute_handle - ($now_minute * 60);
-	}
-	$webfront_livetme4 = $now_hour.":".$now_minute.":".$now_second;
-	$pong_hits_4_jesus[$dd_countb2] = replace_ping_code($pong_hits_4_jesus[$dd_countb2]);
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme4."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_engine[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_date[$dd_countb2]."</td></tr>\r\n");
-	}
-}
-}
-if(file_exists("gnutella2/caches/good/store.dat") == false) {
-	$stajtttats = fopen("gnutella2/caches/good/store.dat", "w");
-	flock($stajtttats, LOCK_EX);
-	flock($stajtttats, LOCK_UN);
-	fclose($stajtttats);
-}
-$stats = fopen("gnutella2/caches/good/store.dat", "r+");
-flock($stats, LOCK_EX);
-$stats_file_reads4 = file("gnutella2/caches/good/store.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-$dd_counta3 = count($stats_file_reads4);
-$dd_countb3 = $dd_counta3;
-while ($dd_counta3 >= 0) {
-	$dd_counta3--;
-	list($stats_file_host4[$dd_counta3], $stats_file_age4[$dd_counta3], $host4_engine[$dd_counta3], $host4_date[$dd_counta3], $pong_hits_4_jesus1[$dd_counta3]) = explode("|", $stats_file_reads4[$dd_counta3]);
-	$host4_engine[$dd_counta3] = replace_code($host4_engine[$dd_counta3]);
 }
 if ($g2_active == true) {
+	control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
+	if(file_exists("gnutella2/caches/good/store.dat") == false) {
+		$stajtttats = fopen("gnutella2/caches/good/store.dat", "w");
+		flock($stajtttats, LOCK_EX);
+		flock($stajtttats, LOCK_UN);
+		fclose($stajtttats);
+	}
+	$stats = fopen("gnutella2/caches/good/store.dat", "r+");
+	flock($stats, LOCK_EX);
+	$stats_file_reads4 = file("gnutella2/caches/good/store.dat");
+	flock($stats, LOCK_UN);
+	fclose($stats);
+	$dd_counta3 = count($stats_file_reads4);
+	$dd_countb3 = $dd_counta3;
+	while ($dd_counta3 >= 0) {
+		$dd_counta3--;
+		list($stats_file_host4[$dd_counta3], $stats_file_age4[$dd_counta3], $host4_engine[$dd_counta3], $host4_date[$dd_counta3], $pong_hits_4_jesus1[$dd_counta3]) = explode("|", $stats_file_reads4[$dd_counta3]);
+		$host4_engine[$dd_counta3] = replace_code($host4_engine[$dd_counta3]);
+	}
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
-foreach ($stats_file_host4 as $hosted4) {
-	if ($hosted4 == null) {
+	foreach ($stats_file_host4 as $hosted4) {
+		if ($hosted4 != null) {
+			$dd_countb3--;
+			$now4 = $abcdef - $stats_file_age4[$dd_countb3];
+			$now_hour = $now4 / 3600;
+			$now_hour = floor($now_hour);
+			if ($now4 - ($now_hour * 3600) >= 0) {
+				$now_minute_handle = $now4 - ($now_hour * 3600);
+			}
+			$now_minute = $now_minute_handle / 60;
+			$now_minute = floor($now_minute);
+			if ($now_minute_handle - ($now_minute * 60) >= 0) {
+				$now_second = $now_minute_handle - ($now_minute * 60);
+			}
+			$webfront_livetme5 = $now_hour.":".$now_minute.":".$now_second;
+			$pong_hits_4_jesus1[$dd_countb3] = replace_ping_code($pong_hits_4_jesus1[$dd_countb3]);
+			echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme5."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus1[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_engine[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_date[$dd_countb3]."</td></tr>\r\n");
+		}
 	}
-	else {
-	$dd_countb3--;
-	$now4 = $abcdef - $stats_file_age4[$dd_countb3];
-	$now_hour = $now4 / 3600;
-	$now_hour = floor($now_hour);
-	if ($now4 - ($now_hour * 3600) >= 0) {
-		$now_minute_handle = $now4 - ($now_hour * 3600);
-	}
-	$now_minute = $now_minute_handle / 60;
-	$now_minute = floor($now_minute);
-	if ($now_minute_handle - ($now_minute * 60) >= 0) {
-		$now_second = $now_minute_handle - ($now_minute * 60);
-	}
-	$webfront_livetme5 = $now_hour.":".$now_minute.":".$now_second;
-	$pong_hits_4_jesus1[$dd_countb3] = replace_ping_code($pong_hits_4_jesus1[$dd_countb3]);
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme5."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus1[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_engine[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_date[$dd_countb3]."</td></tr>\r\n");
-	}
-}
-}
-if(file_exists("kad/caches/good/store.dat") == false) {
-	$stajtttats = fopen("kad/caches/good/store.dat", "w");
-	flock($stajtttats, LOCK_EX);
-	flock($stajtttats, LOCK_UN);
-	fclose($stajtttats);
-}
-$stats = fopen("kad/caches/good/store.dat", "r+");
-flock($stats, LOCK_EX);
-$stats_file_reads5 = file("kad/caches/good/store.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-$dd_counta5 = count($stats_file_reads5);
-$dd_countb5 = $dd_counta5;
-while ($dd_counta5 >= 0) {
-	$dd_counta5--;
-	list($stats_file_host5[$dd_counta5], $stats_file_age5[$dd_counta5], $host5_engine[$dd_counta5], $host5_date[$dd_counta5], $pong_hits_4_jesus2[$dd_counta5]) = explode("|", $stats_file_reads5[$dd_counta5]);
-	$host5_engine[$dd_counta5] = replace_code($host5_engine[$dd_counta5]);
 }
 if ($kad_active == true) {
+	control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
+	if(file_exists("kad/caches/good/store.dat") == false) {
+		$stajtttats = fopen("kad/caches/good/store.dat", "w");
+		flock($stajtttats, LOCK_EX);
+		flock($stajtttats, LOCK_UN);
+		fclose($stajtttats);
+	}
+	$stats = fopen("kad/caches/good/store.dat", "r+");
+	flock($stats, LOCK_EX);
+	$stats_file_reads5 = file("kad/caches/good/store.dat");
+	flock($stats, LOCK_UN);
+	fclose($stats);
+	$dd_counta5 = count($stats_file_reads5);
+	$dd_countb5 = $dd_counta5;
+	while ($dd_counta5 >= 0) {
+		$dd_counta5--;
+		list($stats_file_host5[$dd_counta5], $stats_file_age5[$dd_counta5], $host5_engine[$dd_counta5], $host5_date[$dd_counta5], $pong_hits_4_jesus2[$dd_counta5]) = explode("|", $stats_file_reads5[$dd_counta5]);
+		$host5_engine[$dd_counta5] = replace_code($host5_engine[$dd_counta5]);
+	}
 	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Kad:</b></center></td></tr>\r\n";
-foreach ($stats_file_host5 as $hosted5) {
-	if ($hosted5 == null) {
+	foreach ($stats_file_host5 as $hosted5) {
+		if ($hosted5 != null) {
+			$dd_countb5--;
+			$now5 = $abcdef - $stats_file_age5[$dd_countb5];
+			$now_hour = $now5 / 3600;
+			$now_hour = floor($now_hour);
+			if ($now5 - ($now_hour * 3600) >= 0) {
+				$now_minute_handle = $now5 - ($now_hour * 3600);
+			}
+			$now_minute = $now_minute_handle / 60;
+			$now_minute = floor($now_minute);
+			if ($now_minute_handle - ($now_minute * 60) >= 0) {
+				$now_second = $now_minute_handle - ($now_minute * 60);
+			}
+			$webfront_livetme6 = $now_hour.":".$now_minute.":".$now_second;
+			$pong_hits_4_jesus2[$dd_countb5] = replace_ping_code($pong_hits_4_jesus2[$dd_countb5]);
+			echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted5."\">".$hosted5."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme6."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus2[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_engine[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_date[$dd_countb5]."</td></tr>\r\n");
+		}
 	}
-	else {
-	$dd_countb5--;
-	$now5 = $abcdef - $stats_file_age5[$dd_countb5];
-	$now_hour = $now5 / 3600;
-	$now_hour = floor($now_hour);
-	if ($now5 - ($now_hour * 3600) >= 0) {
-		$now_minute_handle = $now5 - ($now_hour * 3600);
-	}
-	$now_minute = $now_minute_handle / 60;
-	$now_minute = floor($now_minute);
-	if ($now_minute_handle - ($now_minute * 60) >= 0) {
-		$now_second = $now_minute_handle - ($now_minute * 60);
-	}
-	$webfront_livetme6 = $now_hour.":".$now_minute.":".$now_second;
-	$pong_hits_4_jesus2[$dd_countb5] = replace_ping_code($pong_hits_4_jesus2[$dd_countb5]);
-	echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted5."\">".$hosted5."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme6."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus2[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_engine[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_date[$dd_countb5]."</td></tr>\r\n");
-	}
-}
 }
 ?>
 </table>
