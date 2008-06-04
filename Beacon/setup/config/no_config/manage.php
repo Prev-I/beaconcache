@@ -423,6 +423,7 @@ if ($ip_log_new == false) {
 		$marker2 = 0;
 		foreach ($obtain_ip_tracking as $list_point) {
 			$second_point[$marker] = $list_point;
+			//$second_point[$marker] = rtrim($second_point[$marker]);
 			list( , $age[$marker]) = explode("|", $second_point[$marker]);
 			$marker++;
 		}

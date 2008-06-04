@@ -3,6 +3,7 @@
 <?php
 ///////////Skimming GET Variables Of PHP Escape Codes:
 function remove_escapes_installer($task_str) {
+	$task_str = rtrim($task_str);
 	$task_str = str_ireplace("\r", "", $task_str);
 	$task_str = str_ireplace("\n", "", $task_str);
 	$task_str = str_ireplace("\0", "", $task_str);

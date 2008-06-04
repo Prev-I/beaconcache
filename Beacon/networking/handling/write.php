@@ -171,6 +171,7 @@ function too_early($incoming_judge, $connect_times) {
 	flock($reader10, LOCK_UN);
 	fclose($reader10);
 	foreach($tracker_a as $full_track) {
+		$full_track = rtrim($full_track);
 		list($curr_now_ip, $age_read) = explode("|", $full_track);
 		$diff_age = $age_now - $age_read;
 		if ($diff_age < 3300) {
