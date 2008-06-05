@@ -5,7 +5,7 @@
 ////////Blocking MUTE_net
 $user_agent_servervar = $_SERVER["HTTP_USER_AGENT"];
 list($mutenet_det, ) = explode(" ", $user_agent_servervar);
-if ($mutenet_det == "Mutella") {
+if ($mutenet_det != "Mutella" && $client == "MUTE") {
 	die("WARNING: Not a MWebCache");
 }
 ////////Blocking Browser Updates(IE, Firefox, etc.):
