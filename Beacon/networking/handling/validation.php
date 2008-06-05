@@ -6,7 +6,15 @@
 $user_agent_servervar = $_SERVER["HTTP_USER_AGENT"];
 list($mutenet_det, ) = explode(" ", $user_agent_servervar);
 if ($mutenet_det != "Mutella" && $client == "MUTE") {
-	die("WARNING: Not a MWebCache");
+	save_warning();
+	if ($cache_spec == "2") {
+		log_major($log_major_active, "MUTE_net Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
+		die("WARNING: Not a MWebCache");
+	}
+	elseif ($cache_spec == "1") {
+		log_major($log_major_active, "MUTE_net Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
+		die("WARNING: Not a MWebCache");
+	}
 }
 ////////Blocking Browser Updates(IE, Firefox, etc.):
 function browser_check() {
@@ -28,8 +36,14 @@ $browser_decider = browser_check();
 if ($browser_decider == true && $local_override == false) {
 	if ($ip_inprocessing == true) {
 		save_warning();
-		log_major($log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-		die("WARNING: Web Browsers Not Allowed To Update An IP");
+		if ($cache_spec == "2") {
+			log_major($log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+			die("i|warning|Web Browsers Not Allowed To Update An IP");
+		}
+		elseif ($cache_spec == "1") {
+			log_major($log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+			die("WARNING: Web Browsers Not Allowed To Update An IP");
+		}
 	}
 }
 ////////Client Variable Judgement:
