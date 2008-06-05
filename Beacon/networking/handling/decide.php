@@ -35,6 +35,8 @@ $leaves = var_leaves();					//Number Of Leaves In A Hub (For Shareaza on G2)
 $add_support = var_support();			//Support Variable
 $cluster = var_cluster();				//Cluster Variable To Add Info For Each Host
 //#################################Variable Instance Handling:
+////////Making Sure All Letters Are Lower-Case:
+$which_gnutella = strtolower($which_gnutella);
 ////////Set Hostfile And Urlfile True If bfile Is True:
 if ($bfile == true) {					
 	$hostfile = "1";

@@ -5,11 +5,11 @@
 ////////Blocking MUTE_net
 $user_agent_servervar = $_SERVER["HTTP_USER_AGENT"];
 list($mutenet_det, ) = explode(" ", $user_agent_servervar);
-if ($mutenet_det != "Mutella" && $client == "MUTE") {
+if ($mutenet_det != "Mutella" && $client == "MUTE" && $local_override == false) {
 	save_warning();
 	if ($cache_spec == "2") {
 		log_major($log_major_active, "MUTE_net Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
-		die("WARNING: Not a MWebCache");
+		die("i|warning|Not a MWebCache");
 	}
 	elseif ($cache_spec == "1") {
 		log_major($log_major_active, "MUTE_net Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);

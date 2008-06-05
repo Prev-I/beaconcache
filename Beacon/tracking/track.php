@@ -16,7 +16,7 @@ else {
 }
 //####If Client IS Flooding:
 if ($flood_active == true) {
-	if ($ip_track_1 == $incoming_ip && $local_override != "1" && $cache_spec != "none") {
+	if ($ip_track_1 == $incoming_ip && $local_override == false && $cache_spec != "none") {
 		if ($cache_spec == "2") {
 			save_warning();
 			log_major($log_major_active, "Flooding Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
