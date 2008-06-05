@@ -8,19 +8,6 @@ if ($local_override == false) {
 	include "networking/banning/ip_blocklist.php";
 	$ip_inprocessing_cutout_pre = explode(":", $ip_inprocessing);
 	$ip_inprocessing_cutout = $ip_inprocessing_cutout_pre[0];
-//Disabled IP-Checker (Faster, but not ready :()
-	/*if ($ip_inprocessing_cutout_pre[0] == true && $ip_inprocessing_cutout_pre[1] == false && $ip_inprocessing == true) {
-		if ($cache_spec == "2") {
-			save_warning();
-			log_major($log_major_active, "BAD IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-			die(output_info("", "", "", "", "", "update", "warning", "rejected_ip"));
-		}
-		elseif ($cache_spec == "1") {
-			save_warning();
-			log_major($log_major_active, "BAD IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
-			die(output_info_old("", "", "", "update", "warning", "rejected_ip"));
-		}	
-	}*/
 //Starting IP Filtration:
 //All Four Parts Of IP:
 	foreach ($ip_block_list as $block1)	{

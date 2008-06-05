@@ -122,12 +122,6 @@ if ($cache_spec != "1" && $cache_spec != "2") {
 	$cache_spec = "1";
 }
 //#################################Post Specification Check Variable Handling:
-////////For The Spec. 1 Updating Without The Update Variable:
-if ($do_ping == false && $do_request == false && $cache_spec == "1") {
-	if ($cache_url_inprocessing == true || $ip_inprocessing == true) {
-		$do_ping = true;
-	}
-}
 ////////For The Spec. 2 Updating Without The Update Variable:
 if ($do_ping == false && $do_request == false && $cache_spec == "2") {
 	if ($cache_url_inprocessing == true || $ip_inprocessing == true) {

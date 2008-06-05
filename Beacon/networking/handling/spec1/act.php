@@ -10,7 +10,7 @@ if ($cache_spec == "1") {
 save_client($client, $version);
 if ($g1_callout == "gnutella") {
 ///Decide Whether To Accept Ping Or Do A Pong...
-	if ($do_ping == true) {
+	if ($cache_url_inprocessing == true || $ip_inprocessing == true) {
 //#############################################################################################Update:
 //########################
 ////////////////////Gnutella Updates:
@@ -358,7 +358,6 @@ else {
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
 else {
-	//die("WARNING: Invalid Format\r\n");
 }
 }
 //#############################################################################################END Updates
@@ -464,11 +463,13 @@ else {
 }
 //Gnutella Disabled...
 else {
+	save_warning();
 	log_minor($log_minor_active, "NET Disabled / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 	die("ERROR: Network not supported\r\n");
 }
 //WTF - Incomplete Request... :P
-if ($hostfile == false && $urlfile == false && $bffile == false && $statfile == false && $do_ping == false && $ping == false) {
+if ($hostfile == false && $urlfile == false && $bffile == false && $statfile == false && $ping == false) {
+	save_warning();
 	log_minor($log_minor_active, "Incomplete Request / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 	die("WARNING: Invalid Format\r\n");
 }
