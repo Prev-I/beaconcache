@@ -469,9 +469,11 @@ else {
 }
 //WTF - Incomplete Request... :P
 if ($hostfile == false && $urlfile == false && $bffile == false && $statfile == false && $ping == false) {
-	save_warning();
-	log_minor($log_minor_active, "Incomplete Request / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-	die("WARNING: Invalid Format\r\n");
+	if ($cache_url_inprocessing == false && $ip_inprocessing == false) {
+		save_warning();
+		log_minor($log_minor_active, "Incomplete Request / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
+		die("WARNING: Invalid Format\r\n");
+	}
 }
 }
 ?>
