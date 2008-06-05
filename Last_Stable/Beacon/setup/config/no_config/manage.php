@@ -78,6 +78,7 @@ if(file_exists("info/statistics") == false) {
 if ($g1_settings == false) {
 	$g1_settings = GNUTELLA;
 }
+$g1_settings = strtolower($g1_settings);
 switch ($g1_settings) {
 	case "yes":
 		$g1_active = true;
@@ -92,6 +93,7 @@ switch ($g1_settings) {
 if ($g2_settings == false) {
 	$g2_settings = GNUTELLA2;
 }
+$g2_settings = strtolower($g2_settings);
 switch ($g2_settings) {
 	case "yes":
 		$g2_active = true;
@@ -106,6 +108,7 @@ switch ($g2_settings) {
 if ($kad_settings == false) {
 	$kad_settings = KAD;
 }
+$kad_settings = strtolower($kad_settings);
 switch ($kad_settings) {
 	case "yes":
 		$kad_active = true;
@@ -120,6 +123,7 @@ switch ($kad_settings) {
 if ($udp_settings == false) {
 	$udp_settings = UDP;
 }
+$udp_settings = strtolower($udp_settings);
 switch ($udp_settings) {
 	case "yes":
 		$udp_active = true;
@@ -168,6 +172,7 @@ switch ($thread_settings) {
 if ($poisoning_settings == false) {
 	$poisoning_settings = POISONING;
 }
+$poisoning_settings = strtolower($poisoning_settings);
 switch ($poisoning_settings) {
 	case "yes":
 		$poisoning_active = true;
@@ -182,6 +187,7 @@ switch ($poisoning_settings) {
 if ($flood_settings == false) {
 	$flood_settings = FLOOD;
 }
+$flood_settings = strtolower($flood_settings);
 switch ($flood_settings) {
 	case "yes":
 		$flood_active = true;
@@ -192,10 +198,11 @@ switch ($flood_settings) {
 	default:
 		$flood_active = true;
 }
-////////Flood Check:
+////////Nonstandard Ports Capability Check:
 if ($port_nonstandard_settings == false) {
 	$port_nonstandard_settings = OTHER_PORTS;
 }
+$port_nonstandard_settings = strtolower($port_nonstandard_settings);
 switch ($port_nonstandard_settings) {
 	case "yes":
 		$port_nonstandard = true;
@@ -210,6 +217,7 @@ switch ($port_nonstandard_settings) {
 if ($fsockopen_settings == false) {
 	$fsockopen_settings = FSOCKOPEN;
 }
+$fsockopen_settings = strtolower($fsockopen_settings);
 switch ($fsockopen_settings) {
 	case "yes":
 		$fsockopen_active = true;
@@ -690,6 +698,7 @@ if (filesize("info/statistics/updates_hour.dat") > $hardlimit4) {
 if ($ovr_settings == false) {
 	$ovr_settings = OVERRIDE;
 }
+$ovr_settings = strtolower($ovr_settings);
 switch ($ovr_settings) {
 	case "yes":
 		$ovr_active = true;
@@ -705,6 +714,7 @@ switch ($ovr_settings) {
 if ($log_major_settings == false) {
 	$log_major_settings = MAJOR_ERRORS;
 }
+$log_major_settings = strtolower($log_major_settings);
 switch ($log_major_settings) {
 	case "yes":
 		$log_major_active = true;
@@ -719,6 +729,7 @@ switch ($log_major_settings) {
 if ($log_minor_settings == false) {
 	$log_minor_settings = MINOR_ERRORS;
 }
+$log_minor_settings = strtolower($log_minor_settings);
 switch ($log_minor_settings) {
 	case "yes":
 		$log_minor_active = true;
@@ -734,6 +745,7 @@ switch ($log_minor_settings) {
 if ($web_front_settings == false) {
 	$web_front_settings = WEB_FRONT;
 }
+$web_front_settings = strtolower($web_front_settings);
 switch ($web_front_settings) {
 	case "yes":
 		$web_front_active = true;
@@ -748,6 +760,7 @@ switch ($web_front_settings) {
 if ($stats_settings == false) {
 	$stats_settings = STATS;
 }
+$stats_settings = strtolower($stats_settings);
 switch ($stats_settings) {
 	case "yes":
 		$stats_active = true;
@@ -762,6 +775,7 @@ switch ($stats_settings) {
 if ($personal_settings == false) {
 	$personal_settings = PERSONAL;
 }
+$personal_settings = strtolower($personal_settings);
 switch ($personal_settings) {
 	case "yes":
 		$personal_active = true;

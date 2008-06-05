@@ -2,6 +2,12 @@
 //#####################
 //##Extension Of Variable Validation:
 //#####################
+////////Blocking MUTE_net
+$user_agent_servervar = $_SERVER["HTTP_USER_AGENT"];
+list($mutenet_det, ) = explode(" ", $user_agent_servervar);
+if ($mutenet_det == "Mutella") {
+	die("WARNING: Not a MWebCache");
+}
 ////////Blocking Browser Updates(IE, Firefox, etc.):
 function browser_check() {
 	$name_browsed = false;

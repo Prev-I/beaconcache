@@ -137,6 +137,11 @@ function var_cluster() {
 	$cluster_given = remove_escapes($cluster_given);
 	return $cluster_given;
 }
+///////////The Compression Variable
+function var_gwc_compression() {
+	$compression_given = $_GET["compression"];
+	return $compression_given;
+}
 ///////////Local IP Block Over-Ride
 function local_override() {
 	$loc_ovr = $_GET["ovr"];

@@ -142,6 +142,16 @@
 						}
 					?>
 					<br />
+					Checking strtolower: <?php
+						if (function_exists("strtolower") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking time: <?php
 						if (function_exists("time") == true) {
 							echo("<font color=\"green\">Operational</font>");
