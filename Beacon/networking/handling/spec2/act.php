@@ -189,9 +189,6 @@ if (strstr($cache_url_arr[1], "/") == true) {
 }
 else {
 	$url_final = $cache_url_arr[1];
-	if (substr_count($cache_url_inprocessing, "80") == 1) {
-		$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
-	}
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$d_count++;
@@ -231,7 +228,7 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 if ($url_final_check[1] == 80) {
-	$cache_url_inprocessing = str_replace(":80/", "/", $cache_url_inprocessing);
+	$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
 }
 $url_final = "".$url_final;
 $bad_check = bad_gwc_check($delete_gwc_time, $which_gnutella, $cache_url_inprocessing);
@@ -552,9 +549,6 @@ if (strstr($cache_url_arr[1], "/") == true) {
 }
 else {
 	$url_final = $cache_url_arr[1];
-	if (substr_count($cache_url_inprocessing, "80") == 1) {
-		$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
-	}
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$c_count++;
@@ -594,7 +588,7 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 if ($url_final_check[1] == 80) {
-	$cache_url_inprocessing = str_replace(":80/", "/", $cache_url_inprocessing);
+	$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
 }
 $url_final = "".$url_final;
 $bad_check = bad_gwc_check($delete_gwc_time, $which_gnutella, $cache_url_inprocessing);
@@ -923,9 +917,6 @@ if (strstr($cache_url_arr[1], "/") == true) {
 }
 else {
 	$url_final = $cache_url_arr[1];
-	if (substr_count($cache_url_inprocessing, "80") == 1) {
-		$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
-	}
 }
 if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
 	$c_count++;
@@ -965,7 +956,7 @@ else {
 	$cache_check_port = $url_final_check[1];
 }
 if ($url_final_check[1] == 80) {
-	$cache_url_inprocessing = str_replace(":80/", "/", $cache_url_inprocessing);
+	$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
 }
 $url_final = "".$url_final;
 $bad_check = bad_gwc_check($delete_gwc_time, $which_gnutella, $cache_url_inprocessing);
