@@ -6,11 +6,26 @@
 if ($gwc_php != "yes") {
 	die("Partial Execution NOT Allowed");
 }
+///////////////////////Checking Environment:
 //Detect PHP Version
 if (phpversion() < "5.0.0") { 
 	die("You need to upgrade your PHP version to at least version 5.0.0");
 }
-//Installer Detect
+if (function_exists("fopen") == true) {
+	if(file_exists("setup/test.dat") == false) {
+		$acc = fopen("setup/test.dat", "x");
+		flock($acc, LOCK_EX);
+		flock($acc, LOCK_UN);
+		fclose($acc);
+	}
+	if (file_exists("setup/test.dat") != true) {
+		trigger_error("Beacon Cache Failed To Write / Create Files!", 512);
+	}
+}
+else {
+	trigger_error("Beacon Cache Can't Write / Create Files!", 256);
+}
+///////////////////////Installer Detect
 if(file_exists("installer.php") == true) {
 	die("The installer must be deleted before running Beacon Cache.");
 }
