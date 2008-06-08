@@ -294,7 +294,7 @@ if ($cache_spec == "2") {
 						$existed_alittle = true;
 					}
 					else {
-						if ($c_count == 0 && $existed_alittle == false) {
+						if ($d_count == 0 && $existed_alittle == false) {
 							$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 							if ($connecting == true) {
 								$folder_carry_later = $folder_carry_later."?get=1&client=TEST&version=".$very_short_name."&net=gnutella2";	//Adding The Ping Command
@@ -305,8 +305,8 @@ if ($cache_spec == "2") {
 								while(!feof($connecting)) {
 									$parse_median = fgets($connecting);	//Getting The Data
 									$conngets .= $parse_median;
-									if (stristr($parse_median, "ERROR") == true) {
-										$c_count++;
+									if (stristr($parse_median, "ERROR") == true || stristr($parse_median, "not") == true) {
+										$d_count++;
 										$existed_alittle = true;
 									}
 								}
@@ -695,7 +695,7 @@ if ($cache_spec == "2") {
 								while(!feof($connecting)) {
 									$parse_median = fgets($connecting);	//Getting The Data
 									$conngets .= $parse_median;
-									if (stristr($parse_median, "ERROR") == true) {
+									if (stristr($parse_median, "ERROR") == true || stristr($parse_median, "not") == true) {
 										$c_count++;
 										$existed_alittle = true;
 									}
@@ -1080,7 +1080,7 @@ if ($cache_spec == "2") {
 								while(!feof($connecting)) {
 									$parse_median = fgets($connecting);	//Getting The Data
 									$conngets .= $parse_median;
-									if (stristr($parse_median, "ERROR") == true) {
+									if (stristr($parse_median, "ERROR") == true || stristr($parse_median, "not") == true) {
 										$c_count++;
 										$existed_alittle = true;
 									}
