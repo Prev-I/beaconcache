@@ -646,9 +646,11 @@ if ($cache_spec == "2") {
 					$blowup1 = stristr($conngets, "warning");
 					$blowup2 = stristr($conngets, "error");
 					if ($success_q == true || $success_q2 == true) {	//"PONG" and "i|pong" detect...
-						if ($success_q3 == false && $success_q4 == false && $success_q5 == false && $success_q6 == false && $success_q7 == false && $success_mute == true) {
-							$c_count++;
-							$existed_alittle = true;
+						if ($success_q3 == false) {
+							if ($success_q4 == false || $success_q5 == false || $success_q6 == false || $success_q7 == false || $success_mute == true) {
+								$c_count++;
+								$existed_alittle = true;
+							}
 						}
 						if ($success_kill == true || $success_kill2 == true) {		//"net-not-supported" detect...
 							$c_count++;
@@ -1012,9 +1014,11 @@ if ($cache_spec == "2") {
 					$blowup1 = stristr($conngets, "warning");
 					$blowup2 = stristr($conngets, "error");
 					if ($success_q == true || $success_q2 == true) {	//"PONG" and "i|pong" detect...
-						if ($success_q3 == false && $success_q4 == true && $success_mute == true) {
-							$c_count++;
-							$existed_alittle = true;
+						if ($success_q3 == false) {
+							if ($success_q4 == true || $success_mute == true) {
+								$c_count++;
+								$existed_alittle = true;
+							}
 						}
 						if ($success_kill == true || $success_kill2 == true) {		//"net-not-supported" detect...
 							$c_count++;
