@@ -269,6 +269,7 @@ if ($cache_spec == "2") {
 					$success_q = strstr($conngets, "PONG");
 					$success_q2 = stristr($conngets, "i|pong");
 					$success_q3 = stristr($conngets, "|gnutella2");
+					$success_q4 = stristr($conngets, "i|pong|Bazooka");
 					$success_kill = stristr($conngets, "i|net-not-supported");
 					$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 					$success_mute = stristr($conngets, "MWebCache");
@@ -283,7 +284,7 @@ if ($cache_spec == "2") {
 						$d_count++;
 						$existed_alittle = true;
 					}
-					elseif ($success_q3 == true || $success_kill == true || $success_kill2 == true || $success_mute == true) {
+					elseif ($success_q3 == true || $success_q4 == true || $success_kill == true || $success_kill2 == true || $success_mute == true) {
 						$d_count++;
 						$existed_alittle = true;
 					}
@@ -1003,6 +1004,7 @@ if ($cache_spec == "2") {
 					$success_q5 = stristr($conngets, "GWebCache");
 					$success_q6 = stristr($conngets, "CheaterCache");
 					$success_q7 = stristr($conngets, "PHPGnuCacheII");
+					$success_q8 = stristr($conngets, "i|pong|Bazooka");
 					$success_kill = stristr($conngets, "i|net-not-supported");
 					$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 					$success_mute = stristr($conngets, "MWebCache");
@@ -1014,7 +1016,7 @@ if ($cache_spec == "2") {
 					$blowup1 = stristr($conngets, "warning");
 					$blowup2 = stristr($conngets, "error");
 					if ($success_q == true || $success_q2 == true) {	//"PONG" and "i|pong" detect...
-						if ($success_q3 == false && $success_q4 == false && $success_q5 == false && $success_q6 == false && $success_q7 == false && $success_mute == true) {
+						if ($success_q3 == false && $success_q4 == false && $success_q5 == false && $success_q6 == false && $success_q7 == false && $success_q8 == true && $success_mute == true) {
 							$c_count++;
 							$existed_alittle = true;
 						}
