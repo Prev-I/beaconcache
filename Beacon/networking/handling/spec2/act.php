@@ -647,7 +647,11 @@ if ($cache_spec == "2") {
 					$blowup2 = stristr($conngets, "error");
 					if ($success_q == true || $success_q2 == true) {	//"PONG" and "i|pong" detect...
 						if ($success_q3 == false) {
-							if ($success_q4 == false || $success_q5 == false || $success_q6 == false || $success_q7 == false || $success_mute == true) {
+							if ($success_q4 == false && $success_q5 == false && $success_q6 == false && $success_q7 == false) {
+								$c_count++;
+								$existed_alittle = true;
+							}
+							if ($success_mute == true) {							//MUTE_net detect...
 								$c_count++;
 								$existed_alittle = true;
 							}
