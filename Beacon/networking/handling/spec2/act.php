@@ -266,6 +266,7 @@ if ($cache_spec == "2") {
 							}
 						}
 					}
+					fclose($connecting);
 					$success_q = strstr($conngets, "PONG");
 					$success_q2 = stristr($conngets, "i|pong");
 					$success_q3 = stristr($conngets, "|gnutella2");
@@ -293,8 +294,26 @@ if ($cache_spec == "2") {
 						$existed_alittle = true;
 					}
 					else {
+						if ($c_count == 0 && $existed_alittle == false) {
+							$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
+							if ($connecting == true) {
+								$folder_carry_later = $folder_carry_later."?get=1&client=TEST&version=".$very_short_name."&net=gnutella2";	//Adding The Ping Command
+								$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
+								$cacheping .= "Host: ".$url_final."\r\n";
+								$cacheping .= "Connection: Close"."\r\n\r\n";
+								fwrite($connecting, $cacheping);		//Sending The Data
+								while(!feof($connecting)) {
+									$parse_median = fgets($connecting);	//Getting The Data
+									$conngets .= $parse_median;
+									if (stristr($parse_median, "ERROR") == true) {
+										$c_count++;
+										$existed_alittle = true;
+									}
+								}
+								fclose($connecting);
+							}
+						}
 					}
-					fclose($connecting);
 				}
 //Wrap-Up
 				if ($cache_url_inprocessing == false) {
@@ -628,6 +647,7 @@ if ($cache_spec == "2") {
 							}
 						}
 					}
+					fclose($connecting);
 					$success_q = strstr($conngets, "PONG");
 					$success_q2 = stristr($conngets, "i|pong");
 					$success_q3 = stristr($conngets, "gnutella2");
@@ -645,10 +665,10 @@ if ($cache_spec == "2") {
 					$bad_html5 = stristr($conngets, "<body");
 					$blowup1 = stristr($conngets, "warning");
 					$blowup2 = stristr($conngets, "error");
-					if ($success_q == true || $success_q2 == true) {	//"PONG" and "i|pong" detect...
-						if ($success_q3 == false) {
+					if ($success_q == true || $success_q2 == true) {				//"PONG" and "i|pong" detect...
+						if ($success_q3 == false) {	
 							if ($success_q4 == false && $success_q5 == false && $success_q6 == false && $success_q7 == false) {
-								$c_count++;
+								$c_count++;											//The Exceptioned GWCs Not Detected...
 								$existed_alittle = true;
 							}
 							if ($success_mute == true) {							//MUTE_net detect...
@@ -664,12 +684,30 @@ if ($cache_spec == "2") {
 							$c_count++;
 							$existed_alittle = true;
 						}
+						if ($c_count == 0 && $existed_alittle == false) {
+							$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
+							if ($connecting == true) {
+								$folder_carry_later = $folder_carry_later."?get=1&client=TEST&version=".$very_short_name."&net=gnutella2";	//Adding The Ping Command
+								$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
+								$cacheping .= "Host: ".$url_final."\r\n";
+								$cacheping .= "Connection: Close"."\r\n\r\n";
+								fwrite($connecting, $cacheping);		//Sending The Data
+								while(!feof($connecting)) {
+									$parse_median = fgets($connecting);	//Getting The Data
+									$conngets .= $parse_median;
+									if (stristr($parse_median, "ERROR") == true) {
+										$c_count++;
+										$existed_alittle = true;
+									}
+								}
+								fclose($connecting);
+							}
+						}
 					}
-					else {												//NOT A GWebCache...
+					else {															//NOT A GWebCache...
 						$c_count++;
 						$existed_alittle = true;
 					}
-					fclose($connecting);
 				}
 //Wrap-Up
 				if ($cache_url_inprocessing == false) {
@@ -1003,6 +1041,7 @@ if ($cache_spec == "2") {
 							}
 						}
 					}
+					fclose($connecting);
 					$success_q = strstr($conngets, "PONG");
 					$success_q2 = stristr($conngets, "i|pong");
 					$success_q3 = stristr($conngets, "kad");
@@ -1017,12 +1056,10 @@ if ($cache_spec == "2") {
 					$bad_html5 = stristr($conngets, "<body");
 					$blowup1 = stristr($conngets, "warning");
 					$blowup2 = stristr($conngets, "error");
-					if ($success_q == true || $success_q2 == true) {	//"PONG" and "i|pong" detect...
-						if ($success_q3 == false) {
-							if ($success_q4 == true || $success_mute == true) {
-								$c_count++;
-								$existed_alittle = true;
-							}
+					if ($success_q == true || $success_q2 == true) {				//"PONG" and "i|pong" detect...
+						if ($success_q3 == false || $success_q4 == true || $success_mute == true) {
+							$c_count++;
+							$existed_alittle = true;
 						}
 						if ($success_kill == true || $success_kill2 == true) {		//"net-not-supported" detect...
 							$c_count++;
@@ -1032,12 +1069,30 @@ if ($cache_spec == "2") {
 							$c_count++;
 							$existed_alittle = true;
 						}
+						if ($c_count == 0 && $existed_alittle == false) {
+							$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
+							if ($connecting == true) {
+								$folder_carry_later = $folder_carry_later."?get=1&client=TEST&version=".$very_short_name."&net=kad";	//Adding The Ping Command
+								$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
+								$cacheping .= "Host: ".$url_final."\r\n";
+								$cacheping .= "Connection: Close"."\r\n\r\n";
+								fwrite($connecting, $cacheping);		//Sending The Data
+								while(!feof($connecting)) {
+									$parse_median = fgets($connecting);	//Getting The Data
+									$conngets .= $parse_median;
+									if (stristr($parse_median, "ERROR") == true) {
+										$c_count++;
+										$existed_alittle = true;
+									}
+								}
+								fclose($connecting);
+							}
+						}
 					}
-					else {												//NOT A GWebCache...
+					else {															//NOT A GWebCache...
 						$c_count++;
 						$existed_alittle = true;
 					}
-					fclose($connecting);
 				}
 //Wrap-Up
 				if ($cache_url_inprocessing == false) {
