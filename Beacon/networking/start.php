@@ -7,10 +7,11 @@ if ($gwc_php != "yes") {
 	die("Partial Execution NOT Allowed");
 }
 ///////////////////////Checking Environment:
-//Detect PHP Version
+//Detecting PHP Version:
 if (phpversion() < "5.0.0") { 
-	die("You need to upgrade your PHP version to at least version 5.0.0");
+	trigger_error("You need to upgrade your PHP version to at least version 5.0.0", 512);
 }
+//Testing For File Writing:
 if (function_exists("fopen") == true) {
 	if(file_exists("setup/test.dat") == false) {
 		$acc = fopen("setup/test.dat", "x");
