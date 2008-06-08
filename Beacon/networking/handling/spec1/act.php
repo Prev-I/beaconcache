@@ -356,7 +356,7 @@ if ($cache_spec == "1") {
 				//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 			}
 			else {
-				}
+			}
 		}
 //#############################################################################################END Updates
 /////////////////////////////////////////////////
