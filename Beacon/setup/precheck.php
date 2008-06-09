@@ -152,6 +152,16 @@
 						}
 					?>
 					<br />
+					Checking set_error_handler: <?php
+						if (function_exists("set_error_handler") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking time: <?php
 						if (function_exists("time") == true) {
 							echo("<font color=\"green\">Operational</font>");
