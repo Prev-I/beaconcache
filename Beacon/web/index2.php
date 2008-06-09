@@ -1,4 +1,9 @@
 <?php
+////////Checking For Partial Execution:
+if ($gwc_php != "yes") {
+	die("Partial Execution NOT Allowed");
+}
+////////Redirection For The URL-ADD:
 	$submitter = $_POST["urladd"];
 	if ($submitter == true) {
 		header("Location: http://".$this_cache_detect."?net=gnutella&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter);

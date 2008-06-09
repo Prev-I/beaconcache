@@ -8,7 +8,7 @@ if ($gwc_php != "yes") {
 }
 if ($cache_spec == "2") {
 	save_client($client, $version);		//Saving Client Name
-///Decide Whether To Accept Ping Or Do A Pong...
+///Decide Whether To Accept An Update And/Or Serve A Request...
 	if ($do_ping == true) {
 		stats_write_update();	//Update Stats
 //#############################################################################################Update:
@@ -19,6 +19,13 @@ if ($cache_spec == "2") {
 			$timer_gnutella_host = time();
 //##############IP Check:
 			if ($ip_inprocessing == true) {
+/////IP File Check:
+				if (file_exists("gnutella/hosts/store.dat") == false) {
+					$creation1 = fopen("gnutella/hosts/store.dat", "x");
+					flock($creation1, LOCK_EX);
+					flock($creation1, LOCK_UN);
+					fclose($creation1);
+				}
 ////////IP Variable Poisoning Protection:
 				if ($poisoning_active == true) {
 					$ip_dissasib = explode(":", $ip_inprocessing);
@@ -27,12 +34,6 @@ if ($cache_spec == "2") {
 						write_poison();
 						log_major($log_major_active, "Poisoning detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 					}
-				}
-				if (file_exists("gnutella/hosts/store.dat") == false) {
-					$creation1 = fopen("gnutella/hosts/store.dat", "x");
-					flock($creation1, LOCK_EX);
-					flock($creation1, LOCK_UN);
-					fclose($creation1);
 				}
 /////IP Variable Check:
 				list($ip_check, $ip_check_port) = explode(":", $ip_inprocessing);
@@ -60,8 +61,6 @@ if ($cache_spec == "2") {
 					if ($double_che_ipper[$double_check22] == $double_cip) {
 						$ff_count++;
 						$ip_alrd = true;
-					}
-					else {
 					}
 				}
 //Wrap-Up
@@ -153,8 +152,6 @@ if ($cache_spec == "2") {
 						if ($url_check_stri1 == true || $url_check_stri2 == true) {
 							$d_count++;
 							$already_updated = true;
-						}
-						else {
 						}
 					}
 				}
@@ -443,8 +440,6 @@ if ($cache_spec == "2") {
 						$q_count++;
 						$ip_alrd = true;
 					}
-					else {
-					}
 				}
 //Wrap-Up
 				if ($q_count == true) {		//Error
@@ -535,8 +530,6 @@ if ($cache_spec == "2") {
 						if ($url_check_stri1 == true || $url_check_stri2 == true) {
 							$c_count++;
 							$already_updated = true;
-						}
-						else {
 						}
 					}
 				}
@@ -838,8 +831,6 @@ if ($cache_spec == "2") {
 						$q_count++;
 						$ip_alrd = true;
 					}
-					else {
-					}
 				}
 //Wrap-Up
 				if ($q_count == true) {		//Error
@@ -930,8 +921,6 @@ if ($cache_spec == "2") {
 						if ($url_check_stri1 == true || $url_check_stri2 == true) {
 							$c_count++;
 							$already_updated = true;
-						}
-						else {
 						}
 					}
 				}
@@ -1218,7 +1207,7 @@ if ($cache_spec == "2") {
 				$k_k--;
 			}
 			if ($hostfile == true || $urlfile == true) {
-				if ($hostfile == true) {	//Seeing if the urlfile request was given
+				if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
 					for ($g = 0; $g < $output_g1_hosts_num;) {
 						if ($g1_ip_hosts_read[0] == null) {
@@ -1226,8 +1215,8 @@ if ($cache_spec == "2") {
 							$pong_g1_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
 						}
 						if ($g1_ip_hosts_read[$g] == null) {
-							//$g = $output_g1_hosts_num;	//To prevent CPU wastage! :P
-							break;
+							//$g = $output_g1_hosts_num;	//To get out of the loop.
+							break;						//To get out of the loop.
 						}
 						if ($g1_ip_hosts_read[$g] != null) {
 							if ($cluster_outputs[$g] == false) {
@@ -1249,8 +1238,8 @@ if ($cache_spec == "2") {
 							$pong_g1_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
 						}
 						if ($g1_url_caches_read[$w] == null) {
-							//$w = $output_g1_urls_num;	//To prevent CPU wastage! :P
-							break;
+							//$w = $output_g1_urls_num;		//To get out of the loop.
+							break;						//To get out of the loop.
 						}
 						if ($g1_url_caches_read[$w] != null) {
 							$pong_g1_output .= output_url($g1_url_caches_read[$w], $g1_age_caches_diff[$w]);
@@ -1268,8 +1257,8 @@ if ($cache_spec == "2") {
 						$pong_g1_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
 					}
 					if ($g1_ip_hosts_read[$g] == null) {
-						//$g = $output_g1_hosts_num;	//To prevent CPU wastage! :P
-						break;
+						//$g = $output_g1_hosts_num;	//To get out of the loop.
+						break;						//To get out of the loop.
 					}
 					if ($g1_ip_hosts_read[$g] != null) {
 						if ($cluster_outputs[$g] == false) {
@@ -1288,8 +1277,8 @@ if ($cache_spec == "2") {
 						$pong_g1_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella alt. caches exist!
 					}
 					if ($g1_url_caches_read[$w] == null) {
-						//$w = $output_g1_urls_num;	//To prevent CPU wastage! :P
-						break;
+						//$w = $output_g1_urls_num;		//To get out of the loop.
+						break;						//To get out of the loop.
 					}
 					if ($g1_url_caches_read[$w] != null) {
 						$pong_g1_output .= output_url($g1_url_caches_read[$w], $g1_age_caches_diff[$w]);
@@ -1347,8 +1336,8 @@ if ($cache_spec == "2") {
 							$pong_g2_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
 						}
 						if ($g2_ip_hosts_read[$i] == null) {
-							//$i = $output_g2_hosts_num;	//To prevent CPU wastage! :P
-							break;
+							//$i = $output_g2_hosts_num;	//To get out of the loop.
+							break;						//To get out of the loop.
 						}
 						if ($g2_ip_hosts_read[$i] != null) {
 							if ($cluster_outputs[$i] == false) {
@@ -1370,8 +1359,8 @@ if ($cache_spec == "2") {
 							$pong_g2_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
 						}
 						if ($g2_url_caches_read[$j] == null) {
-							//$j = $output_g2_urls_num;	//To prevent CPU wastage! :P
-							break;
+							//$j = $output_g2_urls_num;		//To get out of the loop.
+							break;						//To get out of the loop.
 						}
 						if ($g2_url_caches_read[$j] != null) {
 							$pong_g2_output .= output_url($g2_url_caches_read[$j], $g2_age_caches_diff[$j]);
@@ -1389,8 +1378,8 @@ if ($cache_spec == "2") {
 						$pong_g2_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
 					}
 					if ($g2_ip_hosts_read[$i] == null) {
-						//$i = $output_g2_hosts_num;	//To prevent CPU wastage! :P
-						break;
+						//$i = $output_g2_hosts_num;	//To get out of the loop.
+						break;						//To get out of the loop.
 					}
 					if ($g2_ip_hosts_read[$i] != null) {
 						if ($cluster_outputs[$i] == false) {
@@ -1409,8 +1398,8 @@ if ($cache_spec == "2") {
 						$pong_g2_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
 					}
 					if ($g2_url_caches_read[$j] == null) {
-						//$j = $output_g2_urls_num;	//To prevent CPU wastage! :P
-						break;
+						//$j = $output_g2_urls_num;		//To get out of the loop.
+						break;						//To get out of the loop.
 					}
 					if ($g2_url_caches_read[$j] != null) {
 						$pong_g2_output .= output_url($g2_url_caches_read[$j], $g2_age_caches_diff[$j]);
@@ -1468,8 +1457,8 @@ if ($cache_spec == "2") {
 							$pong_kad_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No kad hosts exist!
 						}
 						if ($kad_ip_hosts_read[$i] == null) {
-							//$i = $output_kad_hosts_num;	//To prevent CPU wastage! :P
-							break;
+							//$i = $output_kad_hosts_num;	//To get out of the loop.
+							break;						//To get out of the loop.
 						}
 						if ($kad_ip_hosts_read[$i] != null) {
 							if ($cluster_outputs[$i] == false) {
@@ -1491,8 +1480,8 @@ if ($cache_spec == "2") {
 							$pong_kad_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No kad alt. caches exist!
 						}
 						if ($kad_url_caches_read[$j] == null) {
-							//$j = $output_kad_urls_num;	//To prevent CPU wastage! :P
-							break;
+							//$j = $output_kad_urls_num;		//To get out of the loop.
+							break;						//To get out of the loop.
 						}
 						if ($kad_url_caches_read[$j] != null) {
 							$pong_kad_output .= output_url($kad_url_caches_read[$j], $kad_age_caches_diff[$j]);
@@ -1510,8 +1499,8 @@ if ($cache_spec == "2") {
 						$pong_kad_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No kad hosts exist!
 					}
 					if ($kad_ip_hosts_read[$i] == null) {
-						//$i = $output_kad_hosts_num;	//To prevent CPU wastage! :P
-						break;
+						//$i = $output_kad_hosts_num;	//To get out of the loop.
+						break;						//To get out of the loop.
 					}
 					if ($kad_ip_hosts_read[$i] != null) {
 						if ($cluster_outputs[$i] == false) {
@@ -1530,8 +1519,8 @@ if ($cache_spec == "2") {
 						$pong_kad_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No kad alt. caches exist!
 					}
 					if ($kad_url_caches_read[$j] == null) {
-						//$j = $output_kad_urls_num;	//To prevent CPU wastage! :P
-						break;
+						//$j = $output_kad_urls_num;		//To get out of the loop.
+						break;						//To get out of the loop.
 					}
 					if ($kad_url_caches_read[$j] != null) {
 						$pong_kad_output .= output_url($kad_url_caches_read[$j], $kad_age_caches_diff[$j]);

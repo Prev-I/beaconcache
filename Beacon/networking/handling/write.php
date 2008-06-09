@@ -7,9 +7,7 @@ function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $lim
 if ($timeout_list == false) {
 	$timeout_list = 86400;
 }
-if ($host == false) {
-}
-else {
+if ($host == true) {
 //##############Processing Gnutella
 	if ($gnutella_typing == "gnutella") {
 		if(file_exists("gnutella/hosts/store.dat") == false) {
@@ -91,9 +89,7 @@ function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_
 if ($timeout_list2 == false) {
 	$timeout_list2 = 86400;
 }
-if ($alt_cache_url == false) {
-}
-else {
+if ($alt_cache_url == true) {
 //##############Processing Gnutella
 	if ($gnutella_typing2 == "gnutella") {
 		if(file_exists("gnutella/caches/good/store.dat") == false) {

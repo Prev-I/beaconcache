@@ -9,7 +9,7 @@ if ($gwc_php != "yes") {
 if ($cache_spec == "1") {
 	save_client($client, $version);		//Saving Client Name
 	if ($g1_callout == "gnutella") {
-///Decide Whether To Accept Ping Or Do A Pong...
+///Decide Whether To Accept An Update And/Or Serve A Request...
 		if ($cache_url_inprocessing == true || $ip_inprocessing == true) {
 //#############################################################################################Update:
 //########################
@@ -25,7 +25,7 @@ if ($cache_spec == "1") {
 					flock($creation1, LOCK_EX);
 					flock($creation1, LOCK_UN);
 				}
-//IP Variable Poisoning Protection:
+////////IP Variable Poisoning Protection:
 				if ($poisoning_active == true) {
 					$ip_dissasib = explode(":", $ip_inprocessing);
 					if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
@@ -60,12 +60,10 @@ if ($cache_spec == "1") {
 						$o_count++;
 						$ip_alrd = true;
 					}
-					else {
-					}
 				}
 				if ($o_count == true) {	//Error
 					$ip_bad = true;
-					$ip_inprocessing = true;
+					$ip_inprocessing = false;
 				}
 				if ($o_count == false && $ip_inprocessing == true) {
 					if ($single_thread == true) {
@@ -145,8 +143,6 @@ if ($cache_spec == "1") {
 						if ($url_check_stri1 == true || $url_check_stri2 == true) {
 							$d_count++;
 							$already_updated = true;
-						}
-						else {
 						}
 					}
 				}
@@ -376,8 +372,6 @@ if ($cache_spec == "1") {
 				}
 				//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 			}
-			else {
-			}
 		}
 //#############################################################################################END Updates
 /////////////////////////////////////////////////
@@ -419,8 +413,8 @@ if ($cache_spec == "1") {
 						//echo ("ERROR: No "."gnutella"." hosts detected\r\n");	//No gnutella hosts exist!
 					}
 					if ($g1_ip_hosts_read[$g] == null) {
-						//$g = $output_g1_hosts_num;	//To prevent CPU wastage! :P
-						break;
+						//$g = $output_g1_hosts_num;	//To get out of the loop.
+						break;						//To get out of the loop.
 					}
 					if ($g1_ip_hosts_read[$g] != null) {
 						$pong_g1_output .= output_host_old($g1_ip_hosts_read[$g]);	//No Age Added In Spec. 1
@@ -439,8 +433,8 @@ if ($cache_spec == "1") {
 						//echo ("ERROR: No "."gnutella"." alt. caches detected\r\n");	//No gnutella alt. caches exist!
 					}
 					if ($g1_url_caches_read[$w] == null) {
-						//$w = $output_g1_urls_num;	//To prevent CPU wastage! :P
-						break;
+						//$w = $output_g1_urls_num;		//To get out of the loop.
+						break;						//To get out of the loop.
 					}
 					if ($g1_url_caches_read[$w] != null) {
 						$pong_g1_output .= output_url_old($g1_url_caches_read[$w]);	//No Age Added In Spec. 1
