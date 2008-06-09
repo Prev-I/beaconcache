@@ -8,11 +8,11 @@ list($mutenet_det, ) = explode(" ", $user_agent_servervar);
 if ($mutenet_det != "Mutella" && $client == "MUTE" && $local_override == false) {
 	save_warning();
 	if ($cache_spec == "2") {
-		log_major($log_major_active, "MUTE_net Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
+		log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
 		die("i|warning|Not a MWebCache");
 	}
 	elseif ($cache_spec == "1") {
-		log_major($log_major_active, "MUTE_net Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
+		log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
 		die("WARNING: Not a MWebCache");
 	}
 }
@@ -37,11 +37,11 @@ if ($browser_decider == true && $local_override == false) {
 	if ($ip_inprocessing == true) {
 		save_warning();
 		if ($cache_spec == "2") {
-			log_major($log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+			log_major($log_size_split, $log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 			die("i|warning|Web Browsers Not Allowed To Update An IP");
 		}
 		elseif ($cache_spec == "1") {
-			log_major($log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+			log_major($log_size_split, $log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 			die("WARNING: Web Browsers Not Allowed To Update An IP");
 		}
 	}
@@ -50,11 +50,11 @@ if ($browser_decider == true && $local_override == false) {
 if ($client == false && $cache_spec != "none") {
 	save_warning();
 	if ($cache_spec == "2") {
-		log_major($log_major_active, "Missing Client Name / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
+		log_major($log_size_split, $log_major_active, "Missing Client Name / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 		die("i|warning|Invalid client");
 	}
 	elseif ($cache_spec == "1") {
-		log_major($log_major_active, "Missing Client Name / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
+		log_major($log_size_split, $log_major_active, "Missing Client Name / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 		die("WARNING: Invalid client");
 	}
 }
@@ -78,11 +78,11 @@ if ($cache_url_inprocessing == true) {
 	if ($null_that_url == true) {
 		save_warning();
 		if ($cache_spec == "2") {
-			log_major($log_major_active, "BAD URL (ATTEMPTED LOOPBACK / LOCAL) / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing);
+			log_major($log_size_split, $log_major_active, "BAD URL (ATTEMPTED LOOPBACK / LOCAL) / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing);
 			die("i|warning|Invalid URL");
 		}
 		elseif ($cache_spec == "1") {
-			log_major($log_major_active, "BAD URL (ATTEMPTED LOOPBACK / LOCAL) / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing);
+			log_major($log_size_split, $log_major_active, "BAD URL (ATTEMPTED LOOPBACK / LOCAL) / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing);
 			die("WARNING: Invalid URL");
 		}
 	}
@@ -94,11 +94,11 @@ if ($ip_inprocessing == true) {
 	if ($ip_dot_count_a < 3) {
 		save_warning();
 		if ($cache_spec == "2") {
-			log_major($log_major_active, "NOT AN IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+			log_major($log_size_split, $log_major_active, "NOT AN IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 			die("i|warning|Invalid ip");
 		}
 		elseif ($cache_spec == "1") {
-			log_major($log_major_active, "NOT AN IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+			log_major($log_size_split, $log_major_active, "NOT AN IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 			die("WARNING: Invalid IP");
 		}
 	}
@@ -106,11 +106,11 @@ if ($ip_inprocessing == true) {
 	if ($ip_tested_agg == false || $ip_tested_agg == $ip_tested_agh) {
 		save_warning();
 		if ($cache_spec == "2") {
-			log_major($log_major_active, "NOT AN IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+			log_major($log_size_split, $log_major_active, "NOT AN IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 			die("i|warning|Invalid IP");
 		}
 		elseif ($cache_spec == "1") {
-			log_major($log_major_active, "NOT AN IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+			log_major($log_size_split, $log_major_active, "NOT AN IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 			die("WARNING: Invalid IP");
 		}
 	}

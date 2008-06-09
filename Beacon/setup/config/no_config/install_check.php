@@ -62,5 +62,6 @@ if (empty($xio_scan) != true) {
 	$output_kad_hosts_settings = $poroto[37];
 	$output_kad_urls_settings = $poroto[38];
 	$extend_url_add = $poroto[39];
+	$log_size_split = $poroto[40];
 }
 ?>

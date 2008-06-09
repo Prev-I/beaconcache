@@ -181,6 +181,10 @@ if ($start_install == true) {
 	$submitter40 = $_POST["url_add_extend"];
 		$submitter40 = remove_escapes_installer($submitter40);
 		$final_installer_write .= $submitter40;
+		$final_installer_write .= "|";
+	$submitter41 = $_POST["log_size_split"];
+		$submitter41 = remove_escapes_installer($submitter41);
+		$final_installer_write .= $submitter41;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -524,7 +528,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="limit_ip_list">Max. size of the IP tracking list:</label>
+							<label for="limit_ip_list">Max. size of the IP tracking list (Kilobytes):</label>
 							<input type="text" id="limit_ip_list" name="limit_ip_list" value="<?php 
 							if ($poroto[16] == true) {	
 								echo($poroto[16]); 
@@ -534,7 +538,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="limit_cache_list">Max. size of the URL lists:</label>
+							<label for="limit_cache_list">Max. size of the URL lists (Kilobytes):</label>
 							<input type="text" id="limit_cache_list" name="limit_cache_list" value="<?php 
 							if ($poroto[17] == true) {	
 								echo($poroto[17]); 
@@ -544,7 +548,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="limit_host_list">Max. size of the host lists:</label>
+							<label for="limit_host_list">Max. size of the host lists (Kilobytes):</label>
 							<input type="text" id="limit_host_list" name="limit_host_list" value="<?php 
 							if ($poroto[18] == true) {	
 								echo($poroto[18]); 
@@ -554,7 +558,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="limit_other_list">Max. size of other lists:</label>
+							<label for="limit_other_list">Max. size of other lists (Kilobytes):</label>
 							<input type="text" id="limit_other_list" name="limit_other_list" value="<?php 
 							if ($poroto[19] == true) {	
 								echo($poroto[19]); 
@@ -591,6 +595,16 @@ if ($start_install == true) {
 							}
 							else {
 								echo("no");
+							}
+							?>" />
+							<br />
+							<label for="log_size_split">Max. Log Size Before Log Split (Kilobytes):</label>
+							<input type="text" id="log_size_split" name="log_size_split" value="<?php 
+							if ($poroto[40] == true) {	
+								echo($poroto[40]); 
+							}
+							else {
+								echo("500");
 							}
 							?>" />
 							<br />
@@ -723,6 +737,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Enable The ovr=1 Variable? - ".$poroto[20].$red2);
 	echo($red1." Log Major Errors? - ".$poroto[29].$red2);
 	echo($red1." Log Minor Errors? - ".$poroto[30].$red2);
+	echo($red1." Maximum Log Size Each Before Splitting? - ".$poroto[40].$red2);
 	echo($red1." Enable The Web Front? - ".$poroto[21].$red2);
 	echo($red1." Enable The Stats For Beacon Cache? - ".$poroto[22].$red2);
 	echo($red1." Enable Personal Info? - ".$poroto[23].$red2);

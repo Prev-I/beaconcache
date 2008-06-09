@@ -31,7 +31,7 @@ if ($cache_spec == "1") {
 					if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 						$o_count++;
 						write_poison();
-						log_major($log_major_active, "Poisoning detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+						log_major($log_size_split, $log_major_active, "Poisoning detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 					}
 				}
 /////IP Variable Check:
@@ -98,17 +98,17 @@ if ($cache_spec == "1") {
 				elseif ($ip_alrd == true) {
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "ip_already"));
 					save_warning();
-					log_minor($log_minor_active, "IP Updated Already / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 				}
 				elseif ($ip_bad == true) {
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 					save_warning();
-					log_minor($log_minor_active, "IP BAD / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 				}
 				else {
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 					save_warning();
-					log_minor($log_minor_active, "IP BAD / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
 				}
 			}
 			if ($cache_url_inprocessing == true) {
@@ -350,7 +350,7 @@ if ($cache_spec == "1") {
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));	
 					//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "already"));	Disabled for retarded clients that don't connect ever again after failure :P
 					save_warning();
-					log_minor($log_minor_active, "URL Updated Already / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
+					log_minor($log_size_split, $log_minor_active, "URL Updated Already / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 				}
 				elseif ($existed_alittle == true) {
 					if ($for_realz == false) {
@@ -359,7 +359,7 @@ if ($cache_spec == "1") {
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 					//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));		Disabled for retarded clients that don't connect ever again after failure :P
 					save_warning();
-					log_minor($log_minor_active, "URL BAD / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
+					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 				}
 				else {
 					if ($for_realz == false) {
@@ -368,7 +368,7 @@ if ($cache_spec == "1") {
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 					//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));		Disabled for retarded clients that don't connect ever again after failure :P
 					save_warning();
-					log_minor($log_minor_active, "URL BAD / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
+					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
 				}
 				//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 			}
@@ -477,14 +477,14 @@ if ($cache_spec == "1") {
 //Gnutella Disabled...
 	else {
 		save_warning();
-		log_minor($log_minor_active, "NET Disabled / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
+		log_minor($log_size_split, $log_minor_active, "NET Disabled / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 		die("ERROR: Network not supported\r\n");
 	}
 //WTF - Incomplete Request... :P
 	if ($hostfile == false && $urlfile == false && $bffile == false && $statfile == false && $ping == false) {
 		if ($cache_url_inprocessing == false && $ip_inprocessing == false) {
 			save_warning();
-			log_minor($log_minor_active, "Incomplete Request / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
+			log_minor($log_size_split, $log_minor_active, "Incomplete Request / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 			die("WARNING: Invalid Format\r\n");
 		}
 	}

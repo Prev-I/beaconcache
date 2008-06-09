@@ -740,6 +740,14 @@ switch ($log_minor_settings) {
 	default:
 		$log_minor_active = false;
 }
+//#######Log Split Size Limit.
+if($log_size_split == false) {
+	$log_size_split = LOG_SPLIT;
+}
+if ($log_size_split == false || $log_size_split < 5) {
+	$log_size_split = 512;
+}
+$log_size_split = $log_size_split * 1024;
 //####################Extra Info Variables Check:
 //#######Web Front:
 if ($web_front_settings == false) {

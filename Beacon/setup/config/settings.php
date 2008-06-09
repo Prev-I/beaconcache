@@ -59,6 +59,7 @@ define("OVERRIDE",			"no");	//Should the override command exist? (Variable ovr=1
 ///Logging Control:
 define("MAJOR_ERRORS",		"no");	//Should this cache log major errors?
 define("MINOR_ERRORS",		"no");	//Should this cache log minor errors?
+define("LOG_SPLIT",			"500");	//How big shall the maximum size of a log file before splitting (In Kilobytes)?
 /////////////////////////////////////////////////
 ///Extra Info:
 define("WEB_FRONT",			"yes");	//If "yes" this cache will display the web front.

@@ -3,8 +3,11 @@
 ///Logging errors
 //###########
 /////////////////////////Logging Minor Errors:
-function log_minor($log_minor_active, $complaint) {
+function log_minor($log_size_split, $log_minor_active, $complaint) {
 	if ($log_minor_active == true) {
+		if ($log_size_split == false) {
+			$log_size_split = 512000;
+		}
 		$log_count = 0;
 		if(file_exists("logs/minor_probs_".$log_count.".txt") == false) {
 			$xio = fopen("logs/minor_probs_".$log_count.".txt", "x");
@@ -12,7 +15,7 @@ function log_minor($log_minor_active, $complaint) {
 			flock($xio, LOCK_UN);
 			fclose($xio);
 		}
-		while (filesize("logs/minor_probs_".$log_count.".txt") > 512000) {
+		while (filesize("logs/minor_probs_".$log_count.".txt") > $log_size_split) {
 			$log_count++;
 			if(file_exists("logs/minor_probs_".$log_count.".txt") == false) {
 				$xio = fopen("logs/minor_probs_".$log_count.".txt", "x");
@@ -32,8 +35,11 @@ function log_minor($log_minor_active, $complaint) {
 	}
 }
 /////////////////////////Logging Major Errors:
-function log_major($log_major_active, $complaint) {
+function log_major($log_size_split, $log_major_active, $complaint) {
 	if ($log_major_active == true) {
+		if ($log_size_split == false) {
+			$log_size_split = 512000;
+		}
 		$log_count = 0;
 		if(file_exists("logs/major_probs_".$log_count.".txt") == false) {
 			$xio = fopen("logs/major_probs_".$log_count.".txt", "x");
@@ -41,7 +47,7 @@ function log_major($log_major_active, $complaint) {
 			flock($xio, LOCK_UN);
 			fclose($xio);
 		}
-		while (filesize("logs/major_probs_".$log_count.".txt") > 512000) {
+		while (filesize("logs/major_probs_".$log_count.".txt") > $log_size_split) {
 			$log_count++;
 			if(file_exists("logs/major_probs_".$log_count.".txt") == false) {
 				$xio = fopen("logs/major_probs_".$log_count.".txt", "x");
