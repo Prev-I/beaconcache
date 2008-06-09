@@ -1503,7 +1503,7 @@ if ($cache_spec == "2") {
 				}
 			}
 			else {
-				//##############Outputting Hosts And Caches:
+//##############Outputting Hosts And Caches:
 				for ($i = 0; $i < $output_kad_hosts_num;) {
 					if ($kad_ip_hosts_read[0] == null) {
 						$pong_kad_output .= "i|NO-HOSTS\r\n";
