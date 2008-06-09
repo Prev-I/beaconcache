@@ -61,7 +61,7 @@ function output_host_old($host) {
 		return $output;
 	}
 	else {
-		reutrn false;
+		return false;
 	}
 }
 ?>
