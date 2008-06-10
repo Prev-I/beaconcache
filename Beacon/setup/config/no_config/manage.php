@@ -806,7 +806,7 @@ else {
 }
 //#######Your Email.
 if ($email_settings == false) {
-	$email_settings = NICKNAME;
+	$email_settings = EMAIL;
 }
 if ($email_settings != false) {
 	$email = $email_settings;
