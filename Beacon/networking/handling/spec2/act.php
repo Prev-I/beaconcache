@@ -248,6 +248,7 @@ if ($cache_spec == "2") {
 					$folder_carry_later = $folder_carry_later."?ping=1&client=TEST&version=".$very_short_name."&net=gnutella";	//Adding The Ping Command
 					$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 					$cacheping .= "Host: ".$url_final."\r\n";
+					$cacheping .= "User-Agent: ".$cache_ver."\r\n";
 					$cacheping .= "Connection: Close"."\r\n\r\n";
 					fwrite($connecting, $cacheping);		//Sending The Data
 					while(!feof($connecting)) {
@@ -298,6 +299,7 @@ if ($cache_spec == "2") {
 								$folder_carry_later = $folder_carry_later2."?get=1&hostfile=1&client=TEST&version=".$very_short_name."&net=gnutella";	//Adding The Ping Command
 								$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 								$cacheping .= "Host: ".$url_final."\r\n";
+								$cacheping .= "User-Agent: ".$cache_ver."\r\n";
 								$cacheping .= "Connection: Close"."\r\n\r\n";
 								fwrite($connecting, $cacheping);		//Sending The Data
 								while(!feof($connecting)) {
@@ -309,6 +311,19 @@ if ($cache_spec == "2") {
 									}
 								}
 								fclose($connecting);
+								if ($d_count == 0 && $existed_alittle == false) {
+									$bad_html1 = stristr($conngets, "<html");
+									$bad_html2 = stristr($conngets, "<head");
+									$bad_html3 = stristr($conngets, "<font");
+									$bad_html4 = stristr($conngets, "<script");
+									$bad_html5 = stristr($conngets, "<body");
+									$blowup1 = stristr($conngets, "warning");
+									$blowup2 = stristr($conngets, "error");
+									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
+										$d_count++;
+										$existed_alittle = true;
+									}
+								}
 							}
 						}
 					}
@@ -626,6 +641,7 @@ if ($cache_spec == "2") {
 					$folder_carry_later = $folder_carry_later."?ping=1&client=TEST&version=".$very_short_name."&net=gnutella2";	//Adding The Ping Command
 					$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 					$cacheping .= "Host: ".$url_final."\r\n";
+					$cacheping .= "User-Agent: ".$cache_ver."\r\n";
 					$cacheping .= "Connection: Close"."\r\n\r\n";
 					fwrite($connecting, $cacheping);		//Sending The Data
 					while(!feof($connecting)) {
@@ -682,9 +698,10 @@ if ($cache_spec == "2") {
 						if ($c_count == 0 && $existed_alittle == false) {
 							$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 							if ($connecting == true) {
-								$folder_carry_later = $folder_carry_later2."?get=1&hostfile=1&client=TEST&version=".$very_short_name."&net=gnutella2";	//Adding The Ping Command
+								$folder_carry_later = $folder_carry_later2."?get=1&client=TEST&version=".$very_short_name."&net=gnutella2";	//Adding The Ping Command
 								$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 								$cacheping .= "Host: ".$url_final."\r\n";
+								$cacheping .= "User-Agent: ".$cache_ver."\r\n";
 								$cacheping .= "Connection: Close"."\r\n\r\n";
 								fwrite($connecting, $cacheping);		//Sending The Data
 								while(!feof($connecting)) {
@@ -696,6 +713,19 @@ if ($cache_spec == "2") {
 									}
 								}
 								fclose($connecting);
+								if ($c_count == 0 && $existed_alittle == false) {
+									$bad_html1 = stristr($conngets, "<html");
+									$bad_html2 = stristr($conngets, "<head");
+									$bad_html3 = stristr($conngets, "<font");
+									$bad_html4 = stristr($conngets, "<script");
+									$bad_html5 = stristr($conngets, "<body");
+									$blowup1 = stristr($conngets, "warning");
+									$blowup2 = stristr($conngets, "error");
+									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
+										$c_count++;
+										$existed_alittle = true;
+									}
+								}
 							}
 						}
 					}
@@ -1017,6 +1047,7 @@ if ($cache_spec == "2") {
 					$folder_carry_later = $folder_carry_later."?ping=1&client=TEST&version=".$very_short_name."&net=kad";	//Adding The Ping Command
 					$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 					$cacheping .= "Host: ".$url_final."\r\n";
+					$cacheping .= "User-Agent: ".$cache_ver."\r\n";
 					$cacheping .= "Connection: Close"."\r\n\r\n";
 					fwrite($connecting, $cacheping);		//Sending The Data
 					while(!feof($connecting)) {
@@ -1064,9 +1095,10 @@ if ($cache_spec == "2") {
 						if ($c_count == 0 && $existed_alittle == false) {
 							$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 							if ($connecting == true) {
-								$folder_carry_later = $folder_carry_later2."?get=1&hostfile=1&client=TEST&version=".$very_short_name."&net=kad";	//Adding The Ping Command
+								$folder_carry_later = $folder_carry_later2."?get=1&client=TEST&version=".$very_short_name."&net=kad";	//Adding The Ping Command
 								$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 								$cacheping .= "Host: ".$url_final."\r\n";
+								$cacheping .= "User-Agent: ".$cache_ver."\r\n";
 								$cacheping .= "Connection: Close"."\r\n\r\n";
 								fwrite($connecting, $cacheping);		//Sending The Data
 								while(!feof($connecting)) {
@@ -1078,6 +1110,19 @@ if ($cache_spec == "2") {
 									}
 								}
 								fclose($connecting);
+								if ($c_count == 0 && $existed_alittle == false) {
+									$bad_html1 = stristr($conngets, "<html");
+									$bad_html2 = stristr($conngets, "<head");
+									$bad_html3 = stristr($conngets, "<font");
+									$bad_html4 = stristr($conngets, "<script");
+									$bad_html5 = stristr($conngets, "<body");
+									$blowup1 = stristr($conngets, "warning");
+									$blowup2 = stristr($conngets, "error");
+									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
+										$c_count++;
+										$existed_alittle = true;
+									}
+								}
 							}
 						}
 					}
