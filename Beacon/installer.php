@@ -21,7 +21,7 @@ if(file_exists("setup/config/no_config/installer/vars_set_here.dat") == false) {
 	fclose($xio);
 }
 $start_install = $_GET["installed"];
-if ($start_install == true) {
+if ($start_install == true) { 
 	$submitter = $_POST["cache_address"];
 		$submitter = remove_escapes_installer($submitter);
 		$final_installer_write .= $submitter;
