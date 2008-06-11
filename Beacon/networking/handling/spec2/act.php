@@ -234,26 +234,6 @@ if ($cache_spec == "2") {
 					$no_connecting = true;
 				}
 				if ($no_connecting == false && $fsockopen_active == true) {
-					//////////////////////Busy Detect
-					if(file_exists("tracking/busy_check_g1.dat") == false) {
-						$agssa = fopen("tracking/busy_check_g1.dat", "x");
-						flock($agssa, LOCK_EX);
-						flock($agssa, LOCK_UN);
-						fclose($agssa);
-					}
-					$agssa = fopen("tracking/busy_check_g1.dat", "r+");
-					flock($agssa, LOCK_EX);
-					$busy_ch = file("tracking/busy_check_g1.dat");
-					if ($busy_ch >= 1) {
-						die("OK");
-					}
-					else {
-						ftruncate($agssa, 0);
-						$busy_ch = $busy_ch + 1;
-						fwrite($agssa, $busy_ch);
-					}
-					flock($agssa, LOCK_UN);
-					fclose($agssa);
 					$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 				}
 				if ($connecting == false && $fsockopen_active == true) {	
@@ -347,15 +327,6 @@ if ($cache_spec == "2") {
 							}
 						}
 					}
-					//Ending Busy Signal:
-					$agssa = fopen("tracking/busy_check_g1.dat", "r+");
-					flock($agssa, LOCK_EX);
-					$busy_ch = file("tracking/busy_check_g1.dat");
-					ftruncate($agssa, 0);
-					$busy_ch = $busy_ch - 1;
-					fwrite($agssa, $busy_ch);
-					flock($agssa, LOCK_UN);
-					fclose($agssa);
 				}
 //Wrap-Up
 				if ($cache_url_inprocessing == false) {
@@ -656,26 +627,6 @@ if ($cache_spec == "2") {
 					$no_connecting = true;
 				}
 				if ($no_connecting == false && $fsockopen_active == true) {
-					//////////////////////Busy Detect
-					if(file_exists("tracking/busy_check_g2.dat") == false) {
-						$agssa = fopen("tracking/busy_check_g2.dat", "x");
-						flock($agssa, LOCK_EX);
-						flock($agssa, LOCK_UN);
-						fclose($agssa);
-					}
-					$agssa = fopen("tracking/busy_check_g2.dat", "r+");
-					flock($agssa, LOCK_EX);
-					$busy_ch = file("tracking/busy_check_g2.dat");
-					if ($busy_ch >= 1) {
-						die("OK");
-					}
-					else {
-						ftruncate($agssa, 0);
-						$busy_ch = $busy_ch + 1;
-						fwrite($agssa, $busy_ch);
-					}
-					flock($agssa, LOCK_UN);
-					fclose($agssa);
 					$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 				}
 				if ($connecting == false && $fsockopen_active == true) {	
@@ -782,15 +733,6 @@ if ($cache_spec == "2") {
 						$c_count++;
 						$existed_alittle = true;
 					}
-					//Ending Busy Signal:
-					$agssa = fopen("tracking/busy_check_g2.dat", "r+");
-					flock($agssa, LOCK_EX);
-					$busy_ch = file("tracking/busy_check_g2.dat");
-					ftruncate($agssa, 0);
-					$busy_ch = $busy_ch - 1;
-					fwrite($agssa, $busy_ch);
-					flock($agssa, LOCK_UN);
-					fclose($agssa);
 				}
 //Wrap-Up
 				if ($cache_url_inprocessing == false) {
@@ -1091,26 +1033,6 @@ if ($cache_spec == "2") {
 					$no_connecting = true;
 				}
 				if ($no_connecting == false && $fsockopen_active == true) {
-						//////////////////////Busy Detect
-					if(file_exists("tracking/busy_check_kad.dat") == false) {
-						$agssa = fopen("tracking/busy_check_kad.dat", "x");
-						flock($agssa, LOCK_EX);
-						flock($agssa, LOCK_UN);
-						fclose($agssa);
-					}
-					$agssa = fopen("tracking/busy_check_kad.dat", "r+");
-					flock($agssa, LOCK_EX);
-					$busy_ch = file("tracking/busy_check_kad.dat");
-					if ($busy_ch >= 1) {
-						die("OK");
-					}
-					else {
-						ftruncate($agssa, 0);
-						$busy_ch = $busy_ch + 1;
-						fwrite($agssa, $busy_ch);
-					}
-					flock($agssa, LOCK_UN);
-					fclose($agssa);
 					$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 				}
 				if ($connecting == false && $fsockopen_active == true) {	
@@ -1208,15 +1130,6 @@ if ($cache_spec == "2") {
 						$c_count++;
 						$existed_alittle = true;
 					}
-					//Ending Busy Signal:
-					$agssa = fopen("tracking/busy_check_kad.dat", "r+");
-					flock($agssa, LOCK_EX);
-					$busy_ch = file("tracking/busy_check_kad.dat");
-					ftruncate($agssa, 0);
-					$busy_ch = $busy_ch - 1;
-					fwrite($agssa, $busy_ch);
-					flock($agssa, LOCK_UN);
-					fclose($agssa);
 				}
 //Wrap-Up
 				if ($cache_url_inprocessing == false) {
