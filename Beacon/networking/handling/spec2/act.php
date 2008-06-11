@@ -1656,4 +1656,13 @@ if ($cache_spec == "2") {
 		die("WARNING: Invalid Format\r\n"."i|warning|Invalid Format\r\n");
 	}
 }
+//Ending Busy Signal:
+$agssa = fopen("tracking/busy_check.dat", "r+");
+flock($agssa, LOCK_EX);
+$busy_ch = file("tracking/busy_check.dat");
+ftruncate($agssa, 0);
+$busy_ch = $busy_ch - 1;
+fwrite($agssa, $busy_ch);
+flock($agssa, LOCK_UN);
+fclose($agssa);
 ?>
