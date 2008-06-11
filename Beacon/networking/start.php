@@ -87,4 +87,24 @@ if($cacheaddress != "" && $cacheaddress != "http://") {
 		die();
 	}
 }
+//////////////////////Busy Detect
+if(file_exists("tracking/busy_check.dat") == false) {
+	$agssa = fopen("tracking/busy_check.dat", "x");
+	flock($agssa, LOCK_EX);
+	flock($agssa, LOCK_UN);
+	fclose($agssa);
+}
+$agssa = fopen("tracking/busy_check.dat", "r+");
+flock($agssa, LOCK_EX);
+$busy_ch = file("tracking/busy_check.dat");
+if ($busy_ch > 3) {
+	die("OK: BUSY");
+}
+else {
+	ftruncate($agssa, 0);
+	$busy_ch = $busy_ch + 1;
+	fwrite($agssa, $busy_ch);
+}
+flock($agssa, LOCK_UN);
+fclose($agssa);
 ?>
