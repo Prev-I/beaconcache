@@ -396,7 +396,7 @@ if(file_exists("info/statistics/client_req.dat") == false) {
 	flock($stahkhjj, LOCK_UN);
 	fclose($stahkhjj);
 }
-echo(read_clients());
+echo(read_clients($throttled_stats_clients));
 ?>
 </table>
 </td>

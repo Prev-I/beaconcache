@@ -248,7 +248,7 @@ function stats_update() {
 	return $stats_return_update;
 }
 //Read-out the clients detected:
-function read_clients() {
+function read_clients($throttle) {
 	if(file_exists("info/statistics/client_req.dat") == false) {
 		$stahkhjja = fopen("info/statistics/client_req.dat", "x");
 		flock($stahkhjja, LOCK_EX);
@@ -260,9 +260,9 @@ function read_clients() {
 	flock($req_hold_gf, LOCK_EX);
 	$stats_reading_cli = file("info/statistics/client_req.dat");
 	$cli_counterosoa = count($stats_reading_cli);
-	if ($cli_counterosoa > 999 && $cli_counterosoa == true) {
+	if ($cli_counterosoa > $throttle && $cli_counterosoa == true) {
 		ftruncate($req_hold_gf, 0);
-		for ($xasa3 = 1; $xasa3 <= 999; $xasa3++) {
+		for ($xasa3 = 1; $xasa3 <= $throttle; $xasa3++) {
 			fwrite($req_hold_gf, $stats_reading_cli[$xasa3]);
 		}
 	}
