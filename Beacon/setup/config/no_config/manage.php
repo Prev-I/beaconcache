@@ -682,6 +682,13 @@ switch ($stats_settings) {
 	default:
 		$stats_active = false;
 }
+//#######Throttle Client Tracking Limit.
+if ($throttled_stats_clients == false) {
+	$throttled_stats_clients = STATS_THROTTLE;
+}
+if ($throttled_stats_clients > 100000 || $throttled_stats_clients < 10) {
+	$throttled_stats_clients = 999;
+}
 //#######Personal Info Display:
 if ($personal_settings == false) {
 	$personal_settings = PERSONAL;

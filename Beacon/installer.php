@@ -185,6 +185,10 @@ if ($start_install == true) {
 	$submitter41 = $_POST["log_size_split"];
 		$submitter41 = remove_escapes_installer($submitter41);
 		$final_installer_write .= $submitter41;
+		$final_installer_write .= "|";
+	$submitter42 = $_POST["client_tracking_throttle"];
+		$submitter42 = remove_escapes_installer($submitter42);
+		$final_installer_write .= $submitter42;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -628,6 +632,16 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<label for="client_tracking_throttle">Throttle client tracking by how much?:</label>
+							<input type="text" id="client_tracking_throttle" name="client_tracking_throttle" value="<?php 
+							if ($poroto[41] == true) {	
+								echo($poroto[41]); 
+							}
+							else {
+								echo("999");
+							}
+							?>" />
+							<br />
 							<label for="personal">Should the cache display personal info?:</label>
 							<input type="text" id="personal" name="personal" value="<?php 
 							if ($poroto[23] == true) {	
@@ -740,6 +754,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Maximum Log Size Each Before Splitting? - ".$poroto[40].$red2);
 	echo($red1." Enable The Web Front? - ".$poroto[21].$red2);
 	echo($red1." Enable The Stats For Beacon Cache? - ".$poroto[22].$red2);
+	echo($red1." Throttle Client Tracking Limit - ".$poroto[41].$red2);
 	echo($red1." Enable Personal Info? - ".$poroto[23].$red2);
 	echo($red1." What's Your Nickname? - ".$poroto[24].$red2);
 	echo($red1." What's Your Email? - ".$poroto[31].$red2);
