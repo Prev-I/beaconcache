@@ -16,7 +16,7 @@ define("KAD",				"no");	//If "yes" this cache will handle Kademlia (KAD) request
 /////////////////////////////////////////////////
 ///Client Connection Control:
 define("FLOOD",				"yes");	//Should The Cache Prevent Flooding?
-define("CONNECTS_ALLOWED",	"10");	//How May Connects In A Hour To Tolerate Before Blocking A Client? (If FLOOD is enabled)
+define("CONNECTS_ALLOWED",	"5");	//How May Connects In A Hour To Tolerate Before Blocking A Client? (If FLOOD is enabled)
 define("POISONING",			"yes");	//Should The Cache Check An Incoming IP Against The IP Variable To Prevent Cache Poisoning?
 /////////////////////////////////////////////////
 ///Network GWCs Connect Control:
@@ -33,23 +33,23 @@ define("LIMIT_KAD_HOSTS",	"25");	//Limit for how many hosts to store.
 define("LIMIT_KAD_URLS",	"30");	//Limit for how many URLs to store.
 /////////////////////////////////////////////////
 ///Cache Output Limits Control:
-define("OUTPUT_G1_HOSTS",	"30");	//Limit for how many hosts to read off the stored file.
+define("OUTPUT_G1_HOSTS",	"40");	//Limit for how many hosts to read off the stored file.
 define("OUTPUT_G1_URLS",	"10");	//Limit for how many URLs to read off the stored file.
-define("OUTPUT_G2_HOSTS",	"20");	//Limit for how many hosts to read off the stored file.
+define("OUTPUT_G2_HOSTS",	"25");	//Limit for how many hosts to read off the stored file.
 define("OUTPUT_G2_URLS",	"10");	//Limit for how many URLs to read off the stored file.
-define("OUTPUT_KAD_HOSTS",	"20");	//Limit for how many hosts to read off the stored file.
+define("OUTPUT_KAD_HOSTS",	"25");	//Limit for how many hosts to read off the stored file.
 define("OUTPUT_KAD_URLS",	"10");	//Limit for how many URLs to read off the stored file.
 /////////////////////////////////////////////////
 ///Expire  Control:
 define("EXPIRE_HOSTS",		"6");	//Maximum number of hours a host can be in the cache.
-define("EXPIRE_URLS",		"8");	//Maximum number of hours a URL can be in the cache.
-define("EXPIRE_BAD_GWCS",	"24");	//Number of hours a URL can be blocked.
-define("EXTEND_ADDS",		"24");	//Number of hours a manually added URL can be in the cache.
+define("EXPIRE_URLS",		"24");	//Maximum number of hours a URL can be in the cache.
+define("EXPIRE_BAD_GWCS",	"48");	//Number of hours a URL can be blocked.
+define("EXTEND_ADDS",		"72");	//Number of hours a manually added URL can be in the cache.
 /////////////////////////////////////////////////
 ///File Size Limits Control:
 define("LIMIT_IP_LIST",		"1500");//How big shall the IP tracking list be (In Kilobytes)?
-define("LIMIT_CACHE_LIST",	"125");	//How big shall the cache lists be (In Kilobytes)?
-define("LIMIT_HOST_LIST",	"250");	//How big shall the host lists be (In Kilobytes)?
+define("LIMIT_CACHE_LIST",	"50");	//How big shall the cache lists be (In Kilobytes)?
+define("LIMIT_HOST_LIST",	"75");	//How big shall the host lists be (In Kilobytes)?
 define("LIMIT_OTHER",		"1000");//How big shall the other files not listed be (In Kilobytes)?
 /////////////////////////////////////////////////
 ///Advanced  Control:
