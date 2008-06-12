@@ -136,7 +136,9 @@ if ($client == false && $ping == false && $version == false && $hostfile == fals
 	}
 }
 ////////Variable Validation:
-include "networking/handling/validation.php";	//Validating Some Variable...
+include "networking/handling/validation.php";		//Validating Some Variable...
+////////Banning Clients:
+include "networking/banning/banning_clients.php";	//Banning Client Names...
 ////////Clustering Info For Spec. 2
 if ($cache_spec == "2") {
 	if ($cluster == true) {
