@@ -413,38 +413,8 @@ $hardlimit1 = $limit_ip_list_settings * 1024;
 if(file_exists("tracking/store.dat") == false) {
 	$xio = fopen("tracking/store.dat", "x");
 	flock($xio, LOCK_EX);
-	$ip_log_new == true;
 	flock($xio, LOCK_UN);
 	fclose($xio);
-}
-///////////////
-if ($ip_log_new == false) {
-	$expire_ip_tracking = 3300;
-	$control_reader = fopen("tracking/store.dat", "r+");
-	flock($control_reader, LOCK_EX);
-	$obtain_ip_tracking = file("tracking/store.dat");
-	$ip_tracking_counter = count($obtain_ip_tracking);
-	if ($ip_tracking_counter >= 1) {
-		$marker = 0;
-		$marker2 = 0;
-		foreach ($obtain_ip_tracking as $list_point) {
-			$second_point[$marker] = $list_point;
-			$second_point[$marker] = rtrim($second_point[$marker]);
-			$second_point[$marker] .= "\r\n";
-			list( , $age[$marker]) = explode("|", $second_point[$marker]);
-			$marker++;
-		}
-		ftruncate($control_reader, 0);
-		for ($restrict = $marker; $restrict > 0; $restrict--) {
-			$ager[$marker2] = time() - $age[$marker2];
-			if ($ager[$marker2] < $expire_ip_tracking) {
-				fwrite($control_reader, $second_point[$marker2]);
-			}
-			$marker2++;
-		}
-	}
-	flock($control_reader, LOCK_UN);
-	fclose($control_reader);
 }
 ///////////////
 if (filesize("tracking/store.dat") > $hardlimit1) {
@@ -593,19 +563,6 @@ if(file_exists("info/statistics/client_req.dat") == false) {
 	fclose($acc);
 }
 ///////////////
-$req_hold_gf = fopen("info/statistics/client_req.dat", "r+");
-flock($req_hold_gf, LOCK_EX);
-$stats_reading_cli = file("info/statistics/client_req.dat");
-$cli_counterosoa = count($stats_reading_cli);
-if ($cli_counterosoa >= 1000 && $cli_counterosoa == true) {
-	ftruncate($req_hold_gf, 0);
-	for ($xasa3 = 1; $xasa3 <= 1000; $xasa3++) {
-		fwrite($req_hold_gf, $stats_reading_cli[$xasa3]);
-	}
-}
-flock($req_hold_gf, LOCK_UN);
-fclose($req_hold_gf);
-///////////////
 if (filesize("info/statistics/client_req.dat") > $hardlimit4) {
 	$writeover5 = fopen("info/statistics/client_req.dat", "w");
 	flock($writeover5, LOCK_EX);
@@ -620,33 +577,6 @@ if(file_exists("info/statistics/requests_hour.dat") == false) {
 	fclose($achg);
 }
 ///////////////
-$stats_real_time = time();
-$req_hold_gr = fopen("info/statistics/requests_hour.dat", "r+");
-flock($req_hold_gr, LOCK_EX);
-$stats_reading_hour1 = file("info/statistics/requests_hour.dat");
-flock($req_hold_gr, LOCK_UN);
-fclose($req_hold_gr);
-$subtract_hours1 = 0;
-foreach ($stats_reading_hour1 as $time_stats) {
-	$full_time_alloc = $stats_real_time - $time_stats;
-	if ($full_time_alloc > 3600) {
-		$subtract_hours1++;
-	}
-}
-if ($subtract_hours1 == true) {
-	$req_hold_ee = fopen("info/statistics/requests_hour.dat", "r+");
-	flock($req_hold_ee, LOCK_EX);
-	$subtr_req_hours = count($stats_reading_hour1);
-	if ($subtract_hours1 > 0) {
-		ftruncate($req_hold_ee, 0);
-		for ($xasa = $subtract_hours1; $xasa <= $subtr_req_hours; $xasa++) {
-			fwrite($req_hold_ee, $stats_reading_hour1[$xasa]);
-		}
-	}
-	flock($req_hold_ee, LOCK_UN);
-	fclose($req_hold_ee);
-}
-///////////////
 if (filesize("info/statistics/requests_hour.dat") > $hardlimit4) {
 	$writeover6 = fopen("info/statistics/requests_hour.dat", "w");
 	flock($writeover6, LOCK_EX);
@@ -659,33 +589,6 @@ if(file_exists("info/statistics/updates_hour.dat") == false) {
 	flock($achgssa, LOCK_EX);
 	flock($achgssa, LOCK_UN);
 	fclose($achgssa);
-}
-///////////////
-$stats_real_time1 = time();
-$req_hold_ga = fopen("info/statistics/updates_hour.dat", "r+");
-flock($req_hold_ga, LOCK_EX);
-$stats_reading_hour3 = file("info/statistics/updates_hour.dat");
-flock($req_hold_ga, LOCK_UN);
-fclose($req_hold_ga);
-$subtract_hours1 = 0;
-foreach ($stats_reading_hour3 as $time_stats1) {
-	$full_time_alloc = $stats_real_time1 - $time_stats1;
-	if ($full_time_alloc > 3600) {
-		$subtract_hours2++;
-	}
-}
-if ($subtract_hours2 == true) {
-	$req_hold_ee2 = fopen("info/statistics/updates_hour.dat", "r+");
-	flock($req_hold_ee2, LOCK_EX);
-	$subtr_req_hours2 = count($stats_reading_hour3);
-	if ($subtract_hours2 > 0) {
-		ftruncate($req_hold_ee2, 0);
-		for ($xasa2 = $subtract_hours2; $xasa2 <= $subtr_req_hours2; $xasa2++) {
-			fwrite($req_hold_ee2, $stats_reading_hour3[$xasa2]);
-		}
-	}
-	flock($req_hold_ee2, LOCK_UN);
-	fclose($req_hold_ee2);
 }
 ///////////////
 if (filesize("info/statistics/updates_hour.dat") > $hardlimit4) {

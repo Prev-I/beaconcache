@@ -155,6 +155,34 @@ function stats_hour() {
 		flock($stats_qq, LOCK_UN);
 		fclose($stats_qq);
 	}
+	///////////////Managing the requests tracking:
+	$stats_real_time = time();
+	$req_hold_gr = fopen("info/statistics/requests_hour.dat", "r+");
+	flock($req_hold_gr, LOCK_EX);
+	$stats_reading_hour1 = file("info/statistics/requests_hour.dat");
+	flock($req_hold_gr, LOCK_UN);
+	fclose($req_hold_gr);
+	$subtract_hours1 = 0;
+	foreach ($stats_reading_hour1 as $time_stats) {
+		$full_time_alloc = $stats_real_time - $time_stats;
+		if ($full_time_alloc > 3600) {
+			$subtract_hours1++;
+		}
+	}
+	if ($subtract_hours1 == true) {
+		$req_hold_ee = fopen("info/statistics/requests_hour.dat", "r+");
+		flock($req_hold_ee, LOCK_EX);
+		$subtr_req_hours = count($stats_reading_hour1);
+		if ($subtract_hours1 > 0) {
+			ftruncate($req_hold_ee, 0);
+			for ($xasa = $subtract_hours1; $xasa <= $subtr_req_hours; $xasa++) {
+				fwrite($req_hold_ee, $stats_reading_hour1[$xasa]);
+			}
+		}
+		flock($req_hold_ee, LOCK_UN);
+		fclose($req_hold_ee);
+	}
+	///////////////Reading:
 	$w_satapa_q = fopen("info/statistics/requests_hour.dat", "r+");
 	flock($w_satapa_q, LOCK_EX);
 	$stats_real_time = time();
@@ -177,6 +205,34 @@ function stats_update() {
 		flock($stats_pp, LOCK_UN);
 		fclose($stats_pp);
 	}
+	///////////////Managing the Updates an hour tracking:
+	$stats_real_time1 = time();
+	$req_hold_ga = fopen("info/statistics/updates_hour.dat", "r+");
+	flock($req_hold_ga, LOCK_EX);
+	$stats_reading_hour3 = file("info/statistics/updates_hour.dat");
+	flock($req_hold_ga, LOCK_UN);
+	fclose($req_hold_ga);
+	$subtract_hours1 = 0;
+	foreach ($stats_reading_hour3 as $time_stats1) {
+		$full_time_alloc = $stats_real_time1 - $time_stats1;
+		if ($full_time_alloc > 3600) {
+			$subtract_hours2++;
+		}
+	}
+	if ($subtract_hours2 == true) {
+		$req_hold_ee2 = fopen("info/statistics/updates_hour.dat", "r+");
+		flock($req_hold_ee2, LOCK_EX);
+		$subtr_req_hours2 = count($stats_reading_hour3);
+		if ($subtract_hours2 > 0) {
+			ftruncate($req_hold_ee2, 0);
+			for ($xasa2 = $subtract_hours2; $xasa2 <= $subtr_req_hours2; $xasa2++) {
+				fwrite($req_hold_ee2, $stats_reading_hour3[$xasa2]);
+			}
+		}
+		flock($req_hold_ee2, LOCK_UN);
+		fclose($req_hold_ee2);
+	}
+	///////////////Reading:
 	$w_satapa_q = fopen("info/statistics/updates_hour.dat", "r+");
 	flock($w_satapa_q, LOCK_EX);
 	$stats_real_time = time();
@@ -199,6 +255,20 @@ function read_clients() {
 		flock($stahkhjja, LOCK_UN);
 		fclose($stahkhjja);
 	}
+	///////////////Managing the Client Info Tracking:
+	$req_hold_gf = fopen("info/statistics/client_req.dat", "r+");
+	flock($req_hold_gf, LOCK_EX);
+	$stats_reading_cli = file("info/statistics/client_req.dat");
+	$cli_counterosoa = count($stats_reading_cli);
+	if ($cli_counterosoa > 999 && $cli_counterosoa == true) {
+		ftruncate($req_hold_gf, 0);
+		for ($xasa3 = 1; $xasa3 <= 999; $xasa3++) {
+			fwrite($req_hold_gf, $stats_reading_cli[$xasa3]);
+		}
+	}
+	flock($req_hold_gf, LOCK_UN);
+	fclose($req_hold_gf);
+	///////////////Reading:
 	$w_satapa_q = fopen("info/statistics/client_req.dat", "r+");
 	flock($w_satapa_q, LOCK_EX);
 	$all_clients = file("info/statistics/client_req.dat");

@@ -157,6 +157,34 @@ function too_early($incoming_judge, $connect_times) {
 		flock($create8, LOCK_UN);
 		fclose($create8);
 	}
+	///////////////Managing IP Tracking:
+	$expire_ip_tracking = 3300;
+	$control_reader = fopen("tracking/store.dat", "r+");
+	flock($control_reader, LOCK_EX);
+	$obtain_ip_tracking = file("tracking/store.dat");
+	$ip_tracking_counter = count($obtain_ip_tracking);
+	if ($ip_tracking_counter >= 1) {
+		$marker = 0;
+		$marker2 = 0;
+		foreach ($obtain_ip_tracking as $list_point) {
+			$second_point[$marker] = $list_point;
+			$second_point[$marker] = rtrim($second_point[$marker]);
+			$second_point[$marker] .= "\r\n";
+			list( , $age[$marker]) = explode("|", $second_point[$marker]);
+			$marker++;
+		}
+		ftruncate($control_reader, 0);
+		for ($restrict = $marker; $restrict > 0; $restrict--) {
+			$ager[$marker2] = time() - $age[$marker2];
+			if ($ager[$marker2] < $expire_ip_tracking) {
+				fwrite($control_reader, $second_point[$marker2]);
+			}
+			$marker2++;
+		}
+	}
+	flock($control_reader, LOCK_UN);
+	fclose($control_reader);
+	///////////////Reading and writing IP Tracking:
 	$reader10 = fopen("tracking/store.dat", "a+");
 	flock($reader10, LOCK_EX);
 	$age_now = time();
