@@ -296,7 +296,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="udp">Enable UDP:</label>
+							<label for="udp">Enable UDP (Not Implemented):</label>
 							<input type="text" id="udp" name="udp" value="<?php 
 							if ($poroto[3] == true) {	
 								echo($poroto[3]); 
