@@ -339,8 +339,13 @@ function read_clients() {
 					$total++;
 					break;
 				}
-				case "FSCP": {
-					$fscp++;
+				case "AMUS": {
+					$amus++;
+					$total++;
+					break;
+				}
+				case "FNET": {
+					$fnet++;
 					$total++;
 					break;
 				}
@@ -490,7 +495,8 @@ function read_clients() {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://acqlite.sourceforge.net/\">Acqlite</a>:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.acquisitionp2p.com/\">Acquisition</a>:</td><td bgcolor=\"#ECECEC\"> ".$acqx."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://aresgalaxy.sourceforge.net/\">Ares</a>:</td><td bgcolor=\"#ECECEC\"> ".$ares."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Star Control:</td><td bgcolor=\"#ECECEC\"> ".$fscp."</td></tr>\r\n";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AMUS:</td><td bgcolor=\"#ECECEC\"> ".$amus."</td></tr>\r\n";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">FNET:</td><td bgcolor=\"#ECECEC\"> ".$fnet."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AP2P:</td><td bgcolor=\"#ECECEC\"> ".$ap2p."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gcachescan.jonatkins.com/\">GWC Scan</a>:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>\r\n";
