@@ -75,7 +75,7 @@ function replace_ping_code($name) {
 	$name = str_ireplace("Beacon Cache" , "<a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
 	$name = str_ireplace("Bazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
 	$name = str_ireplace("Skulls" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
-	$name = str_ireplace("Cannon" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a> Mod / Cannon", $name);
+	$name = str_ireplace("Cannon" , "Cannon", $name);
 	//Returning Output:
 	return $name;
 }
