@@ -19,6 +19,7 @@ if ($flood_active == true) {
 	if ($ip_track_1 == $incoming_ip && $local_override == false && $cache_spec != "none") {
 		if ($cache_spec == "2") {
 			save_warning();
+			header("Content-Type: text/plain");	
 			log_major($log_size_split, $log_major_active, "Flooding Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
 			die(output_info("", "", "", "", "", "update", "warning", "early"));
 		}
