@@ -64,5 +64,6 @@ if (empty($xio_scan) != true) {
 	$extend_url_add = $poroto[39];
 	$log_size_split = $poroto[40];
 	$throttled_stats_clients = $poroto[41];
+	$shuffle_settings = $poroto[42];
 }
 ?>

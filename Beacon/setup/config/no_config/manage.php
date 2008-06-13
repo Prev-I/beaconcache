@@ -612,6 +612,21 @@ switch ($ovr_settings) {
 	default:
 		$ovr_active = false;
 }
+//####################Shuffle Check:
+if ($shuffle_settings == false) {
+	$shuffle_settings = SHUFFLE_OUTPUT;
+}
+$shuffle_settings = strtolower($shuffle_settings);
+switch ($shuffle_settings) {
+	case "yes":
+		$shuffle_active = true;
+		break;
+	case "no":
+		$shuffle_active = false;
+		break;
+	default:
+		$shuffle_active = false;
+}
 //####################Log Errors Variables Check:
 //#######Log Major Errors.
 if ($log_major_settings == false) {
