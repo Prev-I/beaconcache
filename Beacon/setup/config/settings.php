@@ -56,7 +56,8 @@ define("LIMIT_OTHER",		"1000");//How big shall the other files not listed be (In
 define("UDP",				"yes");	//If "yes" this cache will use and allow UDP packets. (*NOT YET IMPLEMENTED*)
 define("OVERRIDE",			"no");	//Should the override command exist? (Variable ovr=1 for the URL) - (*Experts Only*)
 define("STATS_THROTTLE",	"999");	//Throtting Per-Client Data Stats.
-define("SHUFFLE_OUTPUT",	"yes");	//Shuffle Output for the hosts and URLs.
+define("SHUFFLE_HOSTS",		"yes");	//Shuffle Output for the hosts.
+define("SHUFFLE_URLS",		"yes");	//Shuffle Output for the URLs.
 /////////////////////////////////////////////////
 ///Logging Control:
 define("MAJOR_ERRORS",		"no");	//Should this cache log major errors?

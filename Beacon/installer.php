@@ -190,9 +190,13 @@ if ($start_install == true) {
 		$submitter42 = remove_escapes_installer($submitter42);
 		$final_installer_write .= $submitter42;
 		$final_installer_write .= "|";
-	$submitter43 = $_POST["shuffle"];
+	$submitter43 = $_POST["shuffle_hosts"];
 		$submitter43 = remove_escapes_installer($submitter43);
 		$final_installer_write .= $submitter43;
+		$final_installer_write .= "|";
+	$submitter44 = $_POST["shuffle_urls"];
+		$submitter44 = remove_escapes_installer($submitter44);
+		$final_installer_write .= $submitter44;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -586,10 +590,20 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="shuffle">Should the cache shuffle its output?:</label>
-							<input type="text" id="shuffle" name="shuffle" value="<?php 
+							<label for="shuffle_hosts">Should the cache shuffle its host output?:</label>
+							<input type="text" id="shuffle_hosts" name="shuffle_hosts" value="<?php 
 							if ($poroto[42] == true) {	
 								echo($poroto[42]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="shuffle_urls">Should the cache shuffle its URL output?:</label>
+							<input type="text" id="shuffle_urls" name="shuffle_urls" value="<?php 
+							if ($poroto[43] == true) {	
+								echo($poroto[43]); 
 							}
 							else {
 								echo("yes");
@@ -763,13 +777,14 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Max. Size (Kilobytes) For The Host Lists? - ".$poroto[18].$red2);
 	echo($red1." Max. Size (Kilobytes) For The Other Lists? - ".$poroto[19].$red2);
 	echo($red1." Enable The ovr=1 Variable? - ".$poroto[20].$red2);
-	echo($red1." Enable Shuffling? - ".$poroto[42].$red2);
+	echo($red1." Enable Host Shuffling? - ".$poroto[42].$red2);
+	echo($red1." Enable URL Shuffling? - ".$poroto[43].$red2);
 	echo($red1." Log Major Errors? - ".$poroto[29].$red2);
 	echo($red1." Log Minor Errors? - ".$poroto[30].$red2);
 	echo($red1." Maximum Log Size Each Before Splitting? - ".$poroto[40].$red2);
 	echo($red1." Enable The Web Front? - ".$poroto[21].$red2);
 	echo($red1." Enable The Stats For Beacon Cache? - ".$poroto[22].$red2);
-	echo($red1." Throttle Client Tracking Limit - ".$poroto[41].$red2);
+	echo($red1." Client Tracking Limit - ".$poroto[41].$red2);
 	echo($red1." Enable Personal Info? - ".$poroto[23].$red2);
 	echo($red1." What's Your Nickname? - ".$poroto[24].$red2);
 	echo($red1." What's Your Email? - ".$poroto[31].$red2);

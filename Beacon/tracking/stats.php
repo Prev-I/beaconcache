@@ -555,7 +555,7 @@ function read_clients($throttle) {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://mutella.sourceforge.net/\">Mutella</a>:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://qtella.sourceforge.net/\">Qtella</a>:</td><td bgcolor=\"#ECECEC\"> ".$qtel."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.gnucleus.com/Gnucleus/\">Gnucleus</a>:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://home.earthlink.net/~mrob/pub/gnut/\">Gnut</a>:</td><td bgcolor=\"#ECECEC\"> ".$gnut."</td></tr>\r\n";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.mrob.com/gnut/\">Gnut</a>:</td><td bgcolor=\"#ECECEC\"> ".$gnut."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.gnucleus.com/GnucDNA/\">GnucDNA</a>:</td><td bgcolor=\"#ECECEC\"> ".$gdna."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://jtella.sourceforge.net/\">JTella</a>:</td><td bgcolor=\"#ECECEC\"> ".$jtel."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://sourceforge.net/projects/agio\">Adagio</a>:</td><td bgcolor=\"#ECECEC\"> ".$agio."</td></tr>\r\n";

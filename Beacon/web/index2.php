@@ -25,7 +25,7 @@ function replace_code($name) {
 	$name = str_ireplace("BEAR" , "<a href=\"http://en.wikipedia.org/wiki/BearShare\">BearShare</a>", $name);
 	$name = str_ireplace("RAZA" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza</a>", $name);
 	$name = str_ireplace("RAZB" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza Beta</a>", $name);
-	$name = str_ireplace("RZCB" , "<a href=\"http://shareazaplus.sourceforge.net/\">Shareazaplus</a>", $name);
+	$name = str_ireplace("RZCB" , "<a href=\"http://shareazaplus.sourceforge.net/\">ShareazaPlus</a>", $name);
 	$name = str_ireplace("SNOW" , "<a href=\"http://www.frostwire.com/\">Frostwire</a>", $name);
 	$name = str_ireplace("MMMM" , "<a href=\"http://www.morpheus.com/\">Morpheus</a>", $name);
 	$name = str_ireplace("MRPH" , "<a href=\"http://www.morpheus.com/\">Morpheus</a>", $name);
@@ -40,13 +40,13 @@ function replace_code($name) {
 	$name = str_ireplace("QTEL" , "<a href=\"http://qtella.sourceforge.net/\">Qtella</a>", $name);
 	$name = str_ireplace("GNUC" , "<a href=\"http://www.gnucleus.com/Gnucleus/\">Gnucleus </a>", $name);	//Client And Version All In Client Variable
 	$name = str_ireplace("GDNA" , "<a href=\"http://www.gnucleus.com/GnucDNA/\">GnucDNA</a>", $name);
+	$name = str_ireplace("GNUT" , "<a href=\"http://www.mrob.com/gnut/\">Gnut</a>", $name);
 	$name = str_ireplace("AGIO" , "<a href=\"http://sourceforge.net/projects/agio\">Adagio</a>", $name);
 	$name = str_ireplace("iswip" , "<a href=\"http://www.hillmanminx.net/iswipe/\">iSwipe </a>", $name);	//Client And Version All In Client Variable
 	$name = str_ireplace("ACQL" , "<a href=\"http://acqlite.sourceforge.net/\">Acqlite</a>", $name);
 	$name = str_ireplace("ACQX" , "<a href=\"http://www.acquisitionx.com/\">Acquisition</a>", $name);
 	$name = str_ireplace("GTKG" , "<a href=\"http://gtk-gnutella.sourceforge.net/en/?page=news\">GTK Gnutella</a>", $name);
 	$name = str_ireplace("TFLS" , "<a href=\"http://www.trustyfiles.com/\">TrustyFiles</a>", $name);
-	$name = str_ireplace("FSCP" , "Star Control", $name);
 	$name = str_ireplace("KIWI" , "<a href=\"http://www.kiwialpha.com/\">Kiwi Alpha</a>", $name);
 	$name = str_ireplace("SWAP" , "<a href=\"http://www.revolutionarystuff.com/swapper/\">Swapper</a>", $name);
 	$name = str_ireplace("MNAP" , "<a href=\"http://mynapster.sourceforge.net/\">MyNapster</a>", $name);
@@ -57,7 +57,7 @@ function replace_code($name) {
 	$name = str_ireplace("TEST PGDBScan" , "<a href=\"http://gcachescan.jonatkins.com/\">Jon Atkins GWC Scan</a>", $name);
 	$name = str_ireplace("TEST BCON" , "GWC / <a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
 	$name = str_ireplace("TESTBazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka GWC</a>", $name);
-	$name = str_ireplace("CANN" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a> Mod / Cannon", $name);
+	$name = str_ireplace("CANN" , "Cannon", $name);
 	$name = str_ireplace("BAZK" , "GWC / <a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
 	$name = str_ireplace("SKLL" , "GWC / <a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
 	$name = str_ireplace("BCON" , "URL-ADD / <a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);

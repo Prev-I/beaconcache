@@ -612,20 +612,35 @@ switch ($ovr_settings) {
 	default:
 		$ovr_active = false;
 }
-//####################Shuffle Check:
-if ($shuffle_settings == false) {
-	$shuffle_settings = SHUFFLE_OUTPUT;
+//####################Shuffle Hosts Check:
+if ($shuffle_hosts_settings == false) {
+	$shuffle_hosts_settings = SHUFFLE_HOSTS;
 }
-$shuffle_settings = strtolower($shuffle_settings);
-switch ($shuffle_settings) {
+$shuffle_hosts_settings = strtolower($shuffle_hosts_settings);
+switch ($shuffle_hosts_settings) {
 	case "yes":
-		$shuffle_active = true;
+		$shuffle_hosts_active = true;
 		break;
 	case "no":
-		$shuffle_active = false;
+		$shuffle_hosts_active = false;
 		break;
 	default:
-		$shuffle_active = true;
+		$shuffle_hosts_active = true;
+}
+//####################Shuffle URLs Check:
+if ($shuffle_urls_settings == false) {
+	$shuffle_urls_settings = SHUFFLE_URLS;
+}
+$shuffle_urls_settings = strtolower($shuffle_urls_settings);
+switch ($shuffle_urls_settings) {
+	case "yes":
+		$shuffle_urls_active = true;
+		break;
+	case "no":
+		$shuffle_urls_active = false;
+		break;
+	default:
+		$shuffle_urls_active = true;
 }
 //####################Log Errors Variables Check:
 //#######Log Major Errors.
