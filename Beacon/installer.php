@@ -189,6 +189,10 @@ if ($start_install == true) {
 	$submitter42 = $_POST["client_tracking_throttle"];
 		$submitter42 = remove_escapes_installer($submitter42);
 		$final_installer_write .= $submitter42;
+		$final_installer_write .= "|";
+	$submitter43 = $_POST["shuffle"];
+		$submitter43 = remove_escapes_installer($submitter43);
+		$final_installer_write .= $submitter43;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -582,6 +586,16 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<label for="shuffle">Should the cache shuffle its output?:</label>
+							<input type="text" id="shuffle" name="shuffle" value="<?php 
+							if ($poroto[42] == true) {	
+								echo($poroto[42]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
 							<label for="log_major">Log Major Errors?:</label>
 							<input type="text" id="log_major" name="log_major" value="<?php 
 							if ($poroto[29] == true) {	
@@ -749,6 +763,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Max. Size (Kilobytes) For The Host Lists? - ".$poroto[18].$red2);
 	echo($red1." Max. Size (Kilobytes) For The Other Lists? - ".$poroto[19].$red2);
 	echo($red1." Enable The ovr=1 Variable? - ".$poroto[20].$red2);
+	echo($red1." Enable Shuffling? - ".$poroto[42].$red2);
 	echo($red1." Log Major Errors? - ".$poroto[29].$red2);
 	echo($red1." Log Minor Errors? - ".$poroto[30].$red2);
 	echo($red1." Maximum Log Size Each Before Splitting? - ".$poroto[40].$red2);

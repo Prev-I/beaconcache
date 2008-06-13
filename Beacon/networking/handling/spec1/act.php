@@ -399,13 +399,17 @@ if ($cache_spec == "1") {
 			$reader1_reader = fopen("gnutella/hosts/store.dat", "r+");
 			flock($reader1_reader, LOCK_EX);
 			$getting_hosts_g1 = file("gnutella/hosts/store.dat");
-			shuffle($getting_hosts_g1);
+			if ($shuffle_active == true) {
+				shuffle($getting_hosts_g1);
+			}
 			flock($reader1_reader, LOCK_UN);
 			fclose($reader1_reader);
 			$reader2_reader = fopen("gnutella/hosts/store.dat", "r+");
 			flock($reader2_reader, LOCK_EX);
 			$getting_caches_g1 = file("gnutella/caches/good/store.dat");
-			shuffle($getting_caches_g1);
+			if ($shuffle_active == true) {
+				shuffle($getting_caches_g1);
+			}
 			flock($reader2_reader, LOCK_UN);
 			fclose($reader2_reader);
 			$k = count($getting_hosts_g1);

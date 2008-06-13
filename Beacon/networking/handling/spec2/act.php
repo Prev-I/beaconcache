@@ -1227,13 +1227,17 @@ if ($cache_spec == "2") {
 			$reader3_reader = fopen("gnutella/hosts/store.dat", "r+");
 			flock($reader3_reader, LOCK_EX);
 			$getting_hosts_g1 = file("gnutella/hosts/store.dat");
-			shuffle($getting_hosts_g1);
+			if ($shuffle_active == true) {
+				shuffle($getting_hosts_g1);
+			}
 			flock($reader3_reader, LOCK_UN);
 			fclose($reader3_reader);
 			$reader4_reader = fopen("gnutella/hosts/store.dat", "r+");
 			flock($reader4_reader, LOCK_EX);
 			$getting_caches_g1 = file("gnutella/caches/good/store.dat");
-			shuffle($getting_caches_g1);
+			if ($shuffle_active == true) {
+				shuffle($getting_caches_g1);
+			}
 			flock($reader4_reader, LOCK_UN);
 			fclose($reader4_reader);
 			$k = count($getting_hosts_g1);
@@ -1348,13 +1352,17 @@ if ($cache_spec == "2") {
 			$reader5_reader = fopen("gnutella2/hosts/store.dat", "r+");
 			flock($reader5_reader, LOCK_EX);
 			$getting_hosts_g2 = file("gnutella2/hosts/store.dat");
-			shuffle($getting_hosts_g2);
+			if ($shuffle_active == true) {
+				shuffle($getting_hosts_g2);
+			}
 			flock($reader5_reader, LOCK_UN);
 			fclose($reader5_reader);
 			$reader6_reader = fopen("gnutella2/hosts/store.dat", "r+");
 			flock($reader6_reader, LOCK_EX);
 			$getting_caches_g2 = file("gnutella2/caches/good/store.dat");
-			shuffle($getting_caches_g2);
+			if ($shuffle_active == true) {
+				shuffle($getting_caches_g2);
+			}
 			flock($reader6_reader, LOCK_UN);
 			fclose($reader6_reader);
 			$gh = count($getting_hosts_g2);
@@ -1469,13 +1477,17 @@ if ($cache_spec == "2") {
 			$reader5_reader = fopen("kad/hosts/store.dat", "r+");
 			flock($reader5_reader, LOCK_EX);
 			$getting_hosts_kad = file("kad/hosts/store.dat");
-			shuffle($getting_hosts_kad);
+			if ($shuffle_active == true) {
+				shuffle($getting_hosts_kad);
+			}
 			flock($reader5_reader, LOCK_UN);
 			fclose($reader5_reader);
 			$reader6_reader = fopen("kad/hosts/store.dat", "r+");
 			flock($reader6_reader, LOCK_EX);
 			$getting_caches_kad = file("kad/caches/good/store.dat");
-			shuffle($getting_caches_kad);
+			if ($shuffle_active == true) {
+				shuffle($getting_caches_kad);
+			}
 			flock($reader6_reader, LOCK_UN);
 			fclose($reader6_reader);
 			$gh = count($getting_hosts_kad);

@@ -625,7 +625,7 @@ switch ($shuffle_settings) {
 		$shuffle_active = false;
 		break;
 	default:
-		$shuffle_active = false;
+		$shuffle_active = true;
 }
 //####################Log Errors Variables Check:
 //#######Log Major Errors.
