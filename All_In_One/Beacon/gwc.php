@@ -4879,6 +4879,8 @@ if ($cache_spec == "1") {
 if ($gwc_php != "yes") {
 	die("Partial Execution NOT Allowed");
 }
+//If No GWC Variables Passed...
+if ($web_front_active == true && $cache_spec == "none") {
 ////////Redirection For The URL-ADD:
 	$submitter = $_POST["urladd"];
 	if ($submitter == true) {
@@ -5770,3 +5772,6 @@ Project Page: <a href="http://sourceforge.net/projects/beaconcache/">Click Here<
 </body>
 </html>
 <!--End XHTML Sequence-->
+<?php
+}
+?>
