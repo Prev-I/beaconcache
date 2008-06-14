@@ -327,8 +327,7 @@ if ($cache_spec == "2") {
 										$existed_alittle = true;
 									}
 									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
-										$d_count++;
-										$existed_alittle = true;
+									//Could be Spec. 1
 									}
 								}
 							}
