@@ -10,7 +10,7 @@
 /////////////////////////////////////////////////
 ////////////////////////////Cache Name And Version:
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
-define("CACHE_VERSION",	"0.4.0.1");					//Version number of this cache.
+define("CACHE_VERSION",	"0.4.0.1.1");				//Version number of this cache.
 define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
 define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION."".CACHE_BUILD);	//Name And Version Number Combined
 $this_cache = CACHE_NAME;							//Just The Name
@@ -2739,7 +2739,6 @@ if ($cache_spec == "2") {
 				}
 //Wrap-Up
 				if ($ff_count == true) {			//Give Error
-					$ip_inprocessing = false;
 					$ip_bad = true;
 				}
 				if ($ff_count == false && $ip_inprocessing == true) {
@@ -3138,7 +3137,6 @@ if ($cache_spec == "2") {
 				}
 //Wrap-Up
 				if ($q_count == true) {		//Error
-					$ip_inprocessing = false;
 					$ip_bad == true;
 				}
 				if ($q_count == false && $ip_inprocessing == true) {
@@ -3551,7 +3549,6 @@ if ($cache_spec == "2") {
 				}
 //Wrap-Up
 				if ($q_count == true) {		//Error
-					$ip_inprocessing = false;
 					$ip_bad == true;
 				}
 				if ($q_count == false && $ip_inprocessing == true) {
@@ -4427,7 +4424,6 @@ if ($cache_spec == "1") {
 				}
 				if ($o_count == true) {	//Error
 					$ip_bad = true;
-					$ip_inprocessing = false;
 				}
 				if ($o_count == false && $ip_inprocessing == true) {
 					if ($single_thread == true) {
