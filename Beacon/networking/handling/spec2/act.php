@@ -65,7 +65,6 @@ if ($cache_spec == "2") {
 				}
 //Wrap-Up
 				if ($ff_count == true) {			//Give Error
-					$ip_inprocessing = false;
 					$ip_bad = true;
 				}
 				if ($ff_count == false && $ip_inprocessing == true) {
@@ -464,7 +463,6 @@ if ($cache_spec == "2") {
 				}
 //Wrap-Up
 				if ($q_count == true) {		//Error
-					$ip_inprocessing = false;
 					$ip_bad == true;
 				}
 				if ($q_count == false && $ip_inprocessing == true) {
@@ -877,7 +875,6 @@ if ($cache_spec == "2") {
 				}
 //Wrap-Up
 				if ($q_count == true) {		//Error
-					$ip_inprocessing = false;
 					$ip_bad == true;
 				}
 				if ($q_count == false && $ip_inprocessing == true) {

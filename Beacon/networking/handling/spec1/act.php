@@ -63,7 +63,6 @@ if ($cache_spec == "1") {
 				}
 				if ($o_count == true) {	//Error
 					$ip_bad = true;
-					$ip_inprocessing = false;
 				}
 				if ($o_count == false && $ip_inprocessing == true) {
 					if ($single_thread == true) {
