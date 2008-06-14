@@ -317,9 +317,16 @@ if ($cache_spec == "2") {
 									$bad_html3 = stristr($conngets, "<font");
 									$bad_html4 = stristr($conngets, "<script");
 									$bad_html5 = stristr($conngets, "<body");
+									$spec2_only_grab1 = stristr($conngets, "i|");
+									$spec2_only_grab2 = stristr($conngets, "u|");
+									$spec2_only_grab3 = stristr($conngets, "h|");
 									$blowup1 = stristr($conngets, "warning");
 									$blowup2 = stristr($conngets, "error");
 									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
+										$d_count++;
+										$existed_alittle = true;
+									}
+									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
 										$d_count++;
 										$existed_alittle = true;
 									}
@@ -719,9 +726,16 @@ if ($cache_spec == "2") {
 									$bad_html3 = stristr($conngets, "<font");
 									$bad_html4 = stristr($conngets, "<script");
 									$bad_html5 = stristr($conngets, "<body");
+									$spec2_only_grab1 = stristr($conngets, "i|");
+									$spec2_only_grab2 = stristr($conngets, "u|");
+									$spec2_only_grab3 = stristr($conngets, "h|");
 									$blowup1 = stristr($conngets, "warning");
 									$blowup2 = stristr($conngets, "error");
 									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
+										$c_count++;
+										$existed_alittle = true;
+									}
+									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
 										$c_count++;
 										$existed_alittle = true;
 									}
@@ -1116,9 +1130,16 @@ if ($cache_spec == "2") {
 									$bad_html3 = stristr($conngets, "<font");
 									$bad_html4 = stristr($conngets, "<script");
 									$bad_html5 = stristr($conngets, "<body");
+									$spec2_only_grab1 = stristr($conngets, "i|");
+									$spec2_only_grab2 = stristr($conngets, "u|");
+									$spec2_only_grab3 = stristr($conngets, "h|");
 									$blowup1 = stristr($conngets, "warning");
 									$blowup2 = stristr($conngets, "error");
 									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
+										$c_count++;
+										$existed_alittle = true;
+									}
+									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
 										$c_count++;
 										$existed_alittle = true;
 									}

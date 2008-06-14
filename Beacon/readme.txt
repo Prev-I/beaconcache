@@ -27,6 +27,8 @@ Directions:
 2) Go to any Beacon Cache and put your cache's full address in the URL submit boxes (on network info page)that apply (gwc.php). <- *******
 - OR -
 2 alt) Go to http://skulls.sourceforge.net/submit.php and put your cache's full address in (gwc.php). <- *******
+3) If you want to edit the default banning of some clients
+ - edit: setup/config/ban_clients.php
 -----------------------------------
 To update Beacon Cache to a newer version:
 -----------------------------------
