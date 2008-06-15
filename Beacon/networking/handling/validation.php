@@ -2,43 +2,6 @@
 //#####################
 //##Extension Of Variable Validation:
 //#####################
-////////Blocking MUTE_net:
-$user_agent_servervar = $_SERVER["HTTP_USER_AGENT"];
-list($mutenet_det, ) = explode(" ", $user_agent_servervar);
-if ($mutenet_det != "Mutella" && $client == "MUTE" && $local_override == false) {
-	save_warning();
-	header("Content-Type: text/plain");	
-	if ($cache_spec == "2") {
-		log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
-		die("i|warning|Not a MWebCache");
-	}
-	elseif ($cache_spec == "1") {
-		log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
-		die("WARNING: Not a MWebCache");
-	}
-}
-////////Blocking Bad User-Agents:
-$user_agent_serveras2 = $_SERVER["HTTP_USER_AGENT"];
-if ($local_override == false) {
-	$user_agent_serve_ban1 = stristr($user_agent_serveras2, "etomi");
-	$user_agent_serve_ban2 = stristr($user_agent_serveras2, "Shareaza PRO");
-	$user_agent_serve_ban3 = stristr($user_agent_serveras2, "360Share");
-	$user_agent_serve_ban4 = stristr($user_agent_serveras2, "WinMX");
-	$user_agent_serve_ban5 = stristr($user_agent_serveras2, "Bearshare MP3");
-	$user_agent_serve_ban6 = stristr($user_agent_serveras2, "MP3Rocket");
-	if ($user_agent_serve_ban1 == true || $user_agent_serve_ban2 == true || $user_agent_serve_ban3 == true || $user_agent_serve_ban4 == true || $user_agent_serve_ban5 == true || $user_agent_serve_ban6 == true) {
-		save_warning();
-		header("Content-Type: text/plain");	
-		if ($cache_spec == "2") {
-			log_major($log_size_split, $log_major_active, "BAD Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
-			die("i|warning|BANNED");
-		}
-		elseif ($cache_spec == "1") {
-			log_major($log_size_split, $log_major_active, "BAD Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
-			die("WARNING: Client BANNED");
-		}
-	}
-}
 ////////Blocking Browser Updates(IE, Firefox, etc.):
 function browser_check() {
 	$name_browsed = false;

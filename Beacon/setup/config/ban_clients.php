@@ -1,11 +1,11 @@
 <?php
-////////Checking For Partial Execution:
-if ($gwc_php != "yes") {
-	die("Partial Execution NOT Allowed");
-}
 //////////////////////////////////////////////////////////
-//SET Clients To Ban Here(Separate with a space for each name):
-//////////
+//#######################SET Clients To Ban Here:
+////////##Vendor Code Ban:
+//*Add a space between names*
 $clients_to_ban = "BEAR XOLO MESH";
+////////##User-Agent Header Ban:
+//*Add a forward slash (/) between names*
+$client_useragents_to_ban = "etomi/Shareaza PRO/360Share/WinMX/Bearshare MP3/MP3Rocket/dianlei";
 //////////////////////////////////////////////////////////
 ?>

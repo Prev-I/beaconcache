@@ -1,4 +1,7 @@
 <?php
+//##################
+///Banning IPs:
+//##################
 ////////Checking For Partial Execution:
 if ($gwc_php != "yes") {
 	die("Partial Execution NOT Allowed");
