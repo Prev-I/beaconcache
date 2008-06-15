@@ -39,7 +39,12 @@ if ($local_override == false) {
 		$mark_4_block3 = false;
 	}
 	if (empty($client_useragents_to_ban) == false && $mark_4_block3 == true) {
-		$user_agent_serve_ban = explode("/", $client_useragents_to_ban);	//Splitting List Into An Array
+		if (strstr($clients_to_ban, "/") == true) {
+			$user_agent_serve_ban = explode("/", $client_useragents_to_ban);	//Splitting List Into An Array
+		}
+		else {
+			$user_agent_serve_ban[0] = $client_useragents_to_ban;
+		}
 		foreach ($user_agent_serve_ban as $banned_themaa) {
 			if (stristr($user_agent_serveras2, $banned_themaa) == true) {
 				$banned_client_connected = true;
@@ -57,7 +62,12 @@ if ($local_override == false) {
 		$mark_5_block3 = false;
 	}
 	if (empty($clients_to_ban) == false && $mark5_block3 == true) {
-		$clt_bnned = explode(" ", $clients_to_ban);	//Splitting List Into An Array
+		if (strstr($clients_to_ban, " ") == true) {
+			$clt_bnned = explode(" ", $clients_to_ban);	//Splitting List Into An Array
+		}
+		else {
+			$clt_bnned[0] = $clients_to_ban;
+		}
 		$which_client_ban = strtoupper($client);
 ///Going Through The Banning Array
 		foreach ($clt_bnned as $banning_some_ass) {
