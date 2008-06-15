@@ -29,7 +29,7 @@ $user_agent_serveras2 = $_SERVER["HTTP_USER_AGENT"];
 if ($local_override == false) {
 	$user_agent_serve_ban = explode("/", $client_useragents_to_ban);	//Splitting List Into An Array
 	foreach ($user_agent_serve_ban as $banned_themaa) {
-		if ($banned_themaa == true) {
+		if (stristr($user_agent_serveras2, $banned_themaa) == true) {
 			save_warning();
 			header("Content-Type: text/plain");	
 			if ($cache_spec == "2") {
