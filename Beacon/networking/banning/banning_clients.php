@@ -50,12 +50,12 @@ if ($local_override == false) {
 		header("Content-Type: text/plain");	
 		if ($cache_spec == "2") {
 			save_warning();
-			log_major($log_size_split, $log_major_active, "BANNED CLIENT / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
+			log_major($log_size_split, $log_major_active, "BANNED CLIENT / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_serveras2);
 			die("i|warning|BANNED\r\n");
 		}
 		elseif ($cache_spec == "1") {
 			save_warning();
-			log_major($log_size_split, $log_major_active, "BANNED CLIENT / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
+			log_major($log_size_split, $log_major_active, "BANNED CLIENT / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_serveras2);
 			die("WARNING: Client BANNED\r\n");
 		}
 	}
