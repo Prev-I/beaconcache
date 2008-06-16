@@ -4,7 +4,7 @@
 //##################
 function limit_err_beacon($errno, $errstr) {
 	if ($errno <= 2) {
-		echo ("ERROR: (Run-Time Error) - (Code - ".$errno." / Response - ".$errstr.")<br />\r\n");
+		//echo ("ERROR: (Run-Time Error) - (Code - ".$errno." / Response - ".$errstr.")<br />\r\n");
 	}
 	elseif ($errno == 4) {
 		echo ("ERROR: (Compile-Time Parser Error) - (Code - ".$errno." / Response - ".$errstr.")<br />\r\n");
