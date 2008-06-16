@@ -28,6 +28,7 @@ if ($local_override == false) {
 /////////////////
 ////////Blocking Bad User-Agents:
 	$banned_client_connected = false;	//Initializing Variable
+	$user_agent_serveras2 = $_SERVER["HTTP_USER_AGENT"];
 	$user_agent_serve_ban = explode("/", $client_useragents_to_ban);	//Splitting List Into An Array
 	foreach ($user_agent_serve_ban as $banned_themaa) {
 		if (stristr($user_agent_serveras2, $banned_themaa) == true) {
