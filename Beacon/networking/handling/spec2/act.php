@@ -32,7 +32,7 @@ if ($cache_spec == "2") {
 					if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 						$ff_count++;
 						write_poison();
-						log_major($log_size_split, $log_major_active, "Poisoning detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+						log_major($log_size_split, $log_major_active, "Poisoning detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 					}
 				}
 /////IP Variable Check:
@@ -104,17 +104,17 @@ if ($cache_spec == "2") {
 				}
 				elseif ($ip_alrd == true) {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already"));
-					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 					save_warning();
 				}
 				elseif ($ip_bad == true) {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
-					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 					save_warning();
 				}
 				else {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
-					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 					save_warning();
 				}
 				echo ("i|update|period|".$expire_hosts_num."\r\n");
@@ -430,7 +430,7 @@ if ($cache_spec == "2") {
 					if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 						$q_count++;
 						write_poison();
-						log_major($log_size_split, $log_major_active, "Poisoning detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+						log_major($log_size_split, $log_major_active, "Poisoning detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 					}
 				}
 /////IP Variable Check:
@@ -503,17 +503,17 @@ if ($cache_spec == "2") {
 				elseif ($ip_alrd == true) {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already"));
 					save_warning();
-					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				elseif ($ip_bad == true) {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 					save_warning();
-					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				else {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 					save_warning();
-					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				echo ("i|update|period|".$expire_hosts_num."\r\n");
 			}
@@ -842,7 +842,7 @@ if ($cache_spec == "2") {
 					if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
 						$q_count++;
 						write_poison();
-						log_major($log_size_split, $log_major_active, "Poisoning detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+						log_major($log_size_split, $log_major_active, "Poisoning detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 					}
 				}
 /////IP Variable Check:
@@ -915,17 +915,17 @@ if ($cache_spec == "2") {
 				elseif ($ip_alrd == true) {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already"));
 					save_warning();
-					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				elseif ($ip_bad == true) {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 					save_warning();
-					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				else {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip"));
 					save_warning();
-					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing);
+					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				echo ("i|update|period|".$expire_hosts_num."\r\n");
 			}

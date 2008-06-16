@@ -78,6 +78,8 @@ if ($curr_port == 80) {
 elseif ($curr_port != 80) {
 	$this_cache_detect = $curr_name.":".$curr_port.$curr_location;
 }
+//User-Agent Grab:
+$user_agent_super_glob = $_SERVER["HTTP_USER_AGENT"];
 //If Moved:
 if($cacheaddress != "") {
 	if($cacheaddress != "http://") {

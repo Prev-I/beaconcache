@@ -9,17 +9,16 @@ if ($gwc_php != "yes") {
 /////Checking for local override:
 if ($local_override == false) {
 ////////Blocking MUTE_net:
-	$user_agent_servervar = $_SERVER["HTTP_USER_AGENT"];
-	list($mutenet_det, ) = explode(" ", $user_agent_servervar);
+	list($mutenet_det, ) = explode(" ", $user_agent_super_glob);
 	if ($mutenet_det != "Mutella" && $client == "MUTE") {
 		save_warning();
 		header("Content-Type: text/plain");	
 		if ($cache_spec == "2") {
-			log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
+			log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_super_glob);
 			die("i|warning|Not a MWebCache");
 		}
 		elseif ($cache_spec == "1") {
-			log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_servervar);
+			log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_super_glob);
 			die("WARNING: Not a MWebCache");
 		}
 	}
@@ -28,7 +27,6 @@ if ($local_override == false) {
 /////////////////
 ////////Blocking Bad User-Agents:
 	$banned_client_connected = false;	//Initializing Variable
-	$user_agent_super_glob = $_SERVER["HTTP_USER_AGENT"];
 	foreach ($client_useragents_to_ban as $banned_themaa) {
 		if (stristr($user_agent_super_glob, $banned_themaa) == true) {
 			$banned_client_connected = true;
