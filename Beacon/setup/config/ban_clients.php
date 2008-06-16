@@ -1,11 +1,21 @@
 <?php
 //////////////////////////////////////////////////////////
 //#######################SET Clients To Ban Here:
+////////////////////////////////////////
 ////////##Vendor Code Ban:
-//*Add a space between names*
-$clients_to_ban = "BEAR XOLO MESH";
+////////////////////////////////////////
+$clients_to_ban[] = "BEAR";
+$clients_to_ban[] = "XOLO";
+$clients_to_ban[] = "MESH";
+////////////////////////////////////////
 ////////##User-Agent Header Ban:
-//*Add a forward slash (/) between names*
-$client_useragents_to_ban = "etomi/Shareaza PRO/360Share/WinMX/Bearshare MP3/MP3Rocket/dianlei";
+////////////////////////////////////////
+$client_useragents_to_ban[] = "etomi";
+$client_useragents_to_ban[] = "Shareaza PRO";
+$client_useragents_to_ban[] = "360Share";
+$client_useragents_to_ban[] = "WinMX";
+$client_useragents_to_ban[] = "Bearshare MP3";
+$client_useragents_to_ban[] = "MP3Rocket";
+$client_useragents_to_ban[] = "dianlei";
 //////////////////////////////////////////////////////////
 ?>

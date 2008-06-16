@@ -28,18 +28,16 @@ if ($local_override == false) {
 /////////////////
 ////////Blocking Bad User-Agents:
 	$banned_client_connected = false;	//Initializing Variable
-	$user_agent_serveras2 = $_SERVER["HTTP_USER_AGENT"];
-	$user_agent_serve_ban = explode("/", $client_useragents_to_ban);	//Splitting List Into An Array
-	foreach ($user_agent_serve_ban as $banned_themaa) {
-		if (stristr($user_agent_serveras2, $banned_themaa) == true) {
+	$user_agent_super_glob = $_SERVER["HTTP_USER_AGENT"];
+	foreach ($client_useragents_to_ban as $banned_themaa) {
+		if (stristr($user_agent_super_glob, $banned_themaa) == true) {
 			$banned_client_connected = true;
 		}
 	}
 ////////Blocking Bad Vendor Codes:
-	$clt_bnned = explode(" ", $clients_to_ban);	//Splitting List Into An Array
 	$which_client_ban = strtoupper($client);
 ///Going Through The Banning Array
-	foreach ($clt_bnned as $banning_some_ass) {
+	foreach ($clients_to_ban as $banning_some_ass) {
 		$banned_dete = stristr($which_client_ban, $banning_some_ass);
 		if($banned_dete == true) {
 			$banned_client_connected = true;
