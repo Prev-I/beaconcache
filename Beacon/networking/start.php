@@ -79,12 +79,14 @@ elseif ($curr_port != 80) {
 	$this_cache_detect = $curr_name.":".$curr_port.$curr_location;
 }
 //If Moved:
-if($cacheaddress != "" && $cacheaddress != "http://") {
-	$cache_me = explode("://", $cacheaddress);
-	if($this_cache_detect != $cache_me[1]) {
-		header("HTTP/1.1 301 Moved Permanently");	//"The Cache Address Has Been Moved" Response
-		header("Location: ".$cacheaddress);
-		die();
+if($cacheaddress != "") {
+	if($cacheaddress != "http://") {
+		$cache_me = explode("://", $cacheaddress);
+		if($this_cache_detect != $cache_me[1]) {
+			header("HTTP/1.1 301 Moved Permanently");	//"The Cache Address Has Been Moved" Response
+			header("Location: ".$cacheaddress);
+			die();
+		}
 	}
 }
 ?>
