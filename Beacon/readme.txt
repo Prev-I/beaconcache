@@ -7,7 +7,7 @@ Requirements:
 1) A dedicated server with a good internet connection.
 2) PHP 5 (or up?) series (Tested with 5.2.6).
 3) No restrictions upon the PHP
-	- Use the precheck.php file (inside the setup folder) to check your cache's runtime requirements!
+	- Use the precheck.php file (setup/precheck.php) to check your cache's runtime requirements!
 	- Make sure it can use the fsockopen command!
 		- An option was made for those without fsockopen.
 	- Make sure it can read / write files to the server's directory.
@@ -32,7 +32,8 @@ Banning Clients:
 ----------------
 1) If you want to edit the default banning of some clients
  - edit: setup/config/ban_clients.php
- - Make sure you follow the pattern given (or the script may folly).
+ - Make sure you follow the pattern given.
+ - If you DO NOT want the blocking, you can turn it off by running the installer (installer.php) or by editing the setup/config/settings.php file.
 -----------------------------------
 To update Beacon Cache to a newer version:
 -----------------------------------
