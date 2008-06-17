@@ -25,20 +25,23 @@ if ($local_override == false) {
 /////////////////
 	include "setup/config/ban_clients.php";
 /////////////////
+$banned_client_connected = false;	//Initializing Variable
 ////////Blocking Bad User-Agents:
-	$banned_client_connected = false;	//Initializing Variable
-	foreach ($client_useragents_to_ban as $banned_themaa) {
-		if (stristr($user_agent_super_glob, $banned_themaa) == true) {
-			$banned_client_connected = true;
+	if($block_ua_header_active == true) {
+		foreach ($client_useragents_to_ban as $banned_themaa) {
+			if (stristr($user_agent_super_glob, $banned_themaa) == true) {
+				$banned_client_connected = true;
+			}
 		}
 	}
 ////////Blocking Bad Vendor Codes:
-	$which_client_ban = strtoupper($client);
-///Going Through The Banning Array
-	foreach ($clients_to_ban as $banning_some_ass) {
-		$banned_dete = stristr($which_client_ban, $banning_some_ass);
-		if($banned_dete == true) {
-			$banned_client_connected = true;
+	if ($block_vend_active == true) {
+		$which_client_ban = strtoupper($client);
+		foreach ($clients_to_ban as $banning_some_ass) {
+			$banned_dete = stristr($which_client_ban, $banning_some_ass);
+			if($banned_dete == true) {
+				$banned_client_connected = true;
+			}
 		}
 	}
 ///Give BANNED Signal If True
