@@ -238,6 +238,36 @@ if ($retries_allowed_settings >= 5 && $retries_allowed_settings <= 30) {
 else {
 	$retries_allowed = "25";
 }
+////////Vendor Code Block Check:
+if ($block_vend_settings == false) {
+	$block_vend_settings = BLOCK_VEND;
+}
+$block_vend_settings = strtolower($block_vend_settings);
+switch ($block_vend_settings) {
+	case "yes":
+		$block_vend_active = true;
+		break;
+	case "no":
+		$block_vend_active = false;
+		break;
+	default:
+		$block_vend_active = true;
+}
+////////User-Agent Block Check:
+if ($block_ua_header_settings == false) {
+	$block_ua_header_settings = BLOCK_USER_AGENT;
+}
+$block_ua_header_settings = strtolower($block_ua_header_settings);
+switch ($block_ua_header_settings) {
+	case "yes":
+		$block_ua_header_active = true;
+		break;
+	case "no":
+		$block_ua_header_active = false;
+		break;
+	default:
+		$block_ua_header_active = true;
+}
 ////////Number Of G1 Hosts Out Check:
 if ($limit_g1_hosts_settings == false) {
 	$limit_g1_hosts_settings = LIMIT_G1_HOSTS;

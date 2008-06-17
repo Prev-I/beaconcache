@@ -66,5 +66,7 @@ if (empty($xio_scan) != true) {
 	$throttled_stats_clients = $poroto[41];
 	$shuffle_hosts_settings = $poroto[42];
 	$shuffle_urls_settings = $poroto[43];
+	$block_vend_settings = $poroto[44];
+	$block_ua_header_settings = $poroto[45];
 }
 ?>

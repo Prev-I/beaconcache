@@ -192,7 +192,7 @@ elseif ($cache_spec == "2") {
 ////////Creating Pong Variable (Replaced with a cache engine name unless fsockopen() is disabled):
 $pong_found = "[Unknown]";
 ////////Date feed for the listings:
-$date_sve_reada = date("m/d/Y g:i:s A");
+$date_sve_reada = gmdate("m/d/Y g:i:s A");
 ////////Combining Client Name and Version:
 $client_engine = $client." ".$version;
 ?>

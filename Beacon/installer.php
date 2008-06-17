@@ -197,6 +197,14 @@ if ($start_install == true) {
 	$submitter44 = $_POST["shuffle_urls"];
 		$submitter44 = remove_escapes_installer($submitter44);
 		$final_installer_write .= $submitter44;
+		$final_installer_write .= "|";
+	$submitter45 = $_POST["block_vend"];
+		$submitter45 = remove_escapes_installer($submitter45);
+		$final_installer_write .= $submitter45;
+		$final_installer_write .= "|";
+	$submitter46 = $_POST["block_uah"];
+		$submitter46 = remove_escapes_installer($submitter46);
+		$final_installer_write .= $submitter46;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -342,6 +350,26 @@ if ($start_install == true) {
 							<input type="text" id="flood" name="flood" value="<?php 
 							if ($poroto[6] == true) {	
 								echo($poroto[6]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="block_vend">Enable Vendor Code Blocking?:</label>
+							<input type="text" id="block_vend" name="block_vend" value="<?php 
+							if ($poroto[44] == true) {	
+								echo($poroto[44]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="block_uah">Enable User Agent Header Blocking?:</label>
+							<input type="text" id="block_uah" name="block_uah" value="<?php 
+							if ($poroto[45] == true) {	
+								echo($poroto[45]); 
 							}
 							else {
 								echo("yes");
@@ -754,6 +782,8 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Protection From Poisoning? - ".$poroto[5].$red2);
 	echo($red1." Protection From Flooding? - ".$poroto[6].$red2);
 	echo($red1." Limit Before Flood Detected - ".$poroto[7].$red2);
+	echo($red1." Block By Vendor Codes? - ".$poroto[44].$red2);
+	echo($red1." Block By User-Agent Headers? - ".$poroto[45].$red2);
 	echo($red1." Can Beacon Connect To Non-Port 80 Caches? - ".$poroto[8].$red2);
 	echo($red1." Fsockopen Enabled? - ".$poroto[9].$red2);
 	echo($red1." Lisitng Limit For Gnutella Hosts - ".$poroto[10].$red2);

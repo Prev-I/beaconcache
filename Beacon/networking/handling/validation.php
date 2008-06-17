@@ -65,7 +65,15 @@ if ($cache_url_inprocessing == true) {
 	elseif (strstr($cache_url_inprocessing, "://") == true) {
 		$cache_acceptable_proto = explode("://", $cache_url_inprocessing);
 		if ($cache_acceptable_proto[0] != "http") {
-			$null_that_url = true;
+			header("Content-Type: text/plain");	
+			if ($cache_spec == "2") {
+				log_major($log_size_split, $log_major_active, "BAD URL (NON - HTTP) / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing);
+				die("i|warning|Invalid URL");
+			}
+			elseif ($cache_spec == "1") {
+				log_major($log_size_split, $log_major_active, "BAD URL (NON - HTTP) / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing);
+				die("WARNING: Invalid URL");
+			}
 		}
 	}
 	else {

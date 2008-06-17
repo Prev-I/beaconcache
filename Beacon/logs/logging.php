@@ -25,7 +25,7 @@ function log_minor($log_size_split, $log_minor_active, $complaint) {
 			}
 		}
 		if (!empty($complaint) == true) {
-			$complaint .= " / Timestamp: ".date("m/d/Y g:i:s A")."\r\n";
+			$complaint .= " / Timestamp: ".gmdate("m/d/Y g:i:s A")."\r\n";
 			$xio = fopen("logs/minor_probs_".$log_count.".txt", "a+");
 			flock($xio, LOCK_EX);
 			fwrite($xio, $complaint);
@@ -57,7 +57,7 @@ function log_major($log_size_split, $log_major_active, $complaint) {
 			}
 		}
 		if (!empty($complaint) == true) {
-			$complaint .= " / Timestamp: ".date("m/d/Y g:i:s A")."\r\n";
+			$complaint .= " / Timestamp: ".gmdate("m/d/Y g:i:s A")."\r\n";
 			$xio = fopen("logs/major_probs_".$log_count.".txt", "a+");
 			flock($xio, LOCK_EX);
 			fwrite($xio, $complaint);
