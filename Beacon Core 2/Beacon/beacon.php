@@ -7,10 +7,10 @@
 /////////////////////////////////////////////////
 class gwcRun {
 	//Initializing Core Variables
-	public $given_url;
-	public $given_ip;
-	public $given_url1;		//Spec. 1
-	public $given_ip1;		//Spec. 1
+	public $url;
+	public $ip;
+	public $url1;			//Spec. 1
+	public $ip1;			//Spec. 1
 	public $ping;
 	public $statfile;
 	//Initializing Client Variables
@@ -34,15 +34,44 @@ class gwcRun {
 	public $cache;
 	public $support;
 	public $info;
+	//Initializing Other Variables
+	public $remote_ip;
+	public $self_url;
 	//Initializng Internal Variables
 	protected $spec;
 	protected $bad_get;
 }
 ////////////Grabbing the 'GET' variables
+//url
 if(isset($_GET['url']) == true) {
-	$gwcRun->$given_url = $get_url;
+	$get_url = $_GET['url'];
+	$gwcRun->$url = $get_url;
 }
 else {
-	$gwcRun->$given_url = false;
+	$gwcRun->$url = false;
+}
+//url1
+if(isset($_GET['url1']) == true) {
+	$get_url1 = $_GET['url1'];
+	$gwcRun->$url1 = $get_url1;
+}
+else {
+	$gwcRun->$url1 = false;
+}
+//ip
+if(isset($_GET['ip']) == true) {
+	$get_ip = $_GET['ip'];
+	$gwcRun->$ip = $get_ip;
+}
+else {
+	$gwcRun->$ip = false;
+}
+//ip1
+if(isset($_GET['ip1']) == true) {
+	$get_ip1 = $_GET['ip1'];
+	$gwcRun->$ip1 = $get_ip1;
+}
+else {
+	$gwcRun->$ip1 = false;
 }
 ?>
