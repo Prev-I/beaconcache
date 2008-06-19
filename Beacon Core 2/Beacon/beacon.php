@@ -34,5 +34,8 @@ class gwcRun {
 	public $cache;
 	public $support;
 	public $info;
+	//Initializng Internal Variables
+	protected $spec;
+	protected $bad_get;
 }
 ?>
