@@ -17,7 +17,7 @@ class gwcRun {
 	public $client;
 	public $version;
 	//Initializing Core Specification 2 Variables
-	public $given_update;
+	public $update;
 	public $net;
 	public $get;
 	//Initializing 'Extra' Specification 2 Variables
@@ -90,5 +90,21 @@ if(isset($_GET['statfile']) == true) {
 }
 else {
 	$gwcRun->$statfile = false;
+}
+//client
+if(isset($_GET['client']) == true) {
+	$get_client = $_GET['client'];
+	$gwcRun->$client = $get_client;
+}
+else {
+	$gwcRun->$client = false;
+}
+//version
+if(isset($_GET['version']) == true) {
+	$get_version = $_GET['version'];
+	$gwcRun->$version = $get_version;
+}
+else {
+	$gwcRun->$version = false;
 }
 ?>
