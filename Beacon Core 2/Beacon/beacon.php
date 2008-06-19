@@ -38,4 +38,11 @@ class gwcRun {
 	protected $spec;
 	protected $bad_get;
 }
+////////////Grabbing the 'GET' variables
+if(isset($_GET['url']) == true) {
+	$gwcRun->$given_url = $get_url;
+}
+else {
+	$gwcRun->$given_url = false;
+}
 ?>
