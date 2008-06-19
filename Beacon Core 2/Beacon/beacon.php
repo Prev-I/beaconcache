@@ -74,4 +74,21 @@ if(isset($_GET['ip1']) == true) {
 else {
 	$gwcRun->$ip1 = false;
 }
+
+//ping
+if(isset($_GET['ping']) == true) {
+	$get_ping = $_GET['ping'];
+	$gwcRun->$ping = $get_ping;
+}
+else {
+	$gwcRun->$ping = false;
+}
+//statfile
+if(isset($_GET['statfile']) == true) {
+	$get_statfile = $_GET['statfile'];
+	$gwcRun->$statfile = $get_statfile;
+}
+else {
+	$gwcRun->$statfile = false;
+}
 ?>
