@@ -2,9 +2,6 @@
 //##########################
 //Beacon Cache
 //Copyright 2008 - The Beacon Cache Development Team 
-//- Grant Galitz (Coolg1026)(Project Admin)
-//- Will Erwin (Werwin)(Past Help)
-//Tested on PHP 5.2.6
 //Run this script at your own risk! xD
 //##########################
 /////////////////////////////////////////////////
