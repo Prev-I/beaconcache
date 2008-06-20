@@ -41,14 +41,14 @@ include "tracking/stats.php";						//Main Statistics Functions
 //Decides whether Spec. 1 OR Spec. 2 to communicate with:
 require "networking/handling/decide.php";			//Decide Whether Spec. 1 or Spec. 2
 /////////////////////////////////////////////////
-//Header Group:
-require "networking/headers.php";					//The Needed HTTP Headers
+//IP Banning:
+include "networking/banning/ban_ip.php";			//Processing The Remote And Given IP For Banning
 /////////////////////////////////////////////////
 //You Came Back Too Early:
 include "tracking/track.php";						//Tracking The Client Hits
 /////////////////////////////////////////////////
-//IP Banning:
-include "networking/banning/ban_ip.php";			//Processing The Remote And Given IP For Banning
+//Header Group:
+require "networking/headers.php";					//The Needed HTTP Headers
 /////////////////////////////////////////////////
 //"Housekeeping" For The Listings:
 require "networking/handling/housekeeping.php";		//Managing The Listings (Lists Rebuilding Script)
