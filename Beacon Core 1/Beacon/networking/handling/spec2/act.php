@@ -260,7 +260,9 @@ if ($cache_spec == "2") {
 							elseif (stristr($parse_median, "i|pong|") == true) {
 								$pong_found = str_ireplace("i|pong|", "", $parse_median);
 								$breakpoint_pong = strpos($pong_found, "|");
-								$pong_found = substr($pong_found, 0, $breakpoint_pong);
+								if ($breakpoint_pong != false && $breakpoint_pong > 0) {
+									$pong_found = substr($pong_found, 0, $breakpoint_pong);
+								}
 							}
 						}
 					}
@@ -658,7 +660,9 @@ if ($cache_spec == "2") {
 							elseif (stristr($parse_median, "i|pong|") == true) {
 								$pong_found = str_ireplace("i|pong|", "", $parse_median);
 								$breakpoint_pong = strpos($pong_found, "|");
-								$pong_found = substr($pong_found, 0, $breakpoint_pong);
+								if ($breakpoint_pong != false && $breakpoint_pong > 0) {
+									$pong_found = substr($pong_found, 0, $breakpoint_pong);
+								}
 							}
 						}
 					}
@@ -666,10 +670,6 @@ if ($cache_spec == "2") {
 					$success_q = strstr($conngets, "PONG");
 					$success_q2 = stristr($conngets, "i|pong");
 					$success_q3 = stristr($conngets, "gnutella2");
-					$success_q4 = stristr($conngets, "GhostWhiteCrab");
-					$success_q5 = stristr($conngets, "GWebCache");
-					$success_q6 = stristr($conngets, "CheaterCache");
-					$success_q7 = stristr($conngets, "PHPGnuCacheII");
 					$success_kill = stristr($conngets, "i|net-not-supported");
 					$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 					$success_mute = stristr($conngets, "MWebCache");
@@ -682,10 +682,6 @@ if ($cache_spec == "2") {
 					$blowup2 = stristr($conngets, "error");
 					if ($success_q == true || $success_q2 == true) {				//"PONG" and "i|pong" detect...
 						if ($success_q3 == false) {	
-							if ($success_q4 == false && $success_q5 == false && $success_q6 == false && $success_q7 == false) {
-								$c_count++;											//The Exceptioned GWCs Not Detected...
-								$existed_alittle = true;
-							}
 							if ($success_mute == true) {							//MUTE_net detect...
 								$c_count++;
 								$existed_alittle = true;
@@ -1070,14 +1066,16 @@ if ($cache_spec == "2") {
 							elseif (stristr($parse_median, "i|pong|") == true) {
 								$pong_found = str_ireplace("i|pong|", "", $parse_median);
 								$breakpoint_pong = strpos($pong_found, "|");
-								$pong_found = substr($pong_found, 0, $breakpoint_pong);
+								if ($breakpoint_pong != false && $breakpoint_pong > 0) {
+									$pong_found = substr($pong_found, 0, $breakpoint_pong);
+								}
 							}
 						}
 					}
 					fclose($connecting);
 					$success_q = strstr($conngets, "PONG");
 					$success_q2 = stristr($conngets, "i|pong");
-					$success_q3 = stristr($conngets, "kad");
+					//$success_q3 = stristr($conngets, "kad");					//Secondary Parameter requirement was too strict :P
 					$success_q4 = stristr($conngets, "i|pong|Bazooka");
 					$success_kill = stristr($conngets, "i|net-not-supported");
 					$success_kill2 = stristr($conngets, "ERROR: Network not supported");
@@ -1090,7 +1088,11 @@ if ($cache_spec == "2") {
 					$blowup1 = stristr($conngets, "warning");
 					$blowup2 = stristr($conngets, "error");
 					if ($success_q == true || $success_q2 == true) {				//"PONG" and "i|pong" detect...
-						if ($success_q3 == false || $success_q4 == true || $success_mute == true) {
+						/*if ($success_q3 == false) {
+							$c_count++;
+							$existed_alittle = true;
+						}*/
+						if ($success_q4 == true || $success_mute == true) {
 							$c_count++;
 							$existed_alittle = true;
 						}

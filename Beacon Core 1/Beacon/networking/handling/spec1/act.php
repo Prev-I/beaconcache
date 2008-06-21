@@ -251,7 +251,9 @@ if ($cache_spec == "1") {
 							elseif (stristr($parse_median, "i|pong|") == true) {
 								$pong_found = str_ireplace("i|pong|", "", $parse_median);
 								$breakpoint_pong = strpos($pong_found, "|");
-								$pong_found = substr($pong_found, 0, $breakpoint_pong);
+								if ($breakpoint_pong != false && $breakpoint_pong > 0) {
+									$pong_found = substr($pong_found, 0, $breakpoint_pong);
+								}
 							}
 						}
 					}
