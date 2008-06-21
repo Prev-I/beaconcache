@@ -489,6 +489,11 @@ function read_clients($throttle) {
 					$total++;
 					break;
 				}
+				case "WURM": {	//Kevogod's GWC Scanner
+					$pgdb++;
+					$total++;
+					break;
+				}
 				case "BCON": {	//Beacon Cache GWC Self-Input
 					$url_submit++;
 					$total++;
