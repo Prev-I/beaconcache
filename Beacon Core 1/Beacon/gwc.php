@@ -19,11 +19,11 @@ $gwc_php = "yes";									//To Prevent Partial Executions
 //Error Control:
 include "networking/error_control.php";				//To Limit Errors And Warnings
 /////////////////////////////////////////////////
-//Start-Up:
-require "networking/start.php";						//Beginning Processing
-/////////////////////////////////////////////////
 //Settings:
 require "setup/config/settings.php";				//Settings Script
+/////////////////////////////////////////////////
+//Start-Up:
+require "networking/start.php";						//Beginning Processing
 /////////////////////////////////////////////////
 //Grabbing URL Variables:
 require "networking/handling/universal_vars.php";	//Loading 'GET' Variable Grabbing Functions
