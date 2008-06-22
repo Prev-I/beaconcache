@@ -8,7 +8,7 @@ if ($gwc_php != "yes") {
 }
 //Filtering some bad IP updates out:
 if ($local_override == false) {
-	include "networking/banning/ip_blocklist.php";
+	include "setup/config/ip_blocklist.php";
 	if (empty($ip_inprocessing) == false) {
 		$ip_inprocessing_cutout_pre = explode(":", $ip_inprocessing);
 		$ip_inprocessing_cutout = $ip_inprocessing_cutout_pre[0];
