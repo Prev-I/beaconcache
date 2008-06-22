@@ -149,6 +149,9 @@ switch ($other_networks_settings) {
 	default:
 		$other_networks_active = false;
 }
+if ($other_networks_active == true) {
+	include "setup/config/other_networks.php";
+}
 ////////Timeout Check:
 if ($timeout_settings == false) {
 	$timeout_settings = TIMEOUT;
