@@ -827,26 +827,50 @@ if ($personal_active == true) {
 echo ("<tr align=\"left\"><td class=\"color3\"><b>Cache Build: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>\r\n");
 print "<tr align=\"left\"><td class=\"color2\"><b>Networks Enabled: </b><font color=\"#7777FF\">\r\n";
 //Detecting The Networks Enabled:
-if ($g1_active == true && $g2_active == true && $kad_active != true) {
+if ($g1_active == true && $g2_active == true && $kad_active == false && $other_nets_callout == false) {
 	print "Gnutella and Gnutella2";
 }
-elseif ($g1_active == true && $g2_active == false && $kad_active == false) {
+elseif ($g1_active == true && $g2_active == false && $kad_active == false && $other_nets_callout == false) {
 	print "Gnutella";
 }
-elseif ($g1_active == false && $g2_active == true && $kad_active == false) {
+elseif ($g1_active == false && $g2_active == true && $kad_active == false && $other_nets_callout == false) {
 	print "Gnutella2";
 }
-elseif ($g1_active == false && $g2_active == false && $kad_active == true) {
+elseif ($g1_active == false && $g2_active == false && $kad_active == true && $other_nets_callout == false) {
 	print "Kad";
 }
-elseif ($g1_active == true && $g2_active == true && $kad_active == true) {
+elseif ($g1_active == true && $g2_active == true && $kad_active == true && $other_nets_callout == false) {
 	print "Gnutella, Gnutella2, and Kad";
 }
-elseif ($g1_active == true && $g2_active == false && $kad_active == true) {
+elseif ($g1_active == true && $g2_active == false && $kad_active == true && $other_nets_callout == false) {
 	print "Gnutella and Kad";
 }
-elseif ($g1_active == false && $g2_active == true && $kad_active == true) {
+elseif ($g1_active == false && $g2_active == true && $kad_active == true && $other_nets_callout == false) {
 	print "Gnutella2 and Kad";
+}
+elseif ($g1_active == true && $g2_active == true && $kad_active == true && $other_nets_callout == true) {
+	print "Gnutella, Gnutella2, Kad, and Other Networks";
+}
+elseif ($g1_active == false && $g2_active == true && $kad_active == true && $other_nets_callout == true) {
+	print "Gnutella2, Kad, and Other Networks";
+}
+elseif ($g1_active == true && $g2_active == false && $kad_active == true && $other_nets_callout == true) {
+	print "Gnutella, Kad, and Other Networks";
+}
+elseif ($g1_active == true && $g2_active == true && $kad_active == false && $other_nets_callout == true) {
+	print "Gnutella, Gnutella2, and Other Networks";
+}
+elseif ($g1_active == true && $g2_active == false && $kad_active == false && $other_nets_callout == true) {
+	print "Gnutella and Other Networks";
+}
+elseif ($g1_active == false && $g2_active == true && $kad_active == false && $other_nets_callout == true) {
+	print "Gnutella2 and Other Networks";
+}
+elseif ($g1_active == false && $g2_active == false && $kad_active == true && $other_nets_callout == true) {
+	print "Kad and Other Networks";
+}
+elseif ($g1_active == false && $g2_active == false && $kad_active == false && $other_nets_callout == true) {
+	print "Other Networks";
 }
 else {
 	print "None :<";

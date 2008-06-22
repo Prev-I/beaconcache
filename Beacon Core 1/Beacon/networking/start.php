@@ -52,6 +52,12 @@ if ($kad_active == true) {
 else {
 	$kad_callout = false;							//Kad Disabled
 }
+if ($other_networks_active == true) {
+	$other_nets_callout = true;						//Other Networks Enabled
+}
+else {
+	$other_nets_callout = false;					//Other Networks Disabled
+}
 /////////////////////////////////////////////////
 //Current Folder:
 $curr_location = $_SERVER["PHP_SELF"];				//Folder of gwc.php
