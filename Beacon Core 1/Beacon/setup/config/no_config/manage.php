@@ -120,7 +120,7 @@ switch ($kad_settings) {
 		$kad_active = false;
 }
 ////////UDP Check:
-if ($udp_settings == false) {
+/*if ($udp_settings == false) {
 	$udp_settings = UDP;
 }
 $udp_settings = strtolower($udp_settings);
@@ -133,6 +133,21 @@ switch ($udp_settings) {
 		break;
 	default:
 		$udp_active = false;
+}*/
+////////Other Networks To Enable Check:
+if ($other_networks_settings == false) {
+	$other_networks_settings = OTHER_NETS;
+}
+$other_networks_settings = strtolower($other_networks_settings);
+switch ($other_networks_settings) {
+	case "yes":
+		$other_networks_active = true;
+		break;
+	case "no":
+		$other_networks_active = false;
+		break;
+	default:
+		$other_networks_active = false;
 }
 ////////Timeout Check:
 if ($timeout_settings == false) {

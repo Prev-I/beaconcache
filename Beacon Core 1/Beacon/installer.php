@@ -34,7 +34,7 @@ if ($start_install == true) {
 		$submitter3 = remove_escapes_installer($submitter3);
 		$final_installer_write .= $submitter3;
 		$final_installer_write .= "|";
-	$submitter4 = $_POST["udp"];
+	$submitter4 = $_POST["other_networks"];
 		$submitter4 = remove_escapes_installer($submitter4);
 		$final_installer_write .= $submitter4;
 		$final_installer_write .= "|";
@@ -316,13 +316,13 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="udp">Enable UDP (Not Implemented):</label>
-							<input type="text" id="udp" name="udp" value="<?php 
+							<label for="other_networks">Enable Other Networks (Not Implemented):</label>
+							<input type="text" id="other_networks" name="other_networks" value="<?php 
 							if ($poroto[3] == true) {	
 								echo($poroto[3]); 
 							}
 							else {
-								echo("yes");
+								echo("no");
 							}
 							?>" />
 							<br />
@@ -777,7 +777,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Gnutella Enabled? - ".$poroto[1].$red2);
 	echo($red1." Gnutella2 Enabled? - ".$poroto[2].$red2);
 	echo($red1." Kad Enabled? - ".$poroto[26].$red2);
-	echo($red1." UDP Enabled? - ".$poroto[3].$red2);
+	echo($red1." Other Networks Enabled? - ".$poroto[3].$red2);
 	echo($red1." Timeout For Fsockopen In Seconds - ".$poroto[4].$red2);
 	echo($red1." Protection From Poisoning? - ".$poroto[5].$red2);
 	echo($red1." Protection From Flooding? - ".$poroto[6].$red2);

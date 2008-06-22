@@ -15,8 +15,6 @@ define("GNUTELLA2",			"yes");	//If "yes" this cache will handle Gnutella2 (G2) r
 define("KAD",				"no");	//If "yes" this cache will handle Kademlia (KAD) requests.
 ///Other Networks To Enable:
 define("OTHER_NETS",		"no");	//If "yes" this cache will accept and proces the other networks listed here. (*NOT YET IMPLEMENTED*)
-$other_networks[] = 'foxy';			//Just add another $other_networks[] = ''; if you want to add another network to support (and put the new net's name between the single quote marks).
-$other_networks[] = 'mute';
 /////////////////////////////////////////////////
 ///Client Connection Control:
 define("FLOOD",				"yes");	//Should The Cache Prevent Flooding?
