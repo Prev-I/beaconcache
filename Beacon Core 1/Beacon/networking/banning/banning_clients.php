@@ -15,11 +15,11 @@ if ($local_override == false) {
 		header("HTTP/1.1 404 Not Found\r\n");
 		header("Content-Type: text/plain");	
 		if ($cache_spec == "2") {
-			log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_super_glob);
+			log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 			die("i|warning|Not a MWebCache");
 		}
 		elseif ($cache_spec == "1") {
-			log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_super_glob);
+			log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 			die("WARNING: Not a MWebCache");
 		}
 	}

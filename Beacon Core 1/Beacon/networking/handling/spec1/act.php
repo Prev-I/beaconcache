@@ -366,7 +366,7 @@ if ($cache_spec == "1") {
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));	
 					//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "already"));	Disabled for retarded clients that don't connect ever again after failure :P
 					save_warning();
-					log_minor($log_size_split, $log_minor_active, "URL Updated Already / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
+					log_minor($log_size_split, $log_minor_active, "URL Updated Already / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				elseif ($existed_alittle == true) {
 					if ($for_realz == false) {
@@ -375,7 +375,7 @@ if ($cache_spec == "1") {
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 					//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));		Disabled for retarded clients that don't connect ever again after failure :P
 					save_warning();
-					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
+					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				else {
 					if ($for_realz == false) {
@@ -384,7 +384,7 @@ if ($cache_spec == "1") {
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 					//echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_url"));		Disabled for retarded clients that don't connect ever again after failure :P
 					save_warning();
-					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip);
+					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: gnutella / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 			}
