@@ -9,10 +9,14 @@
 ///Cache URL:
 define("CACHE_ADDRESS",		"http://");	//Cache Address (Optional).
 /////////////////////////////////////////////////
-///Networks To Enable:
+///Core Networks To Enable:
 define("GNUTELLA",			"yes");	//If "yes" this cache will handle Gnutella (G1) requests.
 define("GNUTELLA2",			"yes");	//If "yes" this cache will handle Gnutella2 (G2) requests.
 define("KAD",				"no");	//If "yes" this cache will handle Kademlia (KAD) requests.
+///Other Networks To Enable:
+define("OTHER_NETS",		"no");	//If "yes" this cache will accept and proces the other networks listed here. (*NOT YET IMPLEMENTED*)
+$other_networks[] = 'foxy';			//Just add another $other_networks[] = ''; if you want to add another network to support (and put the new net's name between the single quote marks).
+$other_networks[] = 'mute';
 /////////////////////////////////////////////////
 ///Client Connection Control:
 define("FLOOD",				"yes");	//Should The Cache Prevent Flooding?
@@ -55,7 +59,6 @@ define("LIMIT_HOST_LIST",	"75");	//How big shall the host lists be (In Kilobytes
 define("LIMIT_OTHER",		"1000");//How big shall the other files not listed be (In Kilobytes)?
 /////////////////////////////////////////////////
 ///Advanced  Control:
-define("UDP",				"yes");	//If "yes" this cache will use and allow UDP packets. (*NOT YET IMPLEMENTED*)
 define("OVERRIDE",			"no");	//Should the override command exist? (Variable ovr=1 for the URL) - (*Experts Only*)
 define("STATS_THROTTLE",	"999");	//Throtting Per-Client Data Stats.
 define("SHUFFLE_HOSTS",		"yes");	//Shuffle Output for the hosts.
