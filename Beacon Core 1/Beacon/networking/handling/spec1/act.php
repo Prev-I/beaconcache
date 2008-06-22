@@ -288,7 +288,7 @@ if ($cache_spec == "1") {
 						if ($d_count == 0 && $existed_alittle == false) {
 							$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 							if ($connecting == true) {
-								$folder_carry_later = $folder_carry_later2."?hostfile=1&get=1&client=TEST&version=".$very_short_name."&net=gnutella";	//Adding The Ping Command
+								$folder_carry_later = $folder_carry_later2."?hostfile=1&get=1&client=TEST&version=".$very_short_name."&net=gnutella";	//Adding The Get / Hostfile Command
 								$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 								$cacheping .= "Host: ".$url_final."\r\n";
 								$cacheping .= "User-Agent: ".$cache_ver."\r\n";
