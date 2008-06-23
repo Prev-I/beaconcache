@@ -34,6 +34,9 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
 				$output .= "i|pong|".$cache_ver."|".$g2_iftrue."-".$kad_iftrue."\r\n";					//G2 - Kad
 			}
+			elseif($g1_iftrue != "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue != "kad" && $other_nets_iftrue == true) {
+				$output .= "i|pong|".$cache_ver."\r\n";													//No Core Networks
+			}
 			if ($other_nets_iftrue == true) {
 				$output .= "i|"."other-nets";
 				foreach($other_networks as $extended_network) {
