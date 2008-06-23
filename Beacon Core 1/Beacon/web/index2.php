@@ -824,6 +824,14 @@ if ($personal_active == true) {
 </td>
 </tr>
 <?php
+function other_networks_scan($nets_te) {
+	$output .= " (";
+	foreach($nets_te as $nets_to_enable) {
+		$output .= $nets_to_enable;
+	}
+	$output .= ")\r\n";
+	return $output;
+}
 echo ("<tr align=\"left\"><td class=\"color3\"><b>Cache Build: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>\r\n");
 print "<tr align=\"left\"><td class=\"color2\"><b>Networks Enabled: </b><font color=\"#7777FF\">\r\n";
 //Detecting The Networks Enabled:
@@ -850,27 +858,35 @@ elseif ($g1_active == false && $g2_active == true && $kad_active == true && $oth
 }
 elseif ($g1_active == true && $g2_active == true && $kad_active == true && $other_nets_callout == true) {
 	print "Gnutella, Gnutella2, Kad, and Other Networks";
+	echo(other_networks_scan($other_networks));
 }
 elseif ($g1_active == false && $g2_active == true && $kad_active == true && $other_nets_callout == true) {
 	print "Gnutella2, Kad, and Other Networks";
+	echo(other_networks_scan($other_networks));
 }
 elseif ($g1_active == true && $g2_active == false && $kad_active == true && $other_nets_callout == true) {
 	print "Gnutella, Kad, and Other Networks";
+	echo(other_networks_scan($other_networks));
 }
 elseif ($g1_active == true && $g2_active == true && $kad_active == false && $other_nets_callout == true) {
 	print "Gnutella, Gnutella2, and Other Networks";
+	echo(other_networks_scan($other_networks));
 }
 elseif ($g1_active == true && $g2_active == false && $kad_active == false && $other_nets_callout == true) {
 	print "Gnutella and Other Networks";
+	echo(other_networks_scan($other_networks));
 }
 elseif ($g1_active == false && $g2_active == true && $kad_active == false && $other_nets_callout == true) {
 	print "Gnutella2 and Other Networks";
+	echo(other_networks_scan($other_networks));
 }
 elseif ($g1_active == false && $g2_active == false && $kad_active == true && $other_nets_callout == true) {
 	print "Kad and Other Networks";
+	echo(other_networks_scan($other_networks));
 }
 elseif ($g1_active == false && $g2_active == false && $kad_active == false && $other_nets_callout == true) {
 	print "Other Networks";
+	echo(other_networks_scan($other_networks));
 }
 else {
 	print "None :<";

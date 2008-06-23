@@ -35,7 +35,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 				$output .= "i|pong|".$cache_ver."|".$g2_iftrue."-".$kad_iftrue."\r\n";					//G2 - Kad
 			}
 			if ($other_nets_iftrue == true) {
-				$output .= "i|".$other_nets_iftrue;
+				$output .= "i|"."other-nets";
 				foreach($other_networks as $extended_network) {
 					$output .= "|".$extended_network;													//Adding Other Networks
 				}
