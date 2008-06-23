@@ -72,6 +72,43 @@ if(file_exists("info") == false) {
 if(file_exists("info/statistics") == false) {
 	mkdir("info/statistics");
 }
+////////##Other Networks To Enable Check:
+if ($other_networks_settings == false) {
+	$other_networks_settings = OTHER_NETS;
+}
+$other_networks_settings = strtolower($other_networks_settings);
+switch ($other_networks_settings) {
+	case "yes":
+		$other_networks_active = true;
+		break;
+	case "no":
+		$other_networks_active = false;
+		break;
+	default:
+		$other_networks_active = false;
+}
+////Loading Other Networks
+if ($other_networks_active == true) {
+	include "setup/config/other_networks.php";
+}
+////Checking Other Networks Directories
+foreach($other_networks as $other_net_known) {
+	if(file_exists($other_net_known) == false) {
+		mkdir($other_net_known);
+	}
+	if(file_exists($other_net_known."/hosts") == false) {
+		mkdir($other_net_known."/hosts");
+	}
+	if(file_exists($other_net_known."/caches") == false) {
+		mkdir($other_net_known."/caches");
+	}
+	if(file_exists($other_net_known."/caches/good") == false) {
+		mkdir($other_net_known."/caches/good");
+	}
+	if(file_exists($other_net_known."/caches/bad") == false) {
+		mkdir($other_net_known."/caches/bad");
+	}
+}
 ////////###Network Variables Check:
 ////////Networks Check:
 //Gnutella:
@@ -134,24 +171,6 @@ switch ($udp_settings) {
 	default:
 		$udp_active = false;
 }*/
-////////Other Networks To Enable Check:
-if ($other_networks_settings == false) {
-	$other_networks_settings = OTHER_NETS;
-}
-$other_networks_settings = strtolower($other_networks_settings);
-switch ($other_networks_settings) {
-	case "yes":
-		$other_networks_active = true;
-		break;
-	case "no":
-		$other_networks_active = false;
-		break;
-	default:
-		$other_networks_active = false;
-}
-if ($other_networks_active == true) {
-	include "setup/config/other_networks.php";
-}
 ////////Timeout Check:
 if ($timeout_settings == false) {
 	$timeout_settings = TIMEOUT;

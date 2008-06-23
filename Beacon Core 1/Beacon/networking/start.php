@@ -31,7 +31,7 @@ if(file_exists("installer.php") == true) {
 	die("The installer must be deleted before running Beacon Cache.");
 }
 ///////////////////////Check to see if none of the networks are selected.
-if ($g1_active == false && $g2_active == false && $kad_active == false) {
+if ($g1_active == false && $g2_active == false && $kad_active == false && $other_networks_active == false) {
 	die($this_cache." is not in service.");			//No Networks Enabled
 }
 if ($g1_active == true) {
@@ -53,7 +53,7 @@ else {
 	$kad_callout = false;							//Kad Disabled
 }
 if ($other_networks_active == true) {
-	$other_nets_callout = true;						//Other Networks Enabled
+	$other_nets_callout = "other-nets";				//Other Networks Enabled
 }
 else {
 	$other_nets_callout = false;					//Other Networks Disabled

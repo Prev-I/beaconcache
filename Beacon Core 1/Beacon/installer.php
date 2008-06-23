@@ -316,7 +316,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="other_networks">Enable Other Networks (Not Implemented):</label>
+							<label for="other_networks">Enable Other Networks (Configure in setup/config/other_networks.php):</label>
 							<input type="text" id="other_networks" name="other_networks" value="<?php 
 							if ($poroto[3] == true) {	
 								echo($poroto[3]); 

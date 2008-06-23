@@ -8,31 +8,38 @@
 //SPECIFICATION: 2
 //###########
 //////////////////I - Informational Response:
-function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_ver, $info_field_1, $info_field_2, $info_field_3) {
+function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_ver, $info_field_1, $info_field_2, $info_field_3, $other_nets_iftrue, $other_networks) {
 ///Pong
 	if ($info_field_1 == "pong") {
 	//Version Pong
 		if ($info_field_2 == "version") {
-			if ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue != "kad") {
-			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."\r\n";						//G1, G2,
+			if ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
+				$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."-".$kad_iftrue."\r\n";	//G1-G2-Kad
+			}
+			elseif ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue != "kad") {
+				$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."\r\n";					//G1-G2
 			}
 			elseif ($g1_iftrue == "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue != "kad") {
-			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."\r\n";										//G1
+				$output .= "i|pong|".$cache_ver."|".$g1_iftrue."\r\n";									//G1
 			}
 			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue != "kad") {
-			$output .= "i|pong|".$cache_ver."|".$g2_iftrue."\r\n";										//G2
+				$output .= "i|pong|".$cache_ver."|".$g2_iftrue."\r\n";									//G2
 			}
 			elseif ($g1_iftrue != "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue == "kad") {
-			$output .= "i|pong|".$cache_ver."|".$kad_iftrue."\r\n";										//Kad
-			}
-			elseif ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
-			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."-".$kad_iftrue."\r\n";		//G1, G2, Kad
+				$output .= "i|pong|".$cache_ver."|".$kad_iftrue."\r\n";									//Kad
 			}
 			elseif ($g1_iftrue == "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue == "kad") {
-			$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$kad_iftrue."\r\n";						//G1, Kad
+				$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$kad_iftrue."\r\n";					//G1-Kad
 			}
 			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
-			$output .= "i|pong|".$cache_ver."|".$g2_iftrue."-".$kad_iftrue."\r\n";						//G2, Kad
+				$output .= "i|pong|".$cache_ver."|".$g2_iftrue."-".$kad_iftrue."\r\n";					//G2 - Kad
+			}
+			if ($other_nets_iftrue == true) {
+				$output .= "i|".$other_nets_iftrue;
+				foreach($other_networks as $extended_network) {
+					$output .= "|".$extended_network;													//Adding Other Networks
+				}
+				$output .= "\r\n";
 			}
 		}
 	}
