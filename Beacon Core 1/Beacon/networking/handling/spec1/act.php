@@ -489,7 +489,7 @@ if ($cache_spec == "1") {
 				echo ($pong_g1_output);
 			}
 			else {
-				echo ("ERROR: nothing");
+				//echo ("ERROR: nothing");
 			}
 //#############################################################################################END Requests
 		}
