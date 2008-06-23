@@ -273,7 +273,7 @@ if ($retries_allowed_settings >= 5 && $retries_allowed_settings <= 30) {
 	$retries_allowed = $retries_allowed_settings;
 }
 else {
-	$retries_allowed = "25";
+	$retries_allowed = "10";
 }
 ////////Vendor Code Block Check:
 if ($block_vend_settings == false) {
@@ -364,6 +364,26 @@ if ($limit_kad_urls_settings >= 1 && $limit_kad_urls_settings <= 50) {
 }
 else {
 	$limit_kad_urls_num = "10";
+}
+////////Number Of 'Other Networks' Hosts Out Check:
+if ($limit_other_hosts_settings == false) {
+	$limit_other_hosts_settings = LIMIT_OTHER_HOSTS;
+}
+if ($limit_other_hosts_settings >= 1 && $limit_other_hosts_settings <= 100) {
+	$limit_other_hosts_num = $limit_other_hosts_settings;
+}
+else {
+	$limit_other_hosts_num = "25";
+}
+////////Number Of 'Other Networks' URLs Out Check:
+if ($limit_other_urls_settings == false) {
+	$limit_other_urls_settings = LIMIT_OTHER_URLS;
+}
+if ($limit_other_urls_settings >= 1 && $limit_other_urls_settings <= 50) {
+	$limit_other_urls_num = $limit_other_urls_settings;
+}
+else {
+	$limit_other_urls_num = "10";
 }
 ////////Number Of G1 Hosts Read Out Check:
 if ($output_g1_hosts_settings == false) {

@@ -205,6 +205,14 @@ if ($start_install == true) {
 	$submitter46 = $_POST["block_uah"];
 		$submitter46 = remove_escapes_installer($submitter46);
 		$final_installer_write .= $submitter46;
+		$final_installer_write .= "|";
+	$submitter47 = $_POST["other_net_hosts"];
+		$submitter47 = remove_escapes_installer($submitter47);
+		$final_installer_write .= $submitter47;
+		$final_installer_write .= "|";
+	$submitter48 = $_POST["other_net_urls"];
+		$submitter48 = remove_escapes_installer($submitter48);
+		$final_installer_write .= $submitter48;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -332,7 +340,7 @@ if ($start_install == true) {
 								echo($poroto[4]); 
 							}
 							else {
-								echo("10");
+								echo("15");
 							}
 							?>" />
 							<br />
@@ -465,8 +473,26 @@ if ($start_install == true) {
 								echo("30");
 							}
 							?>" />
-							
-							
+							<br />
+							<label for="other_net_hosts">Max. 'Other Networks' hosts:</label>
+							<input type="text" id="other_net_hosts" name="other_net_hosts" value="<?php 
+							if ($poroto[46] == true) {	
+								echo($poroto[46]); 
+							}
+							else {
+								echo("25");
+							}
+							?>" />
+							<br />
+							<label for="other_net_urls">Max. 'Other Networks' URLs:</label>
+							<input type="text" id="other_net_urls" name="other_net_urls" value="<?php 
+							if ($poroto[47] == true) {	
+								echo($poroto[47]); 
+							}
+							else {
+								echo("30");
+							}
+							?>" />
 							<br />
 							<label for="g1_hosts_out">Max. Gnutella hosts for output:</label>
 							<input type="text" id="g1_hosts_out" name="g1_hosts_out" value="<?php 
@@ -534,7 +560,7 @@ if ($start_install == true) {
 								echo($poroto[14]); 
 							}
 							else {
-								echo("6");
+								echo("12");
 							}
 							?>" />
 							<br />
@@ -604,7 +630,7 @@ if ($start_install == true) {
 								echo($poroto[19]); 
 							}
 							else {
-								echo("1000");
+								echo("3000");
 							}
 							?>" />
 							<br />
@@ -664,7 +690,7 @@ if ($start_install == true) {
 								echo($poroto[40]); 
 							}
 							else {
-								echo("500");
+								echo("250");
 							}
 							?>" />
 							<br />
@@ -798,6 +824,8 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Output Limit For Gnutella2 URLs - ".$poroto[36].$red2);
 	echo($red1." Output Limit For Kad Hosts - ".$poroto[37].$red2);
 	echo($red1." Output Limit For Kad URLs - ".$poroto[38].$red2);
+	echo($red1." Output Limit For Other Hosts - ".$poroto[46].$red2);
+	echo($red1." Output Limit For Other URLs - ".$poroto[47].$red2);
 	echo($red1." Time In Hours Before Host Expire? - ".$poroto[14].$red2);
 	echo($red1." Time In Hours Before URL Expire? - ".$poroto[15].$red2);
 	echo($red1." Time In Hours Before Manually Added URL Expire? - ".$poroto[39].$red2);

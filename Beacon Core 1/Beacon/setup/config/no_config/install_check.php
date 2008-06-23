@@ -68,5 +68,7 @@ if (empty($xio_scan) != true) {
 	$shuffle_urls_settings = $poroto[43];
 	$block_vend_settings = $poroto[44];
 	$block_ua_header_settings = $poroto[45];
+	$limit_other_hosts_settings = $poroto[46];
+	$limit_other_urls_settings = $poroto[47];
 }
 ?>
