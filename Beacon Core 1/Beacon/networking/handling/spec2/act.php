@@ -1662,7 +1662,9 @@ if ($cache_spec == "2") {
 		if ($kad_callout == true) {
 			$supp_output_detailing .= "i|support|".$kad_callout."\r\n";
 		}
-		$supp_output_detailing .= "i|compression|"."none"."\r\n";
+		if ($other_nets_callout == true) {
+			$supp_output_detailing .= "i|support|".$other_nets_callout."\r\n";
+		}
 		$supp_output_detailing .= "i|compression|"."none"."\r\n";
 		if ($fsockopen_active == true) {
 			$supp_output_detailing .= "i|url|"."1"."\r\n";
