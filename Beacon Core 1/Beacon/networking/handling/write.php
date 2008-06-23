@@ -168,7 +168,7 @@ function too_early($incoming_judge, $connect_times) {
 		$marker2 = 0;
 		foreach ($obtain_ip_tracking as $list_point) {
 			$second_point[$marker] = $list_point;
-			$second_point[$marker] = rtrim($second_point[$marker]);
+			$second_point[$marker] = trim($second_point[$marker]);
 			$second_point[$marker] .= "\r\n";
 			list( , $age[$marker]) = explode("|", $second_point[$marker]);
 			$marker++;
@@ -189,15 +189,15 @@ function too_early($incoming_judge, $connect_times) {
 	flock($reader10, LOCK_EX);
 	$age_now = time();
 	$counter = 0;
-	$incoming_judge = rtrim($incoming_judge);
-	$age_now = rtrim($age_now);
+	$incoming_judge = trim($incoming_judge);
+	$age_now = trim($age_now);
 	$incoming_full = $incoming_judge."|".$age_now."\r\n";
 	fwrite($reader10, $incoming_full);
 	$tracker_a = file("tracking/store.dat");
 	flock($reader10, LOCK_UN);
 	fclose($reader10);
 	foreach($tracker_a as $full_track) {
-		$full_track = rtrim($full_track);
+		$full_track = trim($full_track);
 		list($curr_now_ip, $age_read) = explode("|", $full_track);
 		$diff_age = $age_now - $age_read;
 		if ($diff_age < 3300) {
