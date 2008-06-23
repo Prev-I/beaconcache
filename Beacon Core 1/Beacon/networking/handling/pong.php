@@ -12,13 +12,13 @@ if ($ping == "1") {
 		echo (output_info_old($g1_callout, $g2_callout, $cache_ver, "pong", "version", ""));
 	}
 	elseif ($which_gnutella == "gnutella" && $cache_spec == "2" && $g1_callout == "gnutella") {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, $cache_ver, "pong", "version", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, $cache_ver, "pong", "version", "", $other_networks_active, $other_networks));
 	}
 	elseif ($which_gnutella == "gnutella2" && $cache_spec == "2" && $g2_callout == "gnutella2") {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, $cache_ver, "pong", "version", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, $cache_ver, "pong", "version", "", $other_networks_active, $other_networks));
 	}
 	elseif ($which_gnutella == "kad" && $cache_spec == "2" && $kad_callout == "kad") {
-		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, $cache_ver, "pong", "version", ""));
+		echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, $cache_ver, "pong", "version", "", $other_networks_active, $other_networks));
 	}
 	else {
 		die("ERROR: Network not supported\r\n"."i|net-not-supported\r\n");
