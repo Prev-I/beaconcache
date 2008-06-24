@@ -851,7 +851,7 @@ if ($kad_active == true) {
 </form>
 </center>
 <?php
-if ($other_net_known_check == true && $other_nets_callout == "other-nets") {
+if ($other_nets_callout == "other-nets") {
 	foreach($other_networks as $other_ch_nt_ll) {
 	$oth_count_hhg = 4;
 	?>
