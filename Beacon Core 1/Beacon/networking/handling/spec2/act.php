@@ -2061,13 +2061,13 @@ if ($cache_spec == "2") {
 			if ($hostfile == true || $urlfile == true) {
 				if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-					for ($i = 0; $i < $limit_other_hosts_num;) {
+					for ($i = 0; $i < $output_oth_hosts_num;) {
 						if ($oth_ip_hosts_read[0] == null) {
 							$pong_oth_output .= "i|NO-HOSTS\r\n";
 							$pong_oth_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No other networks hosts exist!
 						}
 						if ($oth_ip_hosts_read[$i] == null) {
-							//$i = $limit_other_hosts_num;	//To get out of the loop.
+							//$i = $output_oth_hosts_num;	//To get out of the loop.
 							break;						//To get out of the loop.
 						}
 						if ($oth_ip_hosts_read[$i] != null) {
@@ -2084,13 +2084,13 @@ if ($cache_spec == "2") {
 				}
 				if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-					for ($j = 0; $j < $limit_other_urls_num;) {
+					for ($j = 0; $j < $output_oth_urls_num;) {
 						if ($oth_url_caches_read[0] == null) {
 							$pong_oth_output .= "i|NO-URL\r\n";
 							$pong_oth_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No other networks alt. caches exist!
 						}
 						if ($oth_url_caches_read[$j] == null) {
-							//$j = $limit_other_urls_num;		//To get out of the loop.
+							//$j = $output_oth_urls_num;		//To get out of the loop.
 							break;						//To get out of the loop.
 						}
 						if ($oth_url_caches_read[$j] != null) {
@@ -2103,13 +2103,13 @@ if ($cache_spec == "2") {
 			}
 			else {
 //##############Outputting Hosts And Caches:
-				for ($i = 0; $i < $limit_other_hosts_num;) {
+				for ($i = 0; $i < $output_oth_hosts_num;) {
 					if ($oth_ip_hosts_read[0] == null) {
 						$pong_oth_output .= "i|NO-HOSTS\r\n";
 						$pong_oth_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No other networks hosts exist!
 					}
 					if ($oth_ip_hosts_read[$i] == null) {
-						//$i = $limit_other_hosts_num;	//To get out of the loop.
+						//$i = $output_oth_hosts_num;	//To get out of the loop.
 						break;						//To get out of the loop.
 					}
 					if ($oth_ip_hosts_read[$i] != null) {
@@ -2123,13 +2123,13 @@ if ($cache_spec == "2") {
 					}
 					$i++;
 				}
-				for ($j = 0; $j < $limit_other_urls_num;) {
+				for ($j = 0; $j < $output_oth_urls_num;) {
 					if ($oth_url_caches_read[0] == null) {
 						$pong_oth_output .= "i|NO-URL\r\n";
 						$pong_oth_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No other networks alt. caches exist!
 					}
 					if ($oth_url_caches_read[$j] == null) {
-						//$j = $limit_other_urls_num;		//To get out of the loop.
+						//$j = $output_oth_urls_num;		//To get out of the loop.
 						break;						//To get out of the loop.
 					}
 					if ($oth_url_caches_read[$j] != null) {

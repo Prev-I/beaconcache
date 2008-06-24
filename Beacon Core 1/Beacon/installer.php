@@ -213,6 +213,14 @@ if ($start_install == true) {
 	$submitter48 = $_POST["other_net_urls"];
 		$submitter48 = remove_escapes_installer($submitter48);
 		$final_installer_write .= $submitter48;
+		$final_installer_write .= "|";
+	$submitter49 = $_POST["oth_hosts_out"];
+		$submitter49 = remove_escapes_installer($submitter49);
+		$final_installer_write .= $submitter49;
+		$final_installer_write .= "|";
+	$submitter50 = $_POST["oth_urls_out"];
+		$submitter50 = remove_escapes_installer($submitter50);
+		$final_installer_write .= $submitter50;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -554,6 +562,26 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<label for="oth_hosts_out">Max. 'other networks' hosts for output:</label>
+							<input type="text" id="oth_hosts_out" name="oth_hosts_out" value="<?php 
+							if ($poroto[48] == true) {	
+								echo($poroto[48]); 
+							}
+							else {
+								echo("25");
+							}
+							?>" />
+							<br />
+							<label for="oth_urls_out">Max. 'other networks' URLs for output:</label>
+							<input type="text" id="oth_urls_out" name="oth_urls_out" value="<?php 
+							if ($poroto[49] == true) {	
+								echo($poroto[49]); 
+							}
+							else {
+								echo("10");
+							}
+							?>" />
+							<br />
 							<label for="expire_hosts">How many hours should a host be in the cache for?:</label>
 							<input type="text" id="expire_hosts" name="expire_hosts" value="<?php 
 							if ($poroto[14] == true) {	
@@ -818,14 +846,16 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Lisitng Limit For Gnutella2 URLs - ".$poroto[13].$red2);
 	echo($red1." Lisitng Limit For Kad Hosts - ".$poroto[27].$red2);
 	echo($red1." Lisitng Limit For Kad URLs - ".$poroto[28].$red2);
+	echo($red1." Lisitng Limit For Other Hosts - ".$poroto[46].$red2);
+	echo($red1." Lisitng Limit For Other URLs - ".$poroto[47].$red2);
 	echo($red1." Output Limit For Gnutella Hosts - ".$poroto[33].$red2);
 	echo($red1." Output Limit For Gnutella URLs - ".$poroto[34].$red2);
 	echo($red1." Output Limit For Gnutella2 Hosts - ".$poroto[35].$red2);
 	echo($red1." Output Limit For Gnutella2 URLs - ".$poroto[36].$red2);
 	echo($red1." Output Limit For Kad Hosts - ".$poroto[37].$red2);
 	echo($red1." Output Limit For Kad URLs - ".$poroto[38].$red2);
-	echo($red1." Output Limit For Other Hosts - ".$poroto[46].$red2);
-	echo($red1." Output Limit For Other URLs - ".$poroto[47].$red2);
+	echo($red1." Output Limit For Other Hosts - ".$poroto[48].$red2);
+	echo($red1." Output Limit For Other URLs - ".$poroto[49].$red2);
 	echo($red1." Time In Hours Before Host Expire? - ".$poroto[14].$red2);
 	echo($red1." Time In Hours Before URL Expire? - ".$poroto[15].$red2);
 	echo($red1." Time In Hours Before Manually Added URL Expire? - ".$poroto[39].$red2);

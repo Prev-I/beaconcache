@@ -445,6 +445,26 @@ if ($output_kad_urls_settings >= 1 && $output_kad_urls_settings <= 50) {
 else {
 	$output_kad_urls_num = "10";
 }
+////////Number Of 'other networks' Hosts Out Read Check:
+if ($output_oth_hosts_settings == false) {
+	$output_oth_hosts_settings = OUTPUT_OTHER_HOSTS;
+}
+if ($output_oth_hosts_settings >= 1 && $output_oth_hosts_settings <= 100) {
+	$output_oth_hosts_num = $output_oth_hosts_settings;
+}
+else {
+	$output_oth_hosts_num = "25";
+}
+////////Number Of 'other networks' URLs Out Read Check:
+if ($output_oth_urls_settings == false) {
+	$output_oth_urls_settings = OUTPUT_OTHER_URLS;
+}
+if ($output_oth_urls_settings >= 1 && $output_oth_urls_settings <= 50) {
+	$output_oth_urls_num = $output_oth_urls_settings;
+}
+else {
+	$output_oth_urls_num = "10";
+}
 ////////Max. Number Of Hours For Hosts Before Expire:
 if ($expire_hosts_settings == false) {
 	$expire_hosts_settings = EXPIRE_HOSTS;

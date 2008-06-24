@@ -70,5 +70,7 @@ if (empty($xio_scan) != true) {
 	$block_ua_header_settings = $poroto[45];
 	$limit_other_hosts_settings = $poroto[46];
 	$limit_other_urls_settings = $poroto[47];
+	$output_oth_hosts_num = $poroto[48];
+	$output_oth_urls_settings = $poroto[49];
 }
 ?>
