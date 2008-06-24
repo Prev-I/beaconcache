@@ -868,12 +868,12 @@ if ($kad_active == true) {
 if ($other_nets_callout == "other-nets") {
 	$oth_count_hhg = 4;
 	foreach($other_networks as $other_ch_nt_ll) {
-		print '<center>';
-		echo("<label for=\"urladd".$oth_count_hhg.">Add A ".$other_ch_nt_ll." Cache:</label>\r\n");
-		print '<form method="post" action="">';
-		echo("<input name=\"urladd".$oth_count_hhg." type=\"text\" id=\"urladd".$oth_count_hhg." />\r\n");
-		echo("<input name=\"urladder".$oth_count_hhg." id=\"urladder".$oth_count_hhg." type=\"submit\" value=\"Add A ".$other_ch_nt_ll." Cache />\r\n");
-		print '</form></center>';
+		print "<center>\r\n";
+		echo("<label for=\"urladd".$oth_count_hhg."\">Add A ".$other_ch_nt_ll." Cache:</label>\r\n");
+		print "<form method=\"post\" action=\"\">\r\n";
+		echo("<input name=\"urladd".$oth_count_hhg."\" type=\"text\" id=\"urladd".$oth_count_hhg."\" />\r\n");
+		echo("<input name=\"urladder".$oth_count_hhg."\" id=\"urladder".$oth_count_hhg."\" type=\"submit\" value=\"Add A ".$other_ch_nt_ll." Cache\" />\r\n");
+		print "</form></center>\r\n";
 		$oth_count_hhg++;
 	}
 }
