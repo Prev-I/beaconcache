@@ -827,6 +827,15 @@ if ($other_nets_callout == "other-nets") {
 				echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted20."\">".$hosted20."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme6."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus20[$dd_countb20]."</td><td bgcolor=\"#ECECEC\">".$host20_engine[$dd_countb20]."</td><td bgcolor=\"#ECECEC\">".$host20_date[$dd_countb20]."</td></tr>\r\n");
 			}
 		}
+		$dd_counta20 = count($stats_file_reads20);
+		while ($dd_counta20 >= 0) {
+			$dd_counta20--;
+			$stats_file_host20[$dd_counta20] = false;
+			$stats_file_age20[$dd_counta20] = false;
+			$host20_engine[$dd_counta20] = false;
+			$host20_date[$dd_counta20] = false;
+			$pong_hits_4_jesus20[$dd_counta20] = false;
+		}
 	}
 }
 ?>
