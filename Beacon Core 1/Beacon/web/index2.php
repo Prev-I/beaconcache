@@ -25,7 +25,7 @@ if ($gwc_php != "yes") {
 			$submitter_oth[] = $_POST["urladd".$oth_count_hhg];
 			$oth_count_hhg++;
 		}
-		foreach($submitter_oth[] as $sub_othe_pi) {
+		foreach($submitter_oth as $sub_othe_pi) {
 			if ($sub_othe_pi == true && empty($sub_othe_pi) == false) {
 				header("Location: http://".$this_cache_detect."?net=kad&client=BCON&version=".$just_cache_vs."&update=1&url=".$sub_othe_pi);
 				exit;
