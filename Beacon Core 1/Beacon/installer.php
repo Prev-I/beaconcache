@@ -342,6 +342,16 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<label for="fsockopen">Enable fsockopen:</label>
+							<input type="text" id="fsockopen" name="fsockopen" value="<?php 
+							if ($poroto[9] == true) {	
+								echo($poroto[9]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
 							<label for="timeout">Max. fsockopen timeout:</label>
 							<input type="text" id="timeout" name="timeout" value="<?php 
 							if ($poroto[4] == true) {	
@@ -352,20 +362,20 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
-							<label for="poison">Prevent non-matching IP updates:</label>
-							<input type="text" id="poison" name="poison" value="<?php 
-							if ($poroto[5] == true) {	
-								echo($poroto[5]); 
+							<label for="other_port">Can the cache connect to non-port 80 caches?:</label>
+							<input type="text" id="other_port" name="other_port" value="<?php 
+							if ($poroto[8] == true) {	
+								echo($poroto[8]); 
 							}
 							else {
 								echo("yes");
 							}
 							?>" />
 							<br />
-							<label for="flood">Enable max. connects limit:</label>
-							<input type="text" id="flood" name="flood" value="<?php 
-							if ($poroto[6] == true) {	
-								echo($poroto[6]); 
+							<label for="poison">Prevent non-matching IP updates:</label>
+							<input type="text" id="poison" name="poison" value="<?php 
+							if ($poroto[5] == true) {	
+								echo($poroto[5]); 
 							}
 							else {
 								echo("yes");
@@ -392,6 +402,16 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<label for="flood">Enable max. connects limit:</label>
+							<input type="text" id="flood" name="flood" value="<?php 
+							if ($poroto[6] == true) {	
+								echo($poroto[6]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
 							<label for="max_connects">Max. connects allowed from a client per hour:</label>
 							<input type="text" id="max_connects" name="max_connects" value="<?php 
 							if ($poroto[7] == true) {	
@@ -399,26 +419,6 @@ if ($start_install == true) {
 							}
 							else {
 								echo("5");
-							}
-							?>" />
-							<br />
-							<label for="other_port">Can the cache connect to non-port 80 caches?:</label>
-							<input type="text" id="other_port" name="other_port" value="<?php 
-							if ($poroto[8] == true) {	
-								echo($poroto[8]); 
-							}
-							else {
-								echo("yes");
-							}
-							?>" />
-							<br />
-							<label for="fsockopen">Enable fsockopen:</label>
-							<input type="text" id="fsockopen" name="fsockopen" value="<?php 
-							if ($poroto[9] == true) {	
-								echo($poroto[9]); 
-							}
-							else {
-								echo("yes");
 							}
 							?>" />
 							<br />
