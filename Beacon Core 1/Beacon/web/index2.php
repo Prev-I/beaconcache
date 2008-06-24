@@ -439,7 +439,7 @@ echo(read_clients($throttled_stats_clients));
 <?php
 $abcde = time();
 if ($g1_active == true) {
-	control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+	control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 	if(file_exists("gnutella/hosts/store.dat") == false) {
 		$stadarwats = fopen("gnutella/hosts/store.dat", "w");
 		flock($stadarwats, LOCK_EX);
@@ -479,7 +479,7 @@ if ($g1_active == true) {
 	}
 }
 if ($g2_active == true) {
-	control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+	control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 	if(file_exists("gnutella2/hosts/store.dat") == false) {
 		$stadarwats2 = fopen("gnutella2/hosts/store.dat", "w");
 		flock($stadarwats2, LOCK_EX);
@@ -519,7 +519,7 @@ if ($g2_active == true) {
 	}
 }
 if ($kad_active == true) {
-	control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $expire_hosts_num);
+	control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 	if(file_exists("kad/hosts/store.dat") == false) {
 		$stadarwats2 = fopen("kad/hosts/store.dat", "w");
 		flock($stadarwats2, LOCK_EX);
@@ -555,6 +555,48 @@ if ($kad_active == true) {
 			}
 			$webfront_livetme3 = $now_hour.":".$now_minute.":".$now_second;
 			echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted6."\">".$hosted6."</a> ".$leavod6[$dd_countb6]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme3."</td><td bgcolor=\"#ECECEC\">".$host6_engine[$dd_countb6]."</td><td bgcolor=\"#ECECEC\">".$host6_date[$dd_countb6]."</td></tr>\r\n");
+		}
+	}
+}
+if ($other_net_known_check == true && $other_nets_callout == "other-nets") {
+	foreach($other_networks as $other_ch_nt_ll) {
+		control_ip($other_ch_nt_ll, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
+		if(file_exists($other_ch_nt_ll."/hosts/store.dat") == false) {
+			$stadarwats2 = fopen($other_ch_nt_ll."/hosts/store.dat", "w");
+			flock($stadarwats2, LOCK_EX);
+			flock($stadarwats2, LOCK_UN);
+			fclose($stadarwats2);
+		}
+		$stats = fopen($other_ch_nt_ll."/hosts/store.dat", "r+");
+		flock($stats, LOCK_EX);
+		$stats_file_reads10 = file($other_ch_nt_ll."/hosts/store.dat");
+		flock($stats, LOCK_UN);
+		fclose($stats);
+		$dd_counta10 = count($stats_file_reads10);
+		$dd_countb10 = $dd_counta10;
+		while ($dd_counta10 >= 0) {
+			$dd_counta10--;
+			list($stats_file_host10[$dd_counta10], $stats_file_age10[$dd_counta10], , $host10_engine[$dd_counta10], $host10_date[$dd_counta10], $leavod10[$dd_counta10]) = explode("|", $stats_file_reads10[$dd_counta10]);
+			$host10_engine[$dd_counta10] = replace_code($host10_engine[$dd_counta10]);
+		}
+		print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>".$other_ch_nt_ll.":</b></center></td></tr>\r\n";
+		foreach ($stats_file_host10 as $hosted10) {
+			if ($hosted10 != null) {
+				$dd_countb10--;
+				$now10 = $abcde - $stats_file_age10[$dd_countb10];
+				$now_hour = $now10 / 3600;
+				$now_hour = floor($now_hour);
+				if ($now10 - ($now_hour * 3600) >= 0) {
+					$now_minute_handle = $now10 - ($now_hour * 3600);
+				}
+				$now_minute = $now_minute_handle / 60;
+				$now_minute = floor($now_minute);
+				if ($now_minute_handle - ($now_minute * 60) >= 0) {
+					$now_second = $now_minute_handle - ($now_minute * 60);
+				}
+				$webfront_livetme4 = $now_hour.":".$now_minute.":".$now_second;
+				echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted10."\">".$hosted10."</a> ".$leavod10[$dd_countb10]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme4."</td><td bgcolor=\"#ECECEC\">".$host10_engine[$dd_countb10]."</td><td bgcolor=\"#ECECEC\">".$host10_date[$dd_countb10]."</td></tr>\r\n");
+			}
 		}
 	}
 }
@@ -609,7 +651,7 @@ Submission By:</b></u>
 <?php
 $abcdef = time();
 if ($g1_active == true) {
-	control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
+	control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
 	if(file_exists("gnutella/caches/good/store.dat") == false) {
 		$stahgfgfgfgfgfgfg = fopen("gnutella/caches/good/store.dat", "w");
 		flock($stahgfgfgfgfgfgfg, LOCK_EX);
@@ -650,7 +692,7 @@ if ($g1_active == true) {
 	}
 }
 if ($g2_active == true) {
-	control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
+	control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
 	if(file_exists("gnutella2/caches/good/store.dat") == false) {
 		$stajtttats = fopen("gnutella2/caches/good/store.dat", "w");
 		flock($stajtttats, LOCK_EX);
@@ -691,7 +733,7 @@ if ($g2_active == true) {
 	}
 }
 if ($kad_active == true) {
-	control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $extend_url);
+	control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
 	if(file_exists("kad/caches/good/store.dat") == false) {
 		$stajtttats = fopen("kad/caches/good/store.dat", "w");
 		flock($stajtttats, LOCK_EX);
@@ -731,6 +773,49 @@ if ($kad_active == true) {
 		}
 	}
 }
+if ($other_net_known_check == true && $other_nets_callout == "other-nets") {
+	foreach($other_networks as $other_ch_nt_ll) {
+		control_url($other_ch_nt_ll, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+		if(file_exists($other_ch_nt_ll."/caches/good/store.dat") == false) {
+			$stajtttats = fopen($other_ch_nt_ll."/caches/good/store.dat", "w");
+			flock($stajtttats, LOCK_EX);
+			flock($stajtttats, LOCK_UN);
+			fclose($stajtttats);
+		}
+		$stats = fopen($other_ch_nt_ll."/caches/good/store.dat", "r+");
+		flock($stats, LOCK_EX);
+		$stats_file_reads20 = file($other_ch_nt_ll."/caches/good/store.dat");
+		flock($stats, LOCK_UN);
+		fclose($stats);
+		$dd_counta20 = count($stats_file_reads20);
+		$dd_countb20 = $dd_counta20;
+		while ($dd_counta20 >= 0) {
+			$dd_counta20--;
+			list($stats_file_host20[$dd_counta20], $stats_file_age20[$dd_counta20], $host20_engine[$dd_counta20], $host20_date[$dd_counta20], $pong_hits_4_jesus20[$dd_counta20]) = explode("|", $stats_file_reads20[$dd_counta20]);
+			$host20_engine[$dd_counta20] = replace_code($host20_engine[$dd_counta20]);
+		}
+		print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>".$other_ch_nt_ll.":</b></center></td></tr>\r\n";
+		foreach ($stats_file_host20 as $hosted20) {
+			if ($hosted20 != null) {
+				$dd_countb20--;
+				$now20 = $abcdef - $stats_file_age20[$dd_countb20];
+				$now_hour = $now20 / 3600;
+				$now_hour = floor($now_hour);
+				if ($now20 - ($now_hour * 3600) >= 0) {
+					$now_minute_handle = $now20 - ($now_hour * 3600);
+				}
+				$now_minute = $now_minute_handle / 60;
+				$now_minute = floor($now_minute);
+				if ($now_minute_handle - ($now_minute * 60) >= 0) {
+					$now_second = $now_minute_handle - ($now_minute * 60);
+				}
+				$webfront_livetme6 = $now_hour.":".$now_minute.":".$now_second;
+				$pong_hits_4_jesus20[$dd_countb20] = replace_ping_code($pong_hits_4_jesus20[$dd_countb20]);
+				echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted20."\">".$hosted20."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme6."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus20[$dd_countb20]."</td><td bgcolor=\"#ECECEC\">".$host20_engine[$dd_countb20]."</td><td bgcolor=\"#ECECEC\">".$host20_date[$dd_countb20]."</td></tr>\r\n");
+			}
+		}
+	}
+}
 ?>
 </table>
 <br />
@@ -766,6 +851,21 @@ if ($kad_active == true) {
 </form>
 </center>
 <?php
+if ($other_net_known_check == true && $other_nets_callout == "other-nets") {
+	foreach($other_networks as $other_ch_nt_ll) {
+	$oth_count_hhg = 4;
+	?>
+<center>
+<label for="urladd<?php echo($oth_count_hhg); ?>">Add A <?php echo($other_ch_nt_ll); ?> Cache:</label>
+<form method="post" action="">
+<input name="urladd<?php echo($oth_count_hhg); ?>" type="text" id="urladd<?php echo($oth_count_hhg); ?>" />
+<input name="urladder<?php echo($oth_count_hhg); ?>" id="urladder<?php echo($oth_count_hhg); ?>" type="submit" value="Add A <?php echo($other_ch_nt_ll); ?> Cache" />
+</form>
+</center>
+	<?php
+	$oth_count_hhg++;
+	}
+}
 }
 ?>
 </td>
