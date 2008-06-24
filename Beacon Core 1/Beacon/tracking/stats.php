@@ -484,6 +484,11 @@ function read_clients($throttle) {
 					$total++;
 					break;
 				}
+				case "JGWC": {	//Jumswebcache
+					$test++;
+					$total++;
+					break;
+				}
 				case "PGDB": {	//Just in case the format is changed for the scanner :D
 					$pgdb++;
 					$total++;

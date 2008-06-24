@@ -72,6 +72,7 @@ function replace_code($name) {
 	$name = str_ireplace("TEST BCON" , "GWC / <a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
 	$name = str_ireplace("TESTBazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka GWC</a>", $name);
 	$name = str_ireplace("CANN" , "Cannon", $name);
+	$name = str_ireplace("JGWC" , "Jums Web Cache", $name);
 	$name = str_ireplace("WURM" , "<a href=\"http://kevogod.trillinux.org/\">Wurm Scanner</a>", $name);
 	$name = str_ireplace("BAZK" , "GWC / <a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
 	$name = str_ireplace("SKLL" , "GWC / <a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
@@ -944,7 +945,7 @@ if ($personal_active == true) {
 </tr>
 <?php
 function other_networks_scan($nets_te) {
-	$output .= " (";
+	$output .= " ( ";
 	foreach($nets_te as $nets_to_enable) {
 		$output .= $nets_to_enable;
 		$output .= "  ";
