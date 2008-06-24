@@ -19,6 +19,19 @@ if ($gwc_php != "yes") {
 		header("Location: http://".$this_cache_detect."?net=kad&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter3);
 		exit;
 	}
+	if ($other_nets_callout == "other-nets") {
+		$oth_count_hhg = 4;
+		foreach($other_networks as $other_ch_nt_ll) {
+			$submitter_oth[] = $_POST["urladd".$oth_count_hhg];
+			$oth_count_hhg++;
+		}
+		foreach($submitter_oth[] as $sub_othe_pi) {
+			if ($sub_othe_pi == true && empty($sub_othe_pi) == false) {
+				header("Location: http://".$this_cache_detect."?net=kad&client=BCON&version=".$just_cache_vs."&update=1&url=".$sub_othe_pi);
+				exit;
+			}
+		}
+	}
 function replace_code($name) {
 	//Client Name Conversion:
 	$name = str_ireplace("LIME" , "<a href=\"http://limewire.com/\">LimeWire</a>", $name);
@@ -851,21 +864,18 @@ if ($kad_active == true) {
 </form>
 </center>
 <?php
-if ($other_nets_callout == "other-nets") {
-	foreach($other_networks as $other_ch_nt_ll) {
-	$oth_count_hhg = 4;
-	?>
-<center>
-<label for="urladd<?php echo($oth_count_hhg); ?>">Add A <?php echo($other_ch_nt_ll); ?> Cache:</label>
-<form method="post" action="">
-<input name="urladd<?php echo($oth_count_hhg); ?>" type="text" id="urladd<?php echo($oth_count_hhg); ?>" />
-<input name="urladder<?php echo($oth_count_hhg); ?>" id="urladder<?php echo($oth_count_hhg); ?>" type="submit" value="Add A <?php echo($other_ch_nt_ll); ?> Cache" />
-</form>
-</center>
-	<?php
-	$oth_count_hhg++;
-	}
 }
+if ($other_nets_callout == "other-nets") {
+	$oth_count_hhg = 4;
+	foreach($other_networks as $other_ch_nt_ll) {
+		print '<center>';
+		echo("<label for=\"urladd".$oth_count_hhg.">Add A ".$other_ch_nt_ll." Cache:</label>");
+		print '<form method="post" action="">';
+		echo("<input name=\"urladd".$oth_count_hhg." type=\"text\" id=\"urladd".$oth_count_hhg." />");
+		echo("<input name=\"urladder".$oth_count_hhg." id=\"urladder".$oth_count_hhg." type=\"submit\" value=\"Add A ".$other_ch_nt_ll." Cache" />
+		print"</form></center>";
+		$oth_count_hhg++;
+	}
 }
 ?>
 </td>
