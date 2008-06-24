@@ -195,4 +195,11 @@ $pong_found = "[Unknown]";
 $date_sve_reada = gmdate("m/d/Y g:i:s A");
 ////////Combining Client Name and Version:
 $client_engine = $client." ".$version;
+////////Validating the net variable as 'other network.'
+$other_net_known_check = false;
+foreach($other_networks as $other_net_known) {
+	if ($other_net_known == $which_gnutella) {
+		$other_net_known_check = true;
+	}
+}
 ?>
