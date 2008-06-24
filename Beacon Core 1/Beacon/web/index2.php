@@ -463,6 +463,7 @@ if ($g1_active == true) {
 	$stats = fopen("gnutella/hosts/store.dat", "r+");
 	flock($stats, LOCK_EX);
 	$stats_file_reads1 = file("gnutella/hosts/store.dat");
+	$stats_file_reads1 = str_replace("\r\n", "", $stats_file_reads1);
 	flock($stats, LOCK_UN);
 	fclose($stats);
 	$dd_counta = count($stats_file_reads1);
@@ -503,6 +504,7 @@ if ($g2_active == true) {
 	$stats = fopen("gnutella2/hosts/store.dat", "r+");
 	flock($stats, LOCK_EX);
 	$stats_file_reads2 = file("gnutella2/hosts/store.dat");
+	$stats_file_reads2 = str_replace("\r\n", "", $stats_file_reads2);
 	flock($stats, LOCK_UN);
 	fclose($stats);
 	$dd_counta1 = count($stats_file_reads2);
@@ -543,6 +545,7 @@ if ($kad_active == true) {
 	$stats = fopen("kad/hosts/store.dat", "r+");
 	flock($stats, LOCK_EX);
 	$stats_file_reads6 = file("kad/hosts/store.dat");
+	$stats_file_reads6 = str_replace("\r\n", "", $stats_file_reads6);
 	flock($stats, LOCK_UN);
 	fclose($stats);
 	$dd_counta6 = count($stats_file_reads6);
@@ -584,6 +587,7 @@ if ($other_nets_callout == "other-nets") {
 		$stats = fopen($other_ch_nt_ll."/hosts/store.dat", "r+");
 		flock($stats, LOCK_EX);
 		$stats_file_reads10 = file($other_ch_nt_ll."/hosts/store.dat");
+		$stats_file_reads10 = str_replace("\r\n", "", $stats_file_reads10);
 		flock($stats, LOCK_UN);
 		fclose($stats);
 		$dd_counta10 = count($stats_file_reads10);
@@ -675,6 +679,7 @@ if ($g1_active == true) {
 	$stats = fopen("gnutella/caches/good/store.dat", "r+");
 	flock($stats, LOCK_EX);
 	$stats_file_reads3 = file("gnutella/caches/good/store.dat");
+	$stats_file_reads3 = str_replace("\r\n", "", $stats_file_reads3);
 	flock($stats, LOCK_UN);
 	fclose($stats);
 	$dd_counta2 = count($stats_file_reads3);
@@ -716,6 +721,7 @@ if ($g2_active == true) {
 	$stats = fopen("gnutella2/caches/good/store.dat", "r+");
 	flock($stats, LOCK_EX);
 	$stats_file_reads4 = file("gnutella2/caches/good/store.dat");
+	$stats_file_reads4 = str_replace("\r\n", "", $stats_file_reads4);
 	flock($stats, LOCK_UN);
 	fclose($stats);
 	$dd_counta3 = count($stats_file_reads4);
@@ -757,6 +763,7 @@ if ($kad_active == true) {
 	$stats = fopen("kad/caches/good/store.dat", "r+");
 	flock($stats, LOCK_EX);
 	$stats_file_reads5 = file("kad/caches/good/store.dat");
+	$stats_file_reads5 = str_replace("\r\n", "", $stats_file_reads5);
 	flock($stats, LOCK_UN);
 	fclose($stats);
 	$dd_counta5 = count($stats_file_reads5);
@@ -799,6 +806,7 @@ if ($other_nets_callout == "other-nets") {
 		$stats = fopen($other_ch_nt_ll."/caches/good/store.dat", "r+");
 		flock($stats, LOCK_EX);
 		$stats_file_reads20 = file($other_ch_nt_ll."/caches/good/store.dat");
+		$stats_file_reads20 = str_replace("\r\n", "", $stats_file_reads20);
 		flock($stats, LOCK_UN);
 		fclose($stats);
 		$dd_counta20 = count($stats_file_reads20);
