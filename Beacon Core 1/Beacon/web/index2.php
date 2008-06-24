@@ -558,7 +558,7 @@ if ($kad_active == true) {
 		}
 	}
 }
-if ($other_net_known_check == true && $other_nets_callout == "other-nets") {
+if ($other_nets_callout == "other-nets") {
 	foreach($other_networks as $other_ch_nt_ll) {
 		control_ip($other_ch_nt_ll, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 		if(file_exists($other_ch_nt_ll."/hosts/store.dat") == false) {
@@ -773,7 +773,7 @@ if ($kad_active == true) {
 		}
 	}
 }
-if ($other_net_known_check == true && $other_nets_callout == "other-nets") {
+if ($other_nets_callout == "other-nets") {
 	foreach($other_networks as $other_ch_nt_ll) {
 		control_url($other_ch_nt_ll, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
 		if(file_exists($other_ch_nt_ll."/caches/good/store.dat") == false) {
@@ -928,6 +928,7 @@ function other_networks_scan($nets_te) {
 	$output .= " (";
 	foreach($nets_te as $nets_to_enable) {
 		$output .= $nets_to_enable;
+		$output .= "  ";
 	}
 	$output .= ")\r\n";
 	return $output;
