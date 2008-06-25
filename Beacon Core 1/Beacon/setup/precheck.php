@@ -112,6 +112,16 @@
 						}
 					?>
 					<br />
+					Checking round: <?php
+						if (function_exists("round") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking ip2long: <?php
 						if (function_exists("ip2long") == true) {
 							echo("<font color=\"green\">Operational</font>");

@@ -308,6 +308,20 @@ echo($hits_tota_add);
 			</tr>
 			<tr align="left">
 				<td bgcolor="#FFFFFF">
+					<u>Core Requests A Minute:</u> <?php
+					if ($stats_hour > 0) {
+						$per_minu_rnd = $stats_hour / 60;
+						$per_minu_rnd2 = round($per_minu_rnd, 3);
+						echo ($per_minu_rnd2);
+					}
+					else{
+						echo "0";
+					}
+					?>
+				</td>
+			</tr>
+			<tr align="left">
+				<td bgcolor="#FFFFFF">
 					<u>Extended Requests Total:</u> <?php
 					if ($stats_ext[0] > 0) { echo ($stats_ext[0]);
 					}else{
