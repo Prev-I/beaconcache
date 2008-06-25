@@ -330,6 +330,23 @@ if ($cache_spec == "2") {
 									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
 									//Could be Spec. 1
 									}
+									if ($d_count == 0 && $existed_alittle == false && $remote_update_active == true) {
+										if($cacheaddress != "") {
+											if($cacheaddress != "http://") {
+												$cache_me2 = explode("://", $cacheaddress);
+												if($this_cache_detect == $cache_me2[1]) {
+													$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
+													$folder_carry_later = $folder_carry_later2."?client=TEST&version=".$very_short_name."&net=gnutella&update=1&url=".$cacheaddress;	//Adding The URL Update Command
+													$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
+													$cacheping .= "Host: ".$url_final."\r\n";
+													$cacheping .= "User-Agent: ".$cache_ver."\r\n";
+													$cacheping .= "Connection: Close"."\r\n\r\n";
+													fwrite($connecting, $cacheping);		//Sending The Data
+													fclose($connecting);
+												}
+											}
+										}
+									}
 								}
 							}
 						}
@@ -731,6 +748,23 @@ if ($cache_spec == "2") {
 									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
 										$c_count++;
 										$existed_alittle = true;
+									}
+									if ($c_count == 0 && $existed_alittle == false && $remote_update_active == true) {
+										if($cacheaddress != "") {
+											if($cacheaddress != "http://") {
+												$cache_me2 = explode("://", $cacheaddress);
+												if($this_cache_detect == $cache_me2[1]) {
+													$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
+													$folder_carry_later = $folder_carry_later2."?client=TEST&version=".$very_short_name."&net=gnutella2&update=1&url=".$cacheaddress;	//Adding The URL Update Command
+													$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
+													$cacheping .= "Host: ".$url_final."\r\n";
+													$cacheping .= "User-Agent: ".$cache_ver."\r\n";
+													$cacheping .= "Connection: Close"."\r\n\r\n";
+													fwrite($connecting, $cacheping);		//Sending The Data
+													fclose($connecting);
+												}
+											}
+										}
 									}
 								}
 							}
@@ -1141,6 +1175,23 @@ if ($cache_spec == "2") {
 										$c_count++;
 										$existed_alittle = true;
 									}
+									if ($c_count == 0 && $existed_alittle == false && $remote_update_active == true) {
+										if($cacheaddress != "") {
+											if($cacheaddress != "http://") {
+												$cache_me2 = explode("://", $cacheaddress);
+												if($this_cache_detect == $cache_me2[1]) {
+													$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
+													$folder_carry_later = $folder_carry_later2."?client=TEST&version=".$very_short_name."&net=kad&update=1&url=".$cacheaddress;	//Adding The URL Update Command
+													$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
+													$cacheping .= "Host: ".$url_final."\r\n";
+													$cacheping .= "User-Agent: ".$cache_ver."\r\n";
+													$cacheping .= "Connection: Close"."\r\n\r\n";
+													fwrite($connecting, $cacheping);		//Sending The Data
+													fclose($connecting);
+												}
+											}
+										}
+									}
 								}
 							}
 						}
@@ -1549,6 +1600,23 @@ if ($cache_spec == "2") {
 									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
 										$c_count++;
 										$existed_alittle = true;
+									}
+									if ($c_count == 0 && $existed_alittle == false && $remote_update_active == true) {
+										if($cacheaddress != "") {
+											if($cacheaddress != "http://") {
+												$cache_me2 = explode("://", $cacheaddress);
+												if($this_cache_detect == $cache_me2[1]) {
+													$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
+													$folder_carry_later = $folder_carry_later2."?client=TEST&version=".$very_short_name."&net=".$which_gnutella."&update=1&url=".$cacheaddress;	//Adding The URL Update Command
+													$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
+													$cacheping .= "Host: ".$url_final."\r\n";
+													$cacheping .= "User-Agent: ".$cache_ver."\r\n";
+													$cacheping .= "Connection: Close"."\r\n\r\n";
+													fwrite($connecting, $cacheping);		//Sending The Data
+													fclose($connecting);
+												}
+											}
+										}
 									}
 								}
 							}

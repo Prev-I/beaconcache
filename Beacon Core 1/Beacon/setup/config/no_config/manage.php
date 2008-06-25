@@ -276,6 +276,21 @@ else {
 	$retries_allowed = "10";
 }
 ////////Vendor Code Block Check:
+if ($remote_update_selfurl == false) {
+	$remote_update_selfurl = REMOTE_UPDATE;
+}
+$remote_update_selfurl = strtolower($remote_update_selfurl);
+switch ($remote_update_selfurl) {
+	case "yes":
+		$remote_update_active = true;
+		break;
+	case "no":
+		$remote_update_active = false;
+		break;
+	default:
+		$remote_update_active = true;
+}
+////////Vendor Code Block Check:
 if ($block_vend_settings == false) {
 	$block_vend_settings = BLOCK_VEND;
 }

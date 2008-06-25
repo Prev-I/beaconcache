@@ -27,6 +27,7 @@ define("BLOCK_USER_AGENT",	"yes");	//Should The Cache Check An Incoming Client's
 define("FSOCKOPEN",			"yes");	//Can The Cache Contact Outside Sites With the fsockopen PHP function? (Put no if URLs are not being added)
 define("OTHER_PORTS",		"yes");	//Can The Cache Contact Non-Port 80 Caches? (Firewalled?)
 define("TIMEOUT",			"15");	//Timeout For Connecting Out To Given GWCs.
+define("REMOTE_UPDATE",		"yes");	//Can The Cache Contact Confirmed Caches With An Update Of Its CACHE_ADDRESS (Address must be typed in to work)?
 /////////////////////////////////////////////////
 ///Cache Storage Control:
 define("LIMIT_G1_HOSTS",	"50");	//Limit for how many hosts to store (Gnutella).

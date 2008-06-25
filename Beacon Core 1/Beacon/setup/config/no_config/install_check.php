@@ -72,5 +72,6 @@ if (empty($xio_scan) != true) {
 	$limit_other_urls_settings = $poroto[47];
 	$output_oth_hosts_num = $poroto[48];
 	$output_oth_urls_settings = $poroto[49];
+	$remote_update_selfurl = $poroto[50];
 }
 ?>

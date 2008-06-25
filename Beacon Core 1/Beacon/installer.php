@@ -221,6 +221,10 @@ if ($start_install == true) {
 	$submitter50 = $_POST["oth_urls_out"];
 		$submitter50 = remove_escapes_installer($submitter50);
 		$final_installer_write .= $submitter50;
+		$final_installer_write .= "|";
+	$submitter51 = $_POST["remote_upd"];
+		$submitter51 = remove_escapes_installer($submitter51);
+		$final_installer_write .= $submitter51;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -356,6 +360,16 @@ if ($start_install == true) {
 							<input type="text" id="timeout" name="timeout" value="<?php 
 							if ($poroto[4] == true) {	
 								echo($poroto[4]); 
+							}
+							else {
+								echo("15");
+							}
+							?>" />
+							<br />
+							<label for="remote_upd">Update other caches with your cache's URL?:</label>
+							<input type="text" id="remote_upd" name="remote_upd" value="<?php 
+							if ($poroto[50] == true) {	
+								echo($poroto[50]); 
 							}
 							else {
 								echo("15");
@@ -833,6 +847,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Kad Enabled? - ".$poroto[26].$red2);
 	echo($red1." Other Networks Enabled? - ".$poroto[3].$red2);
 	echo($red1." Timeout For Fsockopen In Seconds - ".$poroto[4].$red2);
+	echo($red1." Can The Cache Update Others With Self-URL? - ".$poroto[50].$red2);
 	echo($red1." Protection From Poisoning? - ".$poroto[5].$red2);
 	echo($red1." Protection From Flooding? - ".$poroto[6].$red2);
 	echo($red1." Limit Before Flood Detected - ".$poroto[7].$red2);
