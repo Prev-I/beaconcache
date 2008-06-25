@@ -262,7 +262,9 @@ function read_clients($throttle) {
 	$cli_counterosoa = count($stats_reading_cli);
 	if ($cli_counterosoa > $throttle && $cli_counterosoa == true) {
 		ftruncate($req_hold_gf, 0);
-		for ($xasa3 = 1; $xasa3 <= $throttle; $xasa3++) {
+		$cli_counterosoa--;
+		$throttle_keeper = $cli_counterosoa - $throttle;
+		for ($xasa3 = $cli_counterosoa; $xasa3 > $throttle_keeper; $xasa3--) {
 			fwrite($req_hold_gf, $stats_reading_cli[$xasa3]);
 		}
 	}
