@@ -372,7 +372,7 @@ if ($start_install == true) {
 								echo($poroto[50]); 
 							}
 							else {
-								echo("15");
+								echo("yes");
 							}
 							?>" />
 							<br />

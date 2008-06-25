@@ -288,7 +288,7 @@ switch ($remote_update_selfurl) {
 		$remote_update_active = false;
 		break;
 	default:
-		$remote_update_active = true;
+		$remote_update_active = false;
 }
 ////////Vendor Code Block Check:
 if ($block_vend_settings == false) {
