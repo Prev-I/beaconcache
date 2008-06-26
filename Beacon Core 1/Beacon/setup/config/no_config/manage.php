@@ -320,6 +320,13 @@ switch ($block_ua_header_settings) {
 	default:
 		$block_ua_header_active = true;
 }
+//#######Throttle Client Tracking Limit.
+if ($throttled_stats_clients == false) {
+	$throttled_stats_clients = STATS_THROTTLE;
+}
+if ($throttled_stats_clients > 100000 || $throttled_stats_clients < 10) {
+	$throttled_stats_clients = 999;
+}
 ////////Number Of G1 Hosts Out Check:
 if ($limit_g1_hosts_settings == false) {
 	$limit_g1_hosts_settings = LIMIT_G1_HOSTS;
@@ -538,7 +545,7 @@ if(file_exists("tracking/store.dat") == false) {
 	flock($xio, LOCK_UN);
 	fclose($xio);
 }
-///////////////
+///////////////Checking File Size:
 if (filesize("tracking/store.dat") > $hardlimit1) {
 	$writeover = fopen("tracking/store.dat", "w");
 	flock($writeover, LOCK_EX);
@@ -684,12 +691,29 @@ if(file_exists("info/statistics/client_req.dat") == false) {
 	flock($acc, LOCK_UN);
 	fclose($acc);
 }
-///////////////
+///////////////Checking File Size:
 if (filesize("info/statistics/client_req.dat") > $hardlimit4) {
-	$writeover5 = fopen("info/statistics/client_req.dat", "w");
-	flock($writeover5, LOCK_EX);
-	flock($writeover5, LOCK_UN);
-	fclose($writeover5);
+	///////////////Managing the Client Info Tracking:
+	$req_hold_gf = fopen("info/statistics/client_req.dat", "r+");
+	flock($req_hold_gf, LOCK_EX);
+	$stats_reading_cli = file("info/statistics/client_req.dat");
+	$cli_counterosoa = count($stats_reading_cli);
+	if ($cli_counterosoa > $throttled_stats_clients && $cli_counterosoa == true) {
+		$throttle_keeper = $cli_counterosoa - $throttled_stats_clients;
+		ftruncate($req_hold_gf, 0);
+		for ($xasa3 = $throttle_keeper; $xasa3 < $cli_counterosoa; $xasa3++) {
+			fwrite($req_hold_gf, $stats_reading_cli[$xasa3]);
+		}
+	}
+	flock($req_hold_gf, LOCK_UN);
+	fclose($req_hold_gf);
+	///////////////Checking File Size:
+	if (filesize("info/statistics/client_req.dat") > $hardlimit4) {
+		$writeover5 = fopen("info/statistics/client_req.dat", "w");
+		flock($writeover5, LOCK_EX);
+		flock($writeover5, LOCK_UN);
+		fclose($writeover5);
+	}
 }
 //#######Requests An Hour:
 if(file_exists("info/statistics/requests_hour.dat") == false) {
@@ -698,7 +722,7 @@ if(file_exists("info/statistics/requests_hour.dat") == false) {
 	flock($achg, LOCK_UN);
 	fclose($achg);
 }
-///////////////
+///////////////Checking File Size:
 if (filesize("info/statistics/requests_hour.dat") > $hardlimit4) {
 	$writeover6 = fopen("info/statistics/requests_hour.dat", "w");
 	flock($writeover6, LOCK_EX);
@@ -712,7 +736,7 @@ if(file_exists("info/statistics/updates_hour.dat") == false) {
 	flock($achgssa, LOCK_UN);
 	fclose($achgssa);
 }
-///////////////
+///////////////Checking File Size:
 if (filesize("info/statistics/updates_hour.dat") > $hardlimit4) {
 	$writeover7 = fopen("info/statistics/updates_hour.dat", "w");
 	flock($writeover7, LOCK_EX);
@@ -833,13 +857,6 @@ switch ($stats_settings) {
 		break;
 	default:
 		$stats_active = false;
-}
-//#######Throttle Client Tracking Limit.
-if ($throttled_stats_clients == false) {
-	$throttled_stats_clients = STATS_THROTTLE;
-}
-if ($throttled_stats_clients > 100000 || $throttled_stats_clients < 10) {
-	$throttled_stats_clients = 999;
 }
 //#######Personal Info Display:
 if ($personal_settings == false) {

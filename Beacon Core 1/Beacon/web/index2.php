@@ -311,7 +311,7 @@ echo($hits_tota_add);
 					<u>Core Requests A Minute:</u> <?php
 					if ($stats_hour > 0) {
 						$per_minu_rnd = $stats_hour / 60;
-						$per_minu_rnd2 = round($per_minu_rnd, 3);
+						$per_minu_rnd2 = round($per_minu_rnd, 8);
 						echo ($per_minu_rnd2);
 					}
 					else{
