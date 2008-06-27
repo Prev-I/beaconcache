@@ -1840,14 +1840,14 @@ if ($cache_spec == "2") {
 					}
 					$g++;
 				}
-				if ($limit_g1_urls_num > $output_g1_urls_num) {
+				/*if ($limit_g1_urls_num > $output_g1_urls_num) {
 					$g1_output_offset_url = $limit_g1_urls_num - $output_g1_urls_num;
 					$output_g1_urls_num2 = $g1_output_offset_url + $output_g1_urls_num;
-				}
-				else {
+				}*/
+				//else {
 					$g1_output_offset_url = 0;
 					$output_g1_urls_num2 = $output_g1_urls_num;
-				}
+				//}
 				for ($w = $g1_output_offset_url; $w < $output_g1_urls_num2;) {
 					if ($g1_url_caches_read[0] == null) {
 						$pong_g1_output .= "i|NO-URL\r\n";
