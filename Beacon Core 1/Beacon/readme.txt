@@ -30,10 +30,29 @@ Directions:
 ----------------
 Banning Clients:
 ----------------
-1) If you want to edit the default banning of some clients
- - edit: setup/config/ban_clients.php
- - Make sure you follow the pattern given.
- - If you DO NOT want the blocking, you can turn it off by running the installer (installer.php) or by editing the setup/config/settings.php file.
+1) If you want to edit the default banning of some clients.
+	- edit: setup/config/ban_clients.php
+	- Make sure you follow the patterns given.
+	- If you DO NOT want the blocking, you can turn it off by running the installer (installer.php),
+	or by editing the setup/config/settings.php file.
+-----------------------------------
+Adding a network not listed ('others'):
+-----------------------------------
+1) To add the name of a custom network you want to add to Beacon.
+	- All you have to do is 'follow' the pattern given in setup/config/other_networks.php.
+	- Then write the custom network(s) you want.
+3) Make sure you erase the other name arrays given already as an example.
+-----------------------------------
+Custom IP & IP Range Banning:
+-----------------------------------
+1) To customize the IP and IP range banning:
+	- All you have to do is 'follow' the patterns given in setup/config/ip_blocklist.php.
+	- $ip_block_list[] for specific IPs.
+	- $ip_block_list_vague[] for ranges.
+	- Watch Out! Range setting can be tricky:
+		- Make sure you put a dot (.) at the end of any range ban to prevent banning other ranges too!
+			- Unless you're banning partial ranges (like 133.1, where you do want the 1XX banning).
+			- e.x.: 188.12 - that will also ban the ranges 188.121, 188.122, 188.123............ get it? :)
 -----------------------------------
 To update Beacon Cache to a newer version:
 -----------------------------------
