@@ -589,6 +589,8 @@ if ($kad_active == true) {
 }
 if ($other_nets_callout == "other-nets") {
 	foreach($other_networks as $other_ch_nt_ll) {
+		$other_ch_nt_lll = $other_ch_nt_ll;
+		$other_ch_nt_ll = strtolower($other_ch_nt_ll);
 		control_ip($other_ch_nt_ll, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 		if(file_exists($other_ch_nt_ll."/hosts/store.dat") == false) {
 			$stadarwats2 = fopen($other_ch_nt_ll."/hosts/store.dat", "w");
@@ -609,7 +611,7 @@ if ($other_nets_callout == "other-nets") {
 			list($stats_file_host10[$dd_counta10], $stats_file_age10[$dd_counta10], , $host10_engine[$dd_counta10], $host10_date[$dd_counta10], $leavod10[$dd_counta10]) = explode("|", $stats_file_reads10[$dd_counta10]);
 			$host10_engine[$dd_counta10] = replace_code($host10_engine[$dd_counta10]);
 		}
-		print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>".$other_ch_nt_ll.":</b></center></td></tr>\r\n";
+		print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>".$other_ch_nt_lll.":</b></center></td></tr>\r\n";
 		foreach ($stats_file_host10 as $hosted10) {
 			if ($hosted10 != null) {
 				$dd_countb10--;
@@ -625,7 +627,7 @@ if ($other_nets_callout == "other-nets") {
 					$now_second = $now_minute_handle - ($now_minute * 60);
 				}
 				$webfront_livetme4 = $now_hour.":".$now_minute.":".$now_second;
-				echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted10."\">".$hosted10."</a> ".$leavod10[$dd_countb10]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme4."</td><td bgcolor=\"#ECECEC\">".$host10_engine[$dd_countb10]."</td><td bgcolor=\"#ECECEC\">".$host10_date[$dd_countb10]."</td></tr>\r\n");
+				echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$other_ch_nt_ll.":host:".$hosted10."\">".$hosted10."</a> ".$leavod10[$dd_countb10]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme4."</td><td bgcolor=\"#ECECEC\">".$host10_engine[$dd_countb10]."</td><td bgcolor=\"#ECECEC\">".$host10_date[$dd_countb10]."</td></tr>\r\n");
 			}
 		}
 	}
@@ -808,6 +810,8 @@ if ($kad_active == true) {
 }
 if ($other_nets_callout == "other-nets") {
 	foreach($other_networks as $other_ch_nt_ll) {
+		$other_ch_nt_lll = $other_ch_nt_ll;
+		$other_ch_nt_ll = strtolower($other_ch_nt_ll);
 		control_url($other_ch_nt_ll, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
 		if(file_exists($other_ch_nt_ll."/caches/good/store.dat") == false) {
 			$stajtttats = fopen($other_ch_nt_ll."/caches/good/store.dat", "w");
@@ -828,7 +832,7 @@ if ($other_nets_callout == "other-nets") {
 			list($stats_file_host20[$dd_counta20], $stats_file_age20[$dd_counta20], $host20_engine[$dd_counta20], $host20_date[$dd_counta20], $pong_hits_4_jesus20[$dd_counta20]) = explode("|", $stats_file_reads20[$dd_counta20]);
 			$host20_engine[$dd_counta20] = replace_code($host20_engine[$dd_counta20]);
 		}
-		print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>".$other_ch_nt_ll.":</b></center></td></tr>\r\n";
+		print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>".$other_ch_nt_lll.":</b></center></td></tr>\r\n";
 		foreach ($stats_file_host20 as $hosted20) {
 			if ($hosted20 != null) {
 				$dd_countb20--;
