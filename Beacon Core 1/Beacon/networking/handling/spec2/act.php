@@ -2380,13 +2380,13 @@ if ($cache_spec == "2") {
 		$info_output_detailing .= "i|open-source|"."1"."\r\n";
 		if ($personal_active == true) {
 			if ($nickname == true) {
-				$info_output_detailing .= "i|maintainer|".$nickname;
+				$info_output_detailing .= "i|maintainer|".$nickname."\r\n";
 			}
 			if ($email == true) {
-				$info_output_detailing .= "i|maintainer|email|".$email;
+				$info_output_detailing .= "i|maintainer|email|".$email."\r\n";
 			}
 			if ($sitenamer == true) {
-				$info_output_detailing .= "i|maintainer-site|".$sitenamer;
+				$info_output_detailing .= "i|maintainer-site|".$sitenamer."\r\n";
 			}
 		}
 		echo($info_output_detailing);
