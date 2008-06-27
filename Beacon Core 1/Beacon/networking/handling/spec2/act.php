@@ -2406,9 +2406,9 @@ if ($cache_spec == "2") {
 		if ($other_nets_callout == true) {
 			$supp_output_detailing .= "i|support|".$other_nets_callout;
 			foreach($other_networks as $other_net_known) {
-				echo("|".$other_net_known);
+				$supp_output_detailing .= "|".$other_net_known;
 			}
-			print "\r\n";
+			$supp_output_detailing .= "\r\n";
 		}
 		$supp_output_detailing .= "i|compression|"."none"."\r\n";
 		if ($fsockopen_active == true) {
