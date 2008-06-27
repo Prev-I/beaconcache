@@ -24,7 +24,7 @@ if ($gwc_php != "yes") {
 		foreach($other_networks as $other_ch_nt_ll) {
 			$submitter_oth[0] = $_POST["urladd".$oth_count_hhg];
 			if ($submitter_oth[0] == true && empty($submitter_oth[0]) == false) {
-				header("Location: http://".$this_cache_detect."?net=".$other_ch_nt_ll."&client=BCON&version=".$just_cache_vs."&update=1&url=".$sub_othe_pi);
+				header("Location: http://".$this_cache_detect."?net=".$other_ch_nt_ll."&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter_oth[0]);
 				exit;
 			}
 			$oth_count_hhg++;
