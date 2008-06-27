@@ -93,6 +93,7 @@ if ($other_networks_active == true) {
 }
 ////Checking Other Networks Directories
 foreach($other_networks as $other_net_known) {
+	$other_net_known = strtolower($other_net_known);
 	if(file_exists($other_net_known) == false) {
 		mkdir($other_net_known);
 	}
