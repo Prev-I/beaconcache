@@ -1754,14 +1754,14 @@ if ($cache_spec == "2") {
 			if ($hostfile == true || $urlfile == true) {
 				if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-					if ($limit_g1_hosts_num > $output_g1_hosts_num) {
+					/*if ($limit_g1_hosts_num > $output_g1_hosts_num) {
 						$g1_output_offset_host = $limit_g1_hosts_num - $output_g1_hosts_num;
 						$output_g1_hosts_num2 = $g1_output_offset_host + $output_g1_hosts_num;
-					}
-					else {
+					}*/
+					//else {
 						$g1_output_offset_host = 0;
 						$output_g1_hosts_num2 = $output_g1_hosts_num;
-					}
+					//}
 					for ($g = $g1_output_offset_host; $g < $output_g1_hosts_num2;) {
 						if ($g1_ip_hosts_read[0] == null) {
 							$pong_g1_output .= "i|NO-HOSTS\r\n";
@@ -1785,14 +1785,14 @@ if ($cache_spec == "2") {
 				}
 				if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-					if ($limit_g1_urls_num > $output_g1_urls_num) {
+					/*if ($limit_g1_urls_num > $output_g1_urls_num) {
 						$g1_output_offset_url = $limit_g1_urls_num - $output_g1_urls_num;
 						$output_g1_urls_num2 = $g1_output_offset_url + $output_g1_urls_num;
-					}
-					else {
+					}*/
+					//else {
 						$g1_output_offset_url = 0;
 						$output_g1_urls_num2 = $output_g1_urls_num;
-					}
+					//}
 					for ($w = $g1_output_offset_url; $w < $output_g1_urls_num2;) {
 						if ($g1_url_caches_read[0] == null) {
 							$pong_g1_output .= "i|NO-URL\r\n";
@@ -1812,14 +1812,14 @@ if ($cache_spec == "2") {
 			}
 			else {
 //##############Outputting Hosts And Caches:
-				if ($limit_g1_hosts_num > $output_g1_hosts_num) {
+				/*if ($limit_g1_hosts_num > $output_g1_hosts_num) {
 					$g1_output_offset_host = $limit_g1_hosts_num - $output_g1_hosts_num;
 					$output_g1_hosts_num2 = $g1_output_offset_host + $output_g1_hosts_num;
-				}
-				else {
+				}*/
+				//else {
 					$g1_output_offset_host = 0;
 					$output_g1_hosts_num2 = $output_g1_hosts_num;
-				}
+				//}
 				for ($g = $g1_output_offset_host; $g < $output_g1_hosts_num2;) {
 					if ($g1_ip_hosts_read[0] == null) {
 						$pong_g1_output .= "i|NO-HOSTS\r\n";
@@ -1911,14 +1911,14 @@ if ($cache_spec == "2") {
 			if ($hostfile == true || $urlfile == true) {
 				if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-					if ($limit_g2_hosts_num > $output_g2_hosts_num) {
+					/*if ($limit_g2_hosts_num > $output_g2_hosts_num) {
 						$g2_output_offset_host = $limit_g2_hosts_num - $output_g2_hosts_num;
 						$output_g2_hosts_num2 = $g2_output_offset_host + $output_g2_hosts_num;
-					}
-					else {
+					}*/
+					//else {
 						$g2_output_offset_host = 0;
 						$output_g2_hosts_num2 = $output_g2_hosts_num;
-					}
+					//}
 					for ($i = $g2_output_offset_host; $i < $output_g2_hosts_num2;) {
 						if ($g2_ip_hosts_read[0] == null) {
 							$pong_g2_output .= "i|NO-HOSTS\r\n";
@@ -1942,14 +1942,14 @@ if ($cache_spec == "2") {
 				}
 				if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-					if ($limit_g2_urls_num > $output_g2_urls_num) {
+					/*if ($limit_g2_urls_num > $output_g2_urls_num) {
 						$g2_output_offset_url = $limit_g2_urls_num - $output_g2_urls_num;
 						$output_g2_urls_num2 = $g2_output_offset_url + $output_g2_urls_num;
-					}
-					else {
+					}*/
+					//else {
 						$g2_output_offset_url = 0;
 						$output_g2_urls_num2 = $output_g2_urls_num;
-					}
+					//}
 					for ($j = $g2_output_offset_url; $j < $output_g2_urls_num2;) {
 						if ($g2_url_caches_read[0] == null) {
 							$pong_g2_output .= "i|NO-URL\r\n";
@@ -1969,14 +1969,14 @@ if ($cache_spec == "2") {
 			}
 			else {
 //##############Outputting Hosts And Caches:
-				if ($limit_g2_hosts_num > $output_g2_hosts_num) {
+				/*if ($limit_g2_hosts_num > $output_g2_hosts_num) {
 					$g2_output_offset_host = $limit_g2_hosts_num - $output_g2_hosts_num;
 					$output_g2_hosts_num2 = $g2_output_offset_host + $output_g2_hosts_num;
-				}
-				else {
+				}*/
+				//else {
 					$g2_output_offset_host = 0;
 					$output_g2_hosts_num2 = $output_g2_hosts_num;
-				}
+				//}
 				for ($i = $g2_output_offset_host; $i < $output_g2_hosts_num2;) {
 					if ($g2_ip_hosts_read[0] == null) {
 						$pong_g2_output .= "i|NO-HOSTS\r\n";
@@ -1997,14 +1997,14 @@ if ($cache_spec == "2") {
 					}
 					$i++;
 				}
-				if ($limit_g2_urls_num > $output_g2_urls_num) {
+				/*if ($limit_g2_urls_num > $output_g2_urls_num) {
 					$g2_output_offset_url = $limit_g2_urls_num - $output_g2_urls_num;
 					$output_g2_urls_num2 = $g2_output_offset_url + $output_g2_urls_num;
-				}
-				else {
+				}*/
+				//else {
 					$g2_output_offset_url = 0;
 					$output_g2_urls_num2 = $output_g2_urls_num;
-				}
+				//}
 				for ($j = $g2_output_offset_url; $j < $output_g2_urls_num2;) {
 					if ($g2_url_caches_read[0] == null) {
 						$pong_g2_output .= "i|NO-URL\r\n";
@@ -2068,14 +2068,14 @@ if ($cache_spec == "2") {
 			if ($hostfile == true || $urlfile == true) {
 				if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-					if ($limit_kad_hosts_num > $output_kad_hosts_num) {
+					/*if ($limit_kad_hosts_num > $output_kad_hosts_num) {
 						$kad_output_offset_host = $limit_kad_hosts_num - $output_kad_hosts_num;
 						$output_kad_hosts_num2 = $kad_output_offset_host + $output_kad_hosts_num;
-					}
-					else {
+					}*/
+					//else {
 						$kad_output_offset_host = 0;
 						$output_kad_hosts_num2 = $output_kad_hosts_num;
-					}
+					//}
 					for ($i = $kad_output_offset_host; $i < $output_kad_hosts_num2;) {
 						if ($kad_ip_hosts_read[0] == null) {
 							$pong_kad_output .= "i|NO-HOSTS\r\n";
@@ -2099,14 +2099,14 @@ if ($cache_spec == "2") {
 				}
 				if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-					if ($limit_kad_urls_num > $output_kad_urls_num) {
+					/*if ($limit_kad_urls_num > $output_kad_urls_num) {
 						$kad_output_offset_url = $limit_kad_urls_num - $output_kad_urls_num;
 						$output_kad_urls_num2 = $kad_output_offset_url + $output_kad_urls_num;
-					}
-					else {
+					}*/
+					//else {
 						$kad_output_offset_url = 0;
 						$output_kad_urls_num2 = $output_kad_urls_num;
-					}
+					//}
 					for ($j = $kad_output_offset_url; $j < $output_kad_urls_num2;) {
 						if ($kad_url_caches_read[0] == null) {
 							$pong_kad_output .= "i|NO-URL\r\n";
@@ -2126,14 +2126,14 @@ if ($cache_spec == "2") {
 			}
 			else {
 //##############Outputting Hosts And Caches:
-				if ($limit_kad_hosts_num > $output_kad_hosts_num) {
+				/*if ($limit_kad_hosts_num > $output_kad_hosts_num) {
 					$kad_output_offset_host = $limit_kad_hosts_num - $output_kad_hosts_num;
 					$output_kad_hosts_num2 = $kad_output_offset_host + $output_kad_hosts_num;
-				}
-				else {
+				}*/
+				//else {
 					$kad_output_offset_host = 0;
 					$output_kad_hosts_num2 = $output_kad_hosts_num;
-				}
+				//}
 				for ($i = $kad_output_offset_host; $i < $output_kad_hosts_num2;) {
 					if ($kad_ip_hosts_read[0] == null) {
 						$pong_kad_output .= "i|NO-HOSTS\r\n";
@@ -2154,14 +2154,14 @@ if ($cache_spec == "2") {
 					}
 					$i++;
 				}
-				if ($limit_kad_urls_num > $output_kad_urls_num) {
+				/*if ($limit_kad_urls_num > $output_kad_urls_num) {
 					$kad_output_offset_url = $limit_kad_urls_num - $output_kad_urls_num;
 					$output_kad_urls_num2 = $kad_output_offset_url + $output_kad_urls_num;
-				}
-				else {
+				}*/
+				//else {
 					$kad_output_offset_url = 0;
 					$output_kad_urls_num2 = $output_kad_urls_num;
-				}
+				//}
 				for ($j = $kad_output_offset_url; $j < $output_kad_urls_num2;) {
 					if ($kad_url_caches_read[0] == null) {
 						$pong_kad_output .= "i|NO-URL\r\n";
@@ -2225,14 +2225,14 @@ if ($cache_spec == "2") {
 			if ($hostfile == true || $urlfile == true) {
 				if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-					if ($limit_other_hosts_num > $output_oth_hosts_num) {
+					/*if ($limit_other_hosts_num > $output_oth_hosts_num) {
 						$oth_output_offset_host = $limit_other_hosts_num - $output_oth_hosts_num;
 						$output_oth_hosts_num2 = $oth_output_offset_host + $output_oth_hosts_num;
-					}
-					else {
+					}*/
+					//else {
 						$oth_output_offset_host = 0;
 						$output_oth_hosts_num2 = $output_oth_hosts_num;
-					}
+					//}
 					for ($i = $oth_output_offset_host; $i < $output_oth_hosts_num2;) {
 						if ($oth_ip_hosts_read[0] == null) {
 							$pong_oth_output .= "i|NO-HOSTS\r\n";
@@ -2256,14 +2256,14 @@ if ($cache_spec == "2") {
 				}
 				if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-					if ($limit_other_urls_num > $output_oth_urls_num) {
+					/*if ($limit_other_urls_num > $output_oth_urls_num) {
 						$oth_output_offset_url = $limit_other_urls_num - $output_oth_urls_num;
 						$output_oth_urls_num2 = $oth_output_offset_url + $output_oth_urls_num;
-					}
-					else {
+					}*/
+					//else {
 						$oth_output_offset_url = 0;
 						$output_oth_urls_num2 = $output_oth_urls_num;
-					}
+					//}
 					for ($j = $oth_output_offset_url; $j < $output_oth_urls_num2;) {
 						if ($oth_url_caches_read[0] == null) {
 							$pong_oth_output .= "i|NO-URL\r\n";
@@ -2283,14 +2283,14 @@ if ($cache_spec == "2") {
 			}
 			else {
 //##############Outputting Hosts And Caches:
-				if ($limit_other_hosts_num > $output_oth_hosts_num) {
+				/*if ($limit_other_hosts_num > $output_oth_hosts_num) {
 					$oth_output_offset_host = $limit_other_hosts_num - $output_oth_hosts_num;
 					$output_oth_hosts_num2 = $oth_output_offset_host + $output_oth_hosts_num;
-				}
-				else {
+				}*/
+				//else {
 					$oth_output_offset_host = 0;
 					$output_oth_hosts_num2 = $output_oth_hosts_num;
-				}
+				//}
 				for ($i = $oth_output_offset_host; $i < $output_oth_hosts_num2;) {
 					if ($oth_ip_hosts_read[0] == null) {
 						$pong_oth_output .= "i|NO-HOSTS\r\n";
@@ -2311,14 +2311,14 @@ if ($cache_spec == "2") {
 					}
 					$i++;
 				}
-				if ($limit_other_urls_num > $output_oth_urls_num) {
+				/*if ($limit_other_urls_num > $output_oth_urls_num) {
 					$oth_output_offset_url = $limit_other_urls_num - $output_oth_urls_num;
 					$output_oth_urls_num2 = $oth_output_offset_url + $output_oth_urls_num;
-				}
-				else {
+				}*/
+				//else {
 					$oth_output_offset_url = 0;
 					$output_oth_urls_num2 = $output_oth_urls_num;
-				}
+				//}
 				for ($j = $oth_output_offset_url; $j < $output_oth_urls_num2;) {
 					if ($oth_url_caches_read[0] == null) {
 						$pong_oth_output .= "i|NO-URL\r\n";
