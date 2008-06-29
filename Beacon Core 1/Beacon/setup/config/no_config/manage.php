@@ -686,6 +686,7 @@ if ($limit_other_lists_settings == false || $limit_other_lists_settings < 5) {
 	$limit_other_lists_settings = 20;
 }
 $hardlimit4 = $limit_other_lists_settings * 1024;
+//#######Client Info Tracking:
 if(file_exists("info/statistics/client_req.dat") == false) {
 	$acc = fopen("info/statistics/client_req.dat", "x");
 	flock($acc, LOCK_EX);
@@ -725,10 +726,40 @@ if(file_exists("info/statistics/requests_hour.dat") == false) {
 }
 ///////////////Checking File Size:
 if (filesize("info/statistics/requests_hour.dat") > $hardlimit4) {
-	$writeover6 = fopen("info/statistics/requests_hour.dat", "w");
-	flock($writeover6, LOCK_EX);
-	flock($writeover6, LOCK_UN);
-	fclose($writeover6);
+	///////////////Managing the requests tracking:
+	$stats_real_time = time();
+	$req_hold_gr = fopen("info/statistics/requests_hour.dat", "r+");
+	flock($req_hold_gr, LOCK_EX);
+	$stats_reading_hour1 = file("info/statistics/requests_hour.dat");
+	flock($req_hold_gr, LOCK_UN);
+	fclose($req_hold_gr);
+	$subtract_hours1 = 0;
+	foreach ($stats_reading_hour1 as $time_stats) {
+		$full_time_alloc = $stats_real_time - $time_stats;
+		if ($full_time_alloc > 3600) {
+			$subtract_hours1++;
+		}
+	}
+	if ($subtract_hours1 == true) {
+		$req_hold_ee = fopen("info/statistics/requests_hour.dat", "r+");
+		flock($req_hold_ee, LOCK_EX);
+		$subtr_req_hours = count($stats_reading_hour1);
+		if ($subtract_hours1 > 0) {
+			ftruncate($req_hold_ee, 0);
+			for ($xasa = $subtract_hours1; $xasa <= $subtr_req_hours; $xasa++) {
+				fwrite($req_hold_ee, $stats_reading_hour1[$xasa]);
+			}
+		}
+		flock($req_hold_ee, LOCK_UN);
+		fclose($req_hold_ee);
+	}
+	///////////////Checking File Size:
+	if (filesize("info/statistics/requests_hour.dat") > $hardlimit4) {
+		$writeover6 = fopen("info/statistics/requests_hour.dat", "w");
+		flock($writeover6, LOCK_EX);
+		flock($writeover6, LOCK_UN);
+		fclose($writeover6);
+	}
 }
 //#######Updates An Hour:
 if(file_exists("info/statistics/updates_hour.dat") == false) {
@@ -739,10 +770,40 @@ if(file_exists("info/statistics/updates_hour.dat") == false) {
 }
 ///////////////Checking File Size:
 if (filesize("info/statistics/updates_hour.dat") > $hardlimit4) {
-	$writeover7 = fopen("info/statistics/updates_hour.dat", "w");
-	flock($writeover7, LOCK_EX);
-	flock($writeover7, LOCK_UN);
-	fclose($writeover7);
+	///////////////Managing the Updates an hour tracking:
+	$stats_real_time1 = time();
+	$req_hold_ga = fopen("info/statistics/updates_hour.dat", "r+");
+	flock($req_hold_ga, LOCK_EX);
+	$stats_reading_hour3 = file("info/statistics/updates_hour.dat");
+	flock($req_hold_ga, LOCK_UN);
+	fclose($req_hold_ga);
+	$subtract_hours1 = 0;
+	foreach ($stats_reading_hour3 as $time_stats1) {
+		$full_time_alloc = $stats_real_time1 - $time_stats1;
+		if ($full_time_alloc > 3600) {
+			$subtract_hours2++;
+		}
+	}
+	if ($subtract_hours2 == true) {
+		$req_hold_ee2 = fopen("info/statistics/updates_hour.dat", "r+");
+		flock($req_hold_ee2, LOCK_EX);
+		$subtr_req_hours2 = count($stats_reading_hour3);
+		if ($subtract_hours2 > 0) {
+			ftruncate($req_hold_ee2, 0);
+			for ($xasa2 = $subtract_hours2; $xasa2 <= $subtr_req_hours2; $xasa2++) {
+				fwrite($req_hold_ee2, $stats_reading_hour3[$xasa2]);
+			}
+		}
+		flock($req_hold_ee2, LOCK_UN);
+		fclose($req_hold_ee2);
+	}
+	///////////////Checking File Size:
+	if (filesize("info/statistics/updates_hour.dat") > $hardlimit4) {	
+		$writeover7 = fopen("info/statistics/updates_hour.dat", "w");
+		flock($writeover7, LOCK_EX);
+		flock($writeover7, LOCK_UN);
+		fclose($writeover7);
+	}
 }
 //####################Override When Manual:
 if ($ovr_settings == false) {
