@@ -76,10 +76,6 @@ if ($cache_spec == "1") {
 				}
 				if ($o_count == false && $ip_inprocessing == true) {
 					host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
-					if ($single_thread == true) {
-						flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
-						fclose($altreader111122);
-					}
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 				}
 				elseif ($ip_alrd == true) {
@@ -96,6 +92,10 @@ if ($cache_spec == "1") {
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
+				}
+				if ($single_thread == true) {
+					flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+					fclose($altreader111122);
 				}
 			}
 			if ($cache_url_inprocessing == true) {
