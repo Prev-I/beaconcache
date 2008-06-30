@@ -865,6 +865,16 @@ if ($cache_spec == "2") {
 					}
 				}
 //Checking For Duplicates
+				if ($single_thread == true) {
+					if(file_exists("tracking/thread_track_kad_ip.dat") == false) {
+						$achgssa = fopen("tracking/thread_track_kad_ip.dat", "x");
+						flock($achgssa, LOCK_EX);
+						flock($achgssa, LOCK_UN);
+						fclose($achgssa);
+					}
+					$altreader111122 = fopen("tracking/thread_track_kad_ip.dat", "r+");
+					flock($altreader111122, LOCK_EX);
+				}
 				$control_reader = fopen("kad/hosts/store.dat", "r+");
 				flock($control_reader, LOCK_EX);
 				$double_checker = file("kad/hosts/store.dat");
@@ -884,33 +894,7 @@ if ($cache_spec == "2") {
 					$ip_bad == true;
 				}
 				if ($q_count == false && $ip_inprocessing == true) {
-					if ($single_thread == true) {
-						if(file_exists("tracking/thread_track_kad_ip.dat") == false) {
-							$achgssa = fopen("tracking/thread_track_kad_ip.dat", "x");
-							flock($achgssa, LOCK_EX);
-							flock($achgssa, LOCK_UN);
-							fclose($achgssa);
-						}
-						$altreader111122 = fopen("tracking/thread_track_kad_ip.dat", "r+");
-						flock($altreader111122, LOCK_EX);
-					}
-					for ($double_check22 = $limit_kad_hosts_num; $double_check22 >= 0; $double_check22--) {
-						list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
-						list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-						if ($double_che_ipper[$double_check22] == $double_cip) {
-							$skipperago = true;
-						}
-						else {
-							$skipperago = false;
-						}
-					}
-					if ($skipperago == false) {
-						host_save($which_gnutella, $ip_inprocessing, $timer_kad_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
-					}
-					if ($single_thread == true) {
-						flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
-						fclose($altreader111122);
-					}
+					host_save($which_gnutella, $ip_inprocessing, $timer_kad_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
 					if ($ok_safer == true) {
 						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
 					}
@@ -932,6 +916,10 @@ if ($cache_spec == "2") {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", $other_networks_active, $other_networks));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
+				}
+				if ($single_thread == true) {
+					flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
+					fclose($altreader111122);
 				}
 				echo ("i|update|period|".$expire_hosts_num."\r\n");
 			}
