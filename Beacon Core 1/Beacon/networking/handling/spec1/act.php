@@ -341,6 +341,11 @@ if ($cache_spec == "1") {
 						$altreader111122 = fopen("tracking/thread_track_g1_url.dat", "r+");
 						flock($altreader111122, LOCK_EX);
 					}
+					$control_reader = fopen("gnutella/caches/good/store.dat", "r+");
+					flock($control_reader, LOCK_EX);
+					$double_checker = file("gnutella/caches/good/store.dat");
+					flock($control_reader, LOCK_UN);
+					fclose($control_reader);
 					if (!empty($double_checker) == true) {
 						for ($double_check22 = $limit_g1_urls_num; $double_check22 >= 0; $double_check22--) {
 							list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
