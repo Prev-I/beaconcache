@@ -23,6 +23,7 @@ $client_useragents_to_ban[] = "dianlei";
 $client_useragents_to_ban[] = "Shareaza 1";
 $client_useragents_to_ban[] = "Shareaza 2.0";
 $client_useragents_to_ban[] = "Shareaza 2.1";
+$client_useragents_to_ban[] = "Shareaza 3.0";
 $client_useragents_to_ban[] = "Shareaza 4";
 $client_useragents_to_ban[] = "Shareaza 5";
 $client_useragents_to_ban[] = "Shareaza 6";
