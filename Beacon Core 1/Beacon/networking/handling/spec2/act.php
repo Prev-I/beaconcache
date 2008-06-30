@@ -1335,13 +1335,13 @@ if ($cache_spec == "2") {
 				}
 				if ($q_count == false && $ip_inprocessing == true) {
 					if ($single_thread == true) {
-						if(file_exists("tracking/thread_track_oth_ip.dat") == false) {
-							$achgssa = fopen("tracking/thread_track_oth_ip.dat", "x");
+						if(file_exists("tracking/thread_track_oth_".$which_gnutella."_ip.dat") == false) {
+							$achgssa = fopen("tracking/thread_track_oth_".$which_gnutella."_ip.dat", "x");
 							flock($achgssa, LOCK_EX);
 							flock($achgssa, LOCK_UN);
 							fclose($achgssa);
 						}
-						$altreader111122 = fopen("tracking/thread_track_oth_ip.dat", "r+");
+						$altreader111122 = fopen("tracking/thread_track_oth_".$which_gnutella."_ip.dat", "r+");
 						flock($altreader111122, LOCK_EX);
 					}
 					for ($double_check22 = $limit_other_hosts_num; $double_check22 >= 0; $double_check22--) {
@@ -1634,13 +1634,13 @@ if ($cache_spec == "2") {
 				}
 				if ($c_count == false && $cache_url_inprocessing != false) {
 					if ($single_thread == true) {
-						if(file_exists("tracking/thread_track_oth_url.dat") == false) {
-							$achgssa = fopen("tracking/thread_track_oth_url.dat", "x");
+						if(file_exists("tracking/thread_track_oth_".$which_gnutella."_url.dat") == false) {
+							$achgssa = fopen("tracking/thread_track_oth_".$which_gnutella."_url.dat", "x");
 							flock($achgssa, LOCK_EX);
 							flock($achgssa, LOCK_UN);
 							fclose($achgssa);
 						}
-						$altreader111122 = fopen("tracking/thread_track_oth_url.dat", "r+");
+						$altreader111122 = fopen("tracking/thread_track_oth_".$which_gnutella."_url.dat", "r+");
 						flock($altreader111122, LOCK_EX);
 					}
 					if (!empty($double_checker) == true) {
