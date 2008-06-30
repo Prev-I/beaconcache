@@ -47,6 +47,16 @@ if ($cache_spec == "1") {
 						$o_count++;
 					}
 				}
+				if ($single_thread == true) {
+					if(file_exists("tracking/thread_track_g1_ip.dat") == false) {
+						$achgssa = fopen("tracking/thread_track_g1_ip.dat", "x");
+						flock($achgssa, LOCK_EX);
+						flock($achgssa, LOCK_UN);
+						fclose($achgssa);
+					}
+					$altreader111122 = fopen("tracking/thread_track_g1_ip.dat", "r+");
+					flock($altreader111122, LOCK_EX);
+				}
 				$control_reader = fopen("gnutella/hosts/store.dat", "r+");
 				flock($control_reader, LOCK_EX);
 				$double_checker = file("gnutella/hosts/store.dat");
@@ -65,29 +75,7 @@ if ($cache_spec == "1") {
 					$ip_bad = true;
 				}
 				if ($o_count == false && $ip_inprocessing == true) {
-					if ($single_thread == true) {
-						if(file_exists("tracking/thread_track_g1_ip.dat") == false) {
-							$achgssa = fopen("tracking/thread_track_g1_ip.dat", "x");
-							flock($achgssa, LOCK_EX);
-							flock($achgssa, LOCK_UN);
-							fclose($achgssa);
-						}
-						$altreader111122 = fopen("tracking/thread_track_g1_ip.dat", "r+");
-						flock($altreader111122, LOCK_EX);
-					}
-					for ($double_check22 = $limit_g1_hosts_num; $double_check22 >= 0; $double_check22--) {
-						list($double_chek_ipper[$double_check22], , ) = explode("|", $double_checker[$double_check22]);
-						list($double_che_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
-						if ($double_che_ipper[$double_check22] == $double_cip) {
-							$skipperago = true;
-						}
-						else {
-							$skipperago = false;
-						}
-					}
-					if ($skipperago == false) {
-						host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
-					}
+					host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
 					if ($single_thread == true) {
 						flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
 						fclose($altreader111122);
