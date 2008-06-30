@@ -772,6 +772,11 @@ if ($cache_spec == "2") {
 						$altreader111122 = fopen("tracking/thread_track_g2_url.dat", "r+");
 						flock($altreader111122, LOCK_EX);
 					}
+					$control_reader = fopen("gnutella2/caches/good/store.dat", "r+");
+					flock($control_reader, LOCK_EX);
+					$double_checker = file("gnutella2/caches/good/store.dat");
+					flock($control_reader, LOCK_UN);
+					fclose($control_reader);
 					if (!empty($double_checker) == true) {
 						for ($double_check22 = $limit_g2_urls_num; $double_check22 >= 0; $double_check22--) {
 							list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
@@ -1186,6 +1191,11 @@ if ($cache_spec == "2") {
 						$altreader111122 = fopen("tracking/thread_track_kad_url.dat", "r+");
 						flock($altreader111122, LOCK_EX);
 					}
+					$control_reader = fopen("kad/caches/good/store.dat", "r+");
+					flock($control_reader, LOCK_EX);
+					$double_checker = file("kad/caches/good/store.dat");
+					flock($control_reader, LOCK_UN);
+					fclose($control_reader);
 					if (!empty($double_checker) == true) {
 						for ($double_check22 = $limit_kad_urls_num; $double_check22 >= 0; $double_check22--) {
 							list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
@@ -1600,6 +1610,11 @@ if ($cache_spec == "2") {
 						$altreader111122 = fopen("tracking/thread_track_oth_".$which_gnutella."_url.dat", "r+");
 						flock($altreader111122, LOCK_EX);
 					}
+					$control_reader = fopen($which_gnutella."/caches/good/store.dat", "r+");
+					flock($control_reader, LOCK_EX);
+					$double_checker = file($which_gnutella."/caches/good/store.dat");
+					flock($control_reader, LOCK_UN);
+					fclose($control_reader);
 					if (!empty($double_checker) == true) {
 						for ($double_check22 = $limit_other_urls_num; $double_check22 >= 0; $double_check22--) {
 							list($double_chek_ipper[$double_check22], ) = explode("|", $double_checker[$double_check22]);
