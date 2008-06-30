@@ -6,7 +6,7 @@
 ////////////////////////////////////////
 $clients_to_ban[] = "XOLO";
 $clients_to_ban[] = "MESH";
-//$clients_to_ban[] = "BEAR";
+$clients_to_ban[] = "BEAR";
 ////////////////////////////////////////
 ////////##User-Agent Header Ban:
 ////////////////////////////////////////
@@ -17,5 +17,17 @@ $client_useragents_to_ban[] = "WinMX";
 $client_useragents_to_ban[] = "Bearshare MP3";
 $client_useragents_to_ban[] = "MP3Rocket";
 $client_useragents_to_ban[] = "dianlei";
+////////////////////////////////////////
+/////////////////Shareaza Version Filtration:
+////////////////////////////////////////
+$client_useragents_to_ban[] = "Shareaza 1";
+$client_useragents_to_ban[] = "Shareaza 2.0";
+$client_useragents_to_ban[] = "Shareaza 2.1";
+$client_useragents_to_ban[] = "Shareaza 4";
+$client_useragents_to_ban[] = "Shareaza 5";
+$client_useragents_to_ban[] = "Shareaza 6";
+$client_useragents_to_ban[] = "Shareaza 7";
+$client_useragents_to_ban[] = "Shareaza 8";
+$client_useragents_to_ban[] = "Shareaza 9";
 //////////////////////////////////////////////////////////
 ?>
