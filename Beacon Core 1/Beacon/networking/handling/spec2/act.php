@@ -1868,7 +1868,9 @@ if ($cache_spec == "2") {
 			flock($reader6_reader, LOCK_UN);
 			fclose($reader6_reader);
 			$gh = count($getting_hosts_g2);
+			$count_offset_host = $gh;
 			$gh_gh = count($getting_caches_g2);
+			$count_offset_url = $gh_gh;
 			while ($gh >= 0) {
 				list($g2_ip_hosts_read[$gh], $g2_age_hosts_read[$gh], $cluster_outputs[$gh], , ) = explode("|", $getting_hosts_g2[$gh]);
 				if ($cluster_outputs[$gh] == "none") {
@@ -1885,16 +1887,16 @@ if ($cache_spec == "2") {
 			if ($hostfile == true || $urlfile == true) {
 				if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-					/*if ($limit_g2_hosts_num > $output_g2_hosts_num) {
-						$g2_output_offset_host = $limit_g2_hosts_num - $output_g2_hosts_num;
+					if ($count_offset_host > $output_g2_hosts_num) {
+						$g2_output_offset_host = $count_offset_host - $output_g2_hosts_num;
 						$output_g2_hosts_num2 = $g2_output_offset_host + $output_g2_hosts_num;
-					}*/
-					//else {
+					}
+					else {
 						$g2_output_offset_host = 0;
 						$output_g2_hosts_num2 = $output_g2_hosts_num;
-					//}
+					}
 					for ($i = $g2_output_offset_host; $i < $output_g2_hosts_num2;) {
-						if ($g2_ip_hosts_read[0] == null) {
+						if ($g2_ip_hosts_read[$g2_output_offset_host] == null) {
 							$pong_g2_output .= "i|NO-HOSTS\r\n";
 							$pong_g2_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
 						}
@@ -1916,16 +1918,16 @@ if ($cache_spec == "2") {
 				}
 				if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-					/*if ($limit_g2_urls_num > $output_g2_urls_num) {
-						$g2_output_offset_url = $limit_g2_urls_num - $output_g2_urls_num;
+					if ($count_offset_url > $output_g2_urls_num) {
+						$g2_output_offset_url = $count_offset_url - $output_g2_urls_num;
 						$output_g2_urls_num2 = $g2_output_offset_url + $output_g2_urls_num;
-					}*/
-					//else {
+					}
+					else {
 						$g2_output_offset_url = 0;
 						$output_g2_urls_num2 = $output_g2_urls_num;
-					//}
+					}
 					for ($j = $g2_output_offset_url; $j < $output_g2_urls_num2;) {
-						if ($g2_url_caches_read[0] == null) {
+						if ($g2_url_caches_read[$g2_output_offset_url] == null) {
 							$pong_g2_output .= "i|NO-URL\r\n";
 							$pong_g2_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
 						}
@@ -1943,16 +1945,16 @@ if ($cache_spec == "2") {
 			}
 			else {
 //##############Outputting Hosts And Caches:
-				/*if ($limit_g2_hosts_num > $output_g2_hosts_num) {
-					$g2_output_offset_host = $limit_g2_hosts_num - $output_g2_hosts_num;
+				if ($count_offset_host > $output_g2_hosts_num) {
+					$g2_output_offset_host = $count_offset_host - $output_g2_hosts_num;
 					$output_g2_hosts_num2 = $g2_output_offset_host + $output_g2_hosts_num;
-				}*/
-				//else {
+				}
+				else {
 					$g2_output_offset_host = 0;
 					$output_g2_hosts_num2 = $output_g2_hosts_num;
-				//}
+				}
 				for ($i = $g2_output_offset_host; $i < $output_g2_hosts_num2;) {
-					if ($g2_ip_hosts_read[0] == null) {
+					if ($g2_ip_hosts_read[$g2_output_offset_host] == null) {
 						$pong_g2_output .= "i|NO-HOSTS\r\n";
 						$pong_g2_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
 					}
@@ -1971,16 +1973,16 @@ if ($cache_spec == "2") {
 					}
 					$i++;
 				}
-				/*if ($limit_g2_urls_num > $output_g2_urls_num) {
-					$g2_output_offset_url = $limit_g2_urls_num - $output_g2_urls_num;
+				if ($count_offset_url > $output_g2_urls_num) {
+					$g2_output_offset_url = $count_offset_url - $output_g2_urls_num;
 					$output_g2_urls_num2 = $g2_output_offset_url + $output_g2_urls_num;
-				}*/
-				//else {
+				}
+				else {
 					$g2_output_offset_url = 0;
 					$output_g2_urls_num2 = $output_g2_urls_num;
-				//}
+				}
 				for ($j = $g2_output_offset_url; $j < $output_g2_urls_num2;) {
-					if ($g2_url_caches_read[0] == null) {
+					if ($g2_url_caches_read[$g2_output_offset_url] == null) {
 						$pong_g2_output .= "i|NO-URL\r\n";
 						$pong_g2_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No gnutella2 alt. caches exist!
 					}
