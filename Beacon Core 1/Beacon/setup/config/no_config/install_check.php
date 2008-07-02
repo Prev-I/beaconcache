@@ -19,8 +19,22 @@ $xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
 $xio_scan2 = $xio_scan[0];
 flock($xio, LOCK_UN);
 fclose($xio);
-if (empty($xio_scan) != true) {
-	//Grabbing Installer Set Variables.
+////////Should The Settings Page Override The Installer?
+$rep_install = REPLACE_INSTALLER;
+$rep_installer = strtolower($rep_install);
+switch ($rep_installer) {
+	case "yes":
+		$rep_installer_active = true;
+		break;
+	case "no":
+		$rep_installer_active = false;
+		break;
+	default:
+		$rep_installer_active = false;
+}
+////////Conditional For The Installer Set Variables Grab:
+if (empty($xio_scan) != true && $rep_installer_active == false) {
+	////////Grabbing Installer Set Variables.
 	$poroto = explode("|", $xio_scan2);
 	$cacheaddress_settings = $poroto[0];
 	$g1_settings = $poroto[1];

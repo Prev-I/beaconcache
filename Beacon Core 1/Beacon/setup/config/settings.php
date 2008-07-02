@@ -14,7 +14,7 @@ define("GNUTELLA",			"yes");	//If "yes" this cache will handle Gnutella (G1) req
 define("GNUTELLA2",			"yes");	//If "yes" this cache will handle Gnutella2 (G2) requests.
 define("KAD",				"no");	//If "yes" this cache will handle Kademlia (KAD) requests.
 ///Other Networks To Enable:
-define("OTHER_NETS",		"no");	//If "yes" this cache will accept and proces the other networks listed here. (*NOT YET IMPLEMENTED*)
+define("OTHER_NETS",		"no");	//If "yes" this cache will accept and proces the other networks listed here.
 /////////////////////////////////////////////////
 ///Client Connection Control:
 define("FLOOD",				"yes");	//Should The Cache Prevent Flooding?
@@ -79,6 +79,8 @@ define("PERSONAL",			"yes");	//If "yes" this cache will display your personal in
 define("NICKNAME",			"");	//Write your nick here (Optional).
 define("EMAIL",				"");	//Write your email address here (Optional).
 define("SITE",				"");	//Write your personal website here (Optional).
+/////////////////////////////////////////////////
+define("REPLACE_INSTALLER",	"no");	//If the installer has been run, you can reactivate this page by typing yes.
 ////////###########################
 ///END SETTINGS
 /////////////////////////////////////////////////
