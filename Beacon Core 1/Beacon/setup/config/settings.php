@@ -8,6 +8,8 @@
 /////////////////////////////////////////////////
 ///Cache URL:
 define("CACHE_ADDRESS",		"http://");	//Cache Address (Optional).
+//HINT: Add The Port Number If Non-Standard (Not Port 80).
+//WARNING: If set incorrectly, your copy of Beacon will send 301 responses to all clients.
 /////////////////////////////////////////////////
 ///Core Networks To Enable:
 define("GNUTELLA",			"yes");	//If "yes" this cache will handle Gnutella (G1) requests.
