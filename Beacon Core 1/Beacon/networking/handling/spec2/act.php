@@ -2027,7 +2027,9 @@ if ($cache_spec == "2") {
 			flock($reader6_reader, LOCK_UN);
 			fclose($reader6_reader);
 			$gh = count($getting_hosts_kad);
+			$count_offset_host = $gh;
 			$gh_gh = count($getting_caches_kad);
+			$count_offset_url = $gh_gh;
 			while ($gh >= 0) {
 				list($kad_ip_hosts_read[$gh], $kad_age_hosts_read[$gh], $cluster_outputs[$gh], , ) = explode("|", $getting_hosts_kad[$gh]);
 				if ($cluster_outputs[$gh] == "none") {
@@ -2044,16 +2046,16 @@ if ($cache_spec == "2") {
 			if ($hostfile == true || $urlfile == true) {
 				if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-					/*if ($limit_kad_hosts_num > $output_kad_hosts_num) {
-						$kad_output_offset_host = $limit_kad_hosts_num - $output_kad_hosts_num;
+					if ($count_offset_host > $output_kad_hosts_num) {
+						$kad_output_offset_host = $count_offset_host - $output_kad_hosts_num;
 						$output_kad_hosts_num2 = $kad_output_offset_host + $output_kad_hosts_num;
-					}*/
-					//else {
+					}
+					else {
 						$kad_output_offset_host = 0;
 						$output_kad_hosts_num2 = $output_kad_hosts_num;
-					//}
+					}
 					for ($i = $kad_output_offset_host; $i < $output_kad_hosts_num2;) {
-						if ($kad_ip_hosts_read[0] == null) {
+						if ($kad_ip_hosts_read[$kad_output_offset_host] == null) {
 							$pong_kad_output .= "i|NO-HOSTS\r\n";
 							$pong_kad_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No kad hosts exist!
 						}
@@ -2075,16 +2077,16 @@ if ($cache_spec == "2") {
 				}
 				if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-					/*if ($limit_kad_urls_num > $output_kad_urls_num) {
-						$kad_output_offset_url = $limit_kad_urls_num - $output_kad_urls_num;
+					if ($count_offset_url > $output_kad_urls_num) {
+						$kad_output_offset_url = $count_offset_url - $output_kad_urls_num;
 						$output_kad_urls_num2 = $kad_output_offset_url + $output_kad_urls_num;
-					}*/
-					//else {
+					}
+					else {
 						$kad_output_offset_url = 0;
 						$output_kad_urls_num2 = $output_kad_urls_num;
-					//}
+					}
 					for ($j = $kad_output_offset_url; $j < $output_kad_urls_num2;) {
-						if ($kad_url_caches_read[0] == null) {
+						if ($kad_url_caches_read[$kad_output_offset_url] == null) {
 							$pong_kad_output .= "i|NO-URL\r\n";
 							$pong_kad_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No kad alt. caches exist!
 						}
@@ -2102,16 +2104,16 @@ if ($cache_spec == "2") {
 			}
 			else {
 //##############Outputting Hosts And Caches:
-				/*if ($limit_kad_hosts_num > $output_kad_hosts_num) {
-					$kad_output_offset_host = $limit_kad_hosts_num - $output_kad_hosts_num;
+				if ($count_offset_host > $output_kad_hosts_num) {
+					$kad_output_offset_host = $count_offset_host - $output_kad_hosts_num;
 					$output_kad_hosts_num2 = $kad_output_offset_host + $output_kad_hosts_num;
-				}*/
-				//else {
+				}
+				else {
 					$kad_output_offset_host = 0;
 					$output_kad_hosts_num2 = $output_kad_hosts_num;
-				//}
+				}
 				for ($i = $kad_output_offset_host; $i < $output_kad_hosts_num2;) {
-					if ($kad_ip_hosts_read[0] == null) {
+					if ($kad_ip_hosts_read[$kad_output_offset_host] == null) {
 						$pong_kad_output .= "i|NO-HOSTS\r\n";
 						$pong_kad_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No kad hosts exist!
 					}
@@ -2130,16 +2132,16 @@ if ($cache_spec == "2") {
 					}
 					$i++;
 				}
-				/*if ($limit_kad_urls_num > $output_kad_urls_num) {
-					$kad_output_offset_url = $limit_kad_urls_num - $output_kad_urls_num;
+				if ($count_offset_url > $output_kad_urls_num) {
+					$kad_output_offset_url = $count_offset_url - $output_kad_urls_num;
 					$output_kad_urls_num2 = $kad_output_offset_url + $output_kad_urls_num;
-				}*/
-				//else {
+				}
+				else {
 					$kad_output_offset_url = 0;
 					$output_kad_urls_num2 = $output_kad_urls_num;
-				//}
+				}
 				for ($j = $kad_output_offset_url; $j < $output_kad_urls_num2;) {
-					if ($kad_url_caches_read[0] == null) {
+					if ($kad_url_caches_read[$kad_output_offset_url] == null) {
 						$pong_kad_output .= "i|NO-URL\r\n";
 						$pong_kad_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No kad alt. caches exist!
 					}
