@@ -932,10 +932,12 @@ if ($other_nets_callout == "other-nets") {
 					<b>Cache Info:</b>
 				</td>
 			</tr>
-			<tr align="left">
-				<td bgcolor="#FFFFFF">
 <?php
 if ($personal_active == true) {
+?>
+<tr align="left">
+				<td bgcolor="#FFFFFF">
+<?php
 	if ($nickname == true || $sitenamer == true || $email == true) {
 		if ($nickname) {
 			echo("<u>Maintainer:</u> ".$nickname."<br />\r\n");
@@ -963,11 +965,11 @@ if ($personal_active == true) {
 			echo("<u>Running Since:</u> ".$date_run_sic[0]."\r\n");
 		}
 	}
-}
 ?>
 </td>
 </tr>
 <?php
+}
 function other_networks_scan($nets_te) {
 	$output .= " ( ";
 	foreach($nets_te as $nets_to_enable) {
