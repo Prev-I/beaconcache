@@ -424,7 +424,9 @@ if ($cache_spec == "1") {
 			flock($reader2_reader, LOCK_UN);
 			fclose($reader2_reader);
 			$k = count($getting_hosts_g1);
+			$count_offset_host = $k;
 			$k_k = count($getting_caches_g1);
+			$count_offset_url = $k_k;
 			while ($k >= 0) {
 				list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], , , ) = explode("|", $getting_hosts_g1[$k]);
 				$g1_age_hosts_diff[$k] = $time_rd1 - $g1_age_hosts_read[$k];
@@ -438,18 +440,15 @@ if ($cache_spec == "1") {
 //##############Outputting Hosts:
 			if ($hostfile == true) {	//Seeing if the hostfile request was given
 				stats_write_request();	//Requests Stats
-				/*if ($limit_g1_hosts_num > $output_g1_hosts_num) {
-					$g1_output_offset_host = $limit_g1_hosts_num - $output_g1_hosts_num;
+				if ($count_offset_host > $output_g1_hosts_num) {
+					$g1_output_offset_host = $count_offset_host - $output_g1_hosts_num;
 					$output_g1_hosts_num2 = $g1_output_offset_host + $output_g1_hosts_num;
-				}*/
-				//else {
+				}
+				else {
 					$g1_output_offset_host = 0;
 					$output_g1_hosts_num2 = $output_g1_hosts_num;
-				//}
+				}
 				for ($g = $g1_output_offset_host; $g < $output_g1_hosts_num2;) {
-					if ($g1_ip_hosts_read[0] == null) {
-						//echo ("ERROR: No "."gnutella"." hosts detected\r\n");	//No gnutella hosts exist!
-					}
 					if ($g1_ip_hosts_read[$g] == null) {
 						//$g = $output_g1_hosts_num;	//To get out of the loop.
 						break;						//To get out of the loop.
@@ -466,18 +465,15 @@ if ($cache_spec == "1") {
 				if ($hostfile == false) {
 					stats_write_request();	//Requests Stats
 				}
-				/*if ($limit_g1_urls_num > $output_g1_urls_num) {
-					$g1_output_offset_url = $limit_g1_urls_num - $output_g1_urls_num;
+				if ($count_offset_url > $output_g1_urls_num) {
+					$g1_output_offset_url = $count_offset_url - $output_g1_urls_num;
 					$output_g1_urls_num2 = $g1_output_offset_url + $output_g1_urls_num;
-				}*/
-				//else {
+				}
+				else {
 					$g1_output_offset_url = 0;
 					$output_g1_urls_num2 = $output_g1_urls_num;
-				//}
+				}
 				for ($w = $g1_output_offset_url; $w < $output_g1_urls_num2;) {
-					if ($g1_url_caches_read[0] == null) {
-						//echo ("ERROR: No "."gnutella"." alt. caches detected\r\n");	//No gnutella alt. caches exist!
-					}
 					if ($g1_url_caches_read[$w] == null) {
 						//$w = $output_g1_urls_num;		//To get out of the loop.
 						break;						//To get out of the loop.
