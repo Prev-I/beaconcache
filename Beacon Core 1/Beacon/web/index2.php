@@ -97,31 +97,29 @@ function replace_ping_code($name) {
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <!--Begin XHTML Sequence-->
 <?php
-		if ($nickname == false) {
-			$nickname = "None";
+	///Checking for what view to display...
+		//Main
+		if (isset($_GET['netmain']) == true) {
+			$display = "main";			//Main
 		}
-		$web_stats_on = $_GET["webstats"];
-		$web_supp_on = $_GET["support_2"];
-		$web_network_on_host = $_GET["nethost"];
-		$web_network_on_url = $_GET["neturl"];
-		$web_nothing_on = $_GET["nothing"];
-		if ($web_stats_on) {
-			$display = "1";
+		//Host Listings
+		else if (isset($_GET['nethost']) == true) {
+			$display = "hosts";			//Host Listings
 		}
-		elseif ($web_network_on_host) {
-			$display = "2.1";
+		//Url Listings
+		else if (isset($_GET['neturl']) == true) {
+			$display = "urls";			//URL Listings
 		}
-		elseif ($web_network_on_url) {
-			$display = "2.2";
+		//Statistics
+		else if (isset($_GET['webstats']) == true) {
+			$display = "stats";			//Statistics
 		}
-		elseif ($web_nothing_on) {
-			$display = "3";
-		}
-		elseif ($web_supp_on) {
-			$display = "4";
+		//Support
+		else if (isset($_GET['netsupp']) == true) {
+			$display = "support";		//Support
 		}
 		else {
-			$display = "3";
+			$display = "main";			//Main
 		}
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -157,6 +155,13 @@ function replace_ping_code($name) {
 		</style>
 	</head>
 	<body bgcolor="#EAFFEA">
+<?php
+//Super Awesome Information:    :P
+echo("<!--Your IP: ".$incoming_ip." -->");
+echo("<!--Detected Cache URL: ".$this_cache_detect." -->");
+echo("<!--Set Cache URL: ".$cacheaddress." -->");
+echo("<!--Your User-Agent: ".$user_agent_super_glob." -->");
+?>
 	<br />
 	<div align="center">
 		<table bgcolor="#CCCCCC">
@@ -169,15 +174,15 @@ function replace_ping_code($name) {
 			</tr>
 			<tr align="left">
 				<td class="light1">
-					<a href="?nothing=1" class="nulled">Main</a> /
+					<a href="?netmain=1" class="nulled">Main</a> /
 					<a href="?nethost=1" class="nulled">Hosts</a> /
 					<a href="?neturl=1" class="nulled">Alternative Caches</a> /
 					<a href="?webstats=1" class="nulled">Cache Stats</a> /
-					<a href="?support_2=1" class="nulled">Support</a>
+					<a href="?netsupp=1" class="nulled">Support</a>
 				</td>
 			</tr>
 <?php
-if ($display == "1") {	//Cache Stats
+if ($display == "stats") {	//Cache Stats
 if ($stats_active == true) {
 if(file_exists("info/statistics/requests_total.dat") == false) {
 		$stahhghha = fopen("info/statistics/requests_total.dat", "w");
@@ -429,12 +434,12 @@ echo(read_clients($throttled_stats_clients));
 </table>
 </td>
 </tr>
-		<?php
+<?php
 		}
 	}
-		?>
-		<?php
-			if ($display == "2.1") {	//Network Info
+?>
+<?php
+		if ($display == "hosts") {	//Host Listings
 			if ($stats_active == true) {
 			?>
 			<tr align="left">
@@ -639,14 +644,14 @@ if ($other_nets_callout == "other-nets") {
 </table>
 </td>
 </tr>
-		<?php
+<?php
 		}
 	}
-		?>
-		<?php
-			if ($display == "2.2") {	//Network Info
+?>
+<?php
+		if ($display == "urls") {	//URL Listings
 			if ($stats_active == true) {
-			?>
+?>
 			<tr align="left">
 				<td class="color2">
 					<b>URL Listings:</b>
@@ -920,13 +925,13 @@ if ($other_nets_callout == "other-nets") {
 </table>
 </td>
 </tr>
-		<?php
+<?php
 		}
 	}
-		?>
-			<?php
-			if ($display == "3") {	//Cache Info
-			?>
+?>
+<?php
+			if ($display == "main") {	//Main
+?>
 			<tr align="left">
 				<td class="color2">
 					<b>Cache Info:</b>
@@ -938,15 +943,20 @@ if ($personal_active == true) {
 <tr align="left">
 				<td bgcolor="#FFFFFF">
 <?php
+	if ($nickname == false) {
+		$nickname = "None";
+	}
 	if ($nickname == true || $sitenamer == true || $email == true) {
-		if ($nickname) {
+		if ($nickname == true) {
 			echo("<u>Maintainer:</u> ".$nickname."<br />\r\n");
 		}
-		if ($email) {
+		if ($email == true) {
 			echo("<u>Maintainer's Email:</u> ".$email."<br />\r\n");
 		}
-		if ($sitenamer) {
-			echo("<u>Maintainer's Website:</u> <a href=\"".$sitenamer."\" class=\"nulled\"> Click Here</a><br />\r\n");
+		if ($sitenamer == true) {
+			echo("<u>Maintainer's Website:</u> <a href=\"".$sitenamer."\" class=\"nulled\"> ");
+			echo("Click Here");
+			echo("</a><br />\r\n");
 		}
 	}
 	if(file_exists("info/running_since.dat") == false) {
@@ -1042,12 +1052,12 @@ else {
 					</font>
 				</td>
 			</tr>
-		<?php
+<?php
 		}
-		?>
-		<?php
-			if ($display == "4") {	//Network Info
-		?>
+?>
+<?php
+			if ($display == "support") {	//Network Info
+?>
 		<tr align="left">
 			<td class="color2">
 				<b>Support:</b>
@@ -1070,9 +1080,9 @@ Gnutella2 Network: <a href="http://kevogod.trillinux.org/">Click Here</a><br />
 Project Page: <a href="http://sourceforge.net/projects/beaconcache/">Click Here</a>
 			</td>
 		</tr>
-		<?php
+<?php
 		}
-		?>
+?>
 		<tr align="left">
 			<td class="color1">
 				<font color="#444444"><b>Powered by <a href="http://sourceforge.net/projects/beaconcache/" class="nulled">Beacon Cache</a></b></font>
