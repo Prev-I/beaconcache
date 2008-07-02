@@ -300,8 +300,8 @@
 						}
 					?>
 					<br />
-					Checking rtrim: <?php
-						if (function_exists("rtrim") == true) {
+					Checking trim: <?php
+						if (function_exists("trim") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {
