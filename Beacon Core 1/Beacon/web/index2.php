@@ -948,22 +948,22 @@ if ($personal_active == true) {
 		if ($sitenamer) {
 			echo("<u>Maintainer's Website:</u> <a href=\"".$sitenamer."\" class=\"nulled\"> Click Here</a><br />\r\n");
 		}
-		if(file_exists("info/running_since.dat") == false) {
-			$aczzgf = fopen("info/running_since.dat", "w");
-			flock($aczzgf, LOCK_EX);
-			$date_running_since = gmdate("m/d/Y g:i:s A");
-			fwrite($aczzgf, $date_running_since);
-			flock($aczzgf, LOCK_UN);
-			fclose($aczzgf);
-		}
-		if(file_exists("info/running_since.dat") == true) {
-			$aczzgg = fopen("info/running_since.dat", "r+");
-			flock($aczzgg, LOCK_EX);
-			$date_run_sic = file("info/running_since.dat");
-			flock($aczzgg, LOCK_UN);
-			fclose($aczzgg);
-			echo("<u>Running Since:</u> ".$date_run_sic[0]."\r\n");
-		}
+	}
+	if(file_exists("info/running_since.dat") == false) {
+		$aczzgf = fopen("info/running_since.dat", "w");
+		flock($aczzgf, LOCK_EX);
+		$date_running_since = gmdate("m/d/Y g:i:s A");
+		fwrite($aczzgf, $date_running_since);
+		flock($aczzgf, LOCK_UN);
+		fclose($aczzgf);
+	}
+	if(file_exists("info/running_since.dat") == true) {
+		$aczzgg = fopen("info/running_since.dat", "r+");
+		flock($aczzgg, LOCK_EX);
+		$date_run_sic = file("info/running_since.dat");
+		flock($aczzgg, LOCK_UN);
+		fclose($aczzgg);
+		echo("<u>Running Since:</u> ".$date_run_sic[0]."\r\n");
 	}
 ?>
 </td>
