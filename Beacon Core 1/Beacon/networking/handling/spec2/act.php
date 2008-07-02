@@ -2186,7 +2186,9 @@ if ($cache_spec == "2") {
 			flock($reader6_reader, LOCK_UN);
 			fclose($reader6_reader);
 			$gh = count($getting_hosts_oth);
+			$count_offset_host = $gh;
 			$gh_gh = count($getting_caches_oth);
+			$count_offset_url = $gh_gh;
 			while ($gh >= 0) {
 				list($oth_ip_hosts_read[$gh], $oth_age_hosts_read[$gh], $cluster_outputs[$gh], , ) = explode("|", $getting_hosts_oth[$gh]);
 				if ($cluster_outputs[$gh] == "none") {
@@ -2203,16 +2205,16 @@ if ($cache_spec == "2") {
 			if ($hostfile == true || $urlfile == true) {
 				if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-					/*if ($limit_other_hosts_num > $output_oth_hosts_num) {
-						$oth_output_offset_host = $limit_other_hosts_num - $output_oth_hosts_num;
+					if ($count_offset_host > $output_oth_hosts_num) {
+						$oth_output_offset_host = $count_offset_host - $output_oth_hosts_num;
 						$output_oth_hosts_num2 = $oth_output_offset_host + $output_oth_hosts_num;
-					}*/
-					//else {
+					}
+					else {
 						$oth_output_offset_host = 0;
 						$output_oth_hosts_num2 = $output_oth_hosts_num;
-					//}
+					}
 					for ($i = $oth_output_offset_host; $i < $output_oth_hosts_num2;) {
-						if ($oth_ip_hosts_read[0] == null) {
+						if ($oth_ip_hosts_read[$oth_output_offset_host] == null) {
 							$pong_oth_output .= "i|NO-HOSTS\r\n";
 							$pong_oth_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No other networks hosts exist!
 						}
@@ -2234,16 +2236,16 @@ if ($cache_spec == "2") {
 				}
 				if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-					/*if ($limit_other_urls_num > $output_oth_urls_num) {
-						$oth_output_offset_url = $limit_other_urls_num - $output_oth_urls_num;
+					if ($count_offset_url > $output_oth_urls_num) {
+						$oth_output_offset_url = $count_offset_url - $output_oth_urls_num;
 						$output_oth_urls_num2 = $oth_output_offset_url + $output_oth_urls_num;
-					}*/
-					//else {
+					}
+					else {
 						$oth_output_offset_url = 0;
 						$output_oth_urls_num2 = $output_oth_urls_num;
-					//}
+					}
 					for ($j = $oth_output_offset_url; $j < $output_oth_urls_num2;) {
-						if ($oth_url_caches_read[0] == null) {
+						if ($oth_url_caches_read[$oth_output_offset_url] == null) {
 							$pong_oth_output .= "i|NO-URL\r\n";
 							$pong_oth_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No other networks alt. caches exist!
 						}
@@ -2261,16 +2263,16 @@ if ($cache_spec == "2") {
 			}
 			else {
 //##############Outputting Hosts And Caches:
-				/*if ($limit_other_hosts_num > $output_oth_hosts_num) {
-					$oth_output_offset_host = $limit_other_hosts_num - $output_oth_hosts_num;
+				if ($count_offset_host > $output_oth_hosts_num) {
+					$oth_output_offset_host = $count_offset_host - $output_oth_hosts_num;
 					$output_oth_hosts_num2 = $oth_output_offset_host + $output_oth_hosts_num;
-				}*/
-				//else {
+				}
+				else {
 					$oth_output_offset_host = 0;
 					$output_oth_hosts_num2 = $output_oth_hosts_num;
-				//}
+				}
 				for ($i = $oth_output_offset_host; $i < $output_oth_hosts_num2;) {
-					if ($oth_ip_hosts_read[0] == null) {
+					if ($oth_ip_hosts_read[$oth_output_offset_host] == null) {
 						$pong_oth_output .= "i|NO-HOSTS\r\n";
 						$pong_oth_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No other networks hosts exist!
 					}
@@ -2289,16 +2291,16 @@ if ($cache_spec == "2") {
 					}
 					$i++;
 				}
-				/*if ($limit_other_urls_num > $output_oth_urls_num) {
-					$oth_output_offset_url = $limit_other_urls_num - $output_oth_urls_num;
+				if ($count_offset_url > $output_oth_urls_num) {
+					$oth_output_offset_url = $count_offset_url - $output_oth_urls_num;
 					$output_oth_urls_num2 = $oth_output_offset_url + $output_oth_urls_num;
-				}*/
-				//else {
+				}
+				else {
 					$oth_output_offset_url = 0;
 					$output_oth_urls_num2 = $output_oth_urls_num;
-				//}
+				}
 				for ($j = $oth_output_offset_url; $j < $output_oth_urls_num2;) {
-					if ($oth_url_caches_read[0] == null) {
+					if ($oth_url_caches_read[$oth_output_offset_url] == null) {
 						$pong_oth_output .= "i|NO-URL\r\n";
 						$pong_oth_output .= "i|No ".$which_gnutella." alt. caches detected\r\n";	//No other networks alt. caches exist!
 					}
