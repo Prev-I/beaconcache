@@ -79,16 +79,19 @@ if ($cache_spec == "1") {
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 				}
 				elseif ($ip_alrd == true) {
+					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "ip_already"));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				elseif ($ip_bad == true) {
+					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				else {
+					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "warning", "rejected_ip"));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
