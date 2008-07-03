@@ -13,7 +13,8 @@ function browser_check() {
 		$user_find4 = stristr($user_gnut_agent, "windows");
 		$user_find5 = stristr($user_gnut_agent, "firefox");
 		$user_find6 = stristr($user_gnut_agent, "opera");
-		if ($user_find == true || $user_find2 == true || $user_find3 == true || $user_find4 == true || $user_find5 == true || $user_find6 == true) {
+		$user_find7 = stristr($user_gnut_agent, "blankuseragent");
+		if ($user_find == true || $user_find2 == true || $user_find3 == true || $user_find4 == true || $user_find5 == true || $user_find6 == true || $user_find7 == true) {
 			$name_browsed = true;
 		}
 	}

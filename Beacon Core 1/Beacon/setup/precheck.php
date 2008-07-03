@@ -91,16 +91,26 @@
 							$problematic = true;
 						}
 					?>
-					<!--<br />
-					Checking is_numeric: <?php
-						if (function_exists("is_numeric") == true) {
-							echo("<font color=\"green\">Operational</font>");
+					<br />
+					Checking phpversion: <?php
+						if (function_exists("phpversion") == true) {
+							$phpvs_detect_dirty = phpversion();
+							$phpvs_detect_cleaned = substr($phpvs_detect_dirty, 0, 1);
+							if ($phpvs_detect_cleaned < "5") {
+								echo("<font color=\"red\">ERROR: Outdated PHP Build</font><br />PHP Series Detected: <font color=\"red\">".$phpvs_detect_cleaned."</font>");
+							}
+							elseif ($phpvs_detect_cleaned >= "5") {
+								echo("<font color=\"green\">Operational</font><br />PHP Series Detected: <font color=\"green\">".$phpvs_detect_cleaned."</font>");
+							}
+							else {
+								echo("<font color=\"red\">ERROR: Couldn't detect the PHP version</font>");
+							}
 						}
 						else {
 							echo("<font color=\"red\">ERROR</font>");
 							$problematic = true;
 						}
-					?>-->
+					?>
 					<br />
 					Checking ctype_digit: <?php
 						if (function_exists("ctype_digit") == true) {
