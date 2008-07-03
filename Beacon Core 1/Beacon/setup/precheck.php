@@ -53,6 +53,10 @@
 					<br />
 					<div align="left">
 					Checking fsockopen: <?php
+						function canwrite_question($errno, $errstr) { 
+							//Nothing to see...
+						}
+						set_error_handler("canwrite_question");	
 						$problematic = false;
 						if (function_exists("fsockopen") == true) {
 							$url_1 = "google.com";
@@ -223,12 +227,6 @@
 					?>
 					<br />
 					Checking fopen: <?php
-						function canwrite_question($errno, $errstr) { 
-							echo("<b>ERROR: Beacon Cache Detected A PHP Write-To-File Failure:</b> [".$errno."] ".$errstr."<br />\r\n");
-							echo("Please enable Beacon Cache to write to file"."<br />\r\n");
-							echo("Thank you - Beacon Cache Development Team"."<br />\r\n");
-						}
-						set_error_handler("canwrite_question");	
 						if (function_exists("fopen") == true) {
 							if(file_exists("test.dat") == false) {
 								$acc = fopen("test.dat", "x");
@@ -312,6 +310,26 @@
 					<br />
 					Checking trim: <?php
 						if (function_exists("trim") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking trigger_error: <?php
+						if (function_exists("trigger_error") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking set_error_handler: <?php
+						if (function_exists("set_error_handler") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {
