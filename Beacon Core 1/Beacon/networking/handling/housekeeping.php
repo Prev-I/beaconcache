@@ -101,162 +101,18 @@ $obtain_gnutella2 = null;
 //No come at 2:30... xD
 	if ($escape != 1) {
 		if ($which_net == "gnutella") {
-			$control_reader4 = fopen("gnutella/caches/good/store.dat", "r+");
-			flock($control_reader4, LOCK_EX);
-			$obtain_gnutella = file("gnutella/caches/good/store.dat");
-			$gnutella_counter = count($obtain_gnutella);
-			foreach ($obtain_gnutella as $hold_val) {
-				$obtain_gnutella2 .= $hold_val;
-			}
-			if ($gnutella_counter >= 1) {
-				$marker = 0;
-				$marker2 = 0;
-				foreach ($obtain_gnutella as $list_point) {
-					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker], $pong_http_cache_engine[$marker]) = explode("|", $second_point[$marker]);
-					$engine2[$marker] = $engine[$marker];
-					$engine[$marker] = substr($engine[$marker], 0, 4);
-					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
-							$url_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
-						}
-						if ($url_check_stri1 >= 2) {
-							$age[$marker] = 1;
-						}
-					}
-					$marker++;
-				}
-				if ($gnutella_counter > $g1_max_url_size) {
-					$subtract_anti = $gnutella_counter - $g1_max_url_size;
-				}
-				else {
-					$subtract_anti = 0;
-				}
-				$marker2 = $subtract_anti;
-				ftruncate($control_reader4, 0);
-				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
-					$ager[$marker2] = time() - $age[$marker2];
-					if ($engine[$marker2] == "BCON") {
-						$expire_url2 = $expire_url;
-						$expire_url = $extended;
-					}
-					if ($ager[$marker2] < $expire_url) {
-						fwrite($control_reader4, $second_point[$marker2]);
-					}
-					if ($engine[$marker2] == "BCON") {
-						$expire_url = $expire_url2;
-					}
-					$marker2++;
-				}
-				flock($control_reader4, LOCK_UN);
-				fclose($control_reader4);
-			}
+			$universal_max_url_size = $g1_max_url_size;
 		}
 		elseif ($which_net == "gnutella2") {
-			$control_reader5 = fopen("gnutella2/caches/good/store.dat", "r+");
-			flock($control_reader5, LOCK_EX);
-			$obtain_gnutella = file("gnutella2/caches/good/store.dat");
-			$gnutella_counter = count($obtain_gnutella);
-			foreach ($obtain_gnutella as $hold_val) {
-				$obtain_gnutella2 .= $hold_val;
-			}
-			if ($gnutella_counter >= 1) {
-				$marker = 0;
-				$marker2 = 0;
-				foreach ($obtain_gnutella as $list_point) {
-					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker], $pong_http_cache_engine[$marker]) = explode("|", $second_point[$marker]);
-					$engine2[$marker] = $engine[$marker];
-					$engine[$marker] = substr($engine[$marker], 0, 4);
-					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
-							$url_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
-						}
-						if ($url_check_stri1 >= 2) {
-							$age[$marker] = 1;
-						}
-					}
-					$marker++;
-				}
-				if ($gnutella_counter > $g2_max_url_size) {
-					$subtract_anti = $gnutella_counter - $g2_max_url_size;
-				}
-				else {
-					$subtract_anti = 0;
-				}
-				$marker2 = $subtract_anti;
-				ftruncate($control_reader5, 0);
-				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
-					$ager[$marker2] = time() - $age[$marker2];
-					if ($engine[$marker2] == "BCON") {
-						$expire_url2 = $expire_url;
-						$expire_url = $extended;
-					}
-					if ($ager[$marker2] < $expire_url) {
-						fwrite($control_reader5, $second_point[$marker2]);
-					}
-					if ($engine[$marker2] == "BCON") {
-						$expire_url = $expire_url2;
-					}
-					$marker2++;
-				}
-				flock($control_reader5, LOCK_UN);
-				fclose($control_reader5);
-			}
+			$universal_max_url_size = $g2_max_url_size;
 		}
 		elseif ($which_net == "kad") {
-			$control_reader6 = fopen("kad/caches/good/store.dat", "r+");
-			flock($control_reader6, LOCK_EX);
-			$obtain_gnutella = file("kad/caches/good/store.dat");
-			$gnutella_counter = count($obtain_gnutella);
-			foreach ($obtain_gnutella as $hold_val) {
-				$obtain_gnutella2 .= $hold_val;
-			}
-			if ($gnutella_counter >= 1) {
-				$marker = 0;
-				$marker2 = 0;
-				foreach ($obtain_gnutella as $list_point) {
-					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $engine[$marker], $date_sve[$marker], $pong_http_cache_engine[$marker]) = explode("|", $second_point[$marker]);
-					$engine2[$marker] = $engine[$marker];
-					$engine[$marker] = substr($engine[$marker], 0, 4);
-					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
-							$url_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
-						}
-						if ($url_check_stri1 >= 2) {
-							$age[$marker] = 1;
-						}
-					}
-					$marker++;
-				}
-				if ($gnutella_counter > $kad_max_url_size) {
-					$subtract_anti = $gnutella_counter - $kad_max_url_size;
-				}
-				else {
-					$subtract_anti = 0;
-				}
-				$marker2 = $subtract_anti;
-				ftruncate($control_reader6, 0);
-				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
-					$ager[$marker2] = time() - $age[$marker2];
-					if ($engine[$marker2] == "BCON") {
-						$expire_url2 = $expire_url;
-						$expire_url = $extended;
-					}
-					if ($ager[$marker2] < $expire_url) {
-						fwrite($control_reader6, $second_point[$marker2]);
-					}
-					if ($engine[$marker2] == "BCON") {
-						$expire_url = $expire_url2;
-					}
-					$marker2++;
-				}
-				flock($control_reader6, LOCK_UN);
-				fclose($control_reader6);
-			}
+			$universal_max_url_size = $kad_max_url_size;
 		}
 		else {
+			$universal_max_url_size = $oth_max_url_size;
+		}
+		elseif ($which_net == true) {
 			$control_reader6 = fopen($which_net."/caches/good/store.dat", "r+");
 			flock($control_reader6, LOCK_EX);
 			$obtain_gnutella = file($which_net."/caches/good/store.dat");
@@ -282,8 +138,8 @@ $obtain_gnutella2 = null;
 					}
 					$marker++;
 				}
-				if ($gnutella_counter > $oth_max_url_size) {
-					$subtract_anti = $gnutella_counter - $oth_max_url_size;
+				if ($gnutella_counter > $universal_max_url_size) {
+					$subtract_anti = $gnutella_counter - $universal_max_url_size;
 				}
 				else {
 					$subtract_anti = 0;
