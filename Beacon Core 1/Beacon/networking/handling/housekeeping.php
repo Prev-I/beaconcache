@@ -15,7 +15,7 @@ if ($expire_host == false) {
 }
 //Making sure files exist...
 	if(file_exists($which_net."/hosts/store.dat") == false) {
-		$altcreate2 = fopen("kad/hosts/store.dat", "x");
+		$altcreate2 = fopen($which_net."/hosts/store.dat", "x");
 		flock($altcreate2, LOCK_EX);
 		flock($altcreate2, LOCK_UN);
 		fclose($altcreate2);
