@@ -26,11 +26,11 @@ if ($browser_decider == true && $local_override == false) {
 		header("Content-Type: text/plain");	
 		if ($cache_spec == "2") {
 			log_major($log_size_split, $log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die("i|warning|Web Browsers Not Allowed To Update An IP");
+			die(output_info("", "", "", "", "", "bad", "warning", "browser", $other_networks_active, $other_networks));
 		}
 		elseif ($cache_spec == "1") {
 			log_major($log_size_split, $log_major_active, "WEB BROWSER DETECTED UPDATING IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die("WARNING: Web Browsers Not Allowed To Update An IP");
+			die(output_info_old("", "", "", "bad", "warning", "browser"));
 		}
 	}
 }
@@ -40,11 +40,11 @@ if ($client == false && $cache_spec != "none") {
 	header("Content-Type: text/plain");	
 	if ($cache_spec == "2") {
 		log_major($log_size_split, $log_major_active, "Missing Client Name / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-		die("i|warning|Invalid client");
+		die(output_info("", "", "", "", "", "bad", "warning", "cli_missing", $other_networks_active, $other_networks));
 	}
 	elseif ($cache_spec == "1") {
 		log_major($log_size_split, $log_major_active, "Missing Client Name / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-		die("WARNING: Invalid client");
+		die(output_info_old("", "", "", "bad", "warning", "cli_missing"));
 	}
 }
 ////////Validating URL Against Local Addresses:
@@ -68,11 +68,11 @@ if ($cache_url_inprocessing == true) {
 			header("Content-Type: text/plain");	
 			if ($cache_spec == "2") {
 				log_major($log_size_split, $log_major_active, "BAD URL (NON - HTTP) / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-				die("i|warning|Invalid URL");
+				die(output_info("", "", "", "", "", "update", "warning", "invalid_url", $other_networks_active, $other_networks));
 			}
 			elseif ($cache_spec == "1") {
 				log_major($log_size_split, $log_major_active, "BAD URL (NON - HTTP) / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-				die("WARNING: Invalid URL");
+				die(output_info_old("", "", "", "update", "warning", "invalid_url"));
 			}
 		}
 	}
@@ -84,11 +84,11 @@ if ($cache_url_inprocessing == true) {
 		header("Content-Type: text/plain");	
 		if ($cache_spec == "2") {
 			log_major($log_size_split, $log_major_active, "BAD URL (ATTEMPTED LOOPBACK / LOCAL) / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die("i|warning|Invalid URL");
+			die(output_info("", "", "", "", "", "update", "warning", "invalid_url", $other_networks_active, $other_networks));
 		}
 		elseif ($cache_spec == "1") {
 			log_major($log_size_split, $log_major_active, "BAD URL (ATTEMPTED LOOPBACK / LOCAL) / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given URL: ".$cache_url_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die("WARNING: Invalid URL");
+			die(output_info_old("", "", "", "update", "warning", "invalid_url"));
 		}
 	}
 }
@@ -101,11 +101,11 @@ if ($ip_inprocessing == true) {
 		header("Content-Type: text/plain");	
 		if ($cache_spec == "2") {
 			log_major($log_size_split, $log_major_active, "NOT AN IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die("i|warning|Invalid IP");
+			die(output_info("", "", "", "", "", "update", "warning", "invalid_ip", $other_networks_active, $other_networks));
 		}
 		elseif ($cache_spec == "1") {
 			log_major($log_size_split, $log_major_active, "NOT AN IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die("WARNING: Invalid IP");
+			die(output_info_old("", "", "", "update", "warning", "invalid_ip"));
 		}
 	}
 	$ip_tested_agg = ip2long($ip_tested_agh);
@@ -114,11 +114,11 @@ if ($ip_inprocessing == true) {
 		header("Content-Type: text/plain");	
 		if ($cache_spec == "2") {
 			log_major($log_size_split, $log_major_active, "NOT AN IP / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die("i|warning|Invalid IP");
+			die(output_info("", "", "", "", "", "update", "warning", "invalid_ip", $other_networks_active, $other_networks));
 		}
 		elseif ($cache_spec == "1") {
 			log_major($log_size_split, $log_major_active, "NOT AN IP / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die("WARNING: Invalid IP");
+			die(output_info_old("", "", "", "update", "warning", "invalid_ip"));
 		}
 	}
 }

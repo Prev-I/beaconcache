@@ -20,11 +20,11 @@ if ($local_override == false) {
 			header("Content-Type: text/plain");	
 			if ($cache_spec == "2") {
 				log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-				die("i|warning|Not a MWebCache");
+				die(output_info("", "", "", "", "", "bad", "warning", "banned", $other_networks_active, $other_networks));
 			}
 			elseif ($cache_spec == "1") {
 				log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-				die("WARNING: Not a MWebCache");
+				die(output_info_old("", "", "", "bad", "warning", "mute"));
 			}
 		}
 	}
@@ -57,11 +57,11 @@ $banned_client_connected = false;	//Initializing Variable
 		header("Content-Type: text/plain");	
 		if ($cache_spec == "2") {
 			log_major($log_size_split, $log_major_active, "BANNED CLIENT / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die("i|warning|BANNED\r\n");
+			die(output_info("", "", "", "", "", "bad", "warning", "banned", $other_networks_active, $other_networks));
 		}
 		elseif ($cache_spec == "1") {
 			log_major($log_size_split, $log_major_active, "BANNED CLIENT / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die("WARNING: Client BANNED\r\n");
+			die(output_info_old("", "", "", "bad", "warning", "banned"));
 		}
 	}
 }

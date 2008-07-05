@@ -14,31 +14,31 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 	//Version Pong
 		if ($info_field_2 == "version") {
 			if ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
-				$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."-".$kad_iftrue."\r\n";	//G1-G2-Kad
+				$output .= "I|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."-".$kad_iftrue."\r\n";	//G1-G2-Kad
 			}
 			elseif ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue != "kad") {
-				$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."\r\n";					//G1-G2
+				$output .= "I|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."\r\n";					//G1-G2
 			}
 			elseif ($g1_iftrue == "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue != "kad") {
-				$output .= "i|pong|".$cache_ver."|".$g1_iftrue."\r\n";									//G1
+				$output .= "I|pong|".$cache_ver."|".$g1_iftrue."\r\n";									//G1
 			}
 			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue != "kad") {
-				$output .= "i|pong|".$cache_ver."|".$g2_iftrue."\r\n";									//G2
+				$output .= "I|pong|".$cache_ver."|".$g2_iftrue."\r\n";									//G2
 			}
 			elseif ($g1_iftrue != "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue == "kad") {
-				$output .= "i|pong|".$cache_ver."|".$kad_iftrue."\r\n";									//Kad
+				$output .= "I|pong|".$cache_ver."|".$kad_iftrue."\r\n";									//Kad
 			}
 			elseif ($g1_iftrue == "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue == "kad") {
-				$output .= "i|pong|".$cache_ver."|".$g1_iftrue."-".$kad_iftrue."\r\n";					//G1-Kad
+				$output .= "I|pong|".$cache_ver."|".$g1_iftrue."-".$kad_iftrue."\r\n";					//G1-Kad
 			}
 			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
-				$output .= "i|pong|".$cache_ver."|".$g2_iftrue."-".$kad_iftrue."\r\n";					//G2 - Kad
+				$output .= "I|pong|".$cache_ver."|".$g2_iftrue."-".$kad_iftrue."\r\n";					//G2 - Kad
 			}
 			elseif($g1_iftrue != "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue != "kad" && $other_nets_iftrue == true) {
-				$output .= "i|pong|".$cache_ver."\r\n";													//No Core Networks
+				$output .= "I|pong|".$cache_ver."\r\n";													//No Core Networks
 			}
 			if ($other_nets_iftrue == true) {
-				$output .= "i|"."other-nets";
+				$output .= "I|"."other-nets";
 				foreach($other_networks as $extended_network) {
 					$output .= "|".$extended_network;													//Adding Other Networks
 				}
@@ -51,13 +51,19 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 	//OK
 		if ($info_field_2 == "ok") {
 			if ($info_field_3 == "already") {									//URL Already In The Cache
-				$output .= "i|update|"."OK"."|URL already updated"."\r\n";
+				$output .= "I|update|"."OK"."|URL|WARNING|ALREADY"."\r\n";
 			}
 			elseif ($info_field_3 == "ip_already") {							//IP Already In The Cache
-				$output .= "i|update|"."OK"."|IP already updated"."\r\n";
+				$output .= "I|update|"."OK"."|HOST|WARNING|ALREADY"."\r\n";
+			}
+			elseif ($info_field_3 == "url_ok") {								//URL OK
+				$output .= "I|update|"."OK"."|URL|GOOD"."\r\n";
+			}
+			elseif ($info_field_3 == "ip_ok") {									//IP OK
+				$output .= "I|update|"."OK"."|HOST|GOOD"."\r\n";
 			}
 			else {																//OK
-				$output .= "i|update|"."OK"."\r\n";
+				$output .= "I|update|"."OK"."|GOOD"."\r\n";
 			}
 		}
 		if ($info_field_2 == "ok_safe") {
@@ -65,14 +71,37 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 		}
 	//WARNINGS
 		elseif ($info_field_2 == "warning") {
-			if ($info_field_3 == "early") {
-				$output .= "i|warning|You came back too early"."\r\n";			//Too Early
+			if ($info_field_3 == "rejected_ip") {										//Rejected IP
+				$output .= "I|update|"."OK"."|HOST|WARNING|BAD"."\r\n";
 			}
-			elseif ($info_field_3 == "rejected_ip") {							//Rejected IP
-				$output .= "i|update|warning|HOST|bad"."\r\n";
+			elseif ($info_field_3 == "rejected_url") {									//Rejected URL
+				$output .= "I|update|"."OK"."|URL|WARNING|BAD"."\r\n";
 			}
-			elseif ($info_field_3 == "rejected_url") {							//Rejected URL
-				$output .= "i|update|warning|URL|bad"."\r\n";
+			elseif ($info_field_3 == "invalid_ip") {									//Rejected IP
+				$output .= "I|update|"."OK"."|HOST|WARNING|INVALID"."\r\n";
+			}
+			elseif ($info_field_3 == "invalid_url") {									//Rejected URL
+				$output .= "I|update|"."OK"."|URL|WARNING|INVALID"."\r\n";
+			}
+		}
+	}
+	elseif ($info_field_1 == "bad") {
+	//WARNINGS
+		elseif ($info_field_2 == "warning") {
+			if ($info_field_3 == "early") {												//Too Early
+				$output .= "I|WARNING|CLIENT|EARLY"."\r\n";
+			}
+			elseif ($info_field_3 == "banned") {										//Client Banned
+				$output .= "I|WARNING|CLIENT|BANNED"."\r\n";
+			}
+			elseif ($info_field_3 == "browser") {										//Client Banned (Browser)
+				$output .= "I|WARNING|CLIENT|BANNED|BROWSER"."\r\n";
+			}
+			elseif ($info_field_3 == "cli_missing") {									//Client Name Missing / Bad
+				$output .= "I|WARNING|CLIENT|REQUEST|CLIENT|INVALID"."\r\n";
+			}
+			elseif ($info_field_3 == "bad_req") {										//Invalid Request
+				$output .= "I|WARNING|CLIENT|REQUEST|INVALID"."\r\n";
 			}
 		}
 	}
@@ -81,7 +110,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 //////////////////U - URLs:
 function output_url($alt_cache, $age) {
 	if ($alt_cache == true) {
-		$output = "u|".$alt_cache;
+		$output = "U|".$alt_cache;
 		if ($age == true) {
 			$output.= "|".$age;													//Adding The Age.
 		}
@@ -97,7 +126,7 @@ function output_url($alt_cache, $age) {
 //////////////////H - Hosts:
 function output_host($host, $age, $cluster) {
 	if ($host == true) {
-		$output = "h|".$host;
+		$output = "H|".$host;
 		if ($cluster == false) {
 			if ($age == true) {
 				$output.= "|".$age;												//Adding The Age.

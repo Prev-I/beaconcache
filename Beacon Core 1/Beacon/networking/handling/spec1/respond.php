@@ -25,20 +25,44 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 	//WARNINGS
 		elseif ($info_field_2 == "warning") {
 			$output .= "WARNING: ";
-			if ($info_field_3 == "early") {
-				$output .= "You came back too early"."\r\n";	//Too Early
-			}
-			elseif ($info_field_3 == "rejected_ip") {			//Rejected IP
+			if ($info_field_3 == "rejected_ip") {				//Rejected IP
 				$output .= "Rejected IP"."\r\n";
 			}
 			elseif ($info_field_3 == "rejected_url") {			//Rejected URL (*DISABLED*)
 				$output .= "Rejected URL"."\r\n";
+			}
+			if ($info_field_3 == "invalid_ip") {				//Invalid IP
+				$output .= "Invalid IP"."\r\n";
+			}
+			elseif ($info_field_3 == "invalid_url") {			//Invalid URL
+				$output .= "Invalid URL"."\r\n";
 			}
 			elseif ($info_field_3 == "already") {				//URL Already In The Cache (*DISABLED*)
 				$output .= "URL already updated"."\r\n";
 			}
 			elseif ($info_field_3 == "ip_already") {			//IP Already In The Cache
 				$output .= "IP already updated"."\r\n";
+			}
+		}
+	}
+	elseif ($info_field_1 == "bad") {
+	//WARNINGS
+		elseif ($info_field_2 == "warning") {
+			$output .= "WARNING: ";
+			if ($info_field_3 == "early") {						//Too Early
+				$output .= "You came back too early"."\r\n";
+			}
+			elseif ($info_field_3 == "browser") {				//Web Browsers Not Allowed To Update An IP
+				$output .= "Web Browsers Not Allowed To Update An IP"."\r\n";
+			}
+			elseif ($info_field_3 == "mute") {					//MUTE_net on spec. 1 blocked.
+				$output .= "Not a MWebCache"."\r\n";
+			}
+			elseif ($info_field_3 == "cli_missing") {			//Missing the client name!
+				$output .= "Invalid Client"."\r\n";
+			}
+			elseif ($info_field_3 == "banned") {				//Banned client name!
+				$output .= "Client BANNED"."\r\n";
 			}
 		}
 	}
