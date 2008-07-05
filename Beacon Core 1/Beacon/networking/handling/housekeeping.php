@@ -10,9 +10,6 @@ if ($gwc_php != "yes") {
 }
 //Checking IP Listings...
 function control_ip($which_net, $g1_max_host_size, $g2_max_host_size, $kad_max_host_size, $oth_max_host_size, $expire_host) {
-if ($expire_host == false) {
-	$expire_host = 86400;
-}
 //Initializing some variables
 $escape = 0;
 $obtain_gnutella2 = null;
@@ -30,184 +27,62 @@ $obtain_gnutella2 = null;
 //No come at 2... xD
 	if ($escape != 1) {
 		if ($which_net == "gnutella") {
-			$control_reader = fopen("gnutella/hosts/store.dat", "r+");
-			flock($control_reader, LOCK_EX);
-			$obtain_gnutella = file("gnutella/hosts/store.dat");
-			$gnutella_counter = count($obtain_gnutella);
-			foreach ($obtain_gnutella as $hold_val) {
-				$obtain_gnutella2 .= $hold_val;
-			}
-			if ($gnutella_counter >= 1) {
-				$marker = 0;
-				$marker2 = 0;
-				foreach ($obtain_gnutella as $list_point) {
-					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker], $leaflets[$marker]) = explode("|", $second_point[$marker]);
-					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
-							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
-						}
-						if ($ip_check_stri1 >= 2) {
-							$age[$marker] = 1;
-						}
-					}
-					$marker++;
-				}
-				if ($gnutella_counter > $g1_max_host_size) {
-					$subtract_anti = $gnutella_counter - $g1_max_host_size;
-				}
-				else {
-					$subtract_anti = 0;
-				}
-				$marker2 = $subtract_anti;
-				ftruncate($control_reader, 0);
-				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
-					$ager[$marker2] = time() - $age[$marker2];
-					if ($ager[$marker2] < $expire_host) {
-						fwrite($control_reader, $second_point[$marker2]);
-					}
-					$marker2++;
-				}
-				flock($control_reader, LOCK_UN);
-				fclose($control_reader);
-			}
+			$universal_max_host_size = $g1_max_host_size;
 		}
 		elseif ($which_net == "gnutella2") {
-			$control_reader2 = fopen("gnutella2/hosts/store.dat", "r+");
-			flock($control_reader2, LOCK_EX);
-			$obtain_gnutella = file("gnutella2/hosts/store.dat");
-			$gnutella_counter = count($obtain_gnutella);
-			foreach ($obtain_gnutella as $hold_val) {
-				$obtain_gnutella2 .= $hold_val;
-			}
-			if ($gnutella_counter >= 1) {
-				$marker = 0;
-				$marker2 = 0;
-				foreach ($obtain_gnutella as $list_point) {
-					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker], $leaflets[$marker]) = explode("|", $second_point[$marker]);
-					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
-							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
-						}
-						if ($ip_check_stri1 >= 2) {
-							$age[$marker] = 1;
-						}
-					}
-					$marker++;
-				}
-				if ($gnutella_counter > $g2_max_host_size) {
-					$subtract_anti = $gnutella_counter - $g2_max_host_size;
-				}
-				else {
-					$subtract_anti = 0;
-				}
-				$marker2 = $subtract_anti;
-				ftruncate($control_reader2, 0);
-				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
-					$ager[$marker2] = time() - $age[$marker2];
-					if ($ager[$marker2] < $expire_host) {
-						fwrite($control_reader2, $second_point[$marker2]);
-					}
-					$marker2++;
-				}
-				flock($control_reader2, LOCK_UN);
-				fclose($control_reader2);
-			}
+			$universal_max_host_size = $g2_max_host_size;
 		}
 		elseif ($which_net == "kad") {
-			$control_reader3 = fopen("kad/hosts/store.dat", "r+");
-			flock($control_reader3, LOCK_EX);
-			$obtain_gnutella = file("kad/hosts/store.dat");
-			$gnutella_counter = count($obtain_gnutella);
-			foreach ($obtain_gnutella as $hold_val) {
-				$obtain_gnutella2 .= $hold_val;
-			}
-			if ($gnutella_counter >= 1) {
-				$marker = 0;
-				$marker2 = 0;
-				foreach ($obtain_gnutella as $list_point) {
-					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker], $leaflets[$marker]) = explode("|", $second_point[$marker]);
-					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
-							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
-						}
-						if ($ip_check_stri1 >= 2) {
-							$age[$marker] = 1;
-						}
-					}
-					$marker++;
-				}
-				if ($gnutella_counter > $kad_max_host_size) {
-					$subtract_anti = $gnutella_counter - $kad_max_host_size;
-				}
-				else {
-					$subtract_anti = 0;
-				}
-				$marker2 = $subtract_anti;
-				ftruncate($control_reader3, 0);
-				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
-					$ager[$marker2] = time() - $age[$marker2];
-					if ($ager[$marker2] < $expire_host) {
-						fwrite($control_reader3, $second_point[$marker2]);
-					}
-					$marker2++;
-				}
-				flock($control_reader3, LOCK_UN);
-				fclose($control_reader3);
-			}
+			$universal_max_host_size = $kad_max_host_size;
 		}
 		else {
-			$control_reader3 = fopen($which_net."/hosts/store.dat", "r+");
-			flock($control_reader3, LOCK_EX);
-			$obtain_gnutella = file($which_net."/hosts/store.dat");
-			$gnutella_counter = count($obtain_gnutella);
-			foreach ($obtain_gnutella as $hold_val) {
-				$obtain_gnutella2 .= $hold_val;
-			}
-			if ($gnutella_counter >= 1) {
-				$marker = 0;
-				$marker2 = 0;
-				foreach ($obtain_gnutella as $list_point) {
-					$second_point[$marker] = $list_point;
-					list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker], $leaflets[$marker]) = explode("|", $second_point[$marker]);
-					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
-							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
-						}
-						if ($ip_check_stri1 >= 2) {
-							$age[$marker] = 1;
-						}
+			$universal_max_host_size = $oth_max_host_size;
+		}
+		$control_reader3 = fopen($which_net."/hosts/store.dat", "r+");
+		flock($control_reader3, LOCK_EX);
+		$obtain_gnutella = file($which_net."/hosts/store.dat");
+		$gnutella_counter = count($obtain_gnutella);
+		foreach ($obtain_gnutella as $hold_val) {
+			$obtain_gnutella2 .= $hold_val;
+		}
+		if ($gnutella_counter >= 1) {
+			$marker = 0;
+			$marker2 = 0;
+			foreach ($obtain_gnutella as $list_point) {
+				$second_point[$marker] = $list_point;
+				list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker], $leaflets[$marker]) = explode("|", $second_point[$marker]);
+				for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
+					if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
+						$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
 					}
-					$marker++;
-				}
-				if ($gnutella_counter > $oth_max_host_size) {
-					$subtract_anti = $gnutella_counter - $oth_max_host_size;
-				}
-				else {
-					$subtract_anti = 0;
-				}
-				$marker2 = $subtract_anti;
-				ftruncate($control_reader3, 0);
-				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
-					$ager[$marker2] = time() - $age[$marker2];
-					if ($ager[$marker2] < $expire_host) {
-						fwrite($control_reader3, $second_point[$marker2]);
+					if ($ip_check_stri1 >= 2) {
+						$age[$marker] = 1;
 					}
-					$marker2++;
 				}
-				flock($control_reader3, LOCK_UN);
-				fclose($control_reader3);
+				$marker++;
 			}
+			if ($gnutella_counter > $universal_max_host_size) {
+				$subtract_anti = $gnutella_counter - $universal_max_host_size;
+			}
+			else {
+				$subtract_anti = 0;
+			}
+			$marker2 = $subtract_anti;
+			ftruncate($control_reader3, 0);
+			for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
+				$ager[$marker2] = time() - $age[$marker2];
+				if ($ager[$marker2] < $expire_host) {
+					fwrite($control_reader3, $second_point[$marker2]);
+				}
+				$marker2++;
+			}
+			flock($control_reader3, LOCK_UN);
+			fclose($control_reader3);
 		}
 	}
 }
 //Checking URL Listings...
 function control_url($which_net, $g1_max_url_size, $g2_max_url_size, $kad_max_url_size, $oth_max_url_size, $expire_url, $extended) {
-if ($expire_url == false) {
-	$expire_url = 86400;
-}
 //Initializing some variables
 $escape = 0;
 $obtain_gnutella2 = null;
