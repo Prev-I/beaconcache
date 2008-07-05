@@ -104,6 +104,9 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 				$output .= "I|WARNING|CLIENT|REQUEST|INVALID"."\r\n";
 			}
 		}
+		elseif ($info_field_2 == "error") {
+			//Static text in use for now
+		}
 	}
 	return $output;
 }
