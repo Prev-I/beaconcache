@@ -22,12 +22,12 @@ if ($flood_active == true) {
 		if ($cache_spec == "2") {
 			save_warning();
 			log_major($log_size_split, $log_major_active, "Flooding Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-			die(output_info("", "", "", "", "", "update", "warning", "early", $other_networks_active, $other_networks));
+			die(output_info("", "", "", "", "", "bad", "warning", "early", $other_networks_active, $other_networks));
 		}
 		elseif ($cache_spec == "1") {
 			save_warning();
 			log_major($log_size_split, $log_major_active, "Flooding Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-			die(output_info_old("", "", "", "update", "warning", "early"));
+			die(output_info_old("", "", "", "bad", "warning", "early"));
 		}
 	}
 }

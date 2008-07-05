@@ -235,12 +235,12 @@ if ($cache_spec == "1") {
 					while(!feof($connecting)) {
 						$parse_median = fgets($connecting);	//Getting The Data
 						$conngets .= $parse_median;
-						if (strstr($parse_median, "PONG ") == true || stristr($parse_median, "i|pong") == true) {
+						if (strstr($parse_median, "PONG ") == true || stristr($parse_median, "I|pong") == true) {
 							if (strstr($parse_median, "PONG ") == true) {
 								$pong_found = str_replace("PONG ", "", $parse_median);
 							}
-							elseif (stristr($parse_median, "i|pong|") == true) {
-								$pong_found = str_ireplace("i|pong|", "", $parse_median);
+							elseif (stristr($parse_median, "I|pong|") == true) {
+								$pong_found = str_ireplace("I|pong|", "", $parse_median);
 								$breakpoint_pong = strpos($pong_found, "|");
 								if ($breakpoint_pong != false && $breakpoint_pong > 0) {
 									$pong_found = substr($pong_found, 0, $breakpoint_pong);
@@ -250,10 +250,10 @@ if ($cache_spec == "1") {
 					}
 					fclose($connecting);
 					$success_q = strstr($conngets, "PONG");
-					$success_q2 = stristr($conngets, "i|pong");
+					$success_q2 = stristr($conngets, "I|pong");
 					$success_q3 = stristr($conngets, "|gnutella2");
-					$success_q4 = stristr($conngets, "i|pong|Bazooka");
-					$success_kill = stristr($conngets, "i|net-not-supported");
+					$success_q4 = stristr($conngets, "I|pong|Bazooka");
+					$success_kill = stristr($conngets, "I|net-not-supported");
 					$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 					$success_mute = stristr($conngets, "MWebCache");
 					$bad_html1 = stristr($conngets, "<html");

@@ -100,7 +100,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 			elseif ($info_field_3 == "cli_missing") {									//Client Name Missing / Bad
 				$output .= "I|WARNING|CLIENT|REQUEST|CLIENT|INVALID"."\r\n";
 			}
-			elseif ($info_field_3 == "bad_req") {										//Invalid Request
+			elseif ($info_field_3 == "bad_req") {										//Invalid Request (Not in use / static text in place still)
 				$output .= "I|WARNING|CLIENT|REQUEST|INVALID"."\r\n";
 			}
 		}
