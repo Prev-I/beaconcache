@@ -16,56 +16,7 @@ if ($cacheaddress_settings == false || $cacheaddress_settings == "http://") {
 else {
 	$cacheaddress = $cacheaddress_settings;
 }
-////////###Network Folder Check: 
-//Gnutella:
-if(file_exists("gnutella") == false) {
-	mkdir("gnutella");
-}
-if(file_exists("gnutella/hosts") == false) {
-	mkdir("gnutella/hosts");
-}
-if(file_exists("gnutella/caches") == false) {
-	mkdir("gnutella/caches");
-}
-if(file_exists("gnutella/caches/good") == false) {
-	mkdir("gnutella/caches/good");
-}
-if(file_exists("gnutella/caches/bad") == false) {
-	mkdir("gnutella/caches/bad");
-}
-//Gnutella2:
-if(file_exists("gnutella2") == false) {
-	mkdir("gnutella2");
-}
-if(file_exists("gnutella2/hosts") == false) {
-	mkdir("gnutella2/hosts");
-}
-if(file_exists("gnutella2/caches") == false) {
-	mkdir("gnutella2/caches");
-}
-if(file_exists("gnutella2/caches/good") == false) {
-	mkdir("gnutella2/caches/good");
-}
-if(file_exists("gnutella2/caches/bad") == false) {
-	mkdir("gnutella2/caches/bad");
-}
-//Kad:
-if(file_exists("kad") == false) {
-	mkdir("kad");
-}
-if(file_exists("kad/hosts") == false) {
-	mkdir("kad/hosts");
-}
-if(file_exists("kad/caches") == false) {
-	mkdir("kad/caches");
-}
-if(file_exists("kad/caches/good") == false) {
-	mkdir("kad/caches/good");
-}
-if(file_exists("kad/caches/bad") == false) {
-	mkdir("kad/caches/bad");
-}
-////////Checking For Stats Folders:
+//////Checking For Stats Folders:
 if(file_exists("info") == false) {
 	mkdir("info");
 }
@@ -127,6 +78,24 @@ switch ($g1_settings) {
 	default:
 		$g1_active = false;
 }
+//Folder Check:
+if ($g1_active == true) {
+	if(file_exists("gnutella") == false) {
+		mkdir("gnutella");
+	}
+	if(file_exists("gnutella/hosts") == false) {
+		mkdir("gnutella/hosts");
+	}
+	if(file_exists("gnutella/caches") == false) {
+		mkdir("gnutella/caches");
+	}
+	if(file_exists("gnutella/caches/good") == false) {
+		mkdir("gnutella/caches/good");
+	}
+	if(file_exists("gnutella/caches/bad") == false) {
+		mkdir("gnutella/caches/bad");
+	}
+}
 //Gnutella2:
 if ($g2_settings == false) {
 	$g2_settings = GNUTELLA2;
@@ -142,6 +111,24 @@ switch ($g2_settings) {
 	default:
 		$g2_active = false;
 }
+//Folder Check:
+if ($g2_active == true) {
+	if(file_exists("gnutella2") == false) {
+		mkdir("gnutella2");
+	}
+	if(file_exists("gnutella2/hosts") == false) {
+		mkdir("gnutella2/hosts");
+	}
+	if(file_exists("gnutella2/caches") == false) {
+		mkdir("gnutella2/caches");
+	}
+	if(file_exists("gnutella2/caches/good") == false) {
+		mkdir("gnutella2/caches/good");
+	}
+	if(file_exists("gnutella2/caches/bad") == false) {
+		mkdir("gnutella2/caches/bad");
+	}
+}
 //Kad:
 if ($kad_settings == false) {
 	$kad_settings = KAD;
@@ -156,6 +143,24 @@ switch ($kad_settings) {
 		break;
 	default:
 		$kad_active = false;
+}
+//Folder Check:
+if ($kad_active == true) {
+	if(file_exists("kad") == false) {
+		mkdir("kad");
+	}
+	if(file_exists("kad/hosts") == false) {
+		mkdir("kad/hosts");
+	}
+	if(file_exists("kad/caches") == false) {
+		mkdir("kad/caches");
+	}
+	if(file_exists("kad/caches/good") == false) {
+		mkdir("kad/caches/good");
+	}
+	if(file_exists("kad/caches/bad") == false) {
+		mkdir("kad/caches/bad");
+	}
 }
 ////////Timeout Check:
 if ($timeout_settings == false) {
@@ -524,78 +529,118 @@ if ($limit_cache_list_settings == false || $limit_cache_list_settings < 5) {
 	$limit_cache_list_settings = 20;
 }
 $hardlimit2 = $limit_cache_list_settings * 1024;
-if(file_exists("gnutella/caches/good/store.dat") == false) {
-	$iio = fopen("gnutella/caches/good/store.dat", "x");
-	flock($iio, LOCK_EX);
-	flock($iio, LOCK_UN);
-	fclose($iio);
+if ($g1_active == true) {
+	if(file_exists("gnutella/caches/good/store.dat") == false) {
+		$iio = fopen("gnutella/caches/good/store.dat", "x");
+		flock($iio, LOCK_EX);
+		flock($iio, LOCK_UN);
+		fclose($iio);
+	}
+	if (filesize("gnutella/caches/good/store.dat") > $hardlimit2) {
+		$writeovergf = fopen("gnutella/caches/good/store.dat", "w");
+		flock($writeovergf, LOCK_EX);
+		flock($writeovergf, LOCK_UN);
+		fclose($writeovergf);
+	}
 }
-if (filesize("gnutella/caches/good/store.dat") > $hardlimit2) {
-	$writeovergf = fopen("gnutella/caches/good/store.dat", "w");
-	flock($writeovergf, LOCK_EX);
-	flock($writeovergf, LOCK_UN);
-	fclose($writeovergf);
+if ($g2_active == true) {
+	if(file_exists("gnutella2/caches/good/store.dat") == false) {
+		$lld = fopen("gnutella2/caches/good/store.dat", "x");
+		flock($lld, LOCK_EX);
+		flock($lld, LOCK_UN);
+		fclose($lld);
+	}
+	if (filesize("gnutella2/caches/good/store.dat") > $hardlimit2) {
+		$writeover2 = fopen("gnutella2/caches/good/store.dat", "w");
+		flock($writeover2, LOCK_EX);
+		flock($writeover2, LOCK_UN);
+		fclose($writeover2);
+	}
 }
-if(file_exists("gnutella2/caches/good/store.dat") == false) {
-	$lld = fopen("gnutella2/caches/good/store.dat", "x");
-	flock($lld, LOCK_EX);
-	flock($lld, LOCK_UN);
-	fclose($lld);
+if ($kad_active == true) {
+	if(file_exists("kad/caches/good/store.dat") == false) {
+		$lld = fopen("kad/caches/good/store.dat", "x");
+		flock($lld, LOCK_EX);
+		flock($lld, LOCK_UN);
+		fclose($lld);
+	}
+	if (filesize("kad/caches/good/store.dat") > $hardlimit2) {
+		$writeover2 = fopen("kad/caches/good/store.dat", "w");
+		flock($writeover2, LOCK_EX);
+		flock($writeover2, LOCK_UN);
+		fclose($writeover2);
+	}
 }
-if (filesize("gnutella2/caches/good/store.dat") > $hardlimit2) {
-	$writeover2 = fopen("gnutella2/caches/good/store.dat", "w");
-	flock($writeover2, LOCK_EX);
-	flock($writeover2, LOCK_UN);
-	fclose($writeover2);
+if ($g1_active == true) {
+	if(file_exists("gnutella/caches/bad/store.dat") == false) {
+		$iiow = fopen("gnutella/caches/bad/store.dat", "x");
+		flock($iiow, LOCK_EX);
+		flock($iiow, LOCK_UN);
+		fclose($iiow);
+	}
+	if (filesize("gnutella/caches/bad/store.dat") > $hardlimit2) {
+		$writeover1ww = fopen("gnutella/caches/bad/store.dat", "w");
+		flock($writeover1ww, LOCK_EX);
+		flock($writeover1ww, LOCK_UN);
+		fclose($writeover1ww);
+	}
 }
-if(file_exists("kad/caches/good/store.dat") == false) {
-	$lld = fopen("kad/caches/good/store.dat", "x");
-	flock($lld, LOCK_EX);
-	flock($lld, LOCK_UN);
-	fclose($lld);
+if ($g2_active == true) {
+	if(file_exists("gnutella2/caches/bad/store.dat") == false) {
+		$lldqq = fopen("gnutella2/caches/bad/store.dat", "x");
+		flock($lldqq, LOCK_EX);
+		flock($lldqq, LOCK_UN);
+		fclose($lldqq);
+	}
+	if (filesize("gnutella2/caches/bad/store.dat") > $hardlimit2) {
+		$writeover2xx = fopen("gnutella2/caches/bad/store.dat", "w");
+		flock($writeover2xx, LOCK_EX);
+		flock($writeover2xx, LOCK_UN);
+		fclose($writeover2xx);
+	}
 }
-if (filesize("kad/caches/good/store.dat") > $hardlimit2) {
-	$writeover2 = fopen("kad/caches/good/store.dat", "w");
-	flock($writeover2, LOCK_EX);
-	flock($writeover2, LOCK_UN);
-	fclose($writeover2);
+if ($kad_active == true) {
+	if(file_exists("kad/caches/bad/store.dat") == false) {
+		$lldla = fopen("kad/caches/bad/store.dat", "x");
+		flock($lldla, LOCK_EX);
+		flock($lldla, LOCK_UN);
+		fclose($lldla);
+	}
+	if (filesize("kad/caches/bad/store.dat") > $hardlimit2) {
+		$writeover2kk = fopen("kad/caches/bad/store.dat", "w");
+		flock($writeover2kk, LOCK_EX);
+		flock($writeover2kk, LOCK_UN);
+		fclose($writeover2kk);
+	}
 }
-
-if(file_exists("gnutella/caches/bad/store.dat") == false) {
-	$iiow = fopen("gnutella/caches/bad/store.dat", "x");
-	flock($iiow, LOCK_EX);
-	flock($iiow, LOCK_UN);
-	fclose($iiow);
-}
-if (filesize("gnutella/caches/bad/store.dat") > $hardlimit2) {
-	$writeover1ww = fopen("gnutella/caches/bad/store.dat", "w");
-	flock($writeover1ww, LOCK_EX);
-	flock($writeover1ww, LOCK_UN);
-	fclose($writeover1ww);
-}
-if(file_exists("gnutella2/caches/bad/store.dat") == false) {
-	$lldqq = fopen("gnutella2/caches/bad/store.dat", "x");
-	flock($lldqq, LOCK_EX);
-	flock($lldqq, LOCK_UN);
-	fclose($lldqq);
-}
-if (filesize("gnutella2/caches/bad/store.dat") > $hardlimit2) {
-	$writeover2xx = fopen("gnutella2/caches/bad/store.dat", "w");
-	flock($writeover2xx, LOCK_EX);
-	flock($writeover2xx, LOCK_UN);
-	fclose($writeover2xx);
-}
-if(file_exists("kad/caches/bad/store.dat") == false) {
-	$lldla = fopen("kad/caches/bad/store.dat", "x");
-	flock($lldla, LOCK_EX);
-	flock($lldla, LOCK_UN);
-	fclose($lldla);
-}
-if (filesize("kad/caches/bad/store.dat") > $hardlimit2) {
-	$writeover2kk = fopen("kad/caches/bad/store.dat", "w");
-	flock($writeover2kk, LOCK_EX);
-	flock($writeover2kk, LOCK_UN);
-	fclose($writeover2kk);
+if ($other_networks_active == true) {
+	foreach($other_networks as $other_net_known) {
+		$other_net_known = strtolower($other_net_known);
+		if(file_exists($other_net_known."/caches/good/store.dat") == false) {
+			$lldla = fopen($other_net_known."/caches/good/store.dat", "x");
+			flock($lldla, LOCK_EX);
+			flock($lldla, LOCK_UN);
+			fclose($lldla);
+		}
+		if (filesize($other_net_known."/caches/good/store.dat") > $hardlimit2) {
+			$writeover2kk = fopen($other_net_known."/caches/good/store.dat", "w");
+			flock($writeover2kk, LOCK_EX);
+			flock($writeover2kk, LOCK_UN);
+			fclose($writeover2kk);
+		}
+		if(file_exists($other_net_known."/caches/bad/store.dat") == false) {
+			$lldla = fopen($other_net_known."/caches/bad/store.dat", "x");
+			flock($lldla, LOCK_EX);
+			flock($lldla, LOCK_UN);
+			fclose($lldla);
+		}
+		if (filesize($other_net_known."/caches/bad/store.dat") > $hardlimit2) {
+			$writeover2kk = fopen($other_net_known."/caches/bad/store.dat", "w");
+			flock($writeover2kk, LOCK_EX);
+			flock($writeover2kk, LOCK_UN);
+			fclose($writeover2kk);
+		}
+	}
 }
 ////////Maximum Size Allowed For Host List
 if ($limit_host_list_settings == false) {
@@ -605,41 +650,64 @@ if ($limit_host_list_settings == false || $limit_host_list_settings < 5) {
 	$limit_host_list_settings = 20;
 }
 $hardlimit3 = $limit_host_list_settings * 1024;
-if(file_exists("gnutella/hosts/store.dat") == false) {
-	$ad = fopen("gnutella/hosts/store.dat", "x");
-	flock($ad, LOCK_EX);
-	flock($ad, LOCK_UN);
-	fclose($ad);
+if ($g1_active == true) {
+	if(file_exists("gnutella/hosts/store.dat") == false) {
+		$ad = fopen("gnutella/hosts/store.dat", "x");
+		flock($ad, LOCK_EX);
+		flock($ad, LOCK_UN);
+		fclose($ad);
+	}
+	if (filesize("gnutella/hosts/store.dat") > $hardlimit3) {
+		$writeover3 = fopen("gnutella/hosts/store.dat", "w");
+		flock($writeover3, LOCK_EX);
+		flock($writeover3, LOCK_UN);
+		fclose($writeover3);
+	}
 }
-if (filesize("gnutella/hosts/store.dat") > $hardlimit3) {
-	$writeover3 = fopen("gnutella/hosts/store.dat", "w");
-	flock($writeover3, LOCK_EX);
-	flock($writeover3, LOCK_UN);
-	fclose($writeover3);
+if ($g2_active == true) {
+	if(file_exists("gnutella2/hosts/store.dat") == false) {
+		$as = fopen("gnutella2/hosts/store.dat", "x");
+		flock($as, LOCK_EX);
+		flock($as, LOCK_UN);
+		fclose($as);
+	}
+	if (filesize("gnutella2/hosts/store.dat") > $hardlimit3) {
+		$writeover4 = fopen("gnutella2/hosts/store.dat", "w");
+		flock($writeover4, LOCK_EX);
+		flock($writeover4, LOCK_UN);
+		fclose($writeover4);
+	}
 }
-if(file_exists("gnutella2/hosts/store.dat") == false) {
-	$as = fopen("gnutella2/hosts/store.dat", "x");
-	flock($as, LOCK_EX);
-	flock($as, LOCK_UN);
-	fclose($as);
+if ($kad_active == true) {
+	if(file_exists("kad/hosts/store.dat") == false) {
+		$as = fopen("kad/hosts/store.dat", "x");
+		flock($as, LOCK_EX);
+		flock($as, LOCK_UN);
+		fclose($as);
+	}
+	if (filesize("kad/hosts/store.dat") > $hardlimit3) {
+		$writeover4 = fopen("kad/hosts/store.dat", "w");
+		flock($writeover4, LOCK_EX);
+		flock($writeover4, LOCK_UN);
+		fclose($writeover4);
+	}
 }
-if (filesize("gnutella2/hosts/store.dat") > $hardlimit3) {
-	$writeover4 = fopen("gnutella2/hosts/store.dat", "w");
-	flock($writeover4, LOCK_EX);
-	flock($writeover4, LOCK_UN);
-	fclose($writeover4);
-}
-if(file_exists("kad/hosts/store.dat") == false) {
-	$as = fopen("kad/hosts/store.dat", "x");
-	flock($as, LOCK_EX);
-	flock($as, LOCK_UN);
-	fclose($as);
-}
-if (filesize("kad/hosts/store.dat") > $hardlimit3) {
-	$writeover4 = fopen("kad/hosts/store.dat", "w");
-	flock($writeover4, LOCK_EX);
-	flock($writeover4, LOCK_UN);
-	fclose($writeover4);
+if ($other_networks_active == true) {
+	foreach($other_networks as $other_net_known) {
+		$other_net_known = strtolower($other_net_known);
+		if(file_exists($other_net_known."/hosts/store.dat") == false) {
+			$lldla = fopen($other_net_known."/hosts/store.dat", "x");
+			flock($lldla, LOCK_EX);
+			flock($lldla, LOCK_UN);
+			fclose($lldla);
+		}
+		if (filesize($other_net_known."/kad/hosts/store.dat") > $hardlimit2) {
+			$writeover2kk = fopen($other_net_known."kad/hosts/store.dat", "w");
+			flock($writeover2kk, LOCK_EX);
+			flock($writeover2kk, LOCK_UN);
+			fclose($writeover2kk);
+		}
+	}
 }
 ////////Maximum Size Allowed For Other Lists:
 if ($limit_other_lists_settings == false) {
