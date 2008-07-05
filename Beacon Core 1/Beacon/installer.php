@@ -482,7 +482,7 @@ if ($start_install == true) {
 								echo($poroto[27]); 
 							}
 							else {
-								echo("25");
+								echo("30");
 							}
 							?>" />
 							<br />
@@ -502,7 +502,7 @@ if ($start_install == true) {
 								echo($poroto[46]); 
 							}
 							else {
-								echo("25");
+								echo("30");
 							}
 							?>" />
 							<br />
@@ -522,7 +522,7 @@ if ($start_install == true) {
 								echo($poroto[33]); 
 							}
 							else {
-								echo("40");
+								echo("25");
 							}
 							?>" />
 							<br />
@@ -602,7 +602,7 @@ if ($start_install == true) {
 								echo($poroto[14]); 
 							}
 							else {
-								echo("12");
+								echo("16");
 							}
 							?>" />
 							<br />

@@ -52,7 +52,7 @@ define("OUTPUT_OTHER_HOSTS","25");	//Limit for how many hosts to read off the st
 define("OUTPUT_OTHER_URLS",	"10");	//Limit for how many URLs to read off the stored file (For 'other' networks).
 /////////////////////////////////////////////////
 ///Expire  Control:
-define("EXPIRE_HOSTS",		"12");	//Maximum number of hours a host can be in the cache.
+define("EXPIRE_HOSTS",		"16");	//Maximum number of hours a host can be in the cache.
 define("EXPIRE_URLS",		"24");	//Maximum number of hours a URL can be in the cache.
 define("EXPIRE_BAD_GWCS",	"48");	//Number of hours a URL can be blocked.
 define("EXTEND_ADDS",		"72");	//Number of hours a manually added URL can be in the cache.

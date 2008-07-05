@@ -157,21 +157,6 @@ switch ($kad_settings) {
 	default:
 		$kad_active = false;
 }
-////////UDP Check:
-/*if ($udp_settings == false) {
-	$udp_settings = UDP;
-}
-$udp_settings = strtolower($udp_settings);
-switch ($udp_settings) {
-	case "yes":
-		$udp_active = true;
-		break;
-	case "no":
-		$udp_active = false;
-		break;
-	default:
-		$udp_active = false;
-}*/
 ////////Timeout Check:
 if ($timeout_settings == false) {
 	$timeout_settings = TIMEOUT;
@@ -183,29 +168,7 @@ else {
 	$timeout_time = $timeout_settings;
 }
 ////////Single Thread Check (Not Used Anymore):
-////The Settings.php define:
-//define("SINGLE_THREAD",		"yes");	//If "yes" this cache will process threads one at a time (*Enable If Corruption Occurs*) - (EX: Duplicate URLs Listed For The Same Network)
-////The Single Thread Check:
-/*if ($thread_settings == false) {
-	$thread_settings = SINGLE_THREAD;
-}
-switch ($thread_settings) {
-	case "yes":
-		$single_thread = true;
-		break;
-	case "no":
-		$single_thread = false;
-		break;
-	default:*/
-		$single_thread = true;
-//}
-//Creating The "Shared" File... (Obsolete)
-/*if(file_exists("tracking/thread_track.dat") == false) {
-	$createo = fopen("tracking/thread_track.dat", "x");
-	flock($createo, LOCK_EX);
-	flock($createo, LOCK_UN);
-	fclose($createo);
-}*/
+	$single_thread = true;	//On Always Now
 ////////Poisoning Check:
 if ($poisoning_settings == false) {
 	$poisoning_settings = POISONING;
