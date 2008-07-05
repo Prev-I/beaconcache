@@ -31,7 +31,7 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 			elseif ($info_field_3 == "rejected_url") {			//Rejected URL (*DISABLED*)
 				$output .= "Rejected URL"."\r\n";
 			}
-			if ($info_field_3 == "invalid_ip") {				//Invalid IP
+			elseif ($info_field_3 == "invalid_ip") {				//Invalid IP
 				$output .= "Invalid IP"."\r\n";
 			}
 			elseif ($info_field_3 == "invalid_url") {			//Invalid URL
@@ -47,7 +47,7 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 	}
 	elseif ($info_field_1 == "bad") {
 	//WARNINGS
-		elseif ($info_field_2 == "warning") {
+		if ($info_field_2 == "warning") {
 			$output .= "WARNING: ";
 			if ($info_field_3 == "early") {						//Too Early
 				$output .= "You came back too early"."\r\n";
