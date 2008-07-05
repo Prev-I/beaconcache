@@ -452,6 +452,9 @@ if ($cache_spec == "1") {
 					$output_g1_hosts_num2 = $output_g1_hosts_num;
 				}
 				for ($g = $g1_output_offset_host; $g < $output_g1_hosts_num2;) {
+					if ($g1_ip_hosts_read[$g1_output_offset_host] == null) {
+						$pong_g1_output .= "0.0.0.0:0";		//If no hosts exist!
+					}
 					if ($g1_ip_hosts_read[$g] == null) {
 						//$g = $output_g1_hosts_num;	//To get out of the loop.
 						break;						//To get out of the loop.
