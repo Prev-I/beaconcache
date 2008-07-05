@@ -59,9 +59,9 @@
 						set_error_handler("canwrite_question");	
 						$problematic = false;
 						if (function_exists("fsockopen") == true) {
-							$url_1 = "google.com";
-							$url_2 = "digg.com";
-							$url_3 = "aol.com";
+							$url_1 = "google.com/";
+							$url_2 = "digg.com/";
+							$url_3 = "aol.com/";
 							$eighty = 80;
 							$fsock_test = @fsockopen($url_1, $eighty, $errno, $errstr, 60);
 							if ($fsock_test == false) {
