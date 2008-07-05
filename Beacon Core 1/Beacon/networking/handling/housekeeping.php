@@ -38,46 +38,48 @@ $obtain_gnutella2 = null;
 		else {
 			$universal_max_host_size = $oth_max_host_size;
 		}
-		$control_reader3 = fopen($which_net."/hosts/store.dat", "r+");
-		flock($control_reader3, LOCK_EX);
-		$obtain_gnutella = file($which_net."/hosts/store.dat");
-		$gnutella_counter = count($obtain_gnutella);
-		foreach ($obtain_gnutella as $hold_val) {
-			$obtain_gnutella2 .= $hold_val;
-		}
-		if ($gnutella_counter >= 1) {
-			$marker = 0;
-			$marker2 = 0;
-			foreach ($obtain_gnutella as $list_point) {
-				$second_point[$marker] = $list_point;
-				list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker], $leaflets[$marker]) = explode("|", $second_point[$marker]);
-				for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
-					if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
-						$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
+		if ($which_net == true) {
+			$control_reader3 = fopen($which_net."/hosts/store.dat", "r+");
+			flock($control_reader3, LOCK_EX);
+			$obtain_gnutella = file($which_net."/hosts/store.dat");
+			$gnutella_counter = count($obtain_gnutella);
+			foreach ($obtain_gnutella as $hold_val) {
+				$obtain_gnutella2 .= $hold_val;
+			}
+			if ($gnutella_counter >= 1) {
+				$marker = 0;
+				$marker2 = 0;
+				foreach ($obtain_gnutella as $list_point) {
+					$second_point[$marker] = $list_point;
+					list($third_point[$marker], $age[$marker], $cluster_fluster[$marker], $engine[$marker], $date_sve[$marker], $leaflets[$marker]) = explode("|", $second_point[$marker]);
+					for ($double_check22 = $gnutella_counter; $double_check22 >= 0; $double_check22--) {
+						if ($third_point[$marker] == true && $obtain_gnutella2 == true) {
+							$ip_check_stri1 = substr_count($obtain_gnutella2, $third_point[$marker]);
+						}
+						if ($ip_check_stri1 >= 2) {
+							$age[$marker] = 1;
+						}
 					}
-					if ($ip_check_stri1 >= 2) {
-						$age[$marker] = 1;
+					$marker++;
+				}
+				if ($gnutella_counter > $universal_max_host_size) {
+					$subtract_anti = $gnutella_counter - $universal_max_host_size;
+				}
+				else {
+					$subtract_anti = 0;
+				}
+				$marker2 = $subtract_anti;
+				ftruncate($control_reader3, 0);
+				for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
+					$ager[$marker2] = time() - $age[$marker2];
+					if ($ager[$marker2] < $expire_host) {
+						fwrite($control_reader3, $second_point[$marker2]);
 					}
+					$marker2++;
 				}
-				$marker++;
+				flock($control_reader3, LOCK_UN);
+				fclose($control_reader3);
 			}
-			if ($gnutella_counter > $universal_max_host_size) {
-				$subtract_anti = $gnutella_counter - $universal_max_host_size;
-			}
-			else {
-				$subtract_anti = 0;
-			}
-			$marker2 = $subtract_anti;
-			ftruncate($control_reader3, 0);
-			for ($restrict = $marker; $restrict > $subtract_anti; $restrict--) {
-				$ager[$marker2] = time() - $age[$marker2];
-				if ($ager[$marker2] < $expire_host) {
-					fwrite($control_reader3, $second_point[$marker2]);
-				}
-				$marker2++;
-			}
-			flock($control_reader3, LOCK_UN);
-			fclose($control_reader3);
 		}
 	}
 }
@@ -112,7 +114,7 @@ $obtain_gnutella2 = null;
 		else {
 			$universal_max_url_size = $oth_max_url_size;
 		}
-		elseif ($which_net == true) {
+		if ($which_net == true) {
 			$control_reader6 = fopen($which_net."/caches/good/store.dat", "r+");
 			flock($control_reader6, LOCK_EX);
 			$obtain_gnutella = file($which_net."/caches/good/store.dat");
