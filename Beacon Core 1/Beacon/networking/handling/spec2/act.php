@@ -1729,7 +1729,8 @@ if ($cache_spec == "2") {
 			$k_k = count($getting_caches_g1);
 			$count_offset_url = $k_k;
 			if (empty($getting_hosts_g1) == true && empty($getting_caches_g1) == true) {
-				$pong_g1_output .= "i|NO-URL-NO-HOSTS";
+				$pong_g1_output .= "i|NO-URL-NO-HOSTS\r\n";
+				$pong_g1_output .= "h|0.0.0.0:0\r\n";
 			}
 			else {
 				while ($k >= 0) {
@@ -1760,6 +1761,7 @@ if ($cache_spec == "2") {
 							if ($g1_ip_hosts_read[$g1_output_offset_host] == null) {
 								$pong_g1_output .= "i|NO-HOSTS\r\n";
 								$pong_g1_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
+								$pong_g1_output .= "h|0.0.0.0:0\r\n";
 							}
 							if ($g1_ip_hosts_read[$g] == null) {
 								//$g = $output_g1_hosts_num;	//To get out of the loop.
@@ -1818,6 +1820,7 @@ if ($cache_spec == "2") {
 						if ($g1_ip_hosts_read[$g1_output_offset_host] == null) {
 							$pong_g1_output .= "i|NO-HOSTS\r\n";
 							$pong_g1_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella hosts exist!
+							$pong_g1_output .= "h|0.0.0.0:0\r\n";
 						}
 						if ($g1_ip_hosts_read[$g] == null) {
 							//$g = $output_g1_hosts_num;	//To get out of the loop.
@@ -1893,7 +1896,8 @@ if ($cache_spec == "2") {
 			$gh_gh = count($getting_caches_g2);
 			$count_offset_url = $gh_gh;
 			if (empty($getting_hosts_g2) == true && empty($getting_caches_g2) == true) {
-				$pong_g2_output .= "i|NO-URL-NO-HOSTS";
+				$pong_g2_output .= "i|NO-URL-NO-HOSTS\r\n";
+				$pong_g2_output .= "h|0.0.0.0:0\r\n";
 			}
 			else {
 				while ($gh >= 0) {
@@ -1924,6 +1928,7 @@ if ($cache_spec == "2") {
 							if ($g2_ip_hosts_read[$g2_output_offset_host] == null) {
 								$pong_g2_output .= "i|NO-HOSTS\r\n";
 								$pong_g2_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
+								$pong_g2_output .= "h|0.0.0.0:0\r\n";
 							}
 							if ($g2_ip_hosts_read[$i] == null) {
 								//$i = $output_g2_hosts_num;	//To get out of the loop.
@@ -1982,6 +1987,7 @@ if ($cache_spec == "2") {
 						if ($g2_ip_hosts_read[$g2_output_offset_host] == null) {
 							$pong_g2_output .= "i|NO-HOSTS\r\n";
 							$pong_g2_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No gnutella2 hosts exist!
+							$pong_g2_output .= "h|0.0.0.0:0\r\n";
 						}
 						if ($g2_ip_hosts_read[$i] == null) {
 							//$i = $output_g2_hosts_num;	//To get out of the loop.
@@ -2057,7 +2063,8 @@ if ($cache_spec == "2") {
 			$gh_gh = count($getting_caches_kad);
 			$count_offset_url = $gh_gh;
 			if (empty($getting_hosts_kad) == true && empty($getting_caches_kad) == true) {
-				$pong_kad_output .= "i|NO-URL-NO-HOSTS";
+				$pong_kad_output .= "i|NO-URL-NO-HOSTS\r\n";
+				$pong_kad_output .= "h|0.0.0.0:0\r\n";
 			}
 			else {
 				while ($gh >= 0) {
@@ -2088,6 +2095,7 @@ if ($cache_spec == "2") {
 							if ($kad_ip_hosts_read[$kad_output_offset_host] == null) {
 								$pong_kad_output .= "i|NO-HOSTS\r\n";
 								$pong_kad_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No kad hosts exist!
+								$pong_kad_output .= "h|0.0.0.0:0\r\n";
 							}
 							if ($kad_ip_hosts_read[$i] == null) {
 								//$i = $output_kad_hosts_num;	//To get out of the loop.
@@ -2146,6 +2154,7 @@ if ($cache_spec == "2") {
 						if ($kad_ip_hosts_read[$kad_output_offset_host] == null) {
 							$pong_kad_output .= "i|NO-HOSTS\r\n";
 							$pong_kad_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No kad hosts exist!
+							$pong_kad_output .= "h|0.0.0.0:0\r\n";
 						}
 						if ($kad_ip_hosts_read[$i] == null) {
 							//$i = $output_kad_hosts_num;	//To get out of the loop.
@@ -2221,7 +2230,8 @@ if ($cache_spec == "2") {
 			$gh_gh = count($getting_caches_oth);
 			$count_offset_url = $gh_gh;
 			if (empty($getting_hosts_oth) == true && empty($getting_caches_oth) == true) {
-				$pong_oth_output .= "i|NO-URL-NO-HOSTS";
+				$pong_oth_output .= "i|NO-URL-NO-HOSTS\r\n";
+				$pong_oth_output .= "h|0.0.0.0:0\r\n";
 			}
 			else {
 				while ($gh >= 0) {
@@ -2252,6 +2262,7 @@ if ($cache_spec == "2") {
 							if ($oth_ip_hosts_read[$oth_output_offset_host] == null) {
 								$pong_oth_output .= "i|NO-HOSTS\r\n";
 								$pong_oth_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No other networks hosts exist!
+								$pong_oth_output .= "h|0.0.0.0:0\r\n";
 							}
 							if ($oth_ip_hosts_read[$i] == null) {
 								//$i = $output_oth_hosts_num;	//To get out of the loop.
@@ -2310,6 +2321,7 @@ if ($cache_spec == "2") {
 						if ($oth_ip_hosts_read[$oth_output_offset_host] == null) {
 							$pong_oth_output .= "i|NO-HOSTS\r\n";
 							$pong_oth_output .= "i|No ".$which_gnutella." hosts detected\r\n";	//No other networks hosts exist!
+							$pong_oth_output .= "h|0.0.0.0:0\r\n";
 						}
 						if ($oth_ip_hosts_read[$i] == null) {
 							//$i = $output_oth_hosts_num;	//To get out of the loop.
