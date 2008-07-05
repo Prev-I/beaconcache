@@ -27,14 +27,14 @@ if (function_exists("phpversion") == true) {
 	}
 }
 //Testing For File Creating / Writing:
-if (function_exists("fopen") == true) {
-	if(file_exists("setup/test.dat") == false) {
-		$acc = fopen("setup/test.dat", "x");
+if (function_exists("fopen") == true) {				//Does fopen exist?
+	if(file_exists("setup/test.dat") == false) {	//Does this file exist?
+		$acc = fopen("setup/test.dat", "x");		//Create the test file.
 		flock($acc, LOCK_EX);
 		flock($acc, LOCK_UN);
 		fclose($acc);
 	}
-	if (file_exists("setup/test.dat") != true) {
+	if (file_exists("setup/test.dat") != true) {	//Does this file exist?
 		trigger_error("Beacon Cache Failed To Create A Test File!", 512);
 	}
 }
@@ -107,9 +107,9 @@ else {
 }
 //Server Address Combinations (80 or non-80):
 if ($curr_port == 80) {
-	$this_cache_detect = $curr_name.$curr_location;
+	$this_cache_detect = $curr_name.$curr_location;			//Port 80, no appending of the ":80"
 }
-elseif ($curr_port != 80) {
+elseif ($curr_port != 80) {									//Appending port format ":XXX"
 	$this_cache_detect = $curr_name.":".$curr_port.$curr_location;
 }
 //User-Agent Grab:
@@ -117,15 +117,22 @@ if (isset($_SERVER["HTTP_USER_AGENT"]) == true) {			//User Agent Of A Given Clie
 	$user_agent_super_glob = $_SERVER["HTTP_USER_AGENT"];
 }
 else {
-	$user_agent_super_glob = "blankuseragent";				//No IP updates allowed from the unknown!
+	$user_agent_super_glob = "blankuseragent";				//No IP updates allowed from the unknown! (That name is passed later into validation.php to prevent IP updates from the unknown)
 }
 //If Moved (Give 301):
 if ($cacheaddress != false) {
-	$cache_me = explode("://", $cacheaddress);
-	if($this_cache_detect != $cache_me[1]) {
-		header("HTTP/1.1 301 Moved Permanently");		//"The Cache Address Has Been Moved" Response
+	if (stripos($cacheaddress, "://") == true) {			//Detecting The Protocol string.
+		$cache_me = explode("://", $cacheaddress);
+		if($this_cache_detect != $cache_me[1]) {			//Address With Protocol Given Compare
+			header("HTTP/1.1 301 Moved Permanently");		//"The Cache Address Has Been Moved" Response
+			header("Location: ".$cacheaddress);
+			exit;
+		}
+	}
+	elseif ($this_cache_detect != $cacheaddress) {			//Plain Address Given Compare
+		header("HTTP/1.1 301 Moved Permanently");			//"The Cache Address Has Been Moved" Response
 		header("Location: ".$cacheaddress);
-		die();
+		exit;
 	}
 }
 ?>

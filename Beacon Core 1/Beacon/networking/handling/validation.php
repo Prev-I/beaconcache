@@ -3,24 +3,23 @@
 //##Extension Of Variable Validation:
 //#####################
 ////////Blocking Browser Updates(IE, Firefox, etc.):
-function browser_check() {
+function browser_check($user_gnut_agent) {
 	$name_browsed = false;
-	if (isset($_SERVER["HTTP_USER_AGENT"]) == true) {
-		$user_gnut_agent = $_SERVER["HTTP_USER_AGENT"];
-		$user_find = stristr($user_gnut_agent, "mozilla");
-		$user_find2 = stristr($user_gnut_agent, "gecko");
-		$user_find3 = stristr($user_gnut_agent, "MSIE");
-		$user_find4 = stristr($user_gnut_agent, "windows");
-		$user_find5 = stristr($user_gnut_agent, "firefox");
-		$user_find6 = stristr($user_gnut_agent, "opera");
-		$user_find7 = stristr($user_gnut_agent, "blankuseragent");
-		if ($user_find == true || $user_find2 == true || $user_find3 == true || $user_find4 == true || $user_find5 == true || $user_find6 == true || $user_find7 == true) {
-			$name_browsed = true;
-		}
+	$user_find = stristr($user_gnut_agent, "mozilla");
+	$user_find2 = stristr($user_gnut_agent, "gecko");
+	$user_find3 = stristr($user_gnut_agent, "MSIE");
+	$user_find4 = stristr($user_gnut_agent, "windows");
+	$user_find5 = stristr($user_gnut_agent, "firefox");
+	$user_find6 = stristr($user_gnut_agent, "opera");
+	$user_find7 = stristr($user_gnut_agent, "blankuseragent");
+	if ($user_find == true || $user_find2 == true || $user_find3 == true || $user_find4 == true || $user_find5 == true || $user_find6 == true || $user_find7 == true) {
+		return true;	//Browser detected - no IP updates allowed
 	}
-	return $name_browsed;
+	else {
+		return false;	//No browser detected :)
+	}
 }
-$browser_decider = browser_check();
+$browser_decider = browser_check($user_agent_super_glob);
 if ($browser_decider == true && $local_override == false) {
 	if ($ip_inprocessing == true) {
 		save_warning();
