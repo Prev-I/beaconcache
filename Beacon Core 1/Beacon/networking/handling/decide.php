@@ -197,10 +197,12 @@ $date_sve_reada = gmdate("m/d/Y g:i:s A");
 $client_engine = $client." ".$version;
 ////////Validating the net variable as 'other network.'
 $other_net_known_check = false;
-foreach($other_networks as $other_net_known) {
-	$other_net_known = strtolower($other_net_known);
-	if ($other_net_known == $which_gnutella) {
-		$other_net_known_check = true;
+if ($other_networks_active == true) {
+	foreach($other_networks as $other_net_known) {
+		$other_net_known = strtolower($other_net_known);
+		if ($other_net_known == $which_gnutella) {
+			$other_net_known_check = true;
+		}
 	}
 }
 ?>
