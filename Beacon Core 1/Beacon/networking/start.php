@@ -120,14 +120,12 @@ else {
 	$user_agent_super_glob = "blankuseragent";				//No IP updates allowed from the unknown!
 }
 //If Moved (Give 301):
-if($cacheaddress != "") {
-	if($cacheaddress != "http://") {
-		$cache_me = explode("://", $cacheaddress);
-		if($this_cache_detect != $cache_me[1]) {
-			header("HTTP/1.1 301 Moved Permanently");		//"The Cache Address Has Been Moved" Response
-			header("Location: ".$cacheaddress);
-			die();
-		}
+if ($cacheaddress != false) {
+	$cache_me = explode("://", $cacheaddress);
+	if($this_cache_detect != $cache_me[1]) {
+		header("HTTP/1.1 301 Moved Permanently");		//"The Cache Address Has Been Moved" Response
+		header("Location: ".$cacheaddress);
+		die();
 	}
 }
 ?>
