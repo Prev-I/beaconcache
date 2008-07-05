@@ -87,7 +87,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 	}
 	elseif ($info_field_1 == "bad") {
 	//WARNINGS
-		elseif ($info_field_2 == "warning") {
+		if ($info_field_2 == "warning") {
 			if ($info_field_3 == "early") {												//Too Early
 				$output .= "I|WARNING|CLIENT|EARLY"."\r\n";
 			}
