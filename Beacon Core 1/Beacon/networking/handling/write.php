@@ -4,85 +4,26 @@
 //#############
 ///#########################Saving The Hosts:
 function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $clustering_in, $timeout_list, $engine, $date_stamp, $leafy) {
-	if ($timeout_list == false) {
-		$timeout_list = 86400;
-	}
 	if ($host == true) {
-//##############Processing Gnutella
-		if ($gnutella_typing == "gnutella") {
-			if(file_exists("gnutella/hosts/store.dat") == false) {
-				$altcreate = fopen("gnutella/hosts/store.dat", "x");
-				flock($altcreate, LOCK_EX);
-				flock($altcreate, LOCK_UN);
-				fclose($altcreate);
-			}
-			$altreader1 = fopen("gnutella/hosts/store.dat", "a");
-			flock($altreader1, LOCK_EX);
-			if ($clustering_in == false) {
-				fwrite($altreader1, $host."|".$host_age."|none|".$engine."|".$date_stamp."|".$leafy."\r\n");
-			}
-			elseif ($clustering_in == true && $clustering_in != null) {
-				fwrite($altreader1, $host."|".$host_age."|".$clustering_in."|".$engine."|".$date_stamp."|".$leafy."\r\n");
-			}
-			flock($altreader1, LOCK_UN);
-			fclose($altreader1);
-		}
-//##############Processing Gnutella2
-		elseif ($gnutella_typing == "gnutella2") {
-			if(file_exists("gnutella2/hosts/store.dat") == false) {
-				$create2 = fopen("gnutella2/hosts/store.dat", "x");
-				flock($create2, LOCK_EX);
-				flock($create2, LOCK_UN);
-				fclose($create2);
-			}
-			$reader2 = fopen("gnutella2/hosts/store.dat", "a");
-			flock($reader2, LOCK_EX);
-			if ($clustering_in == false) {
-				fwrite($reader2, $host."|".$host_age."|none|".$engine."|".$date_stamp."|".$leafy."\r\n");
-			}
-			elseif ($clustering_in == true && $clustering_in != null) {
-				fwrite($reader2, $host."|".$host_age."|".$clustering_in."|".$engine."|".$date_stamp."|".$leafy."\r\n");
-			}
-			flock($reader2, LOCK_UN);
-			fclose($reader2);
-		}
-//##############Processing Kad
-		elseif ($gnutella_typing == "kad") {
-			if(file_exists("kad/hosts/store.dat") == false) {
-				$create2 = fopen("kad/hosts/store.dat", "x");
-				flock($create2, LOCK_EX);
-				flock($create2, LOCK_UN);
-				fclose($create2);
-			}
-			$reader2 = fopen("kad/hosts/store.dat", "a");
-			flock($reader2, LOCK_EX);
-			if ($clustering_in == false) {
-				fwrite($reader2, $host."|".$host_age."|none|".$engine."|".$date_stamp."|".$leafy."\r\n");
-			}
-			elseif ($clustering_in == true && $clustering_in != null) {
-				fwrite($reader2, $host."|".$host_age."|".$clustering_in."|".$engine."|".$date_stamp."|".$leafy."\r\n");
-			}
-			flock($reader2, LOCK_UN);
-			fclose($reader2);
-		}
-//##############Processing 'other networks'
-		else {
+//##############Processing Given Network:
+		if ($gnutella_typing == true) {
+			$gnutella_typing = strtolower($gnutella_typing);
 			if(file_exists($gnutella_typing."/hosts/store.dat") == false) {
-				$create2 = fopen($gnutella_typing."/hosts/store.dat", "x");
-				flock($create2, LOCK_EX);
-				flock($create2, LOCK_UN);
-				fclose($create2);
+				$create = fopen($gnutella_typing."/hosts/store.dat", "x");
+				flock($create, LOCK_EX);
+				flock($create, LOCK_UN);
+				fclose($create);
 			}
-			$reader2 = fopen($gnutella_typing."/hosts/store.dat", "a");
-			flock($reader2, LOCK_EX);
+			$reader = fopen($gnutella_typing."/hosts/store.dat", "a");
+			flock($reader, LOCK_EX);
 			if ($clustering_in == false) {
-				fwrite($reader2, $host."|".$host_age."|none|".$engine."|".$date_stamp."|".$leafy."\r\n");
+				fwrite($reader, $host."|".$host_age."|none|".$engine."|".$date_stamp."|".$leafy."\r\n");
 			}
 			elseif ($clustering_in == true && $clustering_in != null) {
-				fwrite($reader2, $host."|".$host_age."|".$clustering_in."|".$engine."|".$date_stamp."|".$leafy."\r\n");
+				fwrite($reader, $host."|".$host_age."|".$clustering_in."|".$engine."|".$date_stamp."|".$leafy."\r\n");
 			}
-			flock($reader2, LOCK_UN);
-			fclose($reader2);
+			flock($reader, LOCK_UN);
+			fclose($reader);
 		}
 	}
 }
@@ -90,65 +31,21 @@ function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $lim
 ///#########################Saving The Good URLs:
 //##############
 function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $timeout_list2, $engine, $date_stamp, $pong_http_response) {
-	if ($timeout_list2 == false) {
-		$timeout_list2 = 86400;
-	}
 	if ($alt_cache_url == true) {
-//##############Processing Gnutella
-		if ($gnutella_typing2 == "gnutella") {
-			if(file_exists("gnutella/caches/good/store.dat") == false) {
-				$create3 = fopen("gnutella/caches/good/store.dat", "x");
-				flock($create3, LOCK_EX);
-				flock($create3, LOCK_UN);
-				fclose($create3);
-			}
-			$reader3 = fopen("gnutella/caches/good/store.dat", "a");
-			flock($reader3, LOCK_EX);
-			fwrite($reader3, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
-			flock($reader3, LOCK_UN);
-			fclose($reader3);
-		}
-//##############Processing Gnutella2
-		elseif ($gnutella_typing2 == "gnutella2") {
-			if(file_exists("gnutella2/caches/good/store.dat") == false) {
-				$create4 = fopen("gnutella2/caches/good/store.dat", "x");
-				flock($create4, LOCK_EX);
-				flock($create4, LOCK_UN);
-				fclose($create4);
-			}
-			$reader4 = fopen("gnutella2/caches/good/store.dat", "a");
-			flock($reader4, LOCK_EX);
-			fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
-			flock($reader4, LOCK_UN);
-			fclose($reader4);
-		}
-//##############Processing Kad
-		elseif ($gnutella_typing2 == "kad") {
-			if(file_exists("kad/caches/good/store.dat") == false) {
-				$create4 = fopen("kad/caches/good/store.dat", "x");
-				flock($create4, LOCK_EX);
-				flock($create4, LOCK_UN);
-				fclose($create4);
-			}
-			$reader4 = fopen("kad/caches/good/store.dat", "a");
-			flock($reader4, LOCK_EX);
-			fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
-			flock($reader4, LOCK_UN);
-			fclose($reader4);
-		}
-//##############Processing 'other networks'
-		else {
+//##############Processing Given Network:
+		if ($gnutella_typing2 == true) {
+			$gnutella_typing2 = strtolower($gnutella_typing2);
 			if(file_exists($gnutella_typing2."/caches/good/store.dat") == false) {
-				$create4 = fopen($gnutella_typing2."/caches/good/store.dat", "x");
-				flock($create4, LOCK_EX);
-				flock($create4, LOCK_UN);
-				fclose($create4);
+				$create = fopen($gnutella_typing2."/caches/good/store.dat", "x");
+				flock($create, LOCK_EX);
+				flock($create, LOCK_UN);
+				fclose($create);
 			}
-			$reader4 = fopen($gnutella_typing2."/caches/good/store.dat", "a");
-			flock($reader4, LOCK_EX);
-			fwrite($reader4, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
-			flock($reader4, LOCK_UN);
-			fclose($reader4);
+			$reader = fopen($gnutella_typing2."/caches/good/store.dat", "a");
+			flock($reader, LOCK_EX);
+			fwrite($reader, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
+			flock($reader, LOCK_UN);
+			fclose($reader);
 		}
 	}
 }
