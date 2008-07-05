@@ -6,6 +6,13 @@
 if ($gwc_php != "yes") {
 	die("Partial Execution NOT Allowed");
 }
+//Initializing some variables
+$ip_inprocessing_cutout = null;
+$banned_ip_update = false;
+$banned_ip_inc = false;
+if (isset($local_override) == false) {
+	$local_override = false;
+}
 //Filtering some bad IP updates out:
 if ($local_override == false) {
 	include "setup/config/ip_blocklist.php";

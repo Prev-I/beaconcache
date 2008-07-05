@@ -13,6 +13,9 @@ function control_ip($which_net, $g1_max_host_size, $g2_max_host_size, $kad_max_h
 if ($expire_host == false) {
 	$expire_host = 86400;
 }
+//Initializing some variables
+$escape = 0;
+$obtain_gnutella2 = null;
 //Making sure files exist...
 	if(file_exists($which_net."/hosts/store.dat") == false) {
 		$altcreate2 = fopen($which_net."/hosts/store.dat", "x");
@@ -205,6 +208,9 @@ function control_url($which_net, $g1_max_url_size, $g2_max_url_size, $kad_max_ur
 if ($expire_url == false) {
 	$expire_url = 86400;
 }
+//Initializing some variables
+$escape = 0;
+$obtain_gnutella2 = null;
 //Making sure files exist...
 	if(file_exists($which_net."/caches/good/store.dat") == false) {
 		$altcreate2 = fopen($which_net."/caches/good/store.dat", "x");

@@ -6,6 +6,10 @@
 if ($gwc_php != "yes") {
 	die("Partial Execution NOT Allowed");
 }
+//Initializing some variables
+if (isset($local_override) == false) {
+	$local_override = false;
+}
 /////Checking for local override:
 if ($local_override == false) {
 ////////Blocking MUTE_net On Spec 1 (Can Be Used On Spec 2):
