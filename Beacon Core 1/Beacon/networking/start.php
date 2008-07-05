@@ -6,6 +6,17 @@
 if ($gwc_php != "yes") {
 	die("Partial Execution NOT Allowed");
 }
+/////////////////////////////////////////////////
+////////////////////////////Cache Name Processing:
+$cache_build_full1 = CACHE_NAME." ".CACHE_VERSION;	//Combining the name and version.
+if (CACHE_BUILD != "") {
+	$cache_build_full1 .= " ".CACHE_BUILD;			//Combining the status (alpha / beta)
+}
+define("CACHE_FULL",	$cache_build_full1);		//Name And Version Number Combined
+$this_cache = CACHE_NAME;							//Just The Name
+$just_cache_vs = CACHE_VERSION;						//Just The Version
+$cache_ver = CACHE_FULL;							//Name And Version Number
+$very_short_name = CACHE_PING;						//Vendor Code For This Cache
 ///////////////////////Checking Environment:
 //Detecting PHP Version:
 if (function_exists("phpversion") == true) {

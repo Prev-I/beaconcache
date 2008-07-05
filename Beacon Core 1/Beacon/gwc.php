@@ -7,13 +7,11 @@
 /////////////////////////////////////////////////
 ////////////////////////////Cache Name And Version:
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
-define("CACHE_VERSION",	"0.5.5.0");					//Version number of this cache.
+define("CACHE_VERSION",	"0.5.5.1");					//Version number of this cache.
 define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
-define("CACHE_FULL",	CACHE_NAME." ".CACHE_VERSION."".CACHE_BUILD);	//Name And Version Number Combined
-$this_cache = CACHE_NAME;							//Just The Name
-$just_cache_vs = CACHE_VERSION;						//Just The Version
-$cache_ver = CACHE_FULL;							//Name And Version Number
-$very_short_name = "BCON";							//Vendor Code For This Cache
+define("CACHE_PING", 	"BCON");					//Vendor Code For This Cache
+/////////////////////////////////////////////////
+//Variable used to 'access' files:
 $gwc_php = "yes";									//To Prevent Partial Executions
 /////////////////////////////////////////////////
 //Error Control:

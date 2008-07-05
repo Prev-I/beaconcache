@@ -69,10 +69,10 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 				$output .= "i|warning|You came back too early"."\r\n";			//Too Early
 			}
 			elseif ($info_field_3 == "rejected_ip") {							//Rejected IP
-				$output .= "i|update|warning|bad host"."\r\n";
+				$output .= "i|update|warning|HOST|bad"."\r\n";
 			}
 			elseif ($info_field_3 == "rejected_url") {							//Rejected URL
-				$output .= "i|update|warning|bad url"."\r\n";
+				$output .= "i|update|warning|URL|bad"."\r\n";
 			}
 		}
 	}
