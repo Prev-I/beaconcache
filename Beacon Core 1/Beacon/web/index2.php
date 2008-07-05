@@ -157,10 +157,10 @@ function replace_ping_code($name) {
 	<body bgcolor="#EAFFEA">
 <?php
 //Super Awesome Information:    :P
-echo("<!--Your IP: ".$incoming_ip." -->");
-echo("<!--Detected Cache URL: ".$this_cache_detect." -->");
-echo("<!--Set Cache URL: ".$cacheaddress." -->");
-echo("<!--Your User-Agent: ".$user_agent_super_glob." -->");
+echo("<!--Your IP: ".$incoming_ip." -->\r\n");
+echo("<!--Detected Cache URL: ".$this_cache_detect." -->\r\n");
+echo("<!--Set Cache URL: ".$cacheaddress." -->\r\n");
+echo("<!--Your User-Agent: ".$user_agent_super_glob." -->\r\n");
 ?>
 	<br />
 	<div align="center">
