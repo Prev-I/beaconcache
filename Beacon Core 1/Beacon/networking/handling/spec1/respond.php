@@ -17,7 +17,7 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 			$output .= "PONG ".$cache_ver."\r\n";				//PONG Beacon Cache X.X.X
 		}
 		else {
-			log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.1 ping mishandled"."\r\n");
+			log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec.1 ping mishandled"."\r\n");
 		}
 	}
 ///Update
@@ -48,8 +48,11 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 				$output .= "IP already updated"."\r\n";
 			}
 			else {
-				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.1 warning mishandled"."\r\n");
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec.1 update - warning - mishandled"."\r\n");
 			}
+		}
+		else {
+			log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec.1 update - mishandled"."\r\n");
 		}
 	}
 	elseif ($info_field_1 == "bad") {
@@ -75,7 +78,7 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 				$output .= "Invalid Format"."\r\n";
 			}
 			else {
-				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.1 warning mishandled"."\r\n");
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec.1 bad - warning - mishandled"."\r\n");
 			}
 		}
 		elseif ($info_field_2 == "error") {
@@ -84,9 +87,15 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 				$output .= "Network not supported"."\r\n";
 			}
 			else {
-				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.1 warning mishandled"."\r\n");
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec.1 bad - error - mishandled"."\r\n");
 			}
 		}
+		else {
+			log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec.1 bad - mishandled"."\r\n");
+		}
+	}
+	else {
+		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec.1 no grouping - mishandled"."\r\n");
 	}
 	return $output;
 }
@@ -98,7 +107,7 @@ function output_url_old($alt_cache) {
 		return $output;
 	}
 	else {
-		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - URL output mishandled"."\r\n");
+		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec. 1 URL output mishandled"."\r\n");
 		return false;
 	}
 }
@@ -110,7 +119,7 @@ function output_host_old($host) {
 		return $output;
 	}
 	else {
-		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - Host output mishandled"."\r\n");
+		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec. 1 Host output mishandled"."\r\n");
 		return false;
 	}
 }

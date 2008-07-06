@@ -39,7 +39,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 				$output .= "I|pong|".$cache_ver."\r\n";													//No Core Networks
 			}
 			else {
-				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - Missing spec. 2 ping combination"."\r\n");
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) Missing spec. 2 ping combination"."\r\n");
 			}
 			if ($other_nets_iftrue == true) {
 				$output .= "I|"."other-nets";
@@ -48,6 +48,9 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 				}
 				$output .= "\r\n";
 			}
+		}
+		else {
+			log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec. 2 pong mishandled"."\r\n");
 		}
 	}
 ///Update
@@ -88,8 +91,11 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 				$output .= "I|update|"."OK"."|URL|WARNING|INVALID"."\r\n";
 			}
 			else {
-				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.2 warning mishandled"."\r\n");
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec. 2 update - warning - mishandled"."\r\n");
 			}
+		}
+		else {
+			log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec. 2 update - mishandled"."\r\n");
 		}
 	}
 	elseif ($info_field_1 == "bad") {
@@ -98,7 +104,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 			if ($info_field_3 == "early") {												//Too Early
 				$output .= "I|WARNING|CLIENT|EARLY"."\r\n";
 			}
-			if ($info_field_3 == "network") {											//Wrong Network
+			elseif ($info_field_3 == "network") {											//Wrong Network
 				$output .= "I|net-not-supported"."\r\n";
 			}
 			elseif ($info_field_3 == "banned") {										//Client Banned
@@ -114,9 +120,15 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 				$output .= "I|WARNING|CLIENT|REQUEST|INVALID"."\r\n";
 			}
 			else {
-				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.2 warning mishandled"."\r\n");
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec. 2 bad - warning - mishandled"."\r\n");
 			}
 		}
+		else {
+			log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec.2 bad - mishandled"."\r\n");
+		}
+	}
+	else {
+		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec.2 no grouping - mishandled"."\r\n");
 	}
 	return $output;
 }
@@ -134,7 +146,7 @@ function output_url($alt_cache, $age) {
 		return $output;
 	}
 	else {
-		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - URL output mishandled"."\r\n");
+		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec. 2 URL output mishandled"."\r\n");
 		return false;
 	}
 }
@@ -162,7 +174,7 @@ function output_host($host, $age, $cluster) {
 		return $output;
 	}
 	else {
-		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - Host output mishandled"."\r\n");
+		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec. 2 Host output mishandled"."\r\n");
 		return false;
 	}
 }
