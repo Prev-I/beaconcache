@@ -73,7 +73,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 				$output .= "I|update|"."OK"."|GOOD"."\r\n";
 			}
 		}
-		if ($info_field_2 == "ok_safe") {
+		elseif ($info_field_2 == "ok_safe") {
 			$output = "OK"."\r\n";
 		}
 	//WARNINGS
