@@ -883,6 +883,21 @@ switch ($shuffle_urls_settings) {
 }
 //####################Log Errors Variables Check:
 //#######Log Major Errors.
+if ($log_script_settings == false) {
+	$log_script_settings = SCRIPT_ERRORS;
+}
+$log_script_settings = strtolower($log_script_settings);
+switch ($log_script_settings) {
+	case "yes":
+		$log_php_active = true;
+		break;
+	case "no":
+		$log_php_active = false;
+		break;
+	default:
+		$log_php_active = false;
+}
+//#######Log Major Errors.
 if ($log_major_settings == false) {
 	$log_major_settings = MAJOR_ERRORS;
 }

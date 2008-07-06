@@ -225,6 +225,10 @@ if ($start_install == true) {
 	$submitter51 = $_POST["remote_upd"];
 		$submitter51 = remove_escapes_installer($submitter51);
 		$final_installer_write .= $submitter51;
+		$final_installer_write .= "|";
+	$submitter52 = $_POST["log_script"];
+		$submitter52 = remove_escapes_installer($submitter52);
+		$final_installer_write .= $submitter52;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -706,6 +710,16 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<label for="log_script">Log Script Errors?:</label>
+							<input type="text" id="log_script" name="log_script" value="<?php 
+							if ($poroto[51] == true) {	
+								echo($poroto[51]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
 							<label for="log_major">Log Major Errors?:</label>
 							<input type="text" id="log_major" name="log_major" value="<?php 
 							if ($poroto[29] == true) {	
@@ -882,6 +896,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Enable The ovr=1 Variable? - ".$poroto[20].$red2);
 	echo($red1." Enable Host Shuffling? - ".$poroto[42].$red2);
 	echo($red1." Enable URL Shuffling? - ".$poroto[43].$red2);
+	echo($red1." Log Script Errors? - ".$poroto[51].$red2);
 	echo($red1." Log Major Errors? - ".$poroto[29].$red2);
 	echo($red1." Log Minor Errors? - ".$poroto[30].$red2);
 	echo($red1." Maximum Log Size Each Before Splitting? - ".$poroto[40].$red2);

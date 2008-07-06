@@ -87,5 +87,6 @@ if (empty($xio_scan) != true && $rep_installer_active == false) {
 	$output_oth_hosts_num = $poroto[48];
 	$output_oth_urls_settings = $poroto[49];
 	$remote_update_selfurl = $poroto[50];
+	$log_script_settings = $poroto[51];
 }
 ?>

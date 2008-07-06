@@ -70,6 +70,7 @@ define("SHUFFLE_HOSTS",		"yes");	//Shuffle Output for the hosts.
 define("SHUFFLE_URLS",		"yes");	//Shuffle Output for the URLs.
 /////////////////////////////////////////////////
 ///Logging Control:
+define("SCRIPT_ERRORS",		"yes");	//Should this cache log script errors?
 define("MAJOR_ERRORS",		"no");	//Should this cache log major errors?
 define("MINOR_ERRORS",		"no");	//Should this cache log minor errors?
 define("LOG_SPLIT",			"250");	//How big shall the maximum size of a log file be before splitting (In Kilobytes)?

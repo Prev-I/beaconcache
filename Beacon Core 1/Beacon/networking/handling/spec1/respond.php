@@ -9,11 +9,15 @@
 //###########
 //////////////////Informational Response:
 function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $info_field_2, $info_field_3) {
+	global $log_size_split, $log_php_active;
 ///Pong
 	if ($info_field_1 == "pong") {
 	//Version Pong
 		if ($info_field_2 == "version") {
 			$output .= "PONG ".$cache_ver."\r\n";				//PONG Beacon Cache X.X.X
+		}
+		else {
+			log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.1 ping mishandled"."\r\n");
 		}
 	}
 ///Update
@@ -43,6 +47,9 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 			elseif ($info_field_3 == "ip_already") {			//IP Already In The Cache
 				$output .= "IP already updated"."\r\n";
 			}
+			else {
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.1 warning mishandled"."\r\n");
+			}
 		}
 	}
 	elseif ($info_field_1 == "bad") {
@@ -64,27 +71,34 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 			elseif ($info_field_3 == "banned") {				//Banned client name!
 				$output .= "Client BANNED"."\r\n";
 			}
+			else {
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.1 warning mishandled"."\r\n");
+			}
 		}
 	}
 	return $output;
 }
 //////////////////URLs:
 function output_url_old($alt_cache) {
+	global $log_size_split, $log_php_active;
 	if ($alt_cache == true) {
 		$output = $alt_cache;									//Outputting URLs
 		return $output;
 	}
 	else {
+		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - URL output mishandled"."\r\n");
 		return false;
 	}
 }
 //////////////////Hosts:
 function output_host_old($host) {
+	global $log_size_split, $log_php_active;
 	if ($host == true) {
 		$output = $host;										//Outputting IPs
 		return $output;
 	}
 	else {
+		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - Host output mishandled"."\r\n");
 		return false;
 	}
 }

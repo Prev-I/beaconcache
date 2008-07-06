@@ -13,6 +13,7 @@ elseif ($cache_spec == "none") {
 }
 else {
 //Default To Web View...
+log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - track.php: cache_spec is bad (not: 1, 2, or none)"."\r\n");
 }
 //####If Client IS Flooding:
 if ($flood_active == true) {

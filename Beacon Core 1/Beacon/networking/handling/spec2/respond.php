@@ -9,6 +9,7 @@
 //###########
 //////////////////I - Informational Response:
 function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_ver, $info_field_1, $info_field_2, $info_field_3, $other_nets_iftrue, $other_networks) {
+	global $log_size_split, $log_php_active;
 ///Pong
 	if ($info_field_1 == "pong") {
 	//Version Pong
@@ -36,6 +37,9 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 			}
 			elseif($g1_iftrue != "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue != "kad" && $other_nets_iftrue == true) {
 				$output .= "I|pong|".$cache_ver."\r\n";													//No Core Networks
+			}
+			else {
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - Missing spec. 2 ping combination"."\r\n");
 			}
 			if ($other_nets_iftrue == true) {
 				$output .= "I|"."other-nets";
@@ -83,6 +87,9 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 			elseif ($info_field_3 == "invalid_url") {									//Rejected URL
 				$output .= "I|update|"."OK"."|URL|WARNING|INVALID"."\r\n";
 			}
+			else {
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.2 warning mishandled"."\r\n");
+			}
 		}
 	}
 	elseif ($info_field_1 == "bad") {
@@ -103,6 +110,9 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 			elseif ($info_field_3 == "bad_req") {										//Invalid Request (Not in use / static text in place still)
 				$output .= "I|WARNING|CLIENT|REQUEST|INVALID"."\r\n";
 			}
+			else {
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.2 warning mishandled"."\r\n");
+			}
 		}
 		elseif ($info_field_2 == "error") {
 			//Static text in use for now
@@ -112,6 +122,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 }
 //////////////////U - URLs:
 function output_url($alt_cache, $age) {
+	global $log_size_split, $log_php_active;
 	if ($alt_cache == true) {
 		$output = "U|".$alt_cache;
 		if ($age == true) {
@@ -123,11 +134,13 @@ function output_url($alt_cache, $age) {
 		return $output;
 	}
 	else {
+		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - URL output mishandled"."\r\n");
 		return false;
 	}
 }
 //////////////////H - Hosts:
 function output_host($host, $age, $cluster) {
+	global $log_size_split, $log_php_active;
 	if ($host == true) {
 		$output = "H|".$host;
 		if ($cluster == false) {
@@ -149,6 +162,7 @@ function output_host($host, $age, $cluster) {
 		return $output;
 	}
 	else {
+		log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - Host output mishandled"."\r\n");
 		return false;
 	}
 }
