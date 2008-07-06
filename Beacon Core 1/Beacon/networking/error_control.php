@@ -10,9 +10,11 @@ function limit_err_beacon($errno, $errstr, $errfile, $errline) {
 		log_php_err($log_size_split, $log_php_active, $runtime_erra);
 	}
 	elseif ($errno == 2) {
-		//echo ("ERROR: (Run-Time Warning) - (Code - ".$errno." / Response - ".$errstr.")<br />\r\n");
-		/*Warnings are suppressed due to a bug in PHP that fetches a warning on no-connect to a non-existent website during fsockopen() function operations 
-		where the @ is supposed to suppress its warnings and such, but gives a warning when custom error reporting is present!*/
+		$runtime_errab = "ERROR: (Run-Time Warning) - (Code - ".$errno." / Response - ".$errstr." / File - ".$errfile." / Line - ".$errline.")<br />\r\n";
+		if (stripos($errstr, "getaddrinfo") == false && stripos($errstr, "unable to connect") == false) {	//Suppressing fsockopen() errors
+			echo ($runtime_errab);
+			log_php_err($log_size_split, $log_php_active, $runtime_errab);
+		}
 	}
 	elseif ($errno == 4) {
 		$runtime_errb = "ERROR: (Compile-Time Parser Error) - (Code - ".$errno." / Response - ".$errstr." / File - ".$errfile." / Line - ".$errline.")<br />\r\n";
