@@ -1671,7 +1671,7 @@ if ($cache_spec == "2") {
 		else {
 			save_warning();
 			log_minor($log_size_split, $log_minor_active, "NET Disabled / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-			die("ERROR: Network not supported\r\n"."I|net-not-supported\r\n");
+			die(output_info_old($g1_callout, $g2_callout, "", "bad", "error", "network").output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "network", $other_networks_active, $other_networks));
 		}
 //#############################################################################################END Updates
 	}
@@ -2350,7 +2350,7 @@ if ($cache_spec == "2") {
 		else {
 			save_warning();
 			log_minor($log_size_split, $log_minor_active, "NET Disabled / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-			die("ERROR: Network not supported\r\n"."I|net-not-supported\r\n");
+			die(output_info_old($g1_callout, $g2_callout, "", "bad", "error", "network").output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "network", $other_networks_active, $other_networks));
 		}
 //#############################################################################################END Requests
 	}
@@ -2429,13 +2429,13 @@ if ($cache_spec == "2") {
 	if ($hostfile == false && $urlfile == false && $do_request == false && $statfile == false && $do_ping == false && $give_info == false && $add_support == false && $ping == false) {
 		save_warning();
 		log_minor($log_size_split, $log_minor_active, "Incomplete Request / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-		die("WARNING: Invalid Format\r\n"."I|warning|Invalid Format\r\n");
+		die(output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "bad_req", $other_networks_active, $other_networks));
 	}
 //WTF - Incomplete Update... :P
 	elseif ($do_ping == true && $ip_inprocessing == false && $cache_url_inprocessing == false) {
 		save_warning();
 		log_minor($log_size_split, $log_minor_active, "Incomplete Update / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-		die("WARNING: Invalid Format\r\n"."I|warning|Invalid Format\r\n");
+		die(output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "bad_req", $other_networks_active, $other_networks));
 	}
 }
 ?>

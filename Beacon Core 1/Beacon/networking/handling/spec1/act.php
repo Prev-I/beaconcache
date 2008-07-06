@@ -524,14 +524,14 @@ if ($cache_spec == "1") {
 	else {
 		save_warning();
 		log_minor($log_size_split, $log_minor_active, "NET Disabled / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-		die("ERROR: Network not supported\r\n");
+		die(output_info_old($g1_callout, $g2_callout, "", "bad", "error", "network"));
 	}
 //WTF - Incomplete Request... :P
 	if ($hostfile == false && $urlfile == false && $bffile == false && $statfile == false && $ping == false) {
 		if ($cache_url_inprocessing == false && $ip_inprocessing == false) {
 			save_warning();
 			log_minor($log_size_split, $log_minor_active, "Incomplete Request / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-			die("WARNING: Invalid Format\r\n");
+			die(output_info_old($g1_callout, $g2_callout, "", "bad", "warning", "format"));
 		}
 	}
 }

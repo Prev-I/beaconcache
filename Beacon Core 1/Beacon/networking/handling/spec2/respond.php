@@ -98,6 +98,9 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 			if ($info_field_3 == "early") {												//Too Early
 				$output .= "I|WARNING|CLIENT|EARLY"."\r\n";
 			}
+			if ($info_field_3 == "network") {											//Wrong Network
+				$output .= "I|net-not-supported"."\r\n";
+			}
 			elseif ($info_field_3 == "banned") {										//Client Banned
 				$output .= "I|WARNING|CLIENT|BANNED"."\r\n";
 			}
@@ -107,15 +110,12 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 			elseif ($info_field_3 == "cli_missing") {									//Client Name Missing / Bad
 				$output .= "I|WARNING|CLIENT|REQUEST|CLIENT|INVALID"."\r\n";
 			}
-			elseif ($info_field_3 == "bad_req") {										//Invalid Request (Not in use / static text in place still)
+			elseif ($info_field_3 == "bad_req") {										//Invalid Request
 				$output .= "I|WARNING|CLIENT|REQUEST|INVALID"."\r\n";
 			}
 			else {
 				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.2 warning mishandled"."\r\n");
 			}
-		}
-		elseif ($info_field_2 == "error") {
-			//Static text in use for now
 		}
 	}
 	return $output;

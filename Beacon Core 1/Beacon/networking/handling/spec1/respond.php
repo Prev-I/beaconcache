@@ -35,7 +35,7 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 			elseif ($info_field_3 == "rejected_url") {			//Rejected URL (*DISABLED*)
 				$output .= "Rejected URL"."\r\n";
 			}
-			elseif ($info_field_3 == "invalid_ip") {				//Invalid IP
+			elseif ($info_field_3 == "invalid_ip") {			//Invalid IP
 				$output .= "Invalid IP"."\r\n";
 			}
 			elseif ($info_field_3 == "invalid_url") {			//Invalid URL
@@ -70,6 +70,18 @@ function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $inf
 			}
 			elseif ($info_field_3 == "banned") {				//Banned client name!
 				$output .= "Client BANNED"."\r\n";
+			}
+			elseif ($info_field_3 == "format") {				//Bad Request!
+				$output .= "Invalid Format"."\r\n";
+			}
+			else {
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.1 warning mishandled"."\r\n");
+			}
+		}
+		elseif ($info_field_2 == "error") {
+			$output .= "ERROR: ";
+			if ($info_field_3 == "network") {						//Wrong Network
+				$output .= "Network not supported"."\r\n";
 			}
 			else {
 				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - spec.1 warning mishandled"."\r\n");
