@@ -415,7 +415,7 @@ function read_clients($throttle) {
 					$total++;
 					break;
 				}
-				case "AMUS": {
+				/*case "AMUS": {
 					$amus++;
 					$total++;
 					break;
@@ -424,7 +424,7 @@ function read_clients($throttle) {
 					$fnet++;
 					$total++;
 					break;
-				}
+				}*/
 				case "KIWI": {
 					$kiwi++;
 					$total++;
@@ -445,16 +445,16 @@ function read_clients($throttle) {
 					$total++;
 					break;
 				}
-				case "ARES": {
-					$ares++;
+				case "GNZL": {
+					$gnzl++;
 					$total++;
 					break;
 				}
-				case "AP2P": {
+				/*case "AP2P": {
 					$ap2p++;
 					$total++;
 					break;
-				}
+				}*/
 				case "GCII": {	//PHPGnuCacheII GWC
 					$test++;
 					$total++;
@@ -581,10 +581,7 @@ function read_clients($throttle) {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gtk-gnutella.sourceforge.net/en/?page=news\">GTK Gnutella</a>:</td><td bgcolor=\"#ECECEC\"> ".$gtkg."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://acqlite.sourceforge.net/\">Acqlite</a>:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.acquisitionp2p.com/\">Acquisition</a>:</td><td bgcolor=\"#ECECEC\"> ".$acqx."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://aresgalaxy.sourceforge.net/\">Ares</a>:</td><td bgcolor=\"#ECECEC\"> ".$ares."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AMUS:</td><td bgcolor=\"#ECECEC\"> ".$amus."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">FNET:</td><td bgcolor=\"#ECECEC\"> ".$fnet."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">AP2P:</td><td bgcolor=\"#ECECEC\"> ".$ap2p."</td></tr>\r\n";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnoozle:</td><td bgcolor=\"#ECECEC\"> ".$gnzl."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gcachescan.jonatkins.com/\">GWC Scan</a>:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>\r\n";
 	//$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://crawler.trillinux.org/\">Aenea Hub Scan</a>:</td><td bgcolor=\"#ECECEC\"> ".$aene."</td></tr>\r\n";
