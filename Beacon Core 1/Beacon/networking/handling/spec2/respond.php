@@ -10,6 +10,7 @@
 //////////////////I - Informational Response:
 function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_ver, $info_field_1, $info_field_2, $info_field_3, $other_nets_iftrue, $other_networks) {
 	global $log_size_split, $log_php_active;
+	$output = null;
 ///Pong
 	if ($info_field_1 == "pong") {
 	//Version Pong
@@ -72,7 +73,7 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 			}
 		}
 		elseif ($info_field_2 == "ok_safe") {
-			$output = "OK"."\r\n";
+			$output .= "OK"."\r\n";
 		}
 	//WARNINGS
 		elseif ($info_field_2 == "warning") {
