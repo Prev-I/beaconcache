@@ -227,6 +227,9 @@ if ($display == "main") {	//Main
 ?>
 					</td>
 				</tr>
+<?php
+	}
+?>
 				<tr align="left">
 					<td class="color3">
 						<b>Cache Build: </b><font color="#FF7777"><?php echo($cache_ver); ?></font>
