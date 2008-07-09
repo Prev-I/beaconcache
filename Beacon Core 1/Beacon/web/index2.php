@@ -4,32 +4,32 @@ if ($gwc_php != "yes") {
 	die("Partial Execution NOT Allowed");
 }
 ////////Redirection For The URL-ADD:
-	if (isset($_POST["urladd"]) == true) {
-		$submitter = $_POST["urladd"];
-		header("Location: http://".$this_cache_detect."?net=gnutella&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter);
-		exit;
-	}
-	if (isset($_POST["urladd2"]) == true) {
-		$submitter2 = $_POST["urladd2"];
-		header("Location: http://".$this_cache_detect."?net=gnutella2&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter2);
-		exit;
-	}
-	if (isset($_POST["urladd3"]) == true) {
-		$submitter3 = $_POST["urladd3"];
-		header("Location: http://".$this_cache_detect."?net=kad&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter3);
-		exit;
-	}
-	if ($other_nets_callout == "other-nets") {
-		$oth_count_hhg = 4;
-		foreach($other_networks as $other_ch_nt_ll) {
-			if (isset($_POST["urladd".$oth_count_hhg]) == true) {
-				$submitter_oth = $_POST["urladd".$oth_count_hhg];
-				header("Location: http://".$this_cache_detect."?net=".$other_ch_nt_ll."&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter_oth);
-				exit;
-			}
-			$oth_count_hhg++;
+if (isset($_POST["urladd"]) == true) {
+	$submitter = $_POST["urladd"];
+	header("Location: http://".$this_cache_detect."?net=gnutella&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter);
+	exit;
+}
+if (isset($_POST["urladd2"]) == true) {
+	$submitter2 = $_POST["urladd2"];
+	header("Location: http://".$this_cache_detect."?net=gnutella2&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter2);
+	exit;
+}
+if (isset($_POST["urladd3"]) == true) {
+	$submitter3 = $_POST["urladd3"];
+	header("Location: http://".$this_cache_detect."?net=kad&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter3);
+	exit;
+}
+if ($other_nets_callout == "other-nets") {
+	$oth_count_hhg = 4;
+	foreach($other_networks as $other_ch_nt_ll) {
+		if (isset($_POST["urladd".$oth_count_hhg]) == true) {
+			$submitter_oth = $_POST["urladd".$oth_count_hhg];
+			header("Location: http://".$this_cache_detect."?net=".$other_ch_nt_ll."&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter_oth);
+			exit;
 		}
+		$oth_count_hhg++;
 	}
+}
 function replace_code($name) {
 	//Client Name Conversion:
 	$name = str_ireplace("GNZL" , "Gnoozle", $name);
@@ -84,7 +84,7 @@ function replace_code($name) {
 	return $name;
 }
 function replace_ping_code($name) {
-	//GWC Name Conversion:
+	//GWC PONG Name Conversion:
 	$name = str_ireplace("PgGWC" , "<a href=\"http://gwc.monnsta.net/\">PgGWC</a>", $name);
 	$name = str_ireplace("GWebCache" , "<a href=\"http://www.gnucleus.com/gwebcache/\">GWebCache</a>", $name);
 	$name = str_ireplace("PHPGnuCacheII" , "<a href=\"http://gwcii.sourceforge.net/\">PHPGnuCacheII</a>", $name);
@@ -99,30 +99,25 @@ function replace_ping_code($name) {
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <!--Begin XHTML Sequence-->
 <?php
-	///Checking for what view to display...
-		//Main
-		if (isset($_GET['netmain']) == true) {
-			$display = "main";			//Main
-		}
-		//Host Listings
-		else if (isset($_GET['nethost']) == true) {
-			$display = "hosts";			//Host Listings
-		}
-		//Url Listings
-		else if (isset($_GET['neturl']) == true) {
-			$display = "urls";			//URL Listings
-		}
-		//Statistics
-		else if (isset($_GET['webstats']) == true) {
-			$display = "stats";			//Statistics
-		}
-		//Support
-		else if (isset($_GET['netsupp']) == true) {
-			$display = "support";		//Support
-		}
-		else {
-			$display = "main";			//Main
-		}
+///Checking for what view to display...
+if (isset($_GET['netmain']) == true) {
+	$display = "main";			//Main
+}
+else if (isset($_GET['nethost']) == true) {
+	$display = "hosts";			//Host Listings
+}
+else if (isset($_GET['neturl']) == true) {
+	$display = "urls";			//URL Listings
+}
+else if (isset($_GET['webstats']) == true) {
+	$display = "stats";			//Statistics
+}
+else if (isset($_GET['netsupp']) == true) {
+	$display = "support";		//Support
+}
+else {
+	$display = "main";			//Main
+}
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
