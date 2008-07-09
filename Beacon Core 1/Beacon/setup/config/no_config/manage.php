@@ -44,6 +44,9 @@ if ($other_networks_active == true) {
 ////Checking Other Networks Directories
 	if (isset($other_networks) == true) {
 		foreach($other_networks as $other_net_known) {
+			if ($other_net_known == "") {
+				die("Beacon Cache misconfigured: Empty 'other-network' array (inside setup/config/other_networks.php).<br />\r\n Please disable the other-networks option or correct the problem.\r\n");
+			}
 			$other_net_known = strtolower($other_net_known);
 			if(file_exists($other_net_known) == false) {
 				mkdir($other_net_known);

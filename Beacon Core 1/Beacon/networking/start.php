@@ -67,7 +67,7 @@ if ($kad_active == true) {
 else {
 	$kad_callout = false;									//Kad Disabled
 }
-if ($other_networks_active == true && isset($other_networks) == true) {
+if ($other_networks_active == true) {
 	$other_nets_callout = "other-nets";						//Other Networks Enabled
 }
 else {
