@@ -248,10 +248,8 @@ if ($display == "main") {	//Main
 			$network_total_arr[] = "Kad";
 		}
 		if ($other_nets_callout == "other-nets") {
-			if (isset($other_networks) == true) {
-				foreach($other_networks as $extended_networkaa) {
-					$network_total_arr[] = $extended_networkaa;
-				}
+			foreach($other_networks as $extended_networkaa) {
+				$network_total_arr[] = $extended_networkaa;
 			}
 		}
 		$imploded_all_nets = implode(", ", $network_total_arr);
