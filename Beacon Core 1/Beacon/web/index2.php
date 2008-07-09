@@ -164,311 +164,317 @@ echo("<!--Detected Cache URL: ".$this_cache_detect." -->\r\n");
 echo("<!--Set Cache URL: ".$cacheaddress." -->\r\n");
 echo("<!--Your User-Agent: ".$user_agent_super_glob." -->\r\n");
 ?>
-	<br />
-	<div align="center">
-		<table bgcolor="#CCCCCC">
-			<tr align="left">
-				<td class="color1">
-					<font size="+2">
-						<b><span style="color: #0000CC"> Beacon Cache </span><span style="color: #BA0000">Web Cache System</span></b>
-					</font>
-				</td>
-			</tr>
-			<tr align="left">
-				<td class="light1">
-					<a href="?netmain=1" class="nulled">Main</a> /
-					<a href="?nethost=1" class="nulled">Hosts</a> /
-					<a href="?neturl=1" class="nulled">Alternative Caches</a> /
-					<a href="?webstats=1" class="nulled">Cache Stats</a> /
-					<a href="?netsupp=1" class="nulled">Support</a>
-				</td>
-			</tr>
+		<br />
+		<div align="center">
+			<table bgcolor="#CCCCCC">
+				<tr align="left">
+					<td class="color1">
+						<font size="+2">
+							<b><span style="color: #0000CC"> Beacon Cache </span><span style="color: #BA0000">Web Cache System</span></b>
+						</font>
+					</td>
+				</tr>
+				<tr align="left">
+					<td class="light1">
+						<a href="?netmain=1" class="nulled">Main</a> /
+						<a href="?nethost=1" class="nulled">Hosts</a> /
+						<a href="?neturl=1" class="nulled">Alternative Caches</a> /
+						<a href="?webstats=1" class="nulled">Cache Stats</a> /
+						<a href="?netsupp=1" class="nulled">Support</a>
+					</td>
+				</tr>
 <?php
 if ($display == "stats") {	//Cache Stats
-if ($stats_active == true) {
-if(file_exists("info/statistics/requests_total.dat") == false) {
-		$stahhghha = fopen("info/statistics/requests_total.dat", "w");
-		flock($stahhghha, LOCK_EX);
-		flock($stahhghha, LOCK_UN);
-		fclose($stahhghha);
-}
-$stats = fopen("info/statistics/requests_total.dat", "r+");
-flock($stats, LOCK_EX);
-$stats_total = file("info/statistics/requests_total.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-if(file_exists("info/statistics/extended_total.dat") == false) {
-		$stahhghhaw = fopen("info/statistics/extended_total.dat", "w");
-		flock($stahhghhaw, LOCK_EX);
-		flock($stahhghhaw, LOCK_UN);
-		fclose($stahhghhaw);
-}
-$stats = fopen("info/statistics/extended_total.dat", "r+");
-flock($stats, LOCK_EX);
-$stats_ext = file("info/statistics/extended_total.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-$stats_hour = stats_hour();
-$stats_update = stats_update();
-if(file_exists("info/statistics/warnings.dat") == false) {
-		$stajkljkljl = fopen("info/statistics/warnings.dat", "w");
-		flock($stajkljkljl, LOCK_EX);
-		flock($stajkljkljl, LOCK_UN);
-		fclose($stajkljkljl);
-}
-$stats = fopen("info/statistics/warnings.dat", "r+");
-flock($stats, LOCK_EX);
-$warnings_cou = file("info/statistics/warnings.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-$warnings_carry = $warnings_cou[0];
-if(file_exists("info/statistics/poison.dat") == false) {
-		$stajkljkljffdd = fopen("info/statistics/poison.dat", "w");
-		flock($stajkljkljffdd, LOCK_EX);
-		flock($stajkljkljffdd, LOCK_UN);
-		fclose($stajkljkljffdd);
-}
-if ($poisoning_active == true) {
-	$stats = fopen("info/statistics/poison.dat", "r+");
-	flock($stats, LOCK_EX);
-	$poisoning_cou = file("info/statistics/poison.dat");
-	flock($stats, LOCK_UN);
-	fclose($stats);
-	$poisoning_carry = $poisoning_cou[0];
-}
-else {
-	$poisoning_carry = "<font color=\"red\"> OFF</font>\r\n";
-}
-if ($flood_active == true) {
-	$flood_iftrue = "<font color=\"green\"> ON</font>\r\n";
-}
-else {
-	$flood_iftrue = "<font color=\"red\"> OFF</font>\r\n";
-}
+	if ($stats_active == true) {
+		if (file_exists("info/statistics/requests_total.dat") == false) {
+			$stahhghha = fopen("info/statistics/requests_total.dat", "w");
+			flock($stahhghha, LOCK_EX);
+			flock($stahhghha, LOCK_UN);
+			fclose($stahhghha);
+		}
+		$stats = fopen("info/statistics/requests_total.dat", "r+");
+		flock($stats, LOCK_EX);
+		$stats_total = file("info/statistics/requests_total.dat");
+		flock($stats, LOCK_UN);
+		fclose($stats);
+		if (file_exists("info/statistics/extended_total.dat") == false) {
+			$stahhghhaw = fopen("info/statistics/extended_total.dat", "w");
+			flock($stahhghhaw, LOCK_EX);
+			flock($stahhghhaw, LOCK_UN);
+			fclose($stahhghhaw);
+		}
+		$stats = fopen("info/statistics/extended_total.dat", "r+");
+		flock($stats, LOCK_EX);
+		$stats_ext = file("info/statistics/extended_total.dat");
+		flock($stats, LOCK_UN);
+		fclose($stats);
+		$stats_hour = stats_hour();
+		$stats_update = stats_update();
+		if (file_exists("info/statistics/warnings.dat") == false) {
+			$stajkljkljl = fopen("info/statistics/warnings.dat", "w");
+			flock($stajkljkljl, LOCK_EX);
+			flock($stajkljkljl, LOCK_UN);
+			fclose($stajkljkljl);
+		}
+		$stats = fopen("info/statistics/warnings.dat", "r+");
+		flock($stats, LOCK_EX);
+		$warnings_cou = file("info/statistics/warnings.dat");
+		flock($stats, LOCK_UN);
+		fclose($stats);
+		$warnings_carry = $warnings_cou[0];
+		if (file_exists("info/statistics/poison.dat") == false) {
+			$stajkljkljffdd = fopen("info/statistics/poison.dat", "w");
+			flock($stajkljkljffdd, LOCK_EX);
+			flock($stajkljkljffdd, LOCK_UN);
+			fclose($stajkljkljffdd);
+		}
+		if ($poisoning_active == true) {
+			$stats = fopen("info/statistics/poison.dat", "r+");
+			flock($stats, LOCK_EX);
+			$poisoning_cou = file("info/statistics/poison.dat");
+			flock($stats, LOCK_UN);
+			fclose($stats);
+			$poisoning_carry = $poisoning_cou[0];
+		}
+		else {
+			$poisoning_carry = "<font color=\"red\"> OFF</font>\r\n";
+		}
+		if ($flood_active == true) {
+			$flood_iftrue = "<font color=\"green\"> ON</font>\r\n";
+		}
+		else {
+			$flood_iftrue = "<font color=\"red\"> OFF</font>\r\n";
+		}
 ?>
-			<tr align="left">
-				<td class="color2">
-					<b>Cache Stats:</b>
-				</td>
-			</tr>
-			<tr align="left">
-				<td bgcolor="#DBDBDB">
-					<b>General Stats:</b>
-					<br />
-				</td>
-			</tr>
-			<tr align="left">
-				<td bgcolor="#FFFFFF">
-					<u>Total Hits:</u>
+				<tr align="left">
+					<td class="color2">
+						<b>Cache Stats:</b>
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#DBDBDB">
+						<b>General Stats:</b>
+						<br />
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<u>Total Hits:</u>
 <?php
-if(file_exists("info/statistics/spec1.dat") == false) {
-	$stahkhk = fopen("info/statistics/spec1.dat", "w");
-	flock($stahkhk, LOCK_EX);
-	flock($stahkhk, LOCK_UN);
-	fclose($stahkhk);
-}
-$stats = fopen("info/statistics/spec1.dat", "r+");
-flock($stats, LOCK_EX);
-$read1 = file("info/statistics/spec1.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-if(file_exists("info/statistics/spec2.dat") == false) {
-	$stahkhka = fopen("info/statistics/spec2.dat", "w");
-	flock($stahkhka, LOCK_EX);
-	flock($stahkhka, LOCK_UN);
-	fclose($stahkhka);
-}
-$stats = fopen("info/statistics/spec2.dat", "r+");
-flock($stats, LOCK_EX);
-$read2 = file("info/statistics/spec2.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-$hits_tota_add = $read1[0] + $read2[0];
-echo($hits_tota_add);
+		if(file_exists("info/statistics/spec1.dat") == false) {
+			$stahkhk = fopen("info/statistics/spec1.dat", "w");
+			flock($stahkhk, LOCK_EX);
+			flock($stahkhk, LOCK_UN);
+			fclose($stahkhk);
+		}
+		$stats = fopen("info/statistics/spec1.dat", "r+");
+		flock($stats, LOCK_EX);
+		$read1 = file("info/statistics/spec1.dat");
+		flock($stats, LOCK_UN);
+		fclose($stats);
+		if(file_exists("info/statistics/spec2.dat") == false) {
+			$stahkhka = fopen("info/statistics/spec2.dat", "w");
+			flock($stahkhka, LOCK_EX);
+			flock($stahkhka, LOCK_UN);
+			fclose($stahkhka);
+		}
+		$stats = fopen("info/statistics/spec2.dat", "r+");
+		flock($stats, LOCK_EX);
+		$read2 = file("info/statistics/spec2.dat");
+		flock($stats, LOCK_UN);
+		fclose($stats);
+		$hits_tota_add = $read1[0] + $read2[0];
+		echo($hits_tota_add);
 ?>
-
-				</td>
-			</tr>
-			<tr align="left">
-				<td bgcolor="#FFFFFF">
-					<u>Total Core Requests:</u>
-					<?php
-					if ($stats_total[0] > 0) { echo ($stats_total[0]);
-					}else{
-					echo "0";
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<u>Total Core Requests:</u> <?php
+					if ($stats_total[0] > 0) {
+						echo ($stats_total[0]);
 					}
-					?>
-
-				</td>
-			</tr>
-			<tr align="left">
-				<td bgcolor="#FFFFFF">
-					<u>Core Requests An Hour:</u> <?php
-					if ($stats_hour > 0) { echo ($stats_hour);
-					}else{
-					echo "0";
+					else {
+						echo "0";
 					}
-					?>
-				</td>
-			</tr>
-			<tr align="left">
-				<td bgcolor="#FFFFFF">
-					<u>Core Requests A Minute:</u> <?php
+?>
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<u>Core Requests An Hour:</u> <?php
+					if ($stats_hour > 0) {
+						echo ($stats_hour);
+					}
+					else {
+						echo "0";
+					}
+?>
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<u>Core Requests A Minute:</u> <?php
 					if ($stats_hour > 0) {
 						$per_minu_rnd = $stats_hour / 60;
 						$per_minu_rnd2 = round($per_minu_rnd, 8);
 						echo ($per_minu_rnd2);
 					}
-					else{
+					else {
 						echo "0";
 					}
-					?>
-				</td>
-			</tr>
-			<tr align="left">
-				<td bgcolor="#FFFFFF">
-					<u>Extended Requests Total:</u> <?php
-					if ($stats_ext[0] > 0) { echo ($stats_ext[0]);
-					}else{
-					echo "0";
+?>
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<u>Extended Requests Total:</u> <?php
+					if ($stats_ext[0] > 0) {
+						echo ($stats_ext[0]);
 					}
-					?>
-				</td>
-			</tr>
-			<tr align="left">
-				<td bgcolor="#FFFFFF">
-					<u>Updates An Hour:</u> <?php
-					if ($stats_update > 0) { echo ($stats_update);
-					}else{
-					echo "0";
+					else {
+						echo "0";
 					}
-					?>
-				</td>
-			</tr>
-			<tr align="left">
-				<td bgcolor="#FFFFFF">
-					<u>Total Warnings:</u> <?php
-					if ($warnings_carry > 0) { echo ($warnings_carry);
-					}else{
-					echo "0";
+?>
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<u>Updates An Hour:</u> <?php
+					if ($stats_update > 0) {
+						echo ($stats_update);
 					}
-					?>
-				</td>
-			</tr>
-			<tr align="left">
-				<td bgcolor="#FFFFFF">
-					<u>Total Poisoning Prevents:</u> <?php
+					else {
+						echo "0";
+					}
+?>
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<u>Total Warnings:</u> <?php
+					if ($warnings_carry > 0) {
+						echo ($warnings_carry);
+					}
+					else {
+						echo "0";
+					}
+?>
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<u>Total Poisoning Prevents:</u> <?php
 					if ($poisoning_carry > 0) {
-					echo ("<font color=\"red\">".$poisoning_carry."</font>\r\n");
-					}else{
-					echo ("<font color=\"red\">"."0"."</font>\r\n");
+						echo ("<font color=\"red\">".$poisoning_carry."</font>\r\n");
 					}
-					?>
-				</td>
-			</tr>
-			<tr align="left">
-				<td bgcolor="#FFFFFF">
-					<u>Flood Protection:</u> <?php
-					echo ($flood_iftrue);
-					?>
-				</td>
-			</tr>
-			<tr align="left">
-				<td bgcolor="#FFFFFF">
-					<br />
-<p><b>Total GWC "Specification" Judgements:</b></p>
-<table>
-	<tr align="left">
-		<td bgcolor="#DDDDFF">
-			Spec. 1:
-		</td>
-		<td bgcolor="#DDDDFF">
-			Spec. 2:
-		</td>
-	</tr>
-	<tr align="left">
-		<td bgcolor="#ECECEC">
-<?php
-if(file_exists("info/statistics/spec1.dat") == false) {
-	$stahkhk = fopen("info/statistics/spec1.dat", "w");
-	flock($stahkhk, LOCK_EX);
-	flock($stahkhk, LOCK_UN);
-	fclose($stahkhk);
-}
-$stats = fopen("info/statistics/spec1.dat", "r+");
-flock($stats, LOCK_EX);
-$read1 = file("info/statistics/spec1.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-echo($read1[0]);
+					else {
+						echo ("<font color=\"red\">"."0"."</font>\r\n");
+					}
 ?>
-		</td>
-		<td bgcolor="#ECECEC">
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<u>Flood Protection:</u> <?php echo ($flood_iftrue); ?>
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<br />
+						<p><b>Total GWC "Specification" Judgements:</b></p>
+						<table>
+							<tr align="left">
+								<td bgcolor="#DDDDFF">
+									Spec. 1:
+								</td>
+								<td bgcolor="#DDDDFF">
+									Spec. 2:
+								</td>
+							</tr>
+							<tr align="left">
+								<td bgcolor="#ECECEC">
 <?php
-if(file_exists("info/statistics/spec2.dat") == false) {
-	$stahkh = fopen("info/statistics/spec2.dat", "w");
-	flock($stahkh, LOCK_EX);
-	flock($stahkh, LOCK_UN);
-	fclose($stahkh);
-}
-$stats = fopen("info/statistics/spec2.dat", "r+");
-flock($stats, LOCK_EX);
-$read2 = file("info/statistics/spec2.dat");
-flock($stats, LOCK_UN);
-fclose($stats);
-echo($read2[0]);
+		if(file_exists("info/statistics/spec1.dat") == false) {
+			$stahkhk = fopen("info/statistics/spec1.dat", "w");
+			flock($stahkhk, LOCK_EX);
+			flock($stahkhk, LOCK_UN);
+			fclose($stahkhk);
+		}
+		$stats = fopen("info/statistics/spec1.dat", "r+");
+		flock($stats, LOCK_EX);
+		$read1 = file("info/statistics/spec1.dat");
+		flock($stats, LOCK_UN);
+		fclose($stats);
+		echo($read1[0]);
 ?>
-		</td>
-	</tr>
-</table>
-<br />
-<p><b>Per-Client Hits:</b></p>
-<table>
+								</td>
+								<td bgcolor="#ECECEC">
 <?php
-if(file_exists("info/statistics/client_req.dat") == false) {
-	$stahkhjj = fopen("info/statistics/client_req.dat", "x");
-	flock($stahkhjj, LOCK_EX);
-	flock($stahkhjj, LOCK_UN);
-	fclose($stahkhjj);
-}
-echo(read_clients($throttled_stats_clients));
+		if(file_exists("info/statistics/spec2.dat") == false) {
+			$stahkh = fopen("info/statistics/spec2.dat", "w");
+			flock($stahkh, LOCK_EX);
+			flock($stahkh, LOCK_UN);
+			fclose($stahkh);
+		}
+		$stats = fopen("info/statistics/spec2.dat", "r+");
+		flock($stats, LOCK_EX);
+		$read2 = file("info/statistics/spec2.dat");
+		flock($stats, LOCK_UN);
+		fclose($stats);
+		echo($read2[0]);
 ?>
-</table>
-</td>
-</tr>
+								</td>
+							</tr>
+						</table>
+						<br />
+						<p><b>Per-Client Hits:</b></p>
+						<table>
+<?php
+		if(file_exists("info/statistics/client_req.dat") == false) {
+			$stahkhjj = fopen("info/statistics/client_req.dat", "x");
+			flock($stahkhjj, LOCK_EX);
+			flock($stahkhjj, LOCK_UN);
+			fclose($stahkhjj);
+		}
+		echo(read_clients($throttled_stats_clients));
+?>
+						</table>
+					</td>
+				</tr>
 <?php
 		}
 	}
 ?>
 <?php
-		if ($display == "hosts") {	//Host Listings
-			if ($stats_active == true) {
-			?>
-			<tr align="left">
-				<td class="color2">
-					<b>Host Listings:</b>
-				</td>
-			</tr>
-			<tr align="left">
-			<td bgcolor="#FFFFFF">
-			<table>
-			<tr align="left">
-			<td valign="top">
-<table>
-<tr align="left">
-<td bgcolor="#DDDDFF">
-<u><b>Host Detect  (leaves):</b></u>
-</td>
-<td bgcolor="#DDDDFF">
-<u><b>Age(H:M:S):</b></u>
-</td>
-<td bgcolor="#DDDDFF">
-<u><b>Client Engine:</b></u>
-</td>
-<td bgcolor="#DDDDFF">
-<u><b>Date Added:</b></u>
-</td>
-</tr>
+if ($display == "hosts") {	//Host Listings
+	if ($stats_active == true) {
+?>
+				<tr align="left">
+					<td class="color2">
+						<b>Host Listings:</b>
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<table>
+							<tr align="left">
+								<td valign="top">
+									<table>
+										<tr align="left">
+											<td bgcolor="#DDDDFF">
+												<u><b>Host Detect  (leaves):</b></u>
+											</td>
+											<td bgcolor="#DDDDFF">
+												<u><b>Age(H:M:S):</b></u>
+											</td>
+											<td bgcolor="#DDDDFF">
+												<u><b>Client Engine:</b></u>
+											</td>
+											<td bgcolor="#DDDDFF">
+												<u><b>Date Added:</b></u>
+											</td>
+										</tr>
 <?php
 $abcde = time();
 if ($g1_active == true) {
@@ -492,7 +498,7 @@ if ($g1_active == true) {
 		list($stats_file_host[$dd_counta], $stats_file_age[$dd_counta], , $host1_engine[$dd_counta], $host1_date[$dd_counta], $leavod1[$dd_counta]) = explode("|", $stats_file_reads1[$dd_counta]);
 		$host1_engine[$dd_counta] = replace_code($host1_engine[$dd_counta]);
 	}
-	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella:</b></center></td></tr>\r\n";
+	echo("<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella:</b></center></td></tr>\r\n");
 	foreach ($stats_file_host as $hosted) {
 		if ($hosted != null) {
 			$dd_countb--;
@@ -533,7 +539,7 @@ if ($g2_active == true) {
 		list($stats_file_host2[$dd_counta1], $stats_file_age2[$dd_counta1], , $host2_engine[$dd_counta1], $host2_date[$dd_counta1], $leavod2[$dd_counta1]) = explode("|", $stats_file_reads2[$dd_counta1]);
 		$host2_engine[$dd_counta1] = replace_code($host2_engine[$dd_counta1]);
 	}
-	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
+	echo("<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella2:</b></center></td></tr>\r\n");
 	foreach ($stats_file_host2 as $hosted2) {
 		if ($hosted2 != null) {
 			$dd_countb1--;
@@ -574,7 +580,7 @@ if ($kad_active == true) {
 		list($stats_file_host6[$dd_counta6], $stats_file_age6[$dd_counta6], , $host6_engine[$dd_counta6], $host6_date[$dd_counta6], $leavod6[$dd_counta6]) = explode("|", $stats_file_reads6[$dd_counta6]);
 		$host6_engine[$dd_counta6] = replace_code($host6_engine[$dd_counta6]);
 	}
-	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Kad:</b></center></td></tr>\r\n";
+	echo("<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Kad:</b></center></td></tr>\r\n");
 	foreach ($stats_file_host6 as $hosted6) {
 		if ($hosted6 != null) {
 			$dd_countb6--;
@@ -618,7 +624,7 @@ if ($other_nets_callout == "other-nets") {
 			list($stats_file_host10[$dd_counta10], $stats_file_age10[$dd_counta10], , $host10_engine[$dd_counta10], $host10_date[$dd_counta10], $leavod10[$dd_counta10]) = explode("|", $stats_file_reads10[$dd_counta10]);
 			$host10_engine[$dd_counta10] = replace_code($host10_engine[$dd_counta10]);
 		}
-		print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>".$other_ch_nt_lll.":</b></center></td></tr>\r\n";
+		echo("<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>".$other_ch_nt_lll.":</b></center></td></tr>\r\n");
 		foreach ($stats_file_host10 as $hosted10) {
 			if ($hosted10 != null) {
 				$dd_countb10--;
@@ -640,53 +646,51 @@ if ($other_nets_callout == "other-nets") {
 	}
 }
 ?>
-</table>
-</td>
-</tr>
-</table>
-</td>
-</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
 <?php
 		}
 	}
 ?>
 <?php
-		if ($display == "urls") {	//URL Listings
-			if ($stats_active == true) {
+if ($display == "urls") {	//URL Listings
+	if ($stats_active == true) {
 ?>
-			<tr align="left">
-				<td class="color2">
-					<b>URL Listings:</b>
-				</td>
-			</tr>
-			<tr align="left">
-			<td bgcolor="#FFFFFF">
-			<table>
-			<tr align="left">
-			<td valign="top">
-<table>
-<tr align="left">
-<td valign="top">
-<table>
-<tr align="left">
-<td bgcolor="#DDDDFF">
-<u><b>URL Detect:</b></u>
-</td>
-<td bgcolor="#DDDDFF">
-<u><b>Age(H:M:S):</b></u>
-</td>
-<td bgcolor="#DDDDFF">
-<u><b>
-Cache Name:</b></u>
-</td>
-<td bgcolor="#DDDDFF">
-<u><b>
-Submission By:</b></u>
-</td>
-<td bgcolor="#DDDDFF">
-<u><b>Date Added:</b></u>
-</td>
-</tr>
+				<tr align="left">
+					<td class="color2">
+						<b>URL Listings:</b>
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
+						<table>
+							<tr align="left">
+								<td valign="top">
+									<table>
+										<tr align="left">
+											<td valign="top">
+												<table>
+													<tr align="left">
+														<td bgcolor="#DDDDFF">
+															<u><b>URL Detect:</b></u>
+														</td>
+														<td bgcolor="#DDDDFF">
+															<u><b>Age(H:M:S):</b></u>
+														</td>
+														<td bgcolor="#DDDDFF">
+															<u><b>Cache Name:</b></u>
+														</td>
+														<td bgcolor="#DDDDFF">
+															<u><b>Submission By:</b></u>
+														</td>
+														<td bgcolor="#DDDDFF">
+															<u><b>Date Added:</b></u>
+														</td>
+													</tr>
 <?php
 $abcdef = time();
 if ($g1_active == true) {
@@ -710,7 +714,7 @@ if ($g1_active == true) {
 		list($stats_file_host3[$dd_counta2], $stats_file_age3[$dd_counta2], $host3_engine[$dd_counta2], $host3_date[$dd_counta2], $pong_hits_4_jesus[$dd_counta2]) = explode("|", $stats_file_reads3[$dd_counta2]);
 		$host3_engine[$dd_counta2] = replace_code($host3_engine[$dd_counta2]);
 	}
-	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella:</b></center></td></tr>\r\n";
+	echo("<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella:</b></center></td></tr>\r\n");
 	foreach ($stats_file_host3 as $hosted3) {
 		if ($hosted3 != null) {
 			$dd_countb2--;
@@ -752,7 +756,7 @@ if ($g2_active == true) {
 		list($stats_file_host4[$dd_counta3], $stats_file_age4[$dd_counta3], $host4_engine[$dd_counta3], $host4_date[$dd_counta3], $pong_hits_4_jesus1[$dd_counta3]) = explode("|", $stats_file_reads4[$dd_counta3]);
 		$host4_engine[$dd_counta3] = replace_code($host4_engine[$dd_counta3]);
 	}
-	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella2:</b></center></td></tr>\r\n";
+	echo("<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Gnutella2:</b></center></td></tr>\r\n");
 	foreach ($stats_file_host4 as $hosted4) {
 		if ($hosted4 != null) {
 			$dd_countb3--;
@@ -794,7 +798,7 @@ if ($kad_active == true) {
 		list($stats_file_host5[$dd_counta5], $stats_file_age5[$dd_counta5], $host5_engine[$dd_counta5], $host5_date[$dd_counta5], $pong_hits_4_jesus2[$dd_counta5]) = explode("|", $stats_file_reads5[$dd_counta5]);
 		$host5_engine[$dd_counta5] = replace_code($host5_engine[$dd_counta5]);
 	}
-	print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Kad:</b></center></td></tr>\r\n";
+	echo("<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>Kad:</b></center></td></tr>\r\n");
 	foreach ($stats_file_host5 as $hosted5) {
 		if ($hosted5 != null) {
 			$dd_countb5--;
@@ -839,7 +843,7 @@ if ($other_nets_callout == "other-nets") {
 			list($stats_file_host20[$dd_counta20], $stats_file_age20[$dd_counta20], $host20_engine[$dd_counta20], $host20_date[$dd_counta20], $pong_hits_4_jesus20[$dd_counta20]) = explode("|", $stats_file_reads20[$dd_counta20]);
 			$host20_engine[$dd_counta20] = replace_code($host20_engine[$dd_counta20]);
 		}
-		print "<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>".$other_ch_nt_lll.":</b></center></td></tr>\r\n";
+		echo("<tr align=\"left\"><td bgcolor=\"#AFAFCC\" colspan=\"5\"><center><b>".$other_ch_nt_lll.":</b></center></td></tr>\r\n");
 		foreach ($stats_file_host20 as $hosted20) {
 			if ($hosted20 != null) {
 				$dd_countb20--;
@@ -871,79 +875,80 @@ if ($other_nets_callout == "other-nets") {
 	}
 }
 ?>
-</table>
-<br />
+												</table>
+												<br />
 <?php
 if ($g1_active == true) {
 ?>
-<center>
-<label for="urladd">Add A Gnutella Cache:</label>
-<form method="post" action="">
-<input name="urladd" type="text" id="urladd" />
-<input name="urladder" id="urladder" type="submit" value="Add A G1 Cache" />
-</form>
-</center>
+												<center>
+													<label for="urladd">Add A Gnutella Cache:</label>
+													<form method="post" action="">
+														<input name="urladd" type="text" id="urladd" />
+														<input name="urladder" id="urladder" type="submit" value="Add A G1 Cache" />
+													</form>
+												</center>
 <?php
 }
 if ($g2_active == true) {
 ?>
-<center>
-<label for="urladd2">Add A Gnutella2 Cache:</label>
-<form method="post" action="">
-<input name="urladd2" type="text" id="urladd2" />
-<input name="urladder2" id="urladder2" type="submit" value="Add A G2 Cache" />
-</form></center>
+												<center>
+													<label for="urladd2">Add A Gnutella2 Cache:</label>
+													<form method="post" action="">
+														<input name="urladd2" type="text" id="urladd2" />
+														<input name="urladder2" id="urladder2" type="submit" value="Add A G2 Cache" />
+													</form>
+												</center>
 <?php
 }
 if ($kad_active == true) {
 ?>
-<center>
-<label for="urladd3">Add A Kad Cache:</label>
-<form method="post" action="">
-<input name="urladd3" type="text" id="urladd3" />
-<input name="urladder3" id="urladder3" type="submit" value="Add A Kad Cache" />
-</form>
-</center>
+												<center>
+													<label for="urladd3">Add A Kad Cache:</label>
+													<form method="post" action="">
+														<input name="urladd3" type="text" id="urladd3" />
+														<input name="urladder3" id="urladder3" type="submit" value="Add A Kad Cache" />
+													</form>
+												</center>
 <?php
 }
 if ($other_nets_callout == "other-nets") {
 	$oth_count_hhg = 4;
 	foreach($other_networks as $other_ch_nt_ll) {
-		print "<center>\r\n";
+		echo("<center>\r\n");
 		echo("<label for=\"urladd".$oth_count_hhg."\">Add A ".$other_ch_nt_ll." Cache:</label>\r\n");
-		print "<form method=\"post\" action=\"\">\r\n";
+		echo("<form method=\"post\" action=\"\">\r\n");
 		echo("<input name=\"urladd".$oth_count_hhg."\" type=\"text\" id=\"urladd".$oth_count_hhg."\" />\r\n");
 		echo("<input name=\"urladder".$oth_count_hhg."\" id=\"urladder".$oth_count_hhg."\" type=\"submit\" value=\"Add A ".$other_ch_nt_ll." Cache\" />\r\n");
-		print "</form></center>\r\n";
+		echo("</form></center>\r\n");
 		$oth_count_hhg++;
 	}
 }
 ?>
-</td>
-</tr>
-</table>
-</td>
-</tr>
-</table>
-</td>
-</tr>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
 <?php
 		}
 	}
 ?>
 <?php
-			if ($display == "main") {	//Main
+if ($display == "main") {	//Main
 ?>
-			<tr align="left">
-				<td class="color2">
-					<b>Cache Info:</b>
-				</td>
-			</tr>
+				<tr align="left">
+					<td class="color2">
+						<b>Cache Info:</b>
+					</td>
+				</tr>
 <?php
-if ($personal_active == true) {
+	if ($personal_active == true) {
 ?>
-<tr align="left">
-				<td bgcolor="#FFFFFF">
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
 <?php
 	if ($nickname == false) {
 		$nickname = "None";
@@ -978,8 +983,8 @@ if ($personal_active == true) {
 		echo("<u>Running Since:</u> ".$date_run_sic[0]."\r\n");
 	}
 ?>
-</td>
-</tr>
+					</td>
+				</tr>
 <?php
 }
 function other_networks_scan($nets_te) {
@@ -991,8 +996,16 @@ function other_networks_scan($nets_te) {
 	$output .= ")\r\n";
 	return $output;
 }
-echo ("<tr align=\"left\"><td class=\"color3\"><b>Cache Build: </b><font color=\"#FF7777\">".$cache_ver."</font></td></tr>\r\n");
-print "<tr align=\"left\"><td class=\"color2\"><b>Networks Enabled: </b><font color=\"#7777FF\">\r\n";
+?>
+				<tr align="left">
+					<td class="color3">
+						<b>Cache Build: </b><font color="#FF7777"><?php echo($cache_ver); ?></font>
+					</td>
+				</tr>
+				<tr align="left">
+					<td class="color2">
+						<b>Networks Enabled: </b><font color="#7777FF">
+<?php
 //Detecting The Networks Enabled:
 if ($g1_active == true && $g2_active == true && $kad_active == false && $other_nets_callout == false) {
 	print "Gnutella and Gnutella2";
@@ -1051,22 +1064,22 @@ else {
 	print "None :<";
 }
 ?>
-					</font>
-				</td>
-			</tr>
+						</font>
+					</td>
+				</tr>
 <?php
 		}
 ?>
 <?php
-			if ($display == "support") {	//Network Info
+if ($display == "support") {	//Network Info
 ?>
-		<tr align="left">
-			<td class="color2">
-				<b>Support:</b>
-			</td>
-		</tr>
-		<tr align="left">
-			<td bgcolor="#FFFFFF">
+				<tr align="left">
+					<td class="color2">
+						<b>Support:</b>
+					</td>
+				</tr>
+				<tr align="left">
+					<td bgcolor="#FFFFFF">
 <b>GWC References:</b>
 <br />
 GWC spec. 1 reference: <a href="http://gnucleus.sourceforge.net/gwebcache/specs.html">Click Here</a><br />
@@ -1074,24 +1087,24 @@ GWC spec. 2 reference: <a href="http://gnucleus.sourceforge.net/gwebcache/newgwc
 <br />
 <b>GWC Trackers:</b>
 <br />
-Gnutella Network: <a href="http://gcachescan.jonatkins.com/">Click Here</a><br />
-Gnutella2 Network: <a href="http://kevogod.trillinux.org/">Click Here</a><br />
+The Jonatkins Gnutella Scanner: <a href="http://gcachescan.jonatkins.com/">Click Here</a><br />
+The WURM Multi-Network Scanner: <a href="http://kevogod.trillinux.org/">Click Here</a><br />
 <br />
 <b>Beacon Cache:</b>
 <br />
 Project Page: <a href="http://sourceforge.net/projects/beaconcache/">Click Here</a>
-			</td>
-		</tr>
+					</td>
+				</tr>
 <?php
 		}
 ?>
-		<tr align="left">
-			<td class="color1">
-				<font color="#444444"><b>Powered by <a href="http://sourceforge.net/projects/beaconcache/" class="nulled">Beacon Cache</a></b></font>
-			</td>
-		</tr>
-	</table>
-</div>
-</body>
+				<tr align="left">
+					<td class="color1">
+						<font color="#444444"><b>Powered by <a href="http://sourceforge.net/projects/beaconcache/" class="nulled">Beacon Cache</a></b></font>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</body>
 </html>
 <!--End XHTML Sequence-->
