@@ -10,6 +10,7 @@
 //////////////////Informational Response:
 function output_info_old($g1_iftrue, $g2_iftrue, $cache_ver, $info_field_1, $info_field_2, $info_field_3) {
 	global $log_size_split, $log_php_active;
+	$output = null;
 ///Pong
 	if ($info_field_1 == "pong") {
 	//Version Pong
