@@ -14,43 +14,41 @@ function output_info($gnutella_vs, $g1_iftrue, $g2_iftrue, $kad_iftrue, $cache_v
 	if ($info_field_1 == "pong") {
 	//Version Pong
 		if ($info_field_2 == "version") {
-			if ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
-				$output .= "I|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."-".$kad_iftrue."\r\n";	//G1-G2-Kad
+			if ($g1_iftrue == "gnutella") {
+				$network_total_arr[] = "gnutella";
 			}
-			elseif ($g1_iftrue == "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue != "kad") {
-				$output .= "I|pong|".$cache_ver."|".$g1_iftrue."-".$g2_iftrue."\r\n";					//G1-G2
+			if ($g2_iftrue == "gnutella2") {
+				$network_total_arr[] = "gnutella2";
 			}
-			elseif ($g1_iftrue == "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue != "kad") {
-				$output .= "I|pong|".$cache_ver."|".$g1_iftrue."\r\n";									//G1
-			}
-			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue != "kad") {
-				$output .= "I|pong|".$cache_ver."|".$g2_iftrue."\r\n";									//G2
-			}
-			elseif ($g1_iftrue != "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue == "kad") {
-				$output .= "I|pong|".$cache_ver."|".$kad_iftrue."\r\n";									//Kad
-			}
-			elseif ($g1_iftrue == "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue == "kad") {
-				$output .= "I|pong|".$cache_ver."|".$g1_iftrue."-".$kad_iftrue."\r\n";					//G1-Kad
-			}
-			elseif ($g1_iftrue != "gnutella" && $g2_iftrue == "gnutella2" && $kad_iftrue == "kad") {
-				$output .= "I|pong|".$cache_ver."|".$g2_iftrue."-".$kad_iftrue."\r\n";					//G2 - Kad
-			}
-			elseif($g1_iftrue != "gnutella" && $g2_iftrue != "gnutella2" && $kad_iftrue != "kad" && $other_nets_iftrue == true) {
-				$output .= "I|pong|".$cache_ver."\r\n";													//No Core Networks
-			}
-			else {
-				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) Missing spec. 2 ping combination"."\r\n");
+			if ($kad_iftrue == "kad") {
+				$network_total_arr[] = "kad";
 			}
 			if ($other_nets_iftrue == true) {
-				$output .= "I|"."other-nets";
-				foreach($other_networks as $extended_network) {
-					$output .= "|".$extended_network;													//Adding Other Networks
+				if (isset($other_networks) == true) {
+					foreach($other_networks as $extended_networkaa) {
+						$network_total_arr[] = $extended_networkaa;
+					}
+				}
+			}
+			$imploded_all_nets = implode("-", $network_total_arr);
+			if (isset($imploded_all_nets) == true) {
+				//PONG Line
+				$output .= "I|pong|".$cache_ver."|".$imploded_all_nets."\r\n";	//Ping Line With Networks
+				//'networks' Line:
+				$output .= "I|"."networks";
+				foreach($network_total_arr as $extended_networked) {
+					$output .= "|".$extended_networked;
 				}
 				$output .= "\r\n";
 			}
+			else {
+				//PONG Line
+				$output .= "I|pong|".$cache_ver."\r\n";	//Ping Line Without Networks
+				log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec. 2 pong - version - mishandled"."\r\n");
+			}
 		}
 		else {
-			log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec. 2 pong mishandled"."\r\n");
+			log_php_err($log_size_split, $log_php_active, "ERROR MESSAGE: - (respond.php) spec. 2 pong - mishandled"."\r\n");
 		}
 	}
 ///Update
