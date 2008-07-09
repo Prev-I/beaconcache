@@ -156,6 +156,16 @@
 						}
 					?>
 					<br />
+					Checking implode: <?php
+						if (function_exists("implode") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking explode: <?php
 						if (function_exists("explode") == true) {
 							echo("<font color=\"green\">Operational</font>");
