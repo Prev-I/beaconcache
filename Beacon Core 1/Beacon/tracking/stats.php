@@ -281,45 +281,45 @@ function read_clients($throttle) {
 		$cli_counter--;
 	}
 	//Initializing Some Variables:
-	$lime = null;
-	$bear = null;
-	$raza = null;
-	$razb = null;
-	$rzcb = null;
-	$dnli = null;
-	$snow = null;
-	$mrph = null;
-	$coco = null;
-	$phex = null;
-	$mesh = null;
-	$gold = null;
-	$mldk = null;
-	$mute = null;
-	$mtll = null;
-	$gift = null;
-	$qtel = null;
-	$gnuc = null;
-	$gnut = null;
-	$gdna = null;
-	$agio = null;
-	$iswi = null;
-	$acql = null;
-	$acqx = null;
-	$gtkg = null;
-	$tfls = null;
-	$kiwi = null;
-	$swap = null;
-	$mnap = null;
-	$jtel = null;
-	$gnzl = null;
-	$nova = null;
-	$test = null;
-	$pgdb = null;
-	$bcon = null;
-	$url_submit = null;
-	$unknown = null;
-	$wurm = null;
-	$total = null;
+	$lime = 0;
+	$bear = 0;
+	$raza = 0;
+	$razb = 0;
+	$rzcb = 0;
+	$dnli = 0;
+	$snow = 0;
+	$mrph = 0;
+	$coco = 0;
+	$phex = 0;
+	$mesh = 0;
+	$gold = 0;
+	$mldk = 0;
+	$mute = 0;
+	$mtll = 0;
+	$gift = 0;
+	$qtel = 0;
+	$gnuc = 0;
+	$gnut = 0;
+	$gdna = 0;
+	$agio = 0;
+	$iswi = 0;
+	$acql = 0;
+	$acqx = 0;
+	$gtkg = 0;
+	$tfls = 0;
+	$kiwi = 0;
+	$swap = 0;
+	$mnap = 0;
+	$jtel = 0;
+	$gnzl = 0;
+	$nova = 0;
+	$test = 0;
+	$pgdb = 0;
+	$bcon = 0;
+	$url_submit = 0;
+	$unknown = 0;
+	$wurm = 0;
+	$total = 0;
 	$clientlist = null;
 	if (empty($all_clients) != true) {
 	//Skimming For Client Name:
@@ -574,6 +574,7 @@ function read_clients($throttle) {
 					break;
 				}
 				default: {
+					$client_store[] = $clier;
 					$unknown++;
 					$total++;
 				}
@@ -595,52 +596,135 @@ function read_clients($throttle) {
 	$test = $test - $pgdb;			//Because the scanner is seen as a GWCache too.
 	$test = $test - $bcon;			//Because Beacon Cache pings differently than its self-input.
 	$mute = $mtll + $mute;			//Mutella Vendor Code Combine...
-	if ($test <= 0) {
-		$test = false;				//To Kill The Ghost "0"
-	}
-	if ($mute <= 0) {
-		$mute = false;				//To Kill The Ghost "0"
-	}
 	//Client Unique Requests Output Combine:
-	$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.limewire.com/\">Limewire</a>:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://en.wikipedia.org/wiki/BearShare\">Bearshare</a>:</td><td bgcolor=\"#ECECEC\"> ".$bear."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">Shareaza</a>:</td><td bgcolor=\"#ECECEC\"> ".$raza."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">Shareaza Beta</a>:</td><td bgcolor=\"#ECECEC\"> ".$razb."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareazaplus.sourceforge.net/\">ShareazaPlus</a>:</td><td bgcolor=\"#ECECEC\"> ".$rzcb."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://dianlei.com/\">Dianlei</a>:</td><td bgcolor=\"#ECECEC\"> ".$dnli."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.frostwire.com/\">FrostWire</a>:</td><td bgcolor=\"#ECECEC\"> ".$snow."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.morpheus.com/\">Morpheus</a>:</td><td bgcolor=\"#ECECEC\"> ".$mrph."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.alpha-programming.co.uk/software/cocognut/\">CocoGnut</a>:</td><td bgcolor=\"#ECECEC\"> ".$coco."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.aresgold.com/\">Ares Gold</a>:</td><td bgcolor=\"#ECECEC\"> ".$gold."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.phex.org/mambo/\">Phex</a>:</td><td bgcolor=\"#ECECEC\"> ".$phex."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://en.wikipedia.org/wiki/IMesh\">iMesh</a>:</td><td bgcolor=\"#ECECEC\"> ".$mesh."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://mldonkey.sourceforge.net/Main_Page\">MLDonkey</a>:</td><td bgcolor=\"#ECECEC\"> ".$mldk."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://sourceforge.net/projects/gift/\">giFT</a>:</td><td bgcolor=\"#ECECEC\"> ".$gift."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.kiwialpha.com/\">Kiwi Alpha</a>:</td><td bgcolor=\"#ECECEC\"> ".$kiwi."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.revolutionarystuff.com/swapper/\">Swapper</a>:</td><td bgcolor=\"#ECECEC\"> ".$swap."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://mynapster.sourceforge.net/\">MyNapster</a>:</td><td bgcolor=\"#ECECEC\"> ".$mnap."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://mutella.sourceforge.net/\">Mutella</a>:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://qtella.sourceforge.net/\">Qtella</a>:</td><td bgcolor=\"#ECECEC\"> ".$qtel."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.gnucleus.com/Gnucleus/\">Gnucleus</a>:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.mrob.com/gnut/\">Gnut</a>:</td><td bgcolor=\"#ECECEC\"> ".$gnut."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.gnucleus.com/GnucDNA/\">GnucDNA</a>:</td><td bgcolor=\"#ECECEC\"> ".$gdna."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://jtella.sourceforge.net/\">JTella</a>:</td><td bgcolor=\"#ECECEC\"> ".$jtel."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://sourceforge.net/projects/agio\">Adagio</a>:</td><td bgcolor=\"#ECECEC\"> ".$agio."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.hillmanminx.net/iswipe/\">iSwipe</a>:</td><td bgcolor=\"#ECECEC\"> ".$iswi."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://trustyfiles.com/\">TrustyFiles</a>:</td><td bgcolor=\"#ECECEC\"> ".$tfls."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gtk-gnutella.sourceforge.net/en/?page=news\">GTK Gnutella</a>:</td><td bgcolor=\"#ECECEC\"> ".$gtkg."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://acqlite.sourceforge.net/\">Acqlite</a>:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.acquisitionp2p.com/\">Acquisition</a>:</td><td bgcolor=\"#ECECEC\"> ".$acqx."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://novap2p.sourceforge.net/\">Nova P2P</a>:</td><td bgcolor=\"#ECECEC\"> ".$nova."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnoozle:</td><td bgcolor=\"#ECECEC\"> ".$gnzl."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gcachescan.jonatkins.com/\">PGDB Scanner</a>:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://kevogod.trillinux.org/\">WURM Scanner</a>:</td><td bgcolor=\"#ECECEC\"> ".$wurm."</td></tr>\r\n";
-	//$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://crawler.trillinux.org/\">Aenea Hub Scan</a>:</td><td bgcolor=\"#ECECEC\"> ".$aene."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://sourceforge.net/projects/beaconcache/\">Beacon Cache</a>:</td><td bgcolor=\"#ECECEC\"> ".$bcon."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">URL Submit:</td><td bgcolor=\"#ECECEC\"> ".$url_submit."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Unknown:</td><td bgcolor=\"#ECECEC\"> ".$unknown."</td></tr>\r\n";
+	if ($total > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>\r\n";
+	}
+	else {
+		$clientlist .= "<tr><td align=\"center\" colspan=\"2\" bgcolor=\"#AFAFCC\"><b>None</b></td></tr>\r\n";
+	}
+	if ($lime > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.limewire.com/\">Limewire</a>:</td><td bgcolor=\"#ECECEC\"> ".$lime."</td></tr>\r\n";
+	}
+	if ($bear > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://en.wikipedia.org/wiki/BearShare\">Bearshare</a>:</td><td bgcolor=\"#ECECEC\"> ".$bear."</td></tr>\r\n";
+	}
+	if ($raza > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">Shareaza</a>:</td><td bgcolor=\"#ECECEC\"> ".$raza."</td></tr>\r\n";
+	}
+	if ($razb > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareaza.sourceforge.net/\">Shareaza Beta</a>:</td><td bgcolor=\"#ECECEC\"> ".$razb."</td></tr>\r\n";
+	}
+	if ($rzcb > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareazaplus.sourceforge.net/\">ShareazaPlus</a>:</td><td bgcolor=\"#ECECEC\"> ".$rzcb."</td></tr>\r\n";
+	}
+	if ($dnli > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://dianlei.com/\">Dianlei</a>:</td><td bgcolor=\"#ECECEC\"> ".$dnli."</td></tr>\r\n";
+	}
+	if ($snow > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.frostwire.com/\">FrostWire</a>:</td><td bgcolor=\"#ECECEC\"> ".$snow."</td></tr>\r\n";
+	}
+	if ($mrph > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.morpheus.com/\">Morpheus</a>:</td><td bgcolor=\"#ECECEC\"> ".$mrph."</td></tr>\r\n";
+	}
+	if ($coco > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.alpha-programming.co.uk/software/cocognut/\">CocoGnut</a>:</td><td bgcolor=\"#ECECEC\"> ".$coco."</td></tr>\r\n";
+	}
+	if ($gold > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.aresgold.com/\">Ares Gold</a>:</td><td bgcolor=\"#ECECEC\"> ".$gold."</td></tr>\r\n";
+	}
+	if ($phex > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.phex.org/mambo/\">Phex</a>:</td><td bgcolor=\"#ECECEC\"> ".$phex."</td></tr>\r\n";
+	}
+	if ($mesh > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://en.wikipedia.org/wiki/IMesh\">iMesh</a>:</td><td bgcolor=\"#ECECEC\"> ".$mesh."</td></tr>\r\n";
+	}
+	if ($mldk > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://mldonkey.sourceforge.net/Main_Page\">MLDonkey</a>:</td><td bgcolor=\"#ECECEC\"> ".$mldk."</td></tr>\r\n";
+	}
+	if ($gift > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://sourceforge.net/projects/gift/\">giFT</a>:</td><td bgcolor=\"#ECECEC\"> ".$gift."</td></tr>\r\n";
+	}
+	if ($kiwi > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.kiwialpha.com/\">Kiwi Alpha</a>:</td><td bgcolor=\"#ECECEC\"> ".$kiwi."</td></tr>\r\n";
+	}
+	if ($swap > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.revolutionarystuff.com/swapper/\">Swapper</a>:</td><td bgcolor=\"#ECECEC\"> ".$swap."</td></tr>\r\n";
+	}
+	if ($mnap > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://mynapster.sourceforge.net/\">MyNapster</a>:</td><td bgcolor=\"#ECECEC\"> ".$mnap."</td></tr>\r\n";
+	}
+	if ($mute > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://mutella.sourceforge.net/\">Mutella</a>:</td><td bgcolor=\"#ECECEC\"> ".$mute."</td></tr>\r\n";
+	}
+	if ($qtel > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://qtella.sourceforge.net/\">Qtella</a>:</td><td bgcolor=\"#ECECEC\"> ".$qtel."</td></tr>\r\n";
+	}
+	if ($gnuc > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.gnucleus.com/Gnucleus/\">Gnucleus</a>:</td><td bgcolor=\"#ECECEC\"> ".$gnuc."</td></tr>\r\n";
+	}
+	if ($gnut > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.mrob.com/gnut/\">Gnut</a>:</td><td bgcolor=\"#ECECEC\"> ".$gnut."</td></tr>\r\n";
+	}
+	if ($gdna > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.gnucleus.com/GnucDNA/\">GnucDNA</a>:</td><td bgcolor=\"#ECECEC\"> ".$gdna."</td></tr>\r\n";
+	}
+	if ($jtel > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://jtella.sourceforge.net/\">JTella</a>:</td><td bgcolor=\"#ECECEC\"> ".$jtel."</td></tr>\r\n";
+	}
+	if ($agio > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://sourceforge.net/projects/agio\">Adagio</a>:</td><td bgcolor=\"#ECECEC\"> ".$agio."</td></tr>\r\n";
+	}
+	if ($iswi > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.hillmanminx.net/iswipe/\">iSwipe</a>:</td><td bgcolor=\"#ECECEC\"> ".$iswi."</td></tr>\r\n";
+	}
+	if ($tfls > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://trustyfiles.com/\">TrustyFiles</a>:</td><td bgcolor=\"#ECECEC\"> ".$tfls."</td></tr>\r\n";
+	}
+	if ($gtkg > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gtk-gnutella.sourceforge.net/en/?page=news\">GTK Gnutella</a>:</td><td bgcolor=\"#ECECEC\"> ".$gtkg."</td></tr>\r\n";
+	}
+	if ($acql > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://acqlite.sourceforge.net/\">Acqlite</a>:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>\r\n";
+	}
+	if ($acqx > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.acquisitionp2p.com/\">Acquisition</a>:</td><td bgcolor=\"#ECECEC\"> ".$acqx."</td></tr>\r\n";
+	}
+	if ($nova > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://novap2p.sourceforge.net/\">Nova P2P</a>:</td><td bgcolor=\"#ECECEC\"> ".$nova."</td></tr>\r\n";
+	}
+	if ($gnzl > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnoozle:</td><td bgcolor=\"#ECECEC\"> ".$gnzl."</td></tr>\r\n";
+	}
+	if ($test > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>\r\n";
+	}
+	if ($pgdb > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gcachescan.jonatkins.com/\">PGDB Scanner</a>:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>\r\n";
+	}
+	if ($wurm > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://kevogod.trillinux.org/\">WURM Scanner</a>:</td><td bgcolor=\"#ECECEC\"> ".$wurm."</td></tr>\r\n";
+	}
+	if ($bcon > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://sourceforge.net/projects/beaconcache/\">Beacon Cache</a>:</td><td bgcolor=\"#ECECEC\"> ".$bcon."</td></tr>\r\n";
+	}
+	if ($url_submit > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">URL Submit:</td><td bgcolor=\"#ECECEC\"> ".$url_submit."</td></tr>\r\n";
+	}
+	if ($unknown > 0) {
+		//$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Other:</td><td bgcolor=\"#ECECEC\"> ".$unknown."</td></tr>\r\n";
+		if (isset($client_store) == true) {
+			foreach ($client_store as $other_client_seen) {
+				if (isset($building_arr_others[$other_client_seen]) == false) {
+					$building_arr_others[$other_client_seen] = 0;
+				}
+				$building_arr_others[$other_client_seen]++;
+			}
+			foreach ($building_arr_others as $separated_other_names=>$separated_other_values) {
+				$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">".$separated_other_names.":</td><td bgcolor=\"#ECECEC\"> ".$separated_other_values."</td></tr>\r\n";
+			}
+		}
+	}
 	return $clientlist;
 }
 ?>

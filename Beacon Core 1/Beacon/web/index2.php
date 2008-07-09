@@ -32,6 +32,7 @@ if ($gwc_php != "yes") {
 	}
 function replace_code($name) {
 	//Client Name Conversion:
+	$name = str_ireplace("GNZL" , "Gnoozle", $name);
 	$name = str_ireplace("LIME" , "<a href=\"http://limewire.com/\">LimeWire</a>", $name);
 	$name = str_ireplace("BEAR" , "<a href=\"http://en.wikipedia.org/wiki/BearShare\">BearShare</a>", $name);
 	$name = str_ireplace("RAZA" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza</a>", $name);
@@ -59,6 +60,7 @@ function replace_code($name) {
 	$name = str_ireplace("ACQX" , "<a href=\"http://www.acquisitionx.com/\">Acquisition</a>", $name);
 	$name = str_ireplace("GTKG" , "<a href=\"http://gtk-gnutella.sourceforge.net/en/?page=news\">GTK Gnutella</a>", $name);
 	$name = str_ireplace("TFLS" , "<a href=\"http://www.trustyfiles.com/\">TrustyFiles</a>", $name);
+	$name = str_ireplace("NOVA" , "<a href=\"http://novap2p.sourceforge.net/\">Nova P2P</a>", $name);
 	$name = str_ireplace("KIWI" , "<a href=\"http://www.kiwialpha.com/\">Kiwi Alpha</a>", $name);
 	$name = str_ireplace("SWAP" , "<a href=\"http://www.revolutionarystuff.com/swapper/\">Swapper</a>", $name);
 	$name = str_ireplace("MNAP" , "<a href=\"http://mynapster.sourceforge.net/\">MyNapster</a>", $name);
