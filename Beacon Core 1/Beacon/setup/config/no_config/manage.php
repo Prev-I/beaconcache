@@ -709,8 +709,8 @@ if ($other_networks_active == true) {
 			flock($lldla, LOCK_UN);
 			fclose($lldla);
 		}
-		if (filesize($other_net_known."/kad/hosts/store.dat") > $hardlimit2) {
-			$writeover2kk = fopen($other_net_known."kad/hosts/store.dat", "w");
+		if (filesize($other_net_known."/hosts/store.dat") > $hardlimit2) {
+			$writeover2kk = fopen($other_net_known."/hosts/store.dat", "w");
 			flock($writeover2kk, LOCK_EX);
 			flock($writeover2kk, LOCK_UN);
 			fclose($writeover2kk);

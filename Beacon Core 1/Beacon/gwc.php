@@ -14,6 +14,9 @@ define("CACHE_PING", 	"BCON");					//Vendor Code For This Cache
 //Variable used to 'access' files:
 $gwc_php = "yes";									//To Prevent Partial Executions
 /////////////////////////////////////////////////
+//Logging Control
+require "logs/logging.php";							//Error Logging-To-File Resources Script
+/////////////////////////////////////////////////
 //Error Control:
 include "networking/error_control.php";				//To Limit Errors And Warnings
 /////////////////////////////////////////////////
@@ -31,7 +34,6 @@ require "networking/handling/spec1/respond.php";	//Ping - Pong Response Resource
 require "networking/handling/spec2/respond.php";	//Ping - Pong Response Resources Script for GWebCache Spec. 2
 require "networking/handling/write.php";			//Writing-To-File Resources Script
 require "networking/handling/stale_gwc.php";		//Records Bad GWCs Script
-require "logs/logging.php";							//Error Logging-To-File Resources Script
 /////////////////////////////////////////////////
 //Statistics Functions:
 include "tracking/stats.php";						//Main Statistics Functions
