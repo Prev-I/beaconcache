@@ -7,7 +7,7 @@
 /////////////////////////////////////////////////
 ////////////////////////////Cache Name And Version:
 define("CACHE_NAME",	"Beacon Cache");			//The name of this cache.
-define("CACHE_VERSION",	"0.5.7.5");					//Version number of this cache.
+define("CACHE_VERSION",	"0.5.8.0");					//Version number of this cache.
 define("CACHE_BUILD",	"");						//Is this cache alpha or beta?
 define("CACHE_PING", 	"BCON");					//Vendor Code For This Cache
 /////////////////////////////////////////////////
