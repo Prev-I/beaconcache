@@ -22,9 +22,9 @@ if ($gwc_php != "yes") {
 	if ($other_nets_callout == "other-nets") {
 		$oth_count_hhg = 4;
 		foreach($other_networks as $other_ch_nt_ll) {
-			$submitter_oth[0] = $_POST["urladd".$oth_count_hhg];
-			if ($submitter_oth[0] == true && empty($submitter_oth[0]) == false) {
-				header("Location: http://".$this_cache_detect."?net=".$other_ch_nt_ll."&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter_oth[0]);
+			$submitter_oth = $_POST["urladd".$oth_count_hhg];
+			if ($submitter_oth == true) {
+				header("Location: http://".$this_cache_detect."?net=".$other_ch_nt_ll."&client=BCON&version=".$just_cache_vs."&update=1&url=".$submitter_oth);
 				exit;
 			}
 			$oth_count_hhg++;
