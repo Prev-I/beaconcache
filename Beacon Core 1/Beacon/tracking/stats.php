@@ -280,6 +280,47 @@ function read_clients($throttle) {
 		list($cl_[$cli_counter], $ver[$cli_counter]) = explode("|", $all_clients[$cli_counter]);
 		$cli_counter--;
 	}
+	//Initializing Some Variables:
+	$lime = null;
+	$bear = null;
+	$raza = null;
+	$razb = null;
+	$rzcb = null;
+	$dnli = null;
+	$snow = null;
+	$mrph = null;
+	$coco = null;
+	$phex = null;
+	$mesh = null;
+	$gold = null;
+	$mldk = null;
+	$mute = null;
+	$mtll = null;
+	$gift = null;
+	$qtel = null;
+	$gnuc = null;
+	$gnut = null;
+	$gdna = null;
+	$agio = null;
+	$iswi = null;
+	$acql = null;
+	$acqx = null;
+	$gtkg = null;
+	$tfls = null;
+	$kiwi = null;
+	$swap = null;
+	$mnap = null;
+	$jtel = null;
+	$gnzl = null;
+	$nova = null;
+	$test = null;
+	$pgdb = null;
+	$bcon = null;
+	$url_submit = null;
+	$unknown = null;
+	$wurm = null;
+	$total = null;
+	$clientlist = null;
 	if (empty($all_clients) != true) {
 	//Skimming For Client Name:
 		foreach ($cl_ as $clier) {
@@ -317,6 +358,11 @@ function read_clients($throttle) {
 				}
 				case "SNOW": {
 					$snow++;
+					$total++;
+					break;
+				}
+				case "MMMM": {
+					$mrph++;
 					$total++;
 					break;
 				}
@@ -450,6 +496,11 @@ function read_clients($throttle) {
 					$total++;
 					break;
 				}
+				case "NOVA": {
+					$nova++;
+					$total++;
+					break;
+				}
 				/*case "AP2P": {
 					$ap2p++;
 					$total++;
@@ -496,7 +547,7 @@ function read_clients($throttle) {
 					break;
 				}
 				case "WURM": {	//Kevogod's GWC Scanner
-					$pgdb++;
+					$wurm++;
 					$total++;
 					break;
 				}
@@ -505,7 +556,7 @@ function read_clients($throttle) {
 					$total++;
 					break;
 				}
-				/*case "AENE": {	//Aenea GWC Scanner
+				/*case "AENE": {	//Aenea G2 Hub Scanner
 					$aene++;
 					$total++;
 					break;
@@ -581,9 +632,11 @@ function read_clients($throttle) {
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gtk-gnutella.sourceforge.net/en/?page=news\">GTK Gnutella</a>:</td><td bgcolor=\"#ECECEC\"> ".$gtkg."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://acqlite.sourceforge.net/\">Acqlite</a>:</td><td bgcolor=\"#ECECEC\"> ".$acql."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://www.acquisitionp2p.com/\">Acquisition</a>:</td><td bgcolor=\"#ECECEC\"> ".$acqx."</td></tr>\r\n";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://novap2p.sourceforge.net/\">Nova P2P</a>:</td><td bgcolor=\"#ECECEC\"> ".$nova."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnoozle:</td><td bgcolor=\"#ECECEC\"> ".$gnzl."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>\r\n";
-	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gcachescan.jonatkins.com/\">GWC Scan</a>:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>\r\n";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://gcachescan.jonatkins.com/\">PGDB Scanner</a>:</td><td bgcolor=\"#ECECEC\"> ".$pgdb."</td></tr>\r\n";
+	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://kevogod.trillinux.org/\">WURM Scanner</a>:</td><td bgcolor=\"#ECECEC\"> ".$wurm."</td></tr>\r\n";
 	//$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://crawler.trillinux.org/\">Aenea Hub Scan</a>:</td><td bgcolor=\"#ECECEC\"> ".$aene."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://sourceforge.net/projects/beaconcache/\">Beacon Cache</a>:</td><td bgcolor=\"#ECECEC\"> ".$bcon."</td></tr>\r\n";
 	$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">URL Submit:</td><td bgcolor=\"#ECECEC\"> ".$url_submit."</td></tr>\r\n";
