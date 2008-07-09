@@ -227,18 +227,6 @@ if ($display == "main") {	//Main
 ?>
 					</td>
 				</tr>
-<?php
-	}
-	function other_networks_scan($nets_te) {
-		$output = null;
-		foreach($nets_te as $nets_to_enable) {
-			$output .= ", ";
-			$output .= $nets_to_enable;
-		}
-		$output .= "\r\n";
-		return $output;
-	}
-?>
 				<tr align="left">
 					<td class="color3">
 						<b>Cache Build: </b><font color="#FF7777"><?php echo($cache_ver); ?></font>
@@ -249,57 +237,25 @@ if ($display == "main") {	//Main
 						<b>Networks Enabled: </b><font color="#7777FF">
 <?php
 //Detecting The Networks Enabled:
-	if ($g1_active == true && $g2_active == true && $kad_active == false && $other_nets_callout == false) {
-		echo("Gnutella, Gnutella2");
-	}
-	elseif ($g1_active == true && $g2_active == false && $kad_active == false && $other_nets_callout == false) {
-		echo("Gnutella");
-	}
-	elseif ($g1_active == false && $g2_active == true && $kad_active == false && $other_nets_callout == false) {
-		echo("Gnutella2");
-	}
-	elseif ($g1_active == false && $g2_active == false && $kad_active == true && $other_nets_callout == false) {
-		echo("Kad");
-	}
-	elseif ($g1_active == true && $g2_active == true && $kad_active == true && $other_nets_callout == false) {
-		echo("Gnutella, Gnutella2, Kad");
-	}
-	elseif ($g1_active == true && $g2_active == false && $kad_active == true && $other_nets_callout == false) {
-		echo("Gnutella, Kad");
-	}
-	elseif ($g1_active == false && $g2_active == true && $kad_active == true && $other_nets_callout == false) {
-		echo("Gnutella2, Kad");
-	}
-	elseif ($g1_active == true && $g2_active == true && $kad_active == true && $other_nets_callout == true) {
-		echo("Gnutella, Gnutella2, Kad");
-		echo(other_networks_scan($other_networks));
-	}
-	elseif ($g1_active == false && $g2_active == true && $kad_active == true && $other_nets_callout == true) {
-		echo("Gnutella2, Kad");
-		echo(other_networks_scan($other_networks));
-	}
-	elseif ($g1_active == true && $g2_active == false && $kad_active == true && $other_nets_callout == true) {
-		echo("Gnutella, Kad");
-		echo(other_networks_scan($other_networks));
-	}
-	elseif ($g1_active == true && $g2_active == true && $kad_active == false && $other_nets_callout == true) {
-		echo("Gnutella, Gnutella2");
-		echo(other_networks_scan($other_networks));
-	}
-	elseif ($g1_active == true && $g2_active == false && $kad_active == false && $other_nets_callout == true) {
-		echo("Gnutella");
-		echo(other_networks_scan($other_networks));
-	}
-	elseif ($g1_active == false && $g2_active == true && $kad_active == false && $other_nets_callout == true) {
-		echo("Gnutella2");
-		echo(other_networks_scan($other_networks));
-	}
-	elseif ($g1_active == false && $g2_active == false && $kad_active == true && $other_nets_callout == true) {
-		echo("Kad");
-		echo(other_networks_scan($other_networks));
-	}
-	elseif ($g1_active == false && $g2_active == false && $kad_active == false && $other_nets_callout == true) {
-		echo(other_networks_scan($other_networks));
+	if ($g1_active == true || $g2_active == true || $kad_active == true || $other_nets_callout == true) {
+		if ($g1_active == true) {
+			$network_total_arr[] = "Gnutella";
+			}
+		if ($g2_active == true) {
+			$network_total_arr[] = "Gnutella2";
+		}
+		if ($kad_active == true) {
+			$network_total_arr[] = "Kad";
+		}
+		if ($other_nets_callout == "other-nets") {
+			if (isset($other_networks) == true) {
+				foreach($other_networks as $extended_networkaa) {
+					$network_total_arr[] = $extended_networkaa;
+				}
+			}
+		}
+		$imploded_all_nets = implode(", ", $network_total_arr);
+		echo($imploded_all_nets);
 	}
 	else {
 		echo("None");

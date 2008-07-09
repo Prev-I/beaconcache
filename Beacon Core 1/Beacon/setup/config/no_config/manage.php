@@ -42,23 +42,28 @@ switch ($other_networks_settings) {
 if ($other_networks_active == true) {
 	include "setup/config/other_networks.php";
 ////Checking Other Networks Directories
-	foreach($other_networks as $other_net_known) {
-		$other_net_known = strtolower($other_net_known);
-		if(file_exists($other_net_known) == false) {
-			mkdir($other_net_known);
+	if (isset($other_networks) == true) {
+		foreach($other_networks as $other_net_known) {
+			$other_net_known = strtolower($other_net_known);
+			if(file_exists($other_net_known) == false) {
+				mkdir($other_net_known);
+			}
+			if(file_exists($other_net_known."/hosts") == false) {
+				mkdir($other_net_known."/hosts");
+			}
+			if(file_exists($other_net_known."/caches") == false) {
+				mkdir($other_net_known."/caches");
+			}
+			if(file_exists($other_net_known."/caches/good") == false) {
+				mkdir($other_net_known."/caches/good");
+			}
+			if(file_exists($other_net_known."/caches/bad") == false) {
+				mkdir($other_net_known."/caches/bad");
+			}
 		}
-		if(file_exists($other_net_known."/hosts") == false) {
-			mkdir($other_net_known."/hosts");
-		}
-		if(file_exists($other_net_known."/caches") == false) {
-			mkdir($other_net_known."/caches");
-		}
-		if(file_exists($other_net_known."/caches/good") == false) {
-			mkdir($other_net_known."/caches/good");
-		}
-		if(file_exists($other_net_known."/caches/bad") == false) {
-			mkdir($other_net_known."/caches/bad");
-		}
+	}
+	else {
+		$other_networks_active = false;
 	}
 }
 ////////###Network Variables Check:
