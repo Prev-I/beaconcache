@@ -33,6 +33,7 @@ if ($other_nets_callout == "other-nets") {
 function replace_code($name) {
 	//Client Name Conversion:
 	$name = str_ireplace("GNZL" , "Gnoozle", $name);
+	$name = str_ireplace("PGII" , "Pocket G2", $name);
 	$name = str_ireplace("LIME" , "<a href=\"http://limewire.com/\">LimeWire</a>", $name);
 	$name = str_ireplace("BEAR" , "<a href=\"http://en.wikipedia.org/wiki/BearShare\">BearShare</a>", $name);
 	$name = str_ireplace("RAZA" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza</a>", $name);

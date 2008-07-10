@@ -320,6 +320,7 @@ function read_clients($throttle) {
 	$unknown = 0;
 	$wurm = 0;
 	$total = 0;
+	$pocketg2 = 0;
 	$clientlist = null;
 	if (empty($all_clients) != true) {
 	//Skimming For Client Name:
@@ -506,6 +507,11 @@ function read_clients($throttle) {
 					$total++;
 					break;
 				}*/
+				case "PGII": {
+					$pocketg2++;
+					$total++;
+					break;
+				}
 				case "GCII": {	//PHPGnuCacheII GWC
 					$test++;
 					$total++;
@@ -695,6 +701,9 @@ function read_clients($throttle) {
 	}
 	if ($gnzl > 0) {
 		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnoozle:</td><td bgcolor=\"#ECECEC\"> ".$gnzl."</td></tr>\r\n";
+	}
+	if ($pocketg2 > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Pocket G2:</td><td bgcolor=\"#ECECEC\"> ".$pocketg2."</td></tr>\r\n";
 	}
 	if ($test > 0) {
 		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">GWCache:</td><td bgcolor=\"#ECECEC\"> ".$test."</td></tr>\r\n";
