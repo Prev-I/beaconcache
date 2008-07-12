@@ -39,11 +39,11 @@ if ($client == false && $cache_spec != "none") {
 	save_warning();
 	header("Content-Type: text/plain");	
 	if ($cache_spec == "2") {
-		log_major($log_size_split, $log_major_active, "Missing Client Name / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
+		log_major($log_size_split, $log_major_active, "Missing Client Name / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_super_glob);
 		die(output_info("", "", "", "", "", "bad", "warning", "cli_missing", "", ""));
 	}
 	elseif ($cache_spec == "1") {
-		log_major($log_size_split, $log_major_active, "Missing Client Name / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
+		log_major($log_size_split, $log_major_active, "Missing Client Name / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / USER-AGENT: ".$user_agent_super_glob);
 		die(output_info_old("", "", "", "bad", "warning", "cli_missing"));
 	}
 }
