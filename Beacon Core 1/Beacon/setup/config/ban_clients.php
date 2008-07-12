@@ -20,6 +20,18 @@ $client_useragents_to_ban[] = "dianlei";
 ////////////////////////////////////////
 /////////////////Shareaza Version Filtration:
 ////////////////////////////////////////
+$clients_to_ban[] = "RAZA0";
+$clients_to_ban[] = "RAZA1";
+$clients_to_ban[] = "RAZA2.0";
+$clients_to_ban[] = "RAZA2.1";
+$clients_to_ban[] = "RAZA3";
+$clients_to_ban[] = "RAZA4";
+$clients_to_ban[] = "RAZA5";
+$clients_to_ban[] = "RAZA6";
+$clients_to_ban[] = "RAZA7";
+$clients_to_ban[] = "RAZA8";
+$clients_to_ban[] = "RAZA9";
+$client_useragents_to_ban[] = "Shareaza 0";
 $client_useragents_to_ban[] = "Shareaza 1";
 $client_useragents_to_ban[] = "Shareaza 2.0";
 $client_useragents_to_ban[] = "Shareaza 2.1";

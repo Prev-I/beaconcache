@@ -43,6 +43,9 @@ $banned_client_connected = false;	//Initializing Variable
 ////////Blocking Bad Vendor Codes:
 	if ($block_vend_active == true) {
 		$which_client_ban = strtoupper($client);
+		if ($version == true) {
+			$which_client_ban .= strtoupper($version);
+		}
 		foreach ($clients_to_ban as $banning_some_ass) {
 			$banned_dete = stristr($which_client_ban, $banning_some_ass);
 			if($banned_dete == true) {
