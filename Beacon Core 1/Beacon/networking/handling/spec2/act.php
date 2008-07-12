@@ -213,7 +213,7 @@ if ($cache_spec == "2") {
 				else {																		//Grabbing Port Number From The Split Earlier
 					$cache_check_port = $url_final_check[1];
 				}
-				if ($url_final_check[1] == 80) {											//Removing Port 80 If It Exists In The Given URL. (Default Port Fro HTTP)
+				if ($url_final_check[1] == 80) {											//Removing Port 80 If It Exists In The Given URL. (Default Port For HTTP)
 					$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
 				}
 				$bad_check = bad_gwc_check($delete_gwc_time, $which_gnutella, $cache_url_inprocessing);
@@ -621,7 +621,7 @@ if ($cache_spec == "2") {
 				else {																		//Grabbing Port Number From The Split Earlier
 					$cache_check_port = $url_final_check[1];
 				}
-				if ($url_final_check[1] == 80) {											//Removing Port 80 If It Exists In The Given URL. (Default Port Fro HTTP)
+				if ($url_final_check[1] == 80) {											//Removing Port 80 If It Exists In The Given URL. (Default Port For HTTP)
 					$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
 				}
 				$bad_check = bad_gwc_check($delete_gwc_time, $which_gnutella, $cache_url_inprocessing);
@@ -1035,7 +1035,7 @@ if ($cache_spec == "2") {
 				else {																		//Grabbing Port Number From The Split Earlier
 					$cache_check_port = $url_final_check[1];
 				}
-				if ($url_final_check[1] == 80) {											//Removing Port 80 If It Exists In The Given URL. (Default Port Fro HTTP)
+				if ($url_final_check[1] == 80) {											//Removing Port 80 If It Exists In The Given URL. (Default Port For HTTP)
 					$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
 				}
 				$bad_check = bad_gwc_check($delete_gwc_time, $which_gnutella, $cache_url_inprocessing);
@@ -1452,7 +1452,7 @@ if ($cache_spec == "2") {
 				else {																		//Grabbing Port Number From The Split Earlier
 					$cache_check_port = $url_final_check[1];
 				}
-				if ($url_final_check[1] == 80) {											//Removing Port 80 If It Exists In The Given URL. (Default Port Fro HTTP)
+				if ($url_final_check[1] == 80) {											//Removing Port 80 If It Exists In The Given URL. (Default Port For HTTP)
 					$cache_url_inprocessing = str_replace(":80", "", $cache_url_inprocessing);
 				}
 				$bad_check = bad_gwc_check($delete_gwc_time, $which_gnutella, $cache_url_inprocessing);
