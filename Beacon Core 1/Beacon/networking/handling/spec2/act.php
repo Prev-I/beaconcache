@@ -80,24 +80,24 @@ if ($cache_spec == "2") {
 				if ($ff_count == false && $ip_inprocessing == true) {
 					host_save($which_gnutella, $ip_inprocessing, $timer_gnutella_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", "", ""));
 					}
 				}
 				elseif ($ip_alrd == true) {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already", "", ""));
 					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 					save_warning();
 				}
 				elseif ($ip_bad == true) {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", "", ""));
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 					save_warning();
 				}
 				else {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", "", ""));
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 					save_warning();
 				}
@@ -384,18 +384,18 @@ if ($cache_spec == "2") {
 						fclose($altreader111122);
 					}
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", "", ""));
 					}
 				}
 				elseif ($already_updated == true) {
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already", "", ""));
 					}
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
@@ -404,7 +404,7 @@ if ($cache_spec == "2") {
 					if ($for_realz == false) {
 						bad_gwc_add($which_gnutella, $cache_url_inprocessing);
 					}
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
@@ -412,7 +412,7 @@ if ($cache_spec == "2") {
 					if ($for_realz == false) {
 						bad_gwc_add($which_gnutella, $cache_url_inprocessing);
 					}
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
@@ -488,24 +488,24 @@ if ($cache_spec == "2") {
 				if ($q_count == false && $ip_inprocessing == true) {
 					host_save($which_gnutella, $ip_inprocessing, $timer_gnutella2_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", "", ""));
 					}
 				}
 				elseif ($ip_alrd == true) {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				elseif ($ip_bad == true) {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				else {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
@@ -798,18 +798,18 @@ if ($cache_spec == "2") {
 						fclose($altreader111122);
 					}
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", "", ""));
 					}
 				}
 				elseif ($already_updated == true) {
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already", "", ""));
 					}
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
@@ -818,7 +818,7 @@ if ($cache_spec == "2") {
 					if ($for_realz == false) {
 						bad_gwc_add($which_gnutella, $cache_url_inprocessing);
 					}
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
@@ -826,7 +826,7 @@ if ($cache_spec == "2") {
 					if ($for_realz == false) {
 						bad_gwc_add($which_gnutella, $cache_url_inprocessing);
 					}
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
@@ -902,24 +902,24 @@ if ($cache_spec == "2") {
 				if ($q_count == false && $ip_inprocessing == true) {
 					host_save($which_gnutella, $ip_inprocessing, $timer_kad_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", "", ""));
 					}
 				}
 				elseif ($ip_alrd == true) {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				elseif ($ip_bad == true) {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				else {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
@@ -1215,18 +1215,18 @@ if ($cache_spec == "2") {
 						fclose($altreader111122);
 					}
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", "", ""));
 					}
 				}
 				elseif ($already_updated == true) {
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already", "", ""));
 					}
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
@@ -1235,7 +1235,7 @@ if ($cache_spec == "2") {
 					if ($for_realz == false) {
 						bad_gwc_add($which_gnutella, $cache_url_inprocessing);
 					}
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
@@ -1243,7 +1243,7 @@ if ($cache_spec == "2") {
 					if ($for_realz == false) {
 						bad_gwc_add($which_gnutella, $cache_url_inprocessing);
 					}
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
@@ -1319,24 +1319,24 @@ if ($cache_spec == "2") {
 				if ($q_count == false && $ip_inprocessing == true) {
 					host_save($which_gnutella, $ip_inprocessing, $timer_oth_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", "", ""));
 					}
 				}
 				elseif ($ip_alrd == true) {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_already", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				elseif ($ip_bad == true) {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
 				else {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_ip", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "IP BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / Given IP: ".$ip_inprocessing." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
@@ -1632,18 +1632,18 @@ if ($cache_spec == "2") {
 						fclose($altreader111122);
 					}
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", "", ""));
 					}
 				}
 				elseif ($already_updated == true) {
 					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already", $other_networks_active, $other_networks));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "already", "", ""));
 					}
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL Updated Already / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
@@ -1652,7 +1652,7 @@ if ($cache_spec == "2") {
 					if ($for_realz == false) {
 						bad_gwc_add($which_gnutella, $cache_url_inprocessing);
 					}
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
@@ -1660,7 +1660,7 @@ if ($cache_spec == "2") {
 					if ($for_realz == false) {
 						bad_gwc_add($which_gnutella, $cache_url_inprocessing);
 					}
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", $other_networks_active, $other_networks));
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "warning", "rejected_url", "", ""));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, "URL BAD / NET: ".$which_gnutella." / Specification ".$cache_spec." / Given URL: ".$cache_url_inprocessing." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
 				}
@@ -1671,7 +1671,7 @@ if ($cache_spec == "2") {
 		else {
 			save_warning();
 			log_minor($log_size_split, $log_minor_active, "NET Disabled / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-			die(output_info_old($g1_callout, $g2_callout, "", "bad", "error", "network").output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "network", $other_networks_active, $other_networks));
+			die(output_info_old($g1_callout, $g2_callout, "", "bad", "error", "network").output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "network", "", ""));
 		}
 	}
 //#############################################################################################END Updates
@@ -2135,7 +2135,7 @@ if ($cache_spec == "2") {
 		else {
 			save_warning();
 			log_minor($log_size_split, $log_minor_active, "NET Disabled / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-			die(output_info_old($g1_callout, $g2_callout, "", "bad", "error", "network").output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "network", $other_networks_active, $other_networks));
+			die(output_info_old($g1_callout, $g2_callout, "", "bad", "error", "network").output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "network", "", ""));
 		}
 	}
 //#############################################################################################END Requests
@@ -2214,13 +2214,13 @@ if ($cache_spec == "2") {
 	if ($hostfile == false && $urlfile == false && $do_request == false && $statfile == false && $do_ping == false && $give_info == false && $add_support == false && $ping == false) {
 		save_warning();
 		log_minor($log_size_split, $log_minor_active, "Incomplete Request / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-		die(output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "bad_req", $other_networks_active, $other_networks));
+		die(output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "bad_req", "", ""));
 	}
 //WTF - Incomplete Update... :P
 	elseif ($do_ping == true && $ip_inprocessing == false && $cache_url_inprocessing == false) {
 		save_warning();
 		log_minor($log_size_split, $log_minor_active, "Incomplete Update / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip);
-		die(output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "bad_req", $other_networks_active, $other_networks));
+		die(output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "bad", "warning", "bad_req", "", ""));
 	}
 }
 ?>
