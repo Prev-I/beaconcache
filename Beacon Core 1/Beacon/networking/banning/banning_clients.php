@@ -33,7 +33,7 @@ if ($local_override == false) {
 /////////////////
 $banned_client_connected = false;	//Initializing Variable
 ////////Blocking Bad User-Agents:
-	if($block_ua_header_active == true) {
+	if($block_ua_header_active == true && isset($client_useragents_to_ban) == true) {
 		foreach ($client_useragents_to_ban as $banned_themaa) {
 			if (stristr($user_agent_super_glob, $banned_themaa) == true) {
 				$banned_client_connected = true;
@@ -41,7 +41,7 @@ $banned_client_connected = false;	//Initializing Variable
 		}
 	}
 ////////Blocking Bad Vendor Codes:
-	if ($block_vend_active == true) {
+	if ($block_vend_active == true && isset($clients_to_ban) == true) {
 		$which_client_ban = strtoupper($client);
 		if ($version == true) {
 			$which_client_ban .= strtoupper($version);
