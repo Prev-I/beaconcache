@@ -398,16 +398,6 @@
 						}
 					?>
 					<br />
-					Checking stripos: <?php
-						if (function_exists("stripos") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
 					Checking strpos: <?php
 						if (function_exists("strpos") == true) {
 							echo("<font color=\"green\">Operational</font>");
@@ -418,8 +408,8 @@
 						}
 					?>
 					<br />
-					Checking strrpos: <?php
-						if (function_exists("strrpos") == true) {
+					Checking stripos: <?php
+						if (function_exists("stripos") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {
@@ -440,6 +430,16 @@
 					<br />
 					Checking stristr: <?php
 						if (function_exists("stristr") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking strrpos: <?php
+						if (function_exists("strrpos") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {
