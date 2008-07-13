@@ -116,88 +116,8 @@
 						}
 					?>
 					<br />
-					Checking ctype_digit: <?php
-						if (function_exists("ctype_digit") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking round: <?php
-						if (function_exists("round") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking ip2long: <?php
-						if (function_exists("ip2long") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking array_reverse: <?php
-						if (function_exists("array_reverse") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
 					Checking header: <?php
 						if (function_exists("header") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking implode: <?php
-						if (function_exists("implode") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking explode: <?php
-						if (function_exists("explode") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking strtolower: <?php
-						if (function_exists("strtolower") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking set_error_handler: <?php
-						if (function_exists("set_error_handler") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {
@@ -298,76 +218,6 @@
 						}
 					?>
 					<br />
-					Checking str_ireplace: <?php
-						if (function_exists("str_ireplace") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking str_replace: <?php
-						if (function_exists("str_replace") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking strripos: <?php
-						if (function_exists("strripos") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking trim: <?php
-						if (function_exists("trim") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking trigger_error: <?php
-						if (function_exists("trigger_error") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking set_error_handler: <?php
-						if (function_exists("set_error_handler") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking floor: <?php
-						if (function_exists("floor") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
 					Checking fgets: <?php
 						if (function_exists("fgets") == true) {
 							echo("<font color=\"green\">Operational</font>");
@@ -398,6 +248,26 @@
 						}
 					?>
 					<br />
+					Checking ctype_digit: <?php
+						if (function_exists("ctype_digit") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking floor: <?php
+						if (function_exists("floor") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking count: <?php
 						if (function_exists("count") == true) {
 							echo("<font color=\"green\">Operational</font>");
@@ -408,8 +278,118 @@
 						}
 					?>
 					<br />
-					Checking substr: <?php
-						if (function_exists("substr") == true) {
+					Checking round: <?php
+						if (function_exists("round") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking ip2long: <?php
+						if (function_exists("ip2long") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking array_reverse: <?php
+						if (function_exists("array_reverse") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking implode: <?php
+						if (function_exists("implode") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking explode: <?php
+						if (function_exists("explode") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking trim: <?php
+						if (function_exists("trim") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking strtoupper: <?php
+						if (function_exists("strtoupper") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking strtolower: <?php
+						if (function_exists("strtolower") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking trigger_error: <?php
+						if (function_exists("trigger_error") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking set_error_handler: <?php
+						if (function_exists("set_error_handler") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking str_ireplace: <?php
+						if (function_exists("str_ireplace") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking str_replace: <?php
+						if (function_exists("str_replace") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {
@@ -428,8 +408,28 @@
 						}
 					?>
 					<br />
-					Checking substr_count: <?php
-						if (function_exists("substr_count") == true) {
+					Checking strrpos: <?php
+						if (function_exists("strrpos") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking strripos: <?php
+						if (function_exists("strripos") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking strstr: <?php
+						if (function_exists("strstr") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {
@@ -448,8 +448,18 @@
 						}
 					?>
 					<br />
-					Checking strstr: <?php
-						if (function_exists("strstr") == true) {
+					Checking substr: <?php
+						if (function_exists("substr") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
+					Checking substr_count: <?php
+						if (function_exists("substr_count") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {
