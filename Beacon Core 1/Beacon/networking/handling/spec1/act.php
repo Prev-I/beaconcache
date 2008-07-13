@@ -425,9 +425,9 @@ if ($cache_spec == "1") {
 			flock($reader2_reader, LOCK_UN);
 			fclose($reader2_reader);
 			$k = count($getting_hosts_g1);
-			$count_offset_host = $k;
+			$count_offset_host = count($getting_hosts_g1);
 			$k_k = count($getting_caches_g1);
-			$count_offset_url = $k_k;
+			$count_offset_url = count($getting_caches_g1);
 			while ($k >= 0) {
 				list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], , , ) = explode("|", $getting_hosts_g1[$k]);
 				$g1_age_hosts_diff[$k] = $time_rd1 - $g1_age_hosts_read[$k];

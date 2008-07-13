@@ -527,9 +527,9 @@ if ($cache_spec == "2") {
 			flock($reader6_reader, LOCK_UN);
 			fclose($reader6_reader);
 			$gh = count($getting_hosts_oth);
-			$count_offset_host = $gh;
+			$count_offset_host = count($getting_hosts_oth);
 			$gh_gh = count($getting_caches_oth);
-			$count_offset_url = $gh_gh;
+			$count_offset_url = ($getting_caches_oth);
 			if (empty($getting_hosts_oth) == true && empty($getting_caches_oth) == true) {
 				$pong_oth_output .= "I|NO-URL-NO-HOSTS\r\n";
 				$pong_oth_output .= "h|0.0.0.0:0\r\n";
