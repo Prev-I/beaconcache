@@ -527,9 +527,13 @@ if ($cache_spec == "2") {
 			flock($reader6_reader, LOCK_UN);
 			fclose($reader6_reader);
 			$gh = count($getting_hosts_oth);
-			$count_offset_host = count($getting_hosts_oth);
+			if (count($getting_hosts_oth) > 1) {
+				$getting_hosts_oth = array_reverse($getting_hosts_oth, false);
+			}
 			$gh_gh = count($getting_caches_oth);
-			$count_offset_url = ($getting_caches_oth);
+			if (count($getting_caches_oth) > 1) {
+				$getting_caches_oth = array_reverse($getting_caches_oth, false);
+			}
 			if (empty($getting_hosts_oth) == true && empty($getting_caches_oth) == true) {
 				$pong_oth_output .= "I|NO-URL-NO-HOSTS\r\n";
 				$pong_oth_output .= "h|0.0.0.0:0\r\n";
@@ -551,9 +555,6 @@ if ($cache_spec == "2") {
 				if ($hostfile == true || $urlfile == true) {
 					if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-						if ($count_offset_host > 1) {
-							$oth_ip_hosts_read = array_reverse($oth_ip_hosts_read, false);
-						}
 						for ($i = 0; $i < $output_oth_hosts_num;) {
 							if ($oth_ip_hosts_read[0] == null) {
 								$pong_oth_output .= "I|NO-HOSTS\r\n";
@@ -578,9 +579,6 @@ if ($cache_spec == "2") {
 					}
 					if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-						if ($count_offset_url > 1) {
-							$oth_url_caches_read = array_reverse($oth_url_caches_read, false);
-						}
 						for ($j = 0; $j < $output_oth_urls_num;) {
 							if ($oth_url_caches_read[0] == null) {
 								$pong_oth_output .= "I|NO-URL\r\n";

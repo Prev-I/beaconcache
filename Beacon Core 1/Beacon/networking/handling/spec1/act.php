@@ -425,9 +425,13 @@ if ($cache_spec == "1") {
 			flock($reader2_reader, LOCK_UN);
 			fclose($reader2_reader);
 			$k = count($getting_hosts_g1);
-			$count_offset_host = count($getting_hosts_g1);
+			if (count($getting_hosts_g1) > 1) {
+				$getting_hosts_g1 = array_reverse($getting_hosts_g1, false);
+			}
 			$k_k = count($getting_caches_g1);
-			$count_offset_url = count($getting_caches_g1);
+			if (count($getting_caches_g1) > 1) {
+				$getting_caches_g1 = array_reverse($getting_caches_g1, false);
+			}
 			while ($k >= 0) {
 				list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], , , ) = explode("|", $getting_hosts_g1[$k]);
 				$g1_age_hosts_diff[$k] = $time_rd1 - $g1_age_hosts_read[$k];
@@ -441,9 +445,6 @@ if ($cache_spec == "1") {
 //##############Outputting Hosts:
 			if ($hostfile == true) {	//Seeing if the hostfile request was given
 				stats_write_request();	//Requests Stats
-				if ($count_offset_host > 1) {
-					$g1_ip_hosts_read = array_reverse($g1_ip_hosts_read, false);
-				}
 				for ($g = 0; $g < $output_g1_hosts_num;) {
 					if ($g1_ip_hosts_read[0] == null) {
 						$pong_g1_output .= "0.0.0.0:0\r\n";		//If no hosts exist!
@@ -463,9 +464,6 @@ if ($cache_spec == "1") {
 			if ($urlfile == true) {	//Seeing if the urlfile request was given
 				if ($hostfile == false) {
 					stats_write_request();	//Requests Stats
-				}
-				if ($count_offset_url > 1) {
-					$g1_url_caches_read = array_reverse($g1_url_caches_read, false);
 				}
 				for ($w = 0; $w < $output_g1_urls_num;) {
 					if ($g1_url_caches_read[$w] == null) {
