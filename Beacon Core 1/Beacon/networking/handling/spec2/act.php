@@ -362,13 +362,15 @@ if ($cache_spec == "2") {
 									else {
 										$ip_spec1_final_ans = false;
 									}
-									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true || $ip_spec1_final_ans == true) {
+									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
 										$c_count++;
 										$existed_alittle = true;
 									}
 									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
-										$c_count++;
-										$existed_alittle = true;
+										if ($ip_spec1_final_ans == false) {
+											$c_count++;
+											$existed_alittle = true;
+										}
 									}
 									if ($c_count == 0 && $existed_alittle == false && $remote_update_active == true) {
 										if ($cacheaddress != false) {
