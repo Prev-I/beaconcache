@@ -11,7 +11,7 @@ function limit_err_beacon($errno, $errstr, $errfile, $errline) {
 	}
 	elseif ($errno == 2) {
 		$runtime_errab = "ERROR: (Run-Time Warning) - (Code - ".$errno." / Response - ".$errstr." / File - ".$errfile." / Line - ".$errline.")<br />\r\n";
-		if (stripos($errstr, "getaddrinfo") == false && stripos($errstr, "unable to connect") == false) {	//Suppressing fsockopen() errors
+		if (stripos($errstr, "getaddrinfo") === false && stripos($errstr, "unable to connect") === false) {	//Suppressing fsockopen() errors
 			echo ($runtime_errab);
 			log_php_err($log_size_split, $log_php_active, $runtime_errab);
 		}

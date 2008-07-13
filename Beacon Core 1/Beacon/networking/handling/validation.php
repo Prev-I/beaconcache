@@ -5,13 +5,13 @@
 ////////Blocking Browser Updates(IE, Firefox, etc.):
 function browser_check($user_gnut_agent) {
 	$name_browsed = false;
-	$user_find = stripos($user_gnut_agent, "mozilla");
-	$user_find2 = stripos($user_gnut_agent, "gecko");
-	$user_find3 = stripos($user_gnut_agent, "MSIE");
-	$user_find4 = stripos($user_gnut_agent, "windows");
-	$user_find5 = stripos($user_gnut_agent, "firefox");
-	$user_find6 = stripos($user_gnut_agent, "opera");
-	$user_find7 = stripos($user_gnut_agent, "blankuseragent");
+	$user_find = ctype_digit(stripos($user_gnut_agent, "mozilla"));
+	$user_find2 = ctype_digit(stripos($user_gnut_agent, "gecko"));
+	$user_find3 = ctype_digit(stripos($user_gnut_agent, "MSIE"));
+	$user_find4 = ctype_digit(stripos($user_gnut_agent, "windows"));
+	$user_find5 = ctype_digit(stripos($user_gnut_agent, "firefox"));
+	$user_find6 = ctype_digit(stripos($user_gnut_agent, "opera"));
+	$user_find7 = ctype_digit(stripos($user_gnut_agent, "blankuseragent"));
 	if ($user_find == true || $user_find2 == true || $user_find3 == true || $user_find4 == true || $user_find5 == true || $user_find6 == true || $user_find7 == true) {
 		return true;	//Browser detected - no IP updates allowed
 	}
@@ -49,20 +49,20 @@ if ($client == false && $cache_spec != "none") {
 }
 ////////Validating URL Against Local Addresses:
 if ($cache_url_inprocessing == true) {
-	if (strpos($cache_url_inprocessing, "0.0.0.0") == true) {
+	if (ctype_digit(strpos($cache_url_inprocessing, "0.0.0.0")) == true) {
 		$null_that_url = true;
 	}
-	elseif (strpos($cache_url_inprocessing, "127.0.0.1") == true) {
+	elseif (ctype_digit(strpos($cache_url_inprocessing, "127.0.0.1")) == true) {
 		$null_that_url = true;
 	}
-	elseif (stripos($cache_url_inprocessing, "localhost") == true) {
+	elseif (ctype_digit(stripos($cache_url_inprocessing, "localhost")) == true) {
 		$null_that_url = true;
 	}
-	elseif (strpos($cache_url_inprocessing, "192.168.") == true) {
+	elseif (ctype_digit(strpos($cache_url_inprocessing, "192.168.")) == true) {
 		$null_that_url = true;
 	}
 ////////Validating URL Against Acceptable Protocols:
-	elseif (strpos($cache_url_inprocessing, "://") == true) {
+	elseif (ctype_digit(strpos($cache_url_inprocessing, "://")) == true) {
 		$cache_acceptable_proto = explode("://", $cache_url_inprocessing);
 		if ($cache_acceptable_proto[0] != "http") {
 			header("Content-Type: text/plain");	
