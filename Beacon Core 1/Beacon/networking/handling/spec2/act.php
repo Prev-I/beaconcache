@@ -167,7 +167,7 @@ if ($cache_spec == "2") {
 					$for_realz = true;
 				}
 //URL Connection Test:
-				if (ctype_digit(stripos($cache_url_inprocessing, "nyud.net") == true) {
+				if (ctype_digit(stripos($cache_url_inprocessing, "nyud.net")) == true) {
 					$c_count++;																//nyud.net NOT allowed: Not a direct gwc link!
 					$existed_alittle = true;
 					$no_connecting = true;
