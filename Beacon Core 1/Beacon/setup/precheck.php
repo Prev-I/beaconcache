@@ -146,6 +146,16 @@
 						}
 					?>
 					<br />
+					Checking array_reverse: <?php
+						if (function_exists("array_reverse") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking header: <?php
 						if (function_exists("header") == true) {
 							echo("<font color=\"green\">Operational</font>");

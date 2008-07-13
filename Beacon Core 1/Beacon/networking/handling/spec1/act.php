@@ -441,15 +441,10 @@ if ($cache_spec == "1") {
 //##############Outputting Hosts:
 			if ($hostfile == true) {	//Seeing if the hostfile request was given
 				stats_write_request();	//Requests Stats
-				if ($count_offset_host > $output_g1_hosts_num) {
-					$g1_output_offset_host = $count_offset_host - $output_g1_hosts_num;
-					$output_g1_hosts_num2 = $g1_output_offset_host + $output_g1_hosts_num;
+				if ($count_offset_host > 0) {
+					$g1_ip_hosts_read = array_reverse($g1_ip_hosts_read);
 				}
-				else {
-					$g1_output_offset_host = 0;
-					$output_g1_hosts_num2 = $output_g1_hosts_num;
-				}
-				for ($g = $g1_output_offset_host; $g < $output_g1_hosts_num2;) {
+				for ($g = 0; $g < $output_g1_hosts_num;) {
 					if ($g1_ip_hosts_read[$g1_output_offset_host] == null) {
 						$pong_g1_output .= "0.0.0.0:0\r\n";		//If no hosts exist!
 					}
@@ -469,15 +464,10 @@ if ($cache_spec == "1") {
 				if ($hostfile == false) {
 					stats_write_request();	//Requests Stats
 				}
-				if ($count_offset_url > $output_g1_urls_num) {
-					$g1_output_offset_url = $count_offset_url - $output_g1_urls_num;
-					$output_g1_urls_num2 = $g1_output_offset_url + $output_g1_urls_num;
+				if ($count_offset_host > 0) {
+					$g1_url_caches_read = array_reverse($g1_url_caches_read);
 				}
-				else {
-					$g1_output_offset_url = 0;
-					$output_g1_urls_num2 = $output_g1_urls_num;
-				}
-				for ($w = $g1_output_offset_url; $w < $output_g1_urls_num2;) {
+				for ($w = 0; $w < $output_g1_urls_num;) {
 					if ($g1_url_caches_read[$w] == null) {
 						//$w = $output_g1_urls_num;		//To get out of the loop.
 						break;						//To get out of the loop.
