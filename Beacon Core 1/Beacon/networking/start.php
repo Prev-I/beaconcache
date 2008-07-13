@@ -121,7 +121,7 @@ else {
 }
 //If Moved (Give 301):
 if ($cacheaddress != false) {
-	if (ctype_digit(stripos($cacheaddress, "://")) == true) {			//Detecting The Protocol string.
+	if (stripos($cacheaddress, "://") == true) {			//Detecting The Protocol string.
 		$cache_me = explode("://", $cacheaddress);
 		if($this_cache_detect != $cache_me[1]) {			//Address With Protocol Given Compare
 			header("HTTP/1.1 301 Moved Permanently");		//"The Cache Address Has Been Moved" Response
