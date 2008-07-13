@@ -428,26 +428,6 @@
 						}
 					?>
 					<br />
-					Checking strstr: <?php
-						if (function_exists("strstr") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking stristr: <?php
-						if (function_exists("stristr") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
 					Checking substr: <?php
 						if (function_exists("substr") == true) {
 							echo("<font color=\"green\">Operational</font>");

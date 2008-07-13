@@ -38,8 +38,8 @@ $cluster = var_cluster();				//Cluster Variable To Add Info For Each Host
 ////////Making Sure All Letters Are Lower-Case:
 $which_gnutella = strtolower($which_gnutella);
 ////////Making Sure Non-Shareaza Clients Aren't RAZA:
-if ($client == "RAZA" && stristr($user_agent_super_glob, "Shareaza") == false) {
-	if (stristr($user_agent_super_glob, "dianlei") == true) {
+if ($client == "RAZA" && stripos($user_agent_super_glob, "Shareaza") == false) {
+	if (stripos($user_agent_super_glob, "dianlei") == true) {
 		$client = "DNLI";
 	}
 }

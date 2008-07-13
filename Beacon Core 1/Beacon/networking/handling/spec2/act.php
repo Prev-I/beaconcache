@@ -147,8 +147,8 @@ if ($cache_spec == "2") {
 						list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
 						list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
 						if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
-							$url_check_stri1 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
-							$url_check_stri2 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
+							$url_check_stri1 = stripos($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
+							$url_check_stri2 = stripos($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
 						}
 						if ($url_check_stri1 == true || $url_check_stri2 == true) {
 							$c_count++;
@@ -157,7 +157,7 @@ if ($cache_spec == "2") {
 					}
 				}
 				if ($cache_url_inprocessing_porcessed_agg == true) {
-					if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stristr($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
+					if (stripos($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stripos($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
 						$c_count++;
 						$already_updated = true;
 					}
@@ -167,12 +167,12 @@ if ($cache_spec == "2") {
 					$for_realz = true;
 				}
 //URL Connection Test:
-				if (strstr($cache_url_inprocessing, "nyud.net") == true) {
+				if (strpos($cache_url_inprocessing, "nyud.net") == true) {
 					$c_count++;																//nyud.net NOT allowed: Not a direct gwc link!
 					$existed_alittle = true;
 					$no_connecting = true;
 				}
-				if (strstr($cache_url_inprocessing, "http://") == true) {
+				if (strpos($cache_url_inprocessing, "http://") == true) {
 					$cache_url_arr = explode("://", $cache_url_inprocessing);
 				}
 				else {
@@ -180,7 +180,7 @@ if ($cache_spec == "2") {
 					$existed_alittle = true;
 					$no_connecting = true;
 				}
-				if (strstr($cache_url_arr[1], "/") == true) {
+				if (strpos($cache_url_arr[1], "/") == true) {
 					$folder_slash_num = strpos($cache_url_arr[1], "/");						//Where The Folder Begins...
 					$url_final = substr($cache_url_arr[1], 0, $folder_slash_num);			//Getting The Main Site Address
 					$folder_carry_later = substr($cache_url_arr[1], $folder_slash_num);		//Getting The Main Site Folder Address
@@ -190,7 +190,7 @@ if ($cache_spec == "2") {
 					$existed_alittle = true;
 					$no_connecting = true;
 				}
-				if (strstr($folder_carry_later, "//") == true || strstr($folder_carry_later, "/.") == true || strstr($folder_carry_later, "./") == true) {
+				if (strpos($folder_carry_later, "//") == true || strpos($folder_carry_later, "/.") == true || strpos($folder_carry_later, "./") == true) {
 					$c_count++;																//Illegal Format
 					$existed_alittle = true;
 					$no_connecting = true;
@@ -255,11 +255,11 @@ if ($cache_spec == "2") {
 					while(!feof($connecting)) {
 						$parse_median = fgets($connecting);	//Getting The Data
 						$conngets .= $parse_median;
-						if (strstr($parse_median, "PONG ") == true || stristr($parse_median, "I|pong") == true) {
-							if (strstr($parse_median, "PONG ") == true) {
+						if (strpos($parse_median, "PONG ") == true || stripos($parse_median, "I|pong") == true) {
+							if (strpos($parse_median, "PONG ") == true) {
 								$pong_found = str_replace("PONG ", "", $parse_median);
 							}
-							elseif (stristr($parse_median, "I|pong|") == true) {
+							elseif (stripos($parse_median, "I|pong|") == true) {
 								$pong_found = str_ireplace("I|pong|", "", $parse_median);
 								$breakpoint_pong = strpos($pong_found, "|");
 								if ($breakpoint_pong != false && $breakpoint_pong > 0) {
@@ -269,20 +269,20 @@ if ($cache_spec == "2") {
 						}
 					}
 					fclose($connecting);
-					$success_q = strstr($conngets, "PONG");
-					$success_q2 = stristr($conngets, "I|pong");
-					//$success_q3 = stristr($conngets, $which_gnutella);					//Secondary Parameter requirement was too strict :P
-					$success_q4 = stristr($conngets, "I|pong|Bazooka");
-					$success_kill = stristr($conngets, "I|net-not-supported");
-					$success_kill2 = stristr($conngets, "ERROR: Network not supported");
-					$success_mute = stristr($conngets, "MWebCache");
-					$bad_html1 = stristr($conngets, "<html");
-					$bad_html2 = stristr($conngets, "<head");
-					$bad_html3 = stristr($conngets, "<font");
-					$bad_html4 = stristr($conngets, "<script");
-					$bad_html5 = stristr($conngets, "<body");
-					$blowup1 = stristr($conngets, "warning");
-					$blowup2 = stristr($conngets, "error");
+					$success_q = strpos($conngets, "PONG");
+					$success_q2 = stripos($conngets, "I|pong");
+					//$success_q3 = stripos($conngets, $which_gnutella);					//Secondary Parameter requirement was too strict :P
+					$success_q4 = stripos($conngets, "I|pong|Bazooka");
+					$success_kill = stripos($conngets, "I|net-not-supported");
+					$success_kill2 = stripos($conngets, "ERROR: Network not supported");
+					$success_mute = stripos($conngets, "MWebCache");
+					$bad_html1 = stripos($conngets, "<html");
+					$bad_html2 = stripos($conngets, "<head");
+					$bad_html3 = stripos($conngets, "<font");
+					$bad_html4 = stripos($conngets, "<script");
+					$bad_html5 = stripos($conngets, "<body");
+					$blowup1 = stripos($conngets, "warning");
+					$blowup2 = stripos($conngets, "error");
 					if ($success_q == true || $success_q2 == true) {				//"PONG" and "I|pong" detect...
 						/*if ($success_q3 == false) {
 							$c_count++;
@@ -312,24 +312,24 @@ if ($cache_spec == "2") {
 								while(!feof($connecting)) {
 									$parse_median = fgets($connecting);	//Getting The Data
 									$conngets .= $parse_median;
-									if (stristr($parse_median, "ERROR") == true || stristr($parse_median, "not") == true) {
+									if (stripos($parse_median, "ERROR") == true || stripos($parse_median, "not") == true) {
 										$c_count++;
 										$existed_alittle = true;
 									}
 								}
 								fclose($connecting);
 								if ($c_count == 0 && $existed_alittle == false) {
-									$bad_html1 = stristr($conngets, "<html");
-									$bad_html2 = stristr($conngets, "<head");
-									$bad_html3 = stristr($conngets, "<font");
-									$bad_html4 = stristr($conngets, "<script");
-									$bad_html5 = stristr($conngets, "<body");
-									$spec2_only_grab1 = stristr($conngets, "i|");
-									$spec2_only_grab2 = stristr($conngets, "u|");
-									$spec2_only_grab3 = stristr($conngets, "h|");
-									$blowup1 = stristr($conngets, "warning");
-									$blowup2 = stristr($conngets, "error");
-									if (strstr($conngets, ":") == true && strstr($conngets, ".") == true && strstr($conngets, "\n") == true) {
+									$bad_html1 = stripos($conngets, "<html");
+									$bad_html2 = stripos($conngets, "<head");
+									$bad_html3 = stripos($conngets, "<font");
+									$bad_html4 = stripos($conngets, "<script");
+									$bad_html5 = stripos($conngets, "<body");
+									$spec2_only_grab1 = stripos($conngets, "i|");
+									$spec2_only_grab2 = stripos($conngets, "u|");
+									$spec2_only_grab3 = stripos($conngets, "h|");
+									$blowup1 = stripos($conngets, "warning");
+									$blowup2 = stripos($conngets, "error");
+									if (strpos($conngets, ":") == true && strpos($conngets, ".") == true && strpos($conngets, "\n") == true) {
 										$spec1_test_ip = explode("\n", $conngets);
 										foreach ($spec1_test_ip as $spec1_test_ip2) {
 											$spec1_test_ip2 = trim($spec1_test_ip2);
@@ -421,8 +421,8 @@ if ($cache_spec == "2") {
 							list( , $double_chek_ipper[$double_check22]) = explode("://", $double_chek_ipper[$double_check22]);
 							list($double_chek_ipper[$double_check22], ) = explode(":", $double_chek_ipper[$double_check22]);
 							if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
-								$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
-								$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
+								$url_check_stri3 = stripos($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
+								$url_check_stri4 = stripos($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
 							}
 							if ($url_check_stri3 == true || $url_check_stri4 == true) {
 								$skipapade = true;
