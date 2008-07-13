@@ -467,11 +467,11 @@ if ($cache_spec == "1") {
 			flock($reader2_reader, LOCK_UN);
 			fclose($reader2_reader);
 			$k = count($getting_hosts_g1);
-			if (count($getting_hosts_g1) > 1) {
+			if (count($getting_hosts_g1) > 1 && $shuffle_hosts_active == false) {
 				$getting_hosts_g1 = array_reverse($getting_hosts_g1, false);
 			}
 			$k_k = count($getting_caches_g1);
-			if (count($getting_caches_g1) > 1) {
+			if (count($getting_caches_g1) > 1 && $shuffle_urls_active == false) {
 				$getting_caches_g1 = array_reverse($getting_caches_g1, false);
 			}
 			while ($k >= 0) {

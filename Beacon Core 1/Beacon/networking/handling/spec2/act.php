@@ -529,11 +529,11 @@ if ($cache_spec == "2") {
 			flock($reader6_reader, LOCK_UN);
 			fclose($reader6_reader);
 			$gh = count($getting_hosts_oth);
-			if (count($getting_hosts_oth) > 1) {
+			if (count($getting_hosts_oth) > 1 && $shuffle_hosts_active == false) {
 				$getting_hosts_oth = array_reverse($getting_hosts_oth, false);
 			}
 			$gh_gh = count($getting_caches_oth);
-			if (count($getting_caches_oth) > 1) {
+			if (count($getting_caches_oth) > 1 && $shuffle_urls_active == false) {
 				$getting_caches_oth = array_reverse($getting_caches_oth, false);
 			}
 			if (empty($getting_hosts_oth) == true && empty($getting_caches_oth) == true) {
