@@ -305,7 +305,7 @@ if ($cache_spec == "1") {
 									$spec2_only_grab3 = ctype_digit(stripos($conngets, "h|"));
 									$blowup1 = ctype_digit(stripos($conngets, "warning"));
 									$blowup2 = ctype_digit(stripos($conngets, "error"));
-									if (strpos($conngets, ":") == true && strpos($conngets, ".")) == true && strpos($conngets, "\n") == true) {
+									if (strpos($conngets, ":") == true && strpos($conngets, ".") == true && strpos($conngets, "\n") == true) {
 										$spec1_test_ip = explode("\n", $conngets);
 										foreach ($spec1_test_ip as $spec1_test_ip2) {
 											$spec1_test_ip2 = trim($spec1_test_ip2);
