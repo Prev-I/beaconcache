@@ -552,7 +552,7 @@ if ($cache_spec == "2") {
 					if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
 						if ($count_offset_host > 1) {
-							$oth_ip_hosts_read = array_reverse($oth_ip_hosts_read);
+							$oth_ip_hosts_read = array_reverse($oth_ip_hosts_read, false);
 						}
 						for ($i = 0; $i < $output_oth_hosts_num;) {
 							if ($oth_ip_hosts_read[0] == null) {
@@ -579,7 +579,7 @@ if ($cache_spec == "2") {
 					if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
 						if ($count_offset_url > 1) {
-							$oth_url_caches_read = array_reverse($oth_url_caches_read);
+							$oth_url_caches_read = array_reverse($oth_url_caches_read, false);
 						}
 						for ($j = 0; $j < $output_oth_urls_num;) {
 							if ($oth_url_caches_read[0] == null) {
