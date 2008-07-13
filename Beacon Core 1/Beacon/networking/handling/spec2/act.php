@@ -359,6 +359,9 @@ if ($cache_spec == "2") {
 											}
 										}
 									}
+									else {
+										$ip_spec1_final_ans = false;
+									}
 									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true || $ip_spec1_final_ans == true) {
 										$c_count++;
 										$existed_alittle = true;
