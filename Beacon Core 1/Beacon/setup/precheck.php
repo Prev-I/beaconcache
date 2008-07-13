@@ -378,6 +378,16 @@
 						}
 					?>
 					<br />
+					Checking str_replace: <?php
+						if (function_exists("str_replace") == true) {
+							echo("<font color=\"green\">Operational</font>");
+						}
+						else {
+							echo("<font color=\"red\">ERROR</font>");
+							$problematic = true;
+						}
+					?>
+					<br />
 					Checking str_ireplace: <?php
 						if (function_exists("str_ireplace") == true) {
 							echo("<font color=\"green\">Operational</font>");
@@ -388,8 +398,8 @@
 						}
 					?>
 					<br />
-					Checking str_replace: <?php
-						if (function_exists("str_replace") == true) {
+					Checking stripos: <?php
+						if (function_exists("stripos") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {
@@ -410,16 +420,6 @@
 					<br />
 					Checking strrpos: <?php
 						if (function_exists("strrpos") == true) {
-							echo("<font color=\"green\">Operational</font>");
-						}
-						else {
-							echo("<font color=\"red\">ERROR</font>");
-							$problematic = true;
-						}
-					?>
-					<br />
-					Checking strripos: <?php
-						if (function_exists("strripos") == true) {
 							echo("<font color=\"green\">Operational</font>");
 						}
 						else {

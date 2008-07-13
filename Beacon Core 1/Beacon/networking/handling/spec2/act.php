@@ -196,9 +196,9 @@ if ($cache_spec == "2") {
 					$no_connecting = true;
 				}
 				else {
-					$last_dot = strripos($cache_url_arr[1], ".");
-					$last_slash = strripos($cache_url_arr[1], "/");
-					$last_questionmark = strripos($cache_url_arr[1], "?");
+					$last_dot = strrpos($cache_url_arr[1], ".");
+					$last_slash = strrpos($cache_url_arr[1], "/");
+					$last_questionmark = strrpos($cache_url_arr[1], "?");
 					if ($last_dot == true && $last_slash == true && $last_questionmark == true) {
 						if ($last_dot > $last_slash) {
 							if ($last_questionmark > $last_dot) {
