@@ -551,16 +551,11 @@ if ($cache_spec == "2") {
 				if ($hostfile == true || $urlfile == true) {
 					if ($hostfile == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
-						if ($count_offset_host > $output_oth_hosts_num) {
-							$oth_output_offset_host = $count_offset_host - $output_oth_hosts_num;
-							$output_oth_hosts_num2 = $oth_output_offset_host + $output_oth_hosts_num;
+						if ($count_offset_host > 1) {
+							$oth_ip_hosts_read = array_reverse($oth_ip_hosts_read);
 						}
-						else {
-							$oth_output_offset_host = 0;
-							$output_oth_hosts_num2 = $output_oth_hosts_num;
-						}
-						for ($i = $oth_output_offset_host; $i < $output_oth_hosts_num2;) {
-							if ($oth_ip_hosts_read[$oth_output_offset_host] == null) {
+						for ($i = 0; $i < $output_oth_hosts_num;) {
+							if ($oth_ip_hosts_read[0] == null) {
 								$pong_oth_output .= "I|NO-HOSTS\r\n";
 								$pong_oth_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No other networks hosts exist!
 								$pong_oth_output .= "h|0.0.0.0:0\r\n";
@@ -583,16 +578,11 @@ if ($cache_spec == "2") {
 					}
 					if ($urlfile == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
-						if ($count_offset_url > $output_oth_urls_num) {
-							$oth_output_offset_url = $count_offset_url - $output_oth_urls_num;
-							$output_oth_urls_num2 = $oth_output_offset_url + $output_oth_urls_num;
+						if ($count_offset_url > 1) {
+							$oth_url_caches_read = array_reverse($oth_url_caches_read);
 						}
-						else {
-							$oth_output_offset_url = 0;
-							$output_oth_urls_num2 = $output_oth_urls_num;
-						}
-						for ($j = $oth_output_offset_url; $j < $output_oth_urls_num2;) {
-							if ($oth_url_caches_read[$oth_output_offset_url] == null) {
+						for ($j = 0; $j < $output_oth_urls_num;) {
+							if ($oth_url_caches_read[0] == null) {
 								$pong_oth_output .= "I|NO-URL\r\n";
 								$pong_oth_output .= "I|No ".$which_gnutella." alt. caches detected\r\n";	//No other networks alt. caches exist!
 							}

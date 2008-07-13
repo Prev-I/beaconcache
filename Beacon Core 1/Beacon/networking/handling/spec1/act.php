@@ -441,7 +441,7 @@ if ($cache_spec == "1") {
 //##############Outputting Hosts:
 			if ($hostfile == true) {	//Seeing if the hostfile request was given
 				stats_write_request();	//Requests Stats
-				if ($count_offset_host > 0) {
+				if ($count_offset_host > 1) {
 					$g1_ip_hosts_read = array_reverse($g1_ip_hosts_read);
 				}
 				for ($g = 0; $g < $output_g1_hosts_num;) {
@@ -464,7 +464,7 @@ if ($cache_spec == "1") {
 				if ($hostfile == false) {
 					stats_write_request();	//Requests Stats
 				}
-				if ($count_offset_host > 0) {
+				if ($count_offset_url > 1) {
 					$g1_url_caches_read = array_reverse($g1_url_caches_read);
 				}
 				for ($w = 0; $w < $output_g1_urls_num;) {
