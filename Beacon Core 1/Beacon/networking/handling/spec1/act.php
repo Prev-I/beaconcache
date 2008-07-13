@@ -445,7 +445,7 @@ if ($cache_spec == "1") {
 					$g1_ip_hosts_read = array_reverse($g1_ip_hosts_read);
 				}
 				for ($g = 0; $g < $output_g1_hosts_num;) {
-					if ($g1_ip_hosts_read[$g1_output_offset_host] == null) {
+					if ($g1_ip_hosts_read[0] == null) {
 						$pong_g1_output .= "0.0.0.0:0\r\n";		//If no hosts exist!
 					}
 					if ($g1_ip_hosts_read[$g] == null) {
