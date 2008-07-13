@@ -13,7 +13,7 @@ if (isset($local_override) == false) {
 /////Checking for local override:
 if ($local_override == false) {
 ////////Blocking MUTE_net On Spec 1 (Can Be Used On Spec 2):
-	if (stripos($user_agent_super_glob, "Mutella") == false && $client == "MUTE") { //If not Mutella, then possible block...
+	if (stripos($user_agent_super_glob, "Mutella") === false && $client === "MUTE") { //If not Mutella, then possible block...
 		if ($which_gnutella != "mute" && $which_gnutella != "mute_net") {	//If net parameter is not mute or mute_net, then block...
 			save_warning();
 			header("HTTP/1.1 404 Not Found\r\n");
@@ -35,7 +35,7 @@ $banned_client_connected = false;	//Initializing Variable
 ////////Blocking Bad User-Agents:
 	if($block_ua_header_active == true && isset($client_useragents_to_ban) == true) {
 		foreach ($client_useragents_to_ban as $banned_themaa) {
-			if (stripos($user_agent_super_glob, $banned_themaa) == true) {
+			if (ctype_digit(stripos($user_agent_super_glob, $banned_themaa)) == true) {
 				$banned_client_connected = true;
 			}
 		}
@@ -47,8 +47,7 @@ $banned_client_connected = false;	//Initializing Variable
 			$which_client_ban .= $version;
 		}
 		foreach ($clients_to_ban as $banning_some_ass) {
-			$banned_dete = stripos($which_client_ban, $banning_some_ass);
-			if($banned_dete == true) {
+			if(ctype_digit(stripos($which_client_ban, $banning_some_ass)) == true) {
 				$banned_client_connected = true;
 			}
 		}
