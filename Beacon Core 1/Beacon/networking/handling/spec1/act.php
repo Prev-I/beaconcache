@@ -279,7 +279,7 @@ if ($cache_spec == "1") {
 						if ($d_count == 0 && $existed_alittle == false) {
 							$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 							if ($connecting == true) {
-								$folder_carry_later = $folder_carry_later2."?hostfile=1&get=1&client=TEST&version=".$very_short_name."%20".$just_cache_vs."&net=gnutella";	//Adding The Get / Hostfile Command
+								$folder_carry_later = $folder_carry_later2."?urlfile=1&get=1&client=TEST&version=".$very_short_name."%20".$just_cache_vs."&net=gnutella";	//Adding The Get / Hostfile Command
 								$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 								$cacheping .= "Host: ".$url_final."\r\n";
 								$cacheping .= "User-Agent: ".$cache_ver."\r\n";
@@ -305,48 +305,16 @@ if ($cache_spec == "1") {
 									$spec2_only_grab3 = stristr($conngets, "h|");
 									$blowup1 = stristr($conngets, "warning");
 									$blowup2 = stristr($conngets, "error");
-									if (strstr($conngets, ":") == true && strstr($conngets, ".") == true && strstr($conngets, "\n") == true) {
-										$spec1_test_ip = explode("\n", $conngets);
-										foreach ($spec1_test_ip as $spec1_test_ip2) {
-											$spec1_test_ip2 = trim($spec1_test_ip2);
-											if (strpos($spec1_test_ip2, ":") == true && substr_count($spec1_test_ip2, ".") == 3) {
-												$ip_spec1like_track = strrpos($spec1_test_ip2, ":");
-												if ($ip_spec1like_track > 6) {
-													$ip_spec1like = substr($spec1_test_ip2, 0, $ip_spec1like_track);
-													if (empty($ip_spec1like) == false) {
-														$ipspectestdd = ip2long($ip_spec1like);
-														if ($ipspectestdd != $ip_spec1like && $ipspectestdd != false) {
-															$ip_spec1_final_ans = true;
-														}
-														else {
-															$ip_spec1_final_ans = false;
-														}
-													}
-													else {
-														$ip_spec1_final_ans = false;
-													}
-												}
-												else {
-													$ip_spec1_final_ans = false;
-												}
-											}
-											else {
-												$ip_spec1_final_ans = false;
-											}
-										}
-									}
-									else {
-										$ip_spec1_final_ans = false;
-									}
+									$http_url_detct = strstr($conngets, "http://");
 									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
-										if ($ip_spec1_final_ans == true) {
+										$d_count++;
+										$existed_alittle = true;
+									}
+									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
+										if ($http_url_detct == false) {
 											$d_count++;
 											$existed_alittle = true;
 										}
-									}
-									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
-										$d_count++;
-										$existed_alittle = true;
 									}
 									if ($d_count == 0 && $existed_alittle == false && $remote_update_active == true) {
 										if ($cacheaddress != false) {
