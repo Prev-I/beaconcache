@@ -343,13 +343,13 @@ if ($cache_spec == "1") {
 				}
 				if ($d_count == false && $cache_url_inprocessing != false) {
 					if ($single_thread == true) {
-						if(file_exists("tracking/thread_track_g1_url.dat") == false) {
-							$achgssa = fopen("tracking/thread_track_g1_url.dat", "x");
+						if(file_exists("tracking/thread_track_gnutella_url.dat") == false) {
+							$achgssa = fopen("tracking/thread_track_gnutella_url.dat", "x");
 							flock($achgssa, LOCK_EX);
 							flock($achgssa, LOCK_UN);
 							fclose($achgssa);
 						}
-						$altreader111122 = fopen("tracking/thread_track_g1_url.dat", "r+");
+						$altreader111122 = fopen("tracking/thread_track_gnutella_url.dat", "r+");
 						flock($altreader111122, LOCK_EX);
 					}
 					$control_reader = fopen("gnutella/caches/good/store.dat", "r+");
