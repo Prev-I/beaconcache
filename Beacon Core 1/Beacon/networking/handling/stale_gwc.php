@@ -77,5 +77,8 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 	if ($go_return == true) {
 		return true;
 	}
+	else {
+		return false;
+	}
 }
 ?>

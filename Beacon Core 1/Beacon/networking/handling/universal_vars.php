@@ -271,6 +271,27 @@ function var_ukhl() {
 		return false;
 	}
 }
+///////////The ipv6 Variable For Requesting IPv6 IP Addresses(*Not Implemented*):
+function var_ipv6() {
+	if (isset($_GET['ipv6']) == true) {
+		$ipv6_given = $_GET['ipv6'];
+		if ($ipv6_given == '0') {
+			return '0';		//IPv4 only
+		}
+		elseif ($ipv6_given == '1') {
+			return '1';	//Any IP (v4 and v6)
+		}
+		elseif ($ipv6_given == '2') {
+			return '2';		//IPv6 only
+		}
+		else {
+			return '3';	//Any IP (v4 and v6)
+		}
+	}
+	else {
+		return '0';			//IPv4 assumed
+	}
+}
 ///////////Skimming GET Variables Of PHP Escape Codes:
 function remove_escapes($task_str) {
 	$task_str = str_ireplace("\r", "", $task_str);
