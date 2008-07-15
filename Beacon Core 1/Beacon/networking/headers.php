@@ -14,7 +14,7 @@ if ($cache_spec == '1' || $cache_spec == '2') {
 	else {
 		header('X-Remote-IP: '.$incoming_ip);
 	}
-	if ($cacheaddress != false) {
+	if ($cacheaddress != false && strpos($cacheaddress, '://') == true) {
 		header('X-GWC-URL: '.$cacheaddress);
 	}
 }
