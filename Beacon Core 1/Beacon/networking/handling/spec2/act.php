@@ -302,7 +302,7 @@ if ($cache_spec == "2") {
 						if ($c_count == 0 && $existed_alittle == false) {
 							$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 							if ($connecting == true) {
-								$folder_carry_later = $folder_carry_later2."?get=1&urlfile=1&client=TEST&version=".$very_short_name."&net=".$which_gnutella;	//Adding The Get Command
+								$folder_carry_later = $folder_carry_later2."?get=1&hostfile=1&client=TEST&version=".$very_short_name."&net=".$which_gnutella;	//Adding The Get Command
 								$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 								$cacheping .= "Host: ".$url_final."\r\n";
 								$cacheping .= "User-Agent: ".$cache_ver."\r\n";
@@ -311,7 +311,7 @@ if ($cache_spec == "2") {
 								while(!feof($connecting)) {
 									$parse_median = fgets($connecting);	//Getting The Data
 									$conngets .= $parse_median;
-									if (stristr($parse_median, "ERROR") == true || stristr($parse_median, "not") == true) {
+									if (stristr($parse_median, "ERROR") == true || stristr($parse_median, "I|net-not-supported") == true) {
 										$c_count++;
 										$existed_alittle = true;
 									}
@@ -328,7 +328,8 @@ if ($cache_spec == "2") {
 									$spec2_only_grab3 = stristr($conngets, "h|");
 									$blowup1 = stristr($conngets, "warning");
 									$blowup2 = stristr($conngets, "error");
-									$http_url_detct = strstr($conngets, "http://");
+									$http_ip_detct = strpos($conngets, ":");
+									$http_ip_detct2 = substr_count($conngets, ".");
 									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
 										$c_count++;
 										$existed_alittle = true;
@@ -338,7 +339,7 @@ if ($cache_spec == "2") {
 											$c_count++;
 											$existed_alittle = true;
 										}
-										elseif ($http_url_detct == false) {
+										elseif ($http_ip_detct == false || $http_ip_detct2 != 3) {
 											$c_count++;
 											$existed_alittle = true;
 										}
