@@ -97,7 +97,7 @@ if ($cache_spec == "2") {
 						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", "", ""));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "ip_ok", "", ""));
 					}
 				}
 				elseif ($ip_alrd == true) {
@@ -417,7 +417,7 @@ if ($cache_spec == "2") {
 						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
 					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "", "", ""));
+						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok", "url_ok", "", ""));
 					}
 				}
 				elseif ($already_updated == true) {
