@@ -251,8 +251,8 @@ if ($cache_spec == "1") {
 					fclose($connecting);
 					$success_q = strstr($conngets, "PONG");
 					$success_q2 = stristr($conngets, "I|pong");
-					$success_q3 = stristr($conngets, "|gnutella2");
-					$success_q4 = stristr($conngets, "I|pong|Bazooka");
+					$success_q3 = stristr($conngets, "|gnutella2");			//G2 only!
+					$success_q4 = stristr($conngets, "I|pong|Bazooka");		//Bazooka is G2 only!
 					$success_kill = stristr($conngets, "I|net-not-supported");
 					$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 					$success_mute = stristr($conngets, "MWebCache");

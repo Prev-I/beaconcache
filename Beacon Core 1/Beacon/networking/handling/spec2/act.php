@@ -271,8 +271,7 @@ if ($cache_spec == "2") {
 					fclose($connecting);
 					$success_q = strstr($conngets, "PONG");
 					$success_q2 = stristr($conngets, "I|pong");
-					//$success_q3 = stristr($conngets, $which_gnutella);					//Secondary Parameter requirement was too strict :P
-					$success_q4 = stristr($conngets, "I|pong|Bazooka");
+					//$success_q3 = stristr($conngets, $which_gnutella);								//Secondary Parameter requirement was too strict (Skulls / Bazooka Style)
 					$success_kill = stristr($conngets, "I|net-not-supported");
 					$success_kill2 = stristr($conngets, "ERROR: Network not supported");
 					$success_mute = stristr($conngets, "MWebCache");
@@ -284,11 +283,11 @@ if ($cache_spec == "2") {
 					$blowup1 = stristr($conngets, "warning");
 					$blowup2 = stristr($conngets, "error");
 					if ($success_q == true || $success_q2 == true) {				//"PONG" and "I|pong" detect...
-						/*if ($success_q3 == false) {
+						/*if ($success_q3 == false) {											//Secondary Parameter requirement was too strict (Skulls / Bazooka Style)
 							$c_count++;
 							$existed_alittle = true;
 						}*/
-						if ($success_q4 == true || $success_mute == true) {
+						if ($success_mute == true) {
 							$c_count++;
 							$existed_alittle = true;
 						}
