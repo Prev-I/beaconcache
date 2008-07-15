@@ -226,7 +226,7 @@ if ($cache_spec == "1") {
 				}
 				else {	//If Connected, Will Try To See If It's A Cache Or Not	
 					$folder_carry_later2 = $folder_carry_later;
-					$folder_carry_later = $folder_carry_later."?ping=1&client=TEST&version=".$very_short_name."%20".$just_cache_vs."&net=gnutella";	//Adding The Ping Command
+					$folder_carry_later = $folder_carry_later."?ping=1&client=TEST&version=".$very_short_name."&net=gnutella";	//Adding The Ping Command
 					$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 					$cacheping .= "Host: ".$url_final."\r\n";
 					$cacheping .= "User-Agent: ".$cache_ver."\r\n";
@@ -279,7 +279,7 @@ if ($cache_spec == "1") {
 						if ($d_count == 0 && $existed_alittle == false) {
 							$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
 							if ($connecting == true) {
-								$folder_carry_later = $folder_carry_later2."?urlfile=1&get=1&client=TEST&version=".$very_short_name."%20".$just_cache_vs."&net=gnutella";	//Adding The Get / Hostfile Command
+								$folder_carry_later = $folder_carry_later2."?urlfile=1&get=1&client=TEST&version=".$very_short_name."&net=gnutella";	//Adding The Get / Hostfile Command
 								$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 								$cacheping .= "Host: ".$url_final."\r\n";
 								$cacheping .= "User-Agent: ".$cache_ver."\r\n";
@@ -321,7 +321,7 @@ if ($cache_spec == "1") {
 											$cache_me2 = explode("://", $cacheaddress);
 											if ($this_cache_detect == $cache_me2[1]) {
 												$connecting = @fsockopen($url_final, $cache_check_port, $errno, $errstr, $timeout_time);	//CONNECTING OUT...
-												$folder_carry_later = $folder_carry_later2."?client=TEST&version=".$very_short_name."%20".$just_cache_vs."&net=gnutella&update=1&url=".$cacheaddress;	//Adding The URL Update Command
+												$folder_carry_later = $folder_carry_later2."?client=TEST&version=".$very_short_name."&net=gnutella&update=1&url=".$cacheaddress;	//Adding The URL Update Command
 												$cacheping = "GET ".$folder_carry_later." HTTP/1.1\r\n";
 												$cacheping .= "Host: ".$url_final."\r\n";
 												$cacheping .= "User-Agent: ".$cache_ver."\r\n";
