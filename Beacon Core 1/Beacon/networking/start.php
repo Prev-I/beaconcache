@@ -17,6 +17,7 @@ $this_cache = CACHE_NAME;							//Just The Name
 $just_cache_vs = CACHE_VERSION;						//Just The Version
 $cache_ver = CACHE_FULL;							//Name And Version Number
 $very_short_name = CACHE_PING;						//Vendor Code For This Cache
+$very_short_name2 = $very_short_name;				//Carrying The Name
 $very_short_name .= "%20".$just_cache_vs;			//Appending Version Information To The Vendor Code.
 ///////////////////////Checking Environment:
 //Detecting PHP Version:

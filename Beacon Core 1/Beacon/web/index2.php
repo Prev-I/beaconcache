@@ -6,17 +6,17 @@ if ($gwc_php != "yes") {
 ////////Redirection For The URL-ADD:
 if (isset($_POST["urladd"]) == true) {
 	$submitter = $_POST["urladd"];
-	header("Location: http://".$this_cache_detect."?net=gnutella&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter);
+	header("Location: http://".$this_cache_detect."?net=gnutella&client=".$very_short_name2."&version=".$just_cache_vs."&update=1&url=".$submitter);
 	exit;
 }
 if (isset($_POST["urladd2"]) == true) {
 	$submitter2 = $_POST["urladd2"];
-	header("Location: http://".$this_cache_detect."?net=gnutella2&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter2);
+	header("Location: http://".$this_cache_detect."?net=gnutella2&client=".$very_short_name2."&version=".$just_cache_vs."&update=1&url=".$submitter2);
 	exit;
 }
 if (isset($_POST["urladd3"]) == true) {
 	$submitter3 = $_POST["urladd3"];
-	header("Location: http://".$this_cache_detect."?net=kad&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter3);
+	header("Location: http://".$this_cache_detect."?net=kad&client=".$very_short_name2."&version=".$just_cache_vs."&update=1&url=".$submitter3);
 	exit;
 }
 if ($other_nets_callout == "other-nets") {
@@ -24,7 +24,7 @@ if ($other_nets_callout == "other-nets") {
 	foreach($other_networks as $other_ch_nt_ll) {
 		if (isset($_POST["urladd".$oth_count_hhg]) == true) {
 			$submitter_oth = $_POST["urladd".$oth_count_hhg];
-			header("Location: http://".$this_cache_detect."?net=".$other_ch_nt_ll."&client=".$very_short_name."&version=".$just_cache_vs."&update=1&url=".$submitter_oth);
+			header("Location: http://".$this_cache_detect."?net=".$other_ch_nt_ll."&client=".$very_short_name2."&version=".$just_cache_vs."&update=1&url=".$submitter_oth);
 			exit;
 		}
 		$oth_count_hhg++;
