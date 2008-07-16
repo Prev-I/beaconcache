@@ -81,7 +81,7 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 	}
 }
 function good_gwc_check($network) {
-	global $log_size_split, $log_minor_active, $user_agent_super_glob, $fsockopen_active, $single_thread, $delete_gwc_time, $limit_g1_urls_num , $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $very_short_name, $port_nonstandard, $this_cache_detect;
+	global $log_size_split, $log_minor_active, $user_agent_super_glob, $fsockopen_active, $single_thread, $delete_gwc_time, $limit_g1_urls_num , $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $very_short_name, $port_nonstandard, $this_cache_detect, $other_net_known_check, $other_nets_callout, $g1_callout, $g2_callout, $kad_callout;
 	$existed_net = false;
 	$for_realz = false;
 	$which_gnutella = $network;
@@ -111,6 +111,18 @@ function good_gwc_check($network) {
 		$cache_url_inprocessing_to_be1 = file($which_gnutella."/caches/good/retry.dat");
 		flock($control_reader88, LOCK_UN);
 		fclose($control_reader88);
+		if ($other_net_known_check == true && $other_nets_callout == "other-nets") {
+			///Already set...
+		}
+		elseif ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
+			$limit_other_urls_num = $limit_g1_urls_num;
+		}
+		elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
+			$limit_other_urls_num = $limit_g2_urls_num;
+		}
+		elseif ($which_gnutella == "kad" && $kad_callout == "kad") {
+			$limit_other_urls_num = $limit_kad_urls_num;
+		}
 		if (empty($cache_url_inprocessing_to_be1) == false) {
 			foreach ($cache_url_inprocessing_to_be1 as $cache_url_inprocessing) {
 				$timer_oth_host = time();
