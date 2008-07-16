@@ -163,9 +163,9 @@ $which_net = strtolower($which_net);	//Making sure it's lower case.
 					}
 					elseif ($age[$marker2] > 1 && $ager[$marker2] >= $expire_url) {
 						if ($third_point[$marker2] == true) {
-							$cache_outdtd_retry = fopen($which_net."/caches/good/retry.dat", "a");
+							$cache_outdtd_retry = fopen($which_net."/caches/good/retry.dat", "w+");
 							flock($cache_outdtd_retry, LOCK_EX);
-							fwrite($cache_outdtd_retry, $third_point[$marker2]);
+							fwrite($cache_outdtd_retry, $third_point[$marker2]."\r\n");
 							flock($cache_outdtd_retry, LOCK_UN);
 							fclose($cache_outdtd_retry);
 						}

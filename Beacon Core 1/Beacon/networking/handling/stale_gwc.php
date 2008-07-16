@@ -81,7 +81,7 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 	}
 }
 function good_gwc_check($network) {
-	global $log_size_split, $log_minor_active, $user_agent_super_glob, $fsockopen_active, $single_thread, $delete_gwc_time, $limit_g1_urls_num , $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $very_short_name, $port_nonstandard, $this_cache_detect, $other_net_known_check, $other_nets_callout, $g1_callout, $g2_callout, $kad_callout;
+	global $log_size_split, $log_minor_active, $user_agent_super_glob, $fsockopen_active, $single_thread, $delete_gwc_time, $limit_g1_urls_num , $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $very_short_name, $port_nonstandard, $this_cache_detect, $other_net_known_check, $other_nets_callout, $g1_callout, $g2_callout, $kad_callout, $timeout_time;
 	$existed_net = false;
 	$for_realz = false;
 	$which_gnutella = $network;
@@ -431,6 +431,6 @@ function good_gwc_check($network) {
 			}
 		}
 	}
-	echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
+	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
 ?>
