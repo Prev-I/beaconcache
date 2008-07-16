@@ -196,23 +196,19 @@ if ($cache_spec == "2" && $do_request == true) {
 	if ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
 		control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
-		good_gwc_check("gnutella");
 	}
 	elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
 		control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 		control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
-		good_gwc_check("gnutella2");
 	}
 	elseif ($which_gnutella == "kad" && $kad_callout == "kad") {
 		control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 		control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
-		good_gwc_check("kad");
 	}
 	elseif ($other_net_known_check == true && $other_nets_callout == "other-nets") {
 		foreach($other_networks as $other_ch_nt_ll) {
 			control_ip($other_ch_nt_ll, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 			control_url($other_ch_nt_ll, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
-			good_gwc_check($other_ch_nt_ll);
 		}
 	}
 }
@@ -252,5 +248,19 @@ elseif ($cache_spec == "2" && $do_ping == true) {
 			}
 		}
 	}
+}
+if ($other_net_known_check == true && $other_nets_callout == "other-nets") {
+	foreach($other_networks as $other_ch_nt_ll) {
+		good_gwc_check($other_ch_nt_ll);
+	}
+}
+elseif ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
+	good_gwc_check("gnutella");
+}
+elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
+	good_gwc_check("gnutella2");
+}
+elseif ($which_gnutella == "kad" && $kad_callout == "kad") {
+	good_gwc_check("kad");
 }
 ?>
