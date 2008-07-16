@@ -5,9 +5,9 @@
 //And to limit bad URL reconnects.
 //#################
 function bad_gwc_add($network, $cache_url_submit) {
-	//Checking For The Listing Files
 	$existed_net = false;
 	$go_return = false;
+	//Checking For The Listing Files
 	if (file_exists($network."/caches/bad/store.dat") == false) {
 		$creation5 = fopen($network."/caches/bad/store.dat", "x");
 		flock($creation5, LOCK_EX);
@@ -29,31 +29,30 @@ function bad_gwc_add($network, $cache_url_submit) {
 				break;
 			}
 		}
-		if ($go_return == false) {
-			$control_network = fopen($network."/caches/bad/store.dat", "a+");
-			flock($control_network, LOCK_EX);
-			$time_a = time();
-			$cache_url_submit .= "|".$time_a;
-			fwrite($control_network, $cache_url_submit);
-			flock($control_network, LOCK_UN);
-			fclose($control_network);
-		}
+	}
+	if ($go_return == false) {
+		$control_network = fopen($network."/caches/bad/store.dat", "a+");
+		flock($control_network, LOCK_EX);
+		$time_a = time();
+		$cache_url_submit .= "|".$time_a;
+		fwrite($control_network, $cache_url_submit);
+		flock($control_network, LOCK_UN);
+		fclose($control_network);
 	}
 }
 function bad_gwc_check($delete_time, $network, $cache_url_submit) {
-	if ($delete_time == false) {
-	$delete_time = 86400;
-	}
+	$existed_net = false;
+	$go_return = false;
 	//Checking For The Listing Files
 	if (file_exists($network."/caches/bad/store.dat") == false) {
 		$creation5 = fopen($network."/caches/bad/store.dat", "x");
 		flock($creation5, LOCK_EX);
 		flock($creation5, LOCK_UN);
 		fclose($creation5);
+		$existed_net = true;
 	}
 	//Scanning Given Network File:
-	$go_return = false;
-	if (file_exists($network."/caches/bad/store.dat") == true) {
+	if ($existed_net == false) {
 		$control_net = fopen($network."/caches/bad/store.dat", "r+");
 		flock($control_net, LOCK_EX);
 		$obtain_net = file($network."/caches/bad/store.dat");
@@ -80,5 +79,17 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 	else {
 		return false;
 	}
+}
+function good_gwc_check($network, $cache, $fsockopen, $other_ports_connect, $single_thread) {
+	$existed_net = false;
+	//Checking For The Listing Files
+	if (file_exists($network."/caches/good/retry.dat") == false) {
+		$creation5 = fopen($network."/caches/good/retry.dat", "x");
+		flock($creation5, LOCK_EX);
+		flock($creation5, LOCK_UN);
+		fclose($creation5);
+		$existed_net = true;
+	}
+	
 }
 ?>
