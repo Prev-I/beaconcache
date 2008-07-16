@@ -88,7 +88,7 @@ function good_gwc_check($network) {
 	$cache_spec = "2";
 	$incoming_ip = "self";
 	$date_sve_reada = gmdate("m/d/Y g:i:s A");
-	$client_engine = "TEST ".$very_short_name;
+	$client_engine = "TEST ".$very_short_name2;
 	$which_client_ban = $client_engine;
 	//Checking For The Listing Files
 	if (file_exists($network."/caches/good/retry.dat") == false) {
