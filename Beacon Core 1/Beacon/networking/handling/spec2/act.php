@@ -641,11 +641,9 @@ if ($cache_spec == "2") {
 			$supp_output_detailing .= "I|support|".$kad_callout."\r\n";
 		}
 		if ($other_nets_callout == true) {
-			$supp_output_detailing .= "I|support|".$other_nets_callout;
 			foreach($other_networks as $other_net_known) {
-				$supp_output_detailing .= "|".$other_net_known;
+				$supp_output_detailing .= "I|support|".$other_net_known."\r\n";
 			}
-			$supp_output_detailing .= "\r\n";
 		}
 		$supp_output_detailing .= "I|compression|"."none"."\r\n";
 		if ($fsockopen_active == true) {
