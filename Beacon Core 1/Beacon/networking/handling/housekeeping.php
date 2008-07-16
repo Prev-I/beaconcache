@@ -165,7 +165,7 @@ $which_net = strtolower($which_net);	//Making sure it's lower case.
 						if ($third_point[$marker2] == true) {
 							$cache_outdtd_retry = fopen($which_net."/caches/good/retry.dat", "w+");
 							flock($cache_outdtd_retry, LOCK_EX);
-							fwrite($cache_outdtd_retry, $third_point[$marker2]."\r\n");
+							fwrite($cache_outdtd_retry, $third_point[$marker2]);
 							flock($cache_outdtd_retry, LOCK_UN);
 							fclose($cache_outdtd_retry);
 						}

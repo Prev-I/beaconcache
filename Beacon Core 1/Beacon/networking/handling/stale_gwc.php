@@ -124,7 +124,8 @@ function good_gwc_check($network) {
 			$limit_other_urls_num = $limit_kad_urls_num;
 		}
 		if (empty($cache_url_inprocessing_to_be1) == false) {
-			foreach ($cache_url_inprocessing_to_be1 as $cache_url_inprocessing) {
+			$cache_url_inprocessing = trim($cache_url_inprocessing_to_be1);
+			if (empty($cache_url_inprocessing) == false) {
 				$timer_oth_host = time();
 				//Checking For Duplicates:
 				$control_reader = fopen($which_gnutella."/caches/good/store.dat", "r+");
