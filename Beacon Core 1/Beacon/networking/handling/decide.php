@@ -195,6 +195,7 @@ $pong_found = "[Unknown]";
 $date_sve_reada = gmdate("m/d/Y g:i:s A");
 ////////Combining Client Name and Version:
 $client_engine = $client." ".$version;
+$which_client_ban = $client_engine;
 ////////Validating the net variable as 'other network.'
 $other_net_known_check = false;
 if ($other_nets_callout == "other-nets") {
