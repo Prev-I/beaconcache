@@ -161,6 +161,15 @@ $which_net = strtolower($which_net);	//Making sure it's lower case.
 					if ($ager[$marker2] < $expire_url) {
 						fwrite($control_reader6, $second_point[$marker2]);
 					}
+					elseif ($age[$marker2] > 1 && $ager[$marker2] >= $expire_url) {
+						if ($third_point[$marker2] == true) {
+							$cache_outdtd_retry = fopen($which_net."/caches/good/retry.dat", "a");
+							flock($cache_outdtd_retry, LOCK_EX);
+							fwrite($cache_outdtd_retry, $third_point[$marker2]);
+							flock($cache_outdtd_retry, LOCK_UN);
+							fclose($cache_outdtd_retry);
+						}
+					}
 					if ($engine[$marker2] == "BCON") {
 						$expire_url = $expire_url2;
 					}
