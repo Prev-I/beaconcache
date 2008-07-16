@@ -431,5 +431,6 @@ function good_gwc_check($network) {
 			}
 		}
 	}
+	echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 }
 ?>
