@@ -180,7 +180,7 @@ $which_net = strtolower($which_net);	//Making sure it's lower case.
 			}
 		}
 	}
-	if ($remote_retry_selfurl) {
+	if ($remote_retry_selfurl == true) {
 		good_gwc_check($which_net);		//Attempting To Retry Expired URLs.
 	}
 }
