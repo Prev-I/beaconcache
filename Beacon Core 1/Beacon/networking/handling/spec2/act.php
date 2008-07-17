@@ -308,12 +308,18 @@ if ($cache_spec == "2") {
 								$cacheping .= "User-Agent: ".$cache_ver."\r\n";
 								$cacheping .= "Connection: Close"."\r\n\r\n";
 								fwrite($connecting, $cacheping);		//Sending The Data
+								$spec1_triggert_check = true;
 								while(!feof($connecting)) {
 									$parse_median = fgets($connecting);	//Getting The Data
 									$conngets .= $parse_median;
 									if (stristr($parse_median, "ERROR") == true || stristr($parse_median, "I|net-not-supported") == true) {
 										$c_count++;
 										$existed_alittle = true;
+									}
+									elseif (strpos($parse_median, ":") == true && substr_count($parse_median, ".") == 3) {
+										if (substr_count($parse_median, ":") == 1) {
+											$spec1_triggert_check = false;
+										}
 									}
 								}
 								fclose($connecting);
@@ -339,7 +345,7 @@ if ($cache_spec == "2") {
 											$c_count++;
 											$existed_alittle = true;
 										}
-										elseif ($http_ip_detct == false || $http_ip_detct2 != 3) {
+										elseif ($spec1_triggert_check == true) {
 											$c_count++;
 											$existed_alittle = true;
 										}
