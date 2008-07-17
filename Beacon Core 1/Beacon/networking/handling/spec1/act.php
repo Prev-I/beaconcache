@@ -293,9 +293,13 @@ if ($cache_spec == "1") {
 										$d_count++;
 										$existed_alittle = true;
 									}
-									elseif (strpos($parse_median, ":") == true && substr_count($parse_median, ".") == 3) {
-										if (substr_count($parse_median, ":") == 1) {
-											$spec1_triggert_check = false;
+									elseif (substr_count($parse_median, ":") == 1 && substr_count($parse_median, ".") == 3) {
+										$spec1_ip_check2_colon = strpos($parse_median, ":");
+										$spec1_ip_check2_dot = strrpos($parse_median, ".");
+										if ($spec1_ip_check2_colon > $spec1_ip_check2_dot) {
+											if ($spec1_ip_check2_colon > 5) {
+												$spec1_triggert_check = false;
+											}
 										}
 									}
 								}
@@ -311,8 +315,6 @@ if ($cache_spec == "1") {
 									$spec2_only_grab3 = stristr($conngets, "h|");
 									$blowup1 = stristr($conngets, "warning");
 									$blowup2 = stristr($conngets, "error");
-									$http_ip_detct = strpos($conngets, ":");
-									$http_ip_detct2 = substr_count($conngets, ".");
 									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
 										$d_count++;
 										$existed_alittle = true;

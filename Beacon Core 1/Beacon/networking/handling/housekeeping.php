@@ -182,6 +182,7 @@ $which_net = strtolower($which_net);	//Making sure it's lower case.
 			}
 		}
 	}
+	good_gwc_check($which_net);
 }
 //////////////Specification 1 Listings Rebuild:
 if ($cache_spec == "1" && $g1_callout == "gnutella") {
@@ -250,19 +251,5 @@ elseif ($cache_spec == "2" && $do_ping == true) {
 			}
 		}
 	}
-}
-if ($other_net_known_check == true && $other_nets_callout == "other-nets") {
-	foreach($other_networks as $other_ch_nt_ll) {
-		good_gwc_check($other_ch_nt_ll);
-	}
-}
-elseif ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
-	good_gwc_check("gnutella");
-}
-elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
-	good_gwc_check("gnutella2");
-}
-elseif ($which_gnutella == "kad" && $kad_callout == "kad") {
-	good_gwc_check("kad");
 }
 ?>

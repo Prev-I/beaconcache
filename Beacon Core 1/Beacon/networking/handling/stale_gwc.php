@@ -305,12 +305,22 @@ function good_gwc_check($network) {
 								$cacheping .= "User-Agent: ".$cache_ver."\r\n";
 								$cacheping .= "Connection: Close"."\r\n\r\n";
 								fwrite($connecting, $cacheping);		//Sending The Data
+								$spec1_triggert_check = true;
 								while(!feof($connecting)) {
 									$parse_median = fgets($connecting);	//Getting The Data
 									$conngets .= $parse_median;
 									if (stristr($parse_median, "ERROR") == true || stristr($parse_median, "I|net-not-supported") == true) {
 										$c_count++;
 										$existed_alittle = true;
+									}
+									elseif (substr_count($parse_median, ":") == 1 && substr_count($parse_median, ".") == 3) {
+										$spec1_ip_check2_colon = strpos($parse_median, ":");
+										$spec1_ip_check2_dot = strrpos($parse_median, ".");
+										if ($spec1_ip_check2_colon > $spec1_ip_check2_dot) {
+											if ($spec1_ip_check2_colon > 5) {
+												$spec1_triggert_check = false;
+											}
+										}
 									}
 								}
 								fclose($connecting);
@@ -325,8 +335,6 @@ function good_gwc_check($network) {
 									$spec2_only_grab3 = stristr($conngets, "h|");
 									$blowup1 = stristr($conngets, "warning");
 									$blowup2 = stristr($conngets, "error");
-									$http_ip_detct = strpos($conngets, ":");
-									$http_ip_detct2 = substr_count($conngets, ".");
 									if ($bad_html1 == true || $bad_html2 == true || $bad_html3 == true || $bad_html4 == true || $bad_html5 == true || $blowup1 == true || $blowup2 == true) {
 										$c_count++;
 										$existed_alittle = true;
@@ -336,7 +344,7 @@ function good_gwc_check($network) {
 											$c_count++;
 											$existed_alittle = true;
 										}
-										elseif ($http_ip_detct == false || $http_ip_detct2 != 3) {
+										elseif ($spec1_triggert_check == true) {
 											$c_count++;
 											$existed_alittle = true;
 										}
