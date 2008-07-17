@@ -495,25 +495,22 @@ if ($display == "urls") {	//URL Listings
 								<td valign="top">
 									<table>
 										<tr align="left">
-											<td valign="top">
-												<table>
-													<tr align="left">
-														<td bgcolor="#DDDDFF">
-															<u><b>URL Detect:</b></u>
-														</td>
-														<td bgcolor="#DDDDFF">
-															<u><b>Age(H:M:S):</b></u>
-														</td>
-														<td bgcolor="#DDDDFF">
-															<u><b>Cache Name:</b></u>
-														</td>
-														<td bgcolor="#DDDDFF">
-															<u><b>Submission By:</b></u>
-														</td>
-														<td bgcolor="#DDDDFF">
-															<u><b>Date Added:</b></u>
-														</td>
-													</tr>
+											<td bgcolor="#DDDDFF">
+												<u><b>URL Detect:</b></u>
+											</td>
+											<td bgcolor="#DDDDFF">
+												<u><b>Age(H:M:S):</b></u>
+											</td>
+											<td bgcolor="#DDDDFF">
+												<u><b>Cache Name:</b></u>
+											</td>
+											<td bgcolor="#DDDDFF">
+												<u><b>Submission By:</b></u>
+											</td>
+											<td bgcolor="#DDDDFF">
+												<u><b>Date Added:</b></u>
+											</td>
+										</tr>
 <?php
 		$abcdef = time();
 		if ($g1_active == true) {
@@ -747,9 +744,6 @@ if ($display == "urls") {	//URL Listings
 			}
 		}
 ?>
-											</td>
-										</tr>
-									</table>
 								</td>
 							</tr>
 						</table>
