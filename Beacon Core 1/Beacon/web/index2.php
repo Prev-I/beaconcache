@@ -268,8 +268,6 @@ if ($display == "main") {	//Main
 				</tr>
 <?php
 }
-?>
-<?php
 if ($display == "hosts") {	//Host Listings
 	if ($stats_active == true) {
 ?>
@@ -478,8 +476,6 @@ if ($display == "hosts") {	//Host Listings
 <?php
 	}
 }
-?>
-<?php
 if ($display == "urls") {	//URL Listings
 	if ($stats_active == true) {
 ?>
@@ -752,8 +748,6 @@ if ($display == "urls") {	//URL Listings
 <?php
 	}
 }
-?>
-<?php
 if ($display == "stats") {	//Cache Stats
 	if ($stats_active == true) {
 		if (file_exists("info/statistics/requests_total.dat") == false) {
@@ -1014,8 +1008,6 @@ if ($display == "stats") {	//Cache Stats
 <?php
 		}
 	}
-?>
-<?php
 if ($display == "support") {	//Network Info
 ?>
 				<tr align="left">
