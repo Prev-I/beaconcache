@@ -867,10 +867,10 @@ if ($display == "stats") {	//Cache Stats
 					<td bgcolor="#FFFFFF">
 						<u>Total Core Requests:</u> <?php
 					if ($stats_total[0] > 0) {
-						echo ($stats_total[0]);
+						echo ($stats_total[0]."\r\n");
 					}
 					else {
-						echo "0";
+						echo "0\r\n";
 					}
 ?>
 					</td>
@@ -879,7 +879,7 @@ if ($display == "stats") {	//Cache Stats
 					<td bgcolor="#FFFFFF">
 						<u>Core Requests An Hour:</u> <?php
 					if ($stats_hour > 0) {
-						echo ($stats_hour);
+						echo ($stats_hour."\r\n");
 					}
 					else {
 						echo "0";
@@ -893,10 +893,10 @@ if ($display == "stats") {	//Cache Stats
 					if ($stats_hour > 0) {
 						$per_minu_rnd = $stats_hour / 60;
 						$per_minu_rnd2 = round($per_minu_rnd, 8);
-						echo ($per_minu_rnd2);
+						echo ($per_minu_rnd2."\r\n");
 					}
 					else {
-						echo "0";
+						echo "0\r\n";
 					}
 ?>
 					</td>
@@ -905,10 +905,10 @@ if ($display == "stats") {	//Cache Stats
 					<td bgcolor="#FFFFFF">
 						<u>Extended Requests Total:</u> <?php
 					if ($stats_ext[0] > 0) {
-						echo ($stats_ext[0]);
+						echo ($stats_ext[0]."\r\n");
 					}
 					else {
-						echo "0";
+						echo "0\r\n";
 					}
 ?>
 					</td>
@@ -917,10 +917,10 @@ if ($display == "stats") {	//Cache Stats
 					<td bgcolor="#FFFFFF">
 						<u>Updates An Hour:</u> <?php
 					if ($stats_update > 0) {
-						echo ($stats_update);
+						echo ($stats_update."\r\n");
 					}
 					else {
-						echo "0";
+						echo "0\r\n";
 					}
 ?>
 					</td>
@@ -929,10 +929,10 @@ if ($display == "stats") {	//Cache Stats
 					<td bgcolor="#FFFFFF">
 						<u>Total Warnings:</u> <?php
 					if ($warnings_carry > 0) {
-						echo ($warnings_carry);
+						echo ($warnings_carry."\r\n");
 					}
 					else {
-						echo "0";
+						echo "0\r\n";
 					}
 ?>
 					</td>
@@ -951,7 +951,7 @@ if ($display == "stats") {	//Cache Stats
 				</tr>
 				<tr align="left">
 					<td bgcolor="#FFFFFF">
-						<u>Flood Protection:</u> <?php echo ($flood_iftrue); ?>
+						<u>Flood Protection:</u> <?php echo ($flood_iftrue."\r\n"); ?>
 					</td>
 				</tr>
 				<tr align="left">
@@ -981,7 +981,7 @@ if ($display == "stats") {	//Cache Stats
 		$read1 = file("info/statistics/spec1.dat");
 		flock($stats, LOCK_UN);
 		fclose($stats);
-		echo($read1[0]);
+		echo($read1[0]."\r\n");
 ?>
 								</td>
 								<td bgcolor="#ECECEC">
@@ -997,7 +997,7 @@ if ($display == "stats") {	//Cache Stats
 		$read2 = file("info/statistics/spec2.dat");
 		flock($stats, LOCK_UN);
 		fclose($stats);
-		echo($read2[0]);
+		echo($read2[0]."\r\n");
 ?>
 								</td>
 							</tr>
