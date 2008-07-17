@@ -81,7 +81,7 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 	}
 }
 function good_gwc_check($network) {
-	global $log_size_split, $log_minor_active, $user_agent_super_glob, $fsockopen_active, $single_thread, $delete_gwc_time, $limit_g1_urls_num , $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $very_short_name, $very_short_name2, $port_nonstandard, $this_cache_detect, $other_net_known_check, $other_nets_callout, $g1_callout, $g2_callout, $kad_callout, $timeout_time;
+	global $log_size_split, $log_minor_active, $user_agent_super_glob, $fsockopen_active, $single_thread, $delete_gwc_time, $limit_g1_urls_num , $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $very_short_name, $very_short_name2, $port_nonstandard, $this_cache_detect, $other_net_known_check, $other_nets_callout, $g1_callout, $g2_callout, $kad_callout, $timeout_time, $just_cache_vs;
 	//Saving global variables state
 	$globed1 = $log_size_split;
 	$globed2 = $log_minor_active;
@@ -104,6 +104,7 @@ function good_gwc_check($network) {
 	$globed19 = $g2_callout;
 	$globed20 = $kad_callout;
 	$globed21 = $timeout_time;
+	$globed22 = $just_cache_vs;
 	//Initializing some variables
 	$existed_net = false;
 	$for_realz = false;
@@ -111,7 +112,7 @@ function good_gwc_check($network) {
 	$cache_spec = "2";
 	$incoming_ip = "self";
 	$date_sve_reada = gmdate("m/d/Y g:i:s A");
-	$client_engine = "TEST ".$very_short_name2;
+	$client_engine = "TEST ".$very_short_name2." ".$just_cache_vs." / Self";
 	$which_client_ban = $client_engine;
 	//Checking For The Listing Files
 	if (file_exists($network."/caches/good/retry.dat") == false) {
@@ -499,5 +500,6 @@ function good_gwc_check($network) {
 	$g2_callout = $globed19;
 	$kad_callout = $globed20;
 	$timeout_time = $globed21;
+	$just_cache_vs = $globed22;
 }
 ?>
