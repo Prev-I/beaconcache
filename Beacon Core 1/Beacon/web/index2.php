@@ -859,7 +859,7 @@ if ($display == "stats") {	//Cache Stats
 		flock($stats, LOCK_UN);
 		fclose($stats);
 		$hits_tota_add = $read1[0] + $read2[0];
-		echo($hits_tota_add);
+		echo($hits_tota_add."\r\n");
 ?>
 					</td>
 				</tr>
