@@ -124,7 +124,22 @@ function good_gwc_check($network) {
 			$limit_other_urls_num = $limit_kad_urls_num;
 		}
 		if (empty($cache_url_inprocessing_to_be1) == false) {
-			$cache_url_inprocessing = trim($cache_url_inprocessing_to_be1);
+			$add_cachessda = null;
+			$counter_for_rebuildss = 0;
+			foreach ($cache_url_inprocessing_to_be1 as $rebuilding_retries) {
+				if ($counter_for_rebuildss > 0) {
+					$add_cachessda .= $rebuilding_retries;
+				}
+				$counter_for_rebuildss++;
+			}
+			if (empty($add_cachessda) == false) {
+				$control_reader8877 = fopen($which_gnutella."/caches/good/retry.dat", "w+");
+				flock($control_reader8877, LOCK_EX);
+				fwrite($add_cachessda, $add_cachessda);
+				flock($control_reader8877, LOCK_UN);
+				fclose($control_reader8877);
+			}
+			$cache_url_inprocessing = trim($cache_url_inprocessing_to_be1[0]);
 			if (empty($cache_url_inprocessing) == false) {
 				$timer_oth_host = time();
 				//Checking For Duplicates:
