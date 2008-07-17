@@ -157,7 +157,7 @@ function good_gwc_check($network) {
 			}
 			$control_reader8877 = fopen($which_gnutella."/caches/good/retry.dat", "w+");
 			flock($control_reader8877, LOCK_EX);
-			fwrite($add_cachessda, $add_cachessda);
+			fwrite($control_reader8877, $add_cachessda);
 			flock($control_reader8877, LOCK_UN);
 			fclose($control_reader8877);
 			$cache_url_inprocessing = trim($cache_url_inprocessing_to_be1[0]);
