@@ -517,7 +517,7 @@ if ($display == "urls") {	//URL Listings
 <?php
 		$abcdef = time();
 		if ($g1_active == true) {
-			control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+			control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 			if(file_exists("gnutella/caches/good/store.dat") == false) {
 				$stahgfgfgfgfgfgfg = fopen("gnutella/caches/good/store.dat", "w");
 				flock($stahgfgfgfgfgfgfg, LOCK_EX);
@@ -559,7 +559,7 @@ if ($display == "urls") {	//URL Listings
 			}
 		}
 		if ($g2_active == true) {
-			control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+			control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 			if(file_exists("gnutella2/caches/good/store.dat") == false) {
 				$stajtttats = fopen("gnutella2/caches/good/store.dat", "w");
 				flock($stajtttats, LOCK_EX);
@@ -601,7 +601,7 @@ if ($display == "urls") {	//URL Listings
 			}
 		}
 		if ($kad_active == true) {
-			control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+			control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 			if(file_exists("kad/caches/good/store.dat") == false) {
 				$stajtttats = fopen("kad/caches/good/store.dat", "w");
 				flock($stajtttats, LOCK_EX);
@@ -646,7 +646,7 @@ if ($display == "urls") {	//URL Listings
 			foreach($other_networks as $other_ch_nt_ll) {
 				$other_ch_nt_lll = $other_ch_nt_ll;
 				$other_ch_nt_ll = strtolower($other_ch_nt_ll);
-				control_url($other_ch_nt_ll, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+				control_url($other_ch_nt_ll, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 				if(file_exists($other_ch_nt_ll."/caches/good/store.dat") == false) {
 					$stajtttats = fopen($other_ch_nt_ll."/caches/good/store.dat", "w");
 					flock($stajtttats, LOCK_EX);

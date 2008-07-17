@@ -252,7 +252,7 @@ if ($retries_allowed_settings >= 5 && $retries_allowed_settings <= 30) {
 else {
 	$retries_allowed = "10";
 }
-////////Vendor Code Block Check:
+////////Remote Update Check:
 if ($remote_update_selfurl == false) {
 	$remote_update_selfurl = REMOTE_UPDATE;
 }
@@ -266,6 +266,21 @@ switch ($remote_update_selfurl) {
 		break;
 	default:
 		$remote_update_active = false;
+}
+////////Remote Retry Check:
+if ($remote_retry_selfurl == false) {
+	$remote_retry_selfurl = REMOTE_RETRY;
+}
+$remote_retry_selfurl = strtolower($remote_retry_selfurl);
+switch ($remote_retry_selfurl) {
+	case "yes":
+		$remote_retry_active = true;
+		break;
+	case "no":
+		$remote_retry_active = false;
+		break;
+	default:
+		$remote_retry_active = false;
 }
 ////////Vendor Code Block Check:
 if ($block_vend_settings == false) {

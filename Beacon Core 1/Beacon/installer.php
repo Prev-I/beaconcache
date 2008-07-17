@@ -234,6 +234,10 @@ if ($start_install == true) {
 	$submitter52 = $_POST['log_script'];
 		$submitter52 = remove_escapes_installer($submitter52);
 		$final_installer_write .= $submitter52;
+		$final_installer_write .= '|';
+	$submitter53 = $_POST['remote_gwc_retry'];
+		$submitter53 = remove_escapes_installer($submitter53);
+		$final_installer_write .= $submitter53;
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -379,6 +383,16 @@ if ($start_install == true) {
 							<input type="text" id="remote_upd" name="remote_upd" value="<?php 
 							if ($poroto[50] == true) {	
 								echo($poroto[50]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
+							<br />
+							<label for="remote_gwc_retry">Retry expired caches to be relisted again?:</label>
+							<input type="text" id="remote_gwc_retry" name="remote_gwc_retry" value="<?php 
+							if ($poroto[52] == true) {	
+								echo($poroto[52]); 
 							}
 							else {
 								echo("yes");
@@ -867,6 +881,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Other Networks Enabled? - ".$poroto[3].$red2);
 	echo($red1." Timeout For Fsockopen In Seconds - ".$poroto[4].$red2);
 	echo($red1." Can The Cache Update Others With Self-URL? - ".$poroto[50].$red2);
+	echo($red1." Can The Cache Retry Expired Caches? - ".$poroto[52].$red2);
 	echo($red1." Protection From Poisoning? - ".$poroto[5].$red2);
 	echo($red1." Protection From Flooding? - ".$poroto[6].$red2);
 	echo($red1." Limit Before Flood Detected - ".$poroto[7].$red2);

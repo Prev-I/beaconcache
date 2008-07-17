@@ -86,7 +86,7 @@ $which_net = strtolower($which_net);	//Making sure it's lower case.
 	}
 }
 //Checking URL Listings...
-function control_url($which_net, $g1_max_url_size, $g2_max_url_size, $kad_max_url_size, $oth_max_url_size, $expire_url, $extended) {
+function control_url($which_net, $g1_max_url_size, $g2_max_url_size, $kad_max_url_size, $oth_max_url_size, $expire_url, $extended, $remote_retry_selfurl) {
 //Initializing some variables
 $escape = 0;
 $obtain_gnutella2 = null;
@@ -180,7 +180,9 @@ $which_net = strtolower($which_net);	//Making sure it's lower case.
 			}
 		}
 	}
-	good_gwc_check($which_net);
+	if ($remote_retry_selfurl) {
+		good_gwc_check($which_net);		//Attempting To Retry Expired URLs.
+	}
 }
 //////////////Specification 1 Listings Rebuild:
 if ($cache_spec == "1" && $g1_callout == "gnutella") {
@@ -188,7 +190,7 @@ if ($cache_spec == "1" && $g1_callout == "gnutella") {
 		control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 	}
 	if ($urlfile == true || $cache_url_inprocessing == true) {
-		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 	}
 }
 //////////////Specification 2 Listings Rebuild:
@@ -196,20 +198,20 @@ if ($cache_spec == "1" && $g1_callout == "gnutella") {
 if ($cache_spec == "2" && $do_request == true) {
 	if ($which_gnutella == "gnutella" && $g1_callout == "gnutella") {
 		control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
-		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+		control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 	}
 	elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
 		control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
-		control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+		control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 	}
 	elseif ($which_gnutella == "kad" && $kad_callout == "kad") {
 		control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
-		control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+		control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 	}
 	elseif ($other_net_known_check == true && $other_nets_callout == "other-nets") {
 		foreach($other_networks as $other_ch_nt_ll) {
 			control_ip($other_ch_nt_ll, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
-			control_url($other_ch_nt_ll, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+			control_url($other_ch_nt_ll, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 		}
 	}
 }
@@ -220,7 +222,7 @@ elseif ($cache_spec == "2" && $do_ping == true) {
 			control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 		}
 		if ($cache_url_inprocessing == true) {
-			control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+			control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 		}
 	}
 	elseif ($which_gnutella == "gnutella2" && $g2_callout == "gnutella2") {
@@ -228,7 +230,7 @@ elseif ($cache_spec == "2" && $do_ping == true) {
 			control_ip("gnutella2", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 		}
 		if ($cache_url_inprocessing == true) {
-			control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+			control_url("gnutella2", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 		}
 	}
 	elseif ($which_gnutella == "kad" && $kad_callout == "kad") {
@@ -236,7 +238,7 @@ elseif ($cache_spec == "2" && $do_ping == true) {
 			control_ip("kad", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 		}
 		if ($cache_url_inprocessing == true) {
-			control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+			control_url("kad", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 		}
 	}
 	elseif ($other_net_known_check == true && $other_nets_callout == "other-nets") {
@@ -245,7 +247,7 @@ elseif ($cache_spec == "2" && $do_ping == true) {
 				control_ip($other_ch_nt_ll, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 			}
 			if ($cache_url_inprocessing == true) {
-				control_url($other_ch_nt_ll, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url);
+				control_url($other_ch_nt_ll, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 			}
 		}
 	}
