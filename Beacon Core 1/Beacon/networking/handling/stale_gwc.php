@@ -82,6 +82,29 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 }
 function good_gwc_check($network) {
 	global $log_size_split, $log_minor_active, $user_agent_super_glob, $fsockopen_active, $single_thread, $delete_gwc_time, $limit_g1_urls_num , $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $very_short_name, $very_short_name2, $port_nonstandard, $this_cache_detect, $other_net_known_check, $other_nets_callout, $g1_callout, $g2_callout, $kad_callout, $timeout_time;
+	//Saving global variables state
+	$globed1 = $log_size_split;
+	$globed2 = $log_minor_active;
+	$globed3 = $user_agent_super_glob;
+	$globed4 = $fsockopen_active;
+	$globed5 = $single_thread;
+	$globed6 = $delete_gwc_time;
+	$globed7 = $limit_g1_urls_num;
+	$globed8 = $limit_g2_urls_num;
+	$globed9 = $limit_kad_urls_num;
+	$globed10 = $limit_other_urls_num;
+	$globed11 = $expire_urls_num;
+	$globed12 = $very_short_name;
+	$globed13 = $very_short_name2;
+	$globed14 = $port_nonstandard;
+	$globed15 = $this_cache_detect;
+	$globed16 = $other_net_known_check;
+	$globed17 = $other_nets_callout;
+	$globed18 = $g1_callout;
+	$globed19 = $g2_callout;
+	$globed20 = $kad_callout;
+	$globed21 = $timeout_time;
+	//Initializing some variables
 	$existed_net = false;
 	$for_realz = false;
 	$which_gnutella = $network;
@@ -454,5 +477,27 @@ function good_gwc_check($network) {
 		}
 	}
 	//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
+	//Mapping back global variables state:
+	$log_size_split = $globed1;
+	$log_minor_active = $globed2;
+	$user_agent_super_glob = $globed3;
+	$fsockopen_active = $globed4;
+	$single_thread = $globed5;
+	$delete_gwc_time = $globed6;
+	$limit_g1_urls_num = $globed7;
+	$limit_g2_urls_num = $globed8;
+	$limit_kad_urls_num = $globed9;
+	$limit_other_urls_num = $globed10;
+	$expire_urls_num = $globed11;
+	$very_short_name = $globed12;
+	$very_short_name2 = $globed13;
+	$port_nonstandard = $globed14;
+	$this_cache_detect = $globed15;
+	$other_net_known_check = $globed16;
+	$other_nets_callout = $globed17;
+	$g1_callout = $globed18;
+	$g2_callout = $globed19;
+	$kad_callout = $globed20;
+	$timeout_time = $globed21;
 }
 ?>
