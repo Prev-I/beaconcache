@@ -92,9 +92,19 @@ function replace_ping_code($name) {
 	$name = str_ireplace("Beacon Cache" , "<a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
 	$name = str_ireplace("Bazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
 	$name = str_ireplace("Skulls" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
-	$name = str_ireplace("Cannon" , "Cannon", $name);
+	//$name = str_ireplace("Cannon" , "Cannon", $name);
 	//Returning Output:
 	return $name;
+}
+function color_me_well() {
+	//This function alternates the list backgrounds.
+	global $colorama, $color_control1, $color_control2;
+	if ($colorama == $color_control1) {
+		$colorama = $color_control2;
+	}
+	else {
+		$colorama = $color_control1;
+	}
 }
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -119,6 +129,9 @@ else if (isset($_GET['netsupp']) == true) {
 else {
 	$display = "main";			//Main
 }
+///Color Control
+$color_control1 = "#ECECEC";
+$color_control2 = "#E3E3E3";
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
@@ -146,6 +159,12 @@ else {
 		}
 		.color3 {
 			background-color: #FFEFEA;
+		}
+		.spaceout {
+			padding-bottom: 1px;
+			padding-left: 5px;
+			padding-right: 5px;
+			padding-top: 1px;
 		}
 		.light1 {
 			background-color: #FFFFDA;
@@ -298,6 +317,7 @@ if ($display == "hosts") {	//Host Listings
 										</tr>
 <?php
 		$abcde = time();
+		$colorama = $color_control2;
 		if ($g1_active == true) {
 			control_ip("gnutella", $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $limit_other_hosts_num, $expire_hosts_num);
 			if(file_exists("gnutella/hosts/store.dat") == false) {
@@ -335,7 +355,8 @@ if ($display == "hosts") {	//Host Listings
 						$now_second = $now_minute_handle - ($now_minute * 60);
 					}
 					$webfront_livetme = $now_hour.":".$now_minute.":".$now_second;
-					echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted."\">".$hosted."</a> ".$leavod1[$dd_countb]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme."</td><td bgcolor=\"#ECECEC\">".$host1_engine[$dd_countb]."</td><td bgcolor=\"#ECECEC\">".$host1_date[$dd_countb]."</td></tr>\r\n");
+					color_me_well();
+					echo("<tr align=\"left\"><td bgcolor=\"".$colorama."\"><a href=\"gnutella:host:".$hosted."\">".$hosted."</a> ".$leavod1[$dd_countb]."</td><td bgcolor=\"".$colorama."\">".$webfront_livetme."</td><td bgcolor=\"".$colorama."\">".$host1_engine[$dd_countb]."</td><td bgcolor=\"".$colorama."\">".$host1_date[$dd_countb]."</td></tr>\r\n");
 				}
 			}
 		}
@@ -376,7 +397,8 @@ if ($display == "hosts") {	//Host Listings
 						$now_second = $now_minute_handle - ($now_minute * 60);
 					}
 					$webfront_livetme2 = $now_hour.":".$now_minute.":".$now_second;
-					echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a> ".$leavod2[$dd_countb1]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme2."</td><td bgcolor=\"#ECECEC\">".$host2_engine[$dd_countb1]."</td><td bgcolor=\"#ECECEC\">".$host2_date[$dd_countb1]."</td></tr>\r\n");
+					color_me_well();
+					echo("<tr align=\"left\"><td bgcolor=\"".$colorama."\"><a href=\"gnutella:host:".$hosted2."\">".$hosted2."</a> ".$leavod2[$dd_countb1]."</td><td bgcolor=\"".$colorama."\">".$webfront_livetme2."</td><td bgcolor=\"".$colorama."\">".$host2_engine[$dd_countb1]."</td><td bgcolor=\"".$colorama."\">".$host2_date[$dd_countb1]."</td></tr>\r\n");
 				}
 			}
 		}
@@ -417,7 +439,8 @@ if ($display == "hosts") {	//Host Listings
 						$now_second = $now_minute_handle - ($now_minute * 60);
 					}
 					$webfront_livetme3 = $now_hour.":".$now_minute.":".$now_second;
-					echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"kad:host:".$hosted6."\">".$hosted6."</a> ".$leavod6[$dd_countb6]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme3."</td><td bgcolor=\"#ECECEC\">".$host6_engine[$dd_countb6]."</td><td bgcolor=\"#ECECEC\">".$host6_date[$dd_countb6]."</td></tr>\r\n");
+					color_me_well();
+					echo("<tr align=\"left\"><td bgcolor=\"".$colorama."\"><a href=\"kad:host:".$hosted6."\">".$hosted6."</a> ".$leavod6[$dd_countb6]."</td><td bgcolor=\"".$colorama."\">".$webfront_livetme3."</td><td bgcolor=\"".$colorama."\">".$host6_engine[$dd_countb6]."</td><td bgcolor=\"".$colorama."\">".$host6_date[$dd_countb6]."</td></tr>\r\n");
 				}
 			}
 		}
@@ -461,7 +484,8 @@ if ($display == "hosts") {	//Host Listings
 							$now_second = $now_minute_handle - ($now_minute * 60);
 						}
 						$webfront_livetme4 = $now_hour.":".$now_minute.":".$now_second;
-						echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$other_ch_nt_ll.":host:".$hosted10."\">".$hosted10."</a> ".$leavod10[$dd_countb10]."</td><td bgcolor=\"#ECECEC\">".$webfront_livetme4."</td><td bgcolor=\"#ECECEC\">".$host10_engine[$dd_countb10]."</td><td bgcolor=\"#ECECEC\">".$host10_date[$dd_countb10]."</td></tr>\r\n");
+						color_me_well();
+						echo("<tr align=\"left\"><td bgcolor=\"".$colorama."\"><a href=\"".$other_ch_nt_ll.":host:".$hosted10."\">".$hosted10."</a> ".$leavod10[$dd_countb10]."</td><td bgcolor=\"".$colorama."\">".$webfront_livetme4."</td><td bgcolor=\"".$colorama."\">".$host10_engine[$dd_countb10]."</td><td bgcolor=\"".$colorama."\">".$host10_date[$dd_countb10]."</td></tr>\r\n");
 					}
 				}
 			}
@@ -509,6 +533,7 @@ if ($display == "urls") {	//URL Listings
 										</tr>
 <?php
 		$abcdef = time();
+		$colorama = $color_control2;
 		if ($g1_active == true) {
 			control_url("gnutella", $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $limit_other_urls_num, $expire_urls_num, $extend_url, $remote_retry_selfurl);
 			if(file_exists("gnutella/caches/good/store.dat") == false) {
@@ -547,7 +572,8 @@ if ($display == "urls") {	//URL Listings
 					}
 					$webfront_livetme4 = $now_hour.":".$now_minute.":".$now_second;
 					$pong_hits_4_jesus[$dd_countb2] = replace_ping_code($pong_hits_4_jesus[$dd_countb2]);
-					echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme4."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_engine[$dd_countb2]."</td><td bgcolor=\"#ECECEC\">".$host3_date[$dd_countb2]."</td></tr>\r\n");
+					color_me_well();
+					echo("<tr align=\"left\"><td bgcolor=\"".$colorama."\"><a href=\"".$hosted3."\">".$hosted3."</a></td><td bgcolor=\"".$colorama."\">".$webfront_livetme4."</td><td bgcolor=\"".$colorama."\">".$pong_hits_4_jesus[$dd_countb2]."</td><td bgcolor=\"".$colorama."\">".$host3_engine[$dd_countb2]."</td><td bgcolor=\"".$colorama."\">".$host3_date[$dd_countb2]."</td></tr>\r\n");
 				}
 			}
 		}
@@ -589,7 +615,8 @@ if ($display == "urls") {	//URL Listings
 					}
 					$webfront_livetme5 = $now_hour.":".$now_minute.":".$now_second;
 					$pong_hits_4_jesus1[$dd_countb3] = replace_ping_code($pong_hits_4_jesus1[$dd_countb3]);
-					echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme5."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus1[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_engine[$dd_countb3]."</td><td bgcolor=\"#ECECEC\">".$host4_date[$dd_countb3]."</td></tr>\r\n");
+					color_me_well();
+					echo("<tr align=\"left\"><td bgcolor=\"".$colorama."\"><a href=\"".$hosted4."\">".$hosted4."</a></td><td bgcolor=\"".$colorama."\">".$webfront_livetme5."</td><td bgcolor=\"".$colorama."\">".$pong_hits_4_jesus1[$dd_countb3]."</td><td bgcolor=\"".$colorama."\">".$host4_engine[$dd_countb3]."</td><td bgcolor=\"".$colorama."\">".$host4_date[$dd_countb3]."</td></tr>\r\n");
 				}
 			}
 		}
@@ -631,7 +658,8 @@ if ($display == "urls") {	//URL Listings
 					}
 					$webfront_livetme6 = $now_hour.":".$now_minute.":".$now_second;
 					$pong_hits_4_jesus2[$dd_countb5] = replace_ping_code($pong_hits_4_jesus2[$dd_countb5]);
-					echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted5."\">".$hosted5."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme6."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus2[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_engine[$dd_countb5]."</td><td bgcolor=\"#ECECEC\">".$host5_date[$dd_countb5]."</td></tr>\r\n");
+					color_me_well();
+					echo("<tr align=\"left\"><td bgcolor=\"".$colorama."\"><a href=\"".$hosted5."\">".$hosted5."</a></td><td bgcolor=\"".$colorama."\">".$webfront_livetme6."</td><td bgcolor=\"".$colorama."\">".$pong_hits_4_jesus2[$dd_countb5]."</td><td bgcolor=\"".$colorama."\">".$host5_engine[$dd_countb5]."</td><td bgcolor=\"".$colorama."\">".$host5_date[$dd_countb5]."</td></tr>\r\n");
 				}
 			}
 		}
@@ -676,7 +704,8 @@ if ($display == "urls") {	//URL Listings
 						}
 						$webfront_livetme6 = $now_hour.":".$now_minute.":".$now_second;
 						$pong_hits_4_jesus20[$dd_countb20] = replace_ping_code($pong_hits_4_jesus20[$dd_countb20]);
-						echo("<tr align=\"left\"><td bgcolor=\"#ECECEC\"><a href=\"".$hosted20."\">".$hosted20."</a></td><td bgcolor=\"#ECECEC\">".$webfront_livetme6."</td><td bgcolor=\"#ECECEC\">".$pong_hits_4_jesus20[$dd_countb20]."</td><td bgcolor=\"#ECECEC\">".$host20_engine[$dd_countb20]."</td><td bgcolor=\"#ECECEC\">".$host20_date[$dd_countb20]."</td></tr>\r\n");
+						color_me_well();
+						echo("<tr align=\"left\"><td bgcolor=\"".$colorama."\"><a href=\"".$hosted20."\">".$hosted20."</a></td><td bgcolor=\"".$colorama."\">".$webfront_livetme6."</td><td bgcolor=\"".$colorama."\">".$pong_hits_4_jesus20[$dd_countb20]."</td><td bgcolor=\"".$colorama."\">".$host20_engine[$dd_countb20]."</td><td bgcolor=\"".$colorama."\">".$host20_date[$dd_countb20]."</td></tr>\r\n");
 					}
 				}
 				$dd_counta20 = count($stats_file_reads20);
