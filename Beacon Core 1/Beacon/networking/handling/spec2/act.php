@@ -467,10 +467,6 @@ if ($cache_spec == "2") {
 //#############################################################################################END Updates
 /////////////////////////////////////////////////
 	if ($do_request == true || $hostfile == true || $urlfile == true) {
-		if ($do_request == true) {	//If get is true, hostfile and urlfile are true then too.
-			$hostfile = true;
-			$urlfile = true;
-		}
 		stats_write_request();	//Requests Stats
 //########################
 //#############################################################################################Requests:
@@ -535,7 +531,7 @@ if ($cache_spec == "2") {
 					$gh_gh--;
 				}
 				if ($hostfile == true || $urlfile == true) {
-					if ($hostfile == true) {	//Seeing if the hostfile request was given
+					if ($hostfile == true || $do_request == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
 						for ($i = 0; $i < $output_oth_hosts_num;) {
 							if ($oth_ip_hosts_read[0] == null) {
@@ -559,7 +555,7 @@ if ($cache_spec == "2") {
 							$i++;
 						}
 					}
-					if ($urlfile == true) {	//Seeing if the urlfile request was given
+					if ($urlfile == true || $do_request == true) {	//Seeing if the urlfile request was given
 //##############Outputting Caches:
 						for ($j = 0; $j < $output_oth_urls_num;) {
 							if ($oth_url_caches_read[0] == null) {

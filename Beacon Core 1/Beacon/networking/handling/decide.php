@@ -160,16 +160,6 @@ if ($cache_spec == "2") {
 		$cluster_out = false;
 	}
 }
-////////Hostfile and Urlfile Override For Spec. 2
-if ($cache_spec == "2") {
-	if ($hostfile == true || $urlfile == true) {
-		if ($do_request == true) {
-			$hostfile = false;
-			$urlfile = false;
-			$do_request = true;
-		}
-	}
-}
 ////////Number Of Leaves Per Hub.
 if ($leaves == true && ctype_digit($leaves) == true) {
 	$leaves = "(".$leaves.")";
