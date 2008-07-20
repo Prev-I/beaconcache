@@ -297,7 +297,7 @@ if ($cache_spec == "1") {
 										$spec1_ip_check2_colon = strpos($parse_median, ":");
 										$spec1_ip_check2_dot = strrpos($parse_median, ".");
 										if ($spec1_ip_check2_colon > $spec1_ip_check2_dot) {
-											if ($spec1_ip_check2_colon > 5) {
+											if ($spec1_ip_check2_colon > 7) {
 												$spec1_triggert_check = false;
 											}
 										}

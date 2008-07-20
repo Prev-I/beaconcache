@@ -320,7 +320,7 @@ if ($cache_spec == "2") {
 										$spec1_ip_check2_colon = strpos($parse_median, ":");
 										$spec1_ip_check2_dot = strrpos($parse_median, ".");
 										if ($spec1_ip_check2_colon > $spec1_ip_check2_dot) {
-											if ($spec1_ip_check2_colon > 5) {
+											if ($spec1_ip_check2_colon > 7) {
 												$spec1_triggert_check = false;
 											}
 										}
@@ -530,7 +530,7 @@ if ($cache_spec == "2") {
 					$oth_age_caches_diff[$gh_gh] = $time_rd2 - $oth_age_caches_read[$gh_gh];
 					$gh_gh--;
 				}
-				if ($hostfile == true || $urlfile == true) {
+				if ($hostfile == true || $urlfile == true || $do_request == true) {
 					if ($hostfile == true || $do_request == true) {	//Seeing if the hostfile request was given
 //##############Outputting Hosts:
 						for ($i = 0; $i < $output_oth_hosts_num;) {
