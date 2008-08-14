@@ -3,25 +3,25 @@
 ////////This script checks the values in the settings.php file.
 ////////###########################
 ////////Checking For Partial Execution:
-if ($gwc_php != "yes") {
-	die("Partial Execution NOT Allowed");
+if ($gwc_php != 'yes') {
+	die('Partial Execution NOT Allowed');
 }
 ////////Cache Address:
 if ($cacheaddress_settings == false) {
 	$cacheaddress_settings = CACHE_ADDRESS;
 }
-if ($cacheaddress_settings == false || $cacheaddress_settings == "http://") {
+if ($cacheaddress_settings == false || $cacheaddress_settings == 'http://') {
 	$cacheaddress = false;
 }
 else {
 	$cacheaddress = $cacheaddress_settings;
 }
 //////Checking For Stats Folders:
-if(file_exists("info") == false) {
-	mkdir("info");
+if(file_exists('info') == false) {
+	mkdir('info');
 }
-if(file_exists("info/statistics") == false) {
-	mkdir("info/statistics");
+if(file_exists('info/statistics') == false) {
+	mkdir('info/statistics');
 }
 ////////##Other Networks To Enable Check:
 if ($other_networks_settings == false) {
@@ -29,10 +29,10 @@ if ($other_networks_settings == false) {
 }
 $other_networks_settings = strtolower($other_networks_settings);
 switch ($other_networks_settings) {
-	case "yes":
+	case 'yes':
 		$other_networks_active = true;
 		break;
-	case "no":
+	case 'no':
 		$other_networks_active = false;
 		break;
 	default:
@@ -40,28 +40,28 @@ switch ($other_networks_settings) {
 }
 ////Loading Other Networks
 if ($other_networks_active == true) {
-	include "setup/config/other_networks.php";
+	include 'setup/config/other_networks.php';
 ////Checking Other Networks Directories
 	if (isset($other_networks) == true) {
 		foreach($other_networks as $other_net_known) {
-			if ($other_net_known == "") {
+			if ($other_net_known == '') {
 				die("Beacon Cache misconfigured: Empty 'other-network' array (inside setup/config/other_networks.php).<br />\r\n Please disable the other-networks option or correct the problem.\r\n");
 			}
 			$other_net_known = strtolower($other_net_known);
 			if(file_exists($other_net_known) == false) {
 				mkdir($other_net_known);
 			}
-			if(file_exists($other_net_known."/hosts") == false) {
-				mkdir($other_net_known."/hosts");
+			if(file_exists($other_net_known.'/hosts') == false) {
+				mkdir($other_net_known.'/hosts');
 			}
-			if(file_exists($other_net_known."/caches") == false) {
-				mkdir($other_net_known."/caches");
+			if(file_exists($other_net_known.'/caches') == false) {
+				mkdir($other_net_known.'/caches');
 			}
-			if(file_exists($other_net_known."/caches/good") == false) {
-				mkdir($other_net_known."/caches/good");
+			if(file_exists($other_net_known.'/caches/good') == false) {
+				mkdir($other_net_known.'/caches/good');
 			}
-			if(file_exists($other_net_known."/caches/bad") == false) {
-				mkdir($other_net_known."/caches/bad");
+			if(file_exists($other_net_known.'/caches/bad') == false) {
+				mkdir($other_net_known.'/caches/bad');
 			}
 		}
 	}
@@ -77,10 +77,10 @@ if ($g1_settings == false) {
 }
 $g1_settings = strtolower($g1_settings);
 switch ($g1_settings) {
-	case "yes":
+	case 'yes':
 		$g1_active = true;
 		break;
-	case "no":
+	case 'no':
 		$g1_active = false;
 		break;
 	default:
@@ -88,20 +88,20 @@ switch ($g1_settings) {
 }
 //Folder Check:
 if ($g1_active == true) {
-	if(file_exists("gnutella") == false) {
-		mkdir("gnutella");
+	if(file_exists('gnutella') == false) {
+		mkdir('gnutella');
 	}
-	if(file_exists("gnutella/hosts") == false) {
-		mkdir("gnutella/hosts");
+	if(file_exists('gnutella/hosts') == false) {
+		mkdir('gnutella/hosts');
 	}
-	if(file_exists("gnutella/caches") == false) {
-		mkdir("gnutella/caches");
+	if(file_exists('gnutella/caches') == false) {
+		mkdir('gnutella/caches');
 	}
-	if(file_exists("gnutella/caches/good") == false) {
-		mkdir("gnutella/caches/good");
+	if(file_exists('gnutella/caches/good') == false) {
+		mkdir('gnutella/caches/good');
 	}
-	if(file_exists("gnutella/caches/bad") == false) {
-		mkdir("gnutella/caches/bad");
+	if(file_exists('gnutella/caches/bad') == false) {
+		mkdir('gnutella/caches/bad');
 	}
 }
 //Gnutella2:
@@ -110,10 +110,10 @@ if ($g2_settings == false) {
 }
 $g2_settings = strtolower($g2_settings);
 switch ($g2_settings) {
-	case "yes":
+	case 'yes':
 		$g2_active = true;
 		break;
-	case "no":
+	case 'no':
 		$g2_active = false;
 		break;
 	default:
@@ -121,20 +121,20 @@ switch ($g2_settings) {
 }
 //Folder Check:
 if ($g2_active == true) {
-	if(file_exists("gnutella2") == false) {
-		mkdir("gnutella2");
+	if(file_exists('gnutella2') == false) {
+		mkdir('gnutella2');
 	}
-	if(file_exists("gnutella2/hosts") == false) {
-		mkdir("gnutella2/hosts");
+	if(file_exists('gnutella2/hosts') == false) {
+		mkdir('gnutella2/hosts');
 	}
-	if(file_exists("gnutella2/caches") == false) {
-		mkdir("gnutella2/caches");
+	if(file_exists('gnutella2/caches') == false) {
+		mkdir('gnutella2/caches');
 	}
-	if(file_exists("gnutella2/caches/good") == false) {
-		mkdir("gnutella2/caches/good");
+	if(file_exists('gnutella2/caches/good') == false) {
+		mkdir('gnutella2/caches/good');
 	}
-	if(file_exists("gnutella2/caches/bad") == false) {
-		mkdir("gnutella2/caches/bad");
+	if(file_exists('gnutella2/caches/bad') == false) {
+		mkdir('gnutella2/caches/bad');
 	}
 }
 //Kad:
@@ -143,10 +143,10 @@ if ($kad_settings == false) {
 }
 $kad_settings = strtolower($kad_settings);
 switch ($kad_settings) {
-	case "yes":
+	case 'yes':
 		$kad_active = true;
 		break;
-	case "no":
+	case 'no':
 		$kad_active = false;
 		break;
 	default:
@@ -154,20 +154,20 @@ switch ($kad_settings) {
 }
 //Folder Check:
 if ($kad_active == true) {
-	if(file_exists("kad") == false) {
-		mkdir("kad");
+	if(file_exists('kad') == false) {
+		mkdir('kad');
 	}
-	if(file_exists("kad/hosts") == false) {
-		mkdir("kad/hosts");
+	if(file_exists('kad/hosts') == false) {
+		mkdir('kad/hosts');
 	}
-	if(file_exists("kad/caches") == false) {
-		mkdir("kad/caches");
+	if(file_exists('kad/caches') == false) {
+		mkdir('kad/caches');
 	}
-	if(file_exists("kad/caches/good") == false) {
-		mkdir("kad/caches/good");
+	if(file_exists('kad/caches/good') == false) {
+		mkdir('kad/caches/good');
 	}
-	if(file_exists("kad/caches/bad") == false) {
-		mkdir("kad/caches/bad");
+	if(file_exists('kad/caches/bad') == false) {
+		mkdir('kad/caches/bad');
 	}
 }
 ////////Timeout Check:
@@ -188,10 +188,10 @@ if ($poisoning_settings == false) {
 }
 $poisoning_settings = strtolower($poisoning_settings);
 switch ($poisoning_settings) {
-	case "yes":
+	case 'yes':
 		$poisoning_active = true;
 		break;
-	case "no":
+	case 'no':
 		$poisoning_active = false;
 		break;
 	default:
@@ -203,10 +203,10 @@ if ($flood_settings == false) {
 }
 $flood_settings = strtolower($flood_settings);
 switch ($flood_settings) {
-	case "yes":
+	case 'yes':
 		$flood_active = true;
 		break;
-	case "no":
+	case 'no':
 		$flood_active = false;
 		break;
 	default:
@@ -218,10 +218,10 @@ if ($port_nonstandard_settings == false) {
 }
 $port_nonstandard_settings = strtolower($port_nonstandard_settings);
 switch ($port_nonstandard_settings) {
-	case "yes":
+	case 'yes':
 		$port_nonstandard = true;
 		break;
-	case "no":
+	case 'no':
 		$port_nonstandard = false;
 		break;
 	default:
@@ -233,10 +233,10 @@ if ($fsockopen_settings == false) {
 }
 $fsockopen_settings = strtolower($fsockopen_settings);
 switch ($fsockopen_settings) {
-	case "yes":
+	case 'yes':
 		$fsockopen_active = true;
 		break;
-	case "no":
+	case 'no':
 		$fsockopen_active = false;
 		break;
 	default:
@@ -250,7 +250,7 @@ if ($retries_allowed_settings >= 5 && $retries_allowed_settings <= 30) {
 	$retries_allowed = $retries_allowed_settings;
 }
 else {
-	$retries_allowed = "10";
+	$retries_allowed = 10;
 }
 ////////Remote Update Check:
 if ($remote_update_selfurl == false) {
@@ -258,10 +258,10 @@ if ($remote_update_selfurl == false) {
 }
 $remote_update_selfurl = strtolower($remote_update_selfurl);
 switch ($remote_update_selfurl) {
-	case "yes":
+	case 'yes':
 		$remote_update_active = true;
 		break;
-	case "no":
+	case 'no':
 		$remote_update_active = false;
 		break;
 	default:
@@ -273,10 +273,10 @@ if ($remote_retry_selfurl == false) {
 }
 $remote_retry_selfurl = strtolower($remote_retry_selfurl);
 switch ($remote_retry_selfurl) {
-	case "yes":
+	case 'yes':
 		$remote_retry_active = true;
 		break;
-	case "no":
+	case 'no':
 		$remote_retry_active = false;
 		break;
 	default:
@@ -288,10 +288,10 @@ if ($block_vend_settings == false) {
 }
 $block_vend_settings = strtolower($block_vend_settings);
 switch ($block_vend_settings) {
-	case "yes":
+	case 'yes':
 		$block_vend_active = true;
 		break;
-	case "no":
+	case 'no':
 		$block_vend_active = false;
 		break;
 	default:
@@ -303,10 +303,10 @@ if ($block_ua_header_settings == false) {
 }
 $block_ua_header_settings = strtolower($block_ua_header_settings);
 switch ($block_ua_header_settings) {
-	case "yes":
+	case 'yes':
 		$block_ua_header_active = true;
 		break;
-	case "no":
+	case 'no':
 		$block_ua_header_active = false;
 		break;
 	default:
@@ -330,161 +330,161 @@ if ($throttled_all_listings > 3600 || $throttled_all_listings < 0) {
 if ($limit_g1_hosts_settings == false) {
 	$limit_g1_hosts_settings = LIMIT_G1_HOSTS;
 }
-if ($limit_g1_hosts_settings >= 1 && $limit_g1_hosts_settings <= 100) {
+if ($limit_g1_hosts_settings >= 1 && $limit_g1_hosts_settings <= 1000) {
 	$limit_g1_hosts_num = $limit_g1_hosts_settings;
 }
 else {
-	$limit_g1_hosts_num = "25";
+	$limit_g1_hosts_num = 25;
 }
 ////////Number Of G1 URLs Out Check:
 if ($limit_g1_urls_settings == false) {
 	$limit_g1_urls_settings = LIMIT_G1_URLS;
 }
-if ($limit_g1_urls_settings >= 1 && $limit_g1_urls_settings <= 50) {
+if ($limit_g1_urls_settings >= 1 && $limit_g1_urls_settings <= 100) {
 	$limit_g1_urls_num = $limit_g1_urls_settings;
 }
 else {
-	$limit_g1_urls_num = "10";
+	$limit_g1_urls_num = 10;
 }
 ////////Number Of G2 Hosts Out Check:
 if ($limit_g2_hosts_settings == false) {
 	$limit_g2_hosts_settings = LIMIT_G2_HOSTS;
 }
-if ($limit_g2_hosts_settings >= 1 && $limit_g2_hosts_settings <= 100) {
+if ($limit_g2_hosts_settings >= 1 && $limit_g2_hosts_settings <= 1000) {
 	$limit_g2_hosts_num = $limit_g2_hosts_settings;
 }
 else {
-	$limit_g2_hosts_num = "25";
+	$limit_g2_hosts_num = 25;
 }
 ////////Number Of G2 URLs Out Check:
 if ($limit_g2_urls_settings == false) {
 	$limit_g2_urls_settings = LIMIT_G2_URLS;
 }
-if ($limit_g2_urls_settings >= 1 && $limit_g2_urls_settings <= 50) {
+if ($limit_g2_urls_settings >= 1 && $limit_g2_urls_settings <= 100) {
 	$limit_g2_urls_num = $limit_g2_urls_settings;
 }
 else {
-	$limit_g2_urls_num = "10";
+	$limit_g2_urls_num = 10;
 }
 ////////Number Of Kad Hosts Out Check:
 if ($limit_kad_hosts_settings == false) {
 	$limit_kad_hosts_settings = LIMIT_KAD_HOSTS;
 }
-if ($limit_kad_hosts_settings >= 1 && $limit_kad_hosts_settings <= 100) {
+if ($limit_kad_hosts_settings >= 1 && $limit_kad_hosts_settings <= 1000) {
 	$limit_kad_hosts_num = $limit_kad_hosts_settings;
 }
 else {
-	$limit_kad_hosts_num = "25";
+	$limit_kad_hosts_num = 25;
 }
 ////////Number Of Kad URLs Out Check:
 if ($limit_kad_urls_settings == false) {
 	$limit_kad_urls_settings = LIMIT_KAD_URLS;
 }
-if ($limit_kad_urls_settings >= 1 && $limit_kad_urls_settings <= 50) {
+if ($limit_kad_urls_settings >= 1 && $limit_kad_urls_settings <= 100) {
 	$limit_kad_urls_num = $limit_kad_urls_settings;
 }
 else {
-	$limit_kad_urls_num = "10";
+	$limit_kad_urls_num = 10;
 }
 ////////Number Of 'Other Networks' Hosts Out Check:
 if ($limit_other_hosts_settings == false) {
 	$limit_other_hosts_settings = LIMIT_OTHER_HOSTS;
 }
-if ($limit_other_hosts_settings >= 1 && $limit_other_hosts_settings <= 100) {
+if ($limit_other_hosts_settings >= 1 && $limit_other_hosts_settings <= 1000) {
 	$limit_other_hosts_num = $limit_other_hosts_settings;
 }
 else {
-	$limit_other_hosts_num = "25";
+	$limit_other_hosts_num = 25;
 }
 ////////Number Of 'Other Networks' URLs Out Check:
 if ($limit_other_urls_settings == false) {
 	$limit_other_urls_settings = LIMIT_OTHER_URLS;
 }
-if ($limit_other_urls_settings >= 1 && $limit_other_urls_settings <= 50) {
+if ($limit_other_urls_settings >= 1 && $limit_other_urls_settings <= 100) {
 	$limit_other_urls_num = $limit_other_urls_settings;
 }
 else {
-	$limit_other_urls_num = "10";
+	$limit_other_urls_num = 10;
 }
 ////////Number Of G1 Hosts Read Out Check:
 if ($output_g1_hosts_settings == false) {
 	$output_g1_hosts_settings = OUTPUT_G1_HOSTS;
 }
-if ($output_g1_hosts_settings >= 1 && $output_g1_hosts_settings <= 100) {
+if ($output_g1_hosts_settings >= 1 && $output_g1_hosts_settings <= 500) {
 	$output_g1_hosts_num = $output_g1_hosts_settings;
 }
 else {
-	$output_g1_hosts_num = "25";
+	$output_g1_hosts_num = 25;
 }
 ////////Number Of G1 URLs Out Read Check:
 if ($output_g1_urls_settings == false) {
 	$output_g1_urls_settings = OUTPUT_G1_URLS;
 }
-if ($output_g1_urls_settings >= 1 && $output_g1_urls_settings <= 50) {
+if ($output_g1_urls_settings >= 1 && $output_g1_urls_settings <= 100) {
 	$output_g1_urls_num = $output_g1_urls_settings;
 }
 else {
-	$output_g1_urls_num = "10";
+	$output_g1_urls_num = 10;
 }
 ////////Number Of G2 Hosts Out Read Check:
 if ($output_g2_hosts_settings == false) {
 	$output_g2_hosts_settings = OUTPUT_G2_HOSTS;
 }
-if ($output_g2_hosts_settings >= 1 && $output_g2_hosts_settings <= 100) {
+if ($output_g2_hosts_settings >= 1 && $output_g2_hosts_settings <= 500) {
 	$output_g2_hosts_num = $output_g2_hosts_settings;
 }
 else {
-	$output_g2_hosts_num = "25";
+	$output_g2_hosts_num = 25;
 }
 ////////Number Of G2 URLs Out Read Check:
 if ($output_g2_urls_settings == false) {
 	$output_g2_urls_settings = OUTPUT_G2_URLS;
 }
-if ($output_g2_urls_settings >= 1 && $output_g2_urls_settings <= 50) {
+if ($output_g2_urls_settings >= 1 && $output_g2_urls_settings <= 100) {
 	$output_g2_urls_num = $output_g2_urls_settings;
 }
 else {
-	$output_g2_urls_num = "10";
+	$output_g2_urls_num = 10;
 }
 ////////Number Of Kad Hosts Out Read Check:
 if ($output_kad_hosts_settings == false) {
 	$output_kad_hosts_settings = OUTPUT_KAD_HOSTS;
 }
-if ($output_kad_hosts_settings >= 1 && $output_kad_hosts_settings <= 100) {
+if ($output_kad_hosts_settings >= 1 && $output_kad_hosts_settings <= 500) {
 	$output_kad_hosts_num = $output_kad_hosts_settings;
 }
 else {
-	$output_kad_hosts_num = "25";
+	$output_kad_hosts_num = 25;
 }
 ////////Number Of Kad URLs Out Read Check:
 if ($output_kad_urls_settings == false) {
 	$output_kad_urls_settings = OUTPUT_KAD_URLS;
 }
-if ($output_kad_urls_settings >= 1 && $output_kad_urls_settings <= 50) {
+if ($output_kad_urls_settings >= 1 && $output_kad_urls_settings <= 100) {
 	$output_kad_urls_num = $output_kad_urls_settings;
 }
 else {
-	$output_kad_urls_num = "10";
+	$output_kad_urls_num = 10;
 }
 ////////Number Of 'other networks' Hosts Out Read Check:
 if ($output_oth_hosts_settings == false) {
 	$output_oth_hosts_settings = OUTPUT_OTHER_HOSTS;
 }
-if ($output_oth_hosts_settings >= 1 && $output_oth_hosts_settings <= 100) {
+if ($output_oth_hosts_settings >= 1 && $output_oth_hosts_settings <= 500) {
 	$output_oth_hosts_num = $output_oth_hosts_settings;
 }
 else {
-	$output_oth_hosts_num = "25";
+	$output_oth_hosts_num = 25;
 }
 ////////Number Of 'other networks' URLs Out Read Check:
 if ($output_oth_urls_settings == false) {
 	$output_oth_urls_settings = OUTPUT_OTHER_URLS;
 }
-if ($output_oth_urls_settings >= 1 && $output_oth_urls_settings <= 50) {
+if ($output_oth_urls_settings >= 1 && $output_oth_urls_settings <= 100) {
 	$output_oth_urls_num = $output_oth_urls_settings;
 }
 else {
-	$output_oth_urls_num = "10";
+	$output_oth_urls_num = 10;
 }
 ////////Max. Number Of Hours For Hosts Before Expire:
 if ($expire_hosts_settings == false) {
@@ -538,15 +538,15 @@ if ($limit_ip_list_settings == false || $limit_ip_list_settings < 5) {
 	$limit_ip_list_settings = 20;
 }
 $hardlimit1 = $limit_ip_list_settings * 1024;
-if(file_exists("tracking/store.dat") == false) {
-	$xio = fopen("tracking/store.dat", "x");
+if(file_exists('tracking/store.dat') == false) {
+	$xio = fopen('tracking/store.dat', 'x');
 	flock($xio, LOCK_EX);
 	flock($xio, LOCK_UN);
 	fclose($xio);
 }
 ///////////////Checking File Size:
-if (filesize("tracking/store.dat") > $hardlimit1) {
-	$writeover = fopen("tracking/store.dat", "w");
+if (filesize('tracking/store.dat') > $hardlimit1) {
+	$writeover = fopen('tracking/store.dat', 'w');
 	flock($writeover, LOCK_EX);
 	flock($writeover, LOCK_UN);
 	fclose($writeover);
@@ -560,84 +560,84 @@ if ($limit_cache_list_settings == false || $limit_cache_list_settings < 5) {
 }
 $hardlimit2 = $limit_cache_list_settings * 1024;
 if ($g1_active == true) {
-	if(file_exists("gnutella/caches/good/store.dat") == false) {
-		$iio = fopen("gnutella/caches/good/store.dat", "x");
+	if(file_exists('gnutella/caches/good/store.dat') == false) {
+		$iio = fopen('gnutella/caches/good/store.dat', 'x');
 		flock($iio, LOCK_EX);
 		flock($iio, LOCK_UN);
 		fclose($iio);
 	}
-	if (filesize("gnutella/caches/good/store.dat") > $hardlimit2) {
-		$writeovergf = fopen("gnutella/caches/good/store.dat", "w");
+	if (filesize('gnutella/caches/good/store.dat') > $hardlimit2) {
+		$writeovergf = fopen('gnutella/caches/good/store.dat', 'w');
 		flock($writeovergf, LOCK_EX);
 		flock($writeovergf, LOCK_UN);
 		fclose($writeovergf);
 	}
 }
 if ($g2_active == true) {
-	if(file_exists("gnutella2/caches/good/store.dat") == false) {
-		$lld = fopen("gnutella2/caches/good/store.dat", "x");
+	if(file_exists('gnutella2/caches/good/store.dat') == false) {
+		$lld = fopen('gnutella2/caches/good/store.dat', 'x');
 		flock($lld, LOCK_EX);
 		flock($lld, LOCK_UN);
 		fclose($lld);
 	}
-	if (filesize("gnutella2/caches/good/store.dat") > $hardlimit2) {
-		$writeover2 = fopen("gnutella2/caches/good/store.dat", "w");
+	if (filesize('gnutella2/caches/good/store.dat') > $hardlimit2) {
+		$writeover2 = fopen('gnutella2/caches/good/store.dat', 'w');
 		flock($writeover2, LOCK_EX);
 		flock($writeover2, LOCK_UN);
 		fclose($writeover2);
 	}
 }
 if ($kad_active == true) {
-	if(file_exists("kad/caches/good/store.dat") == false) {
-		$lld = fopen("kad/caches/good/store.dat", "x");
+	if(file_exists('kad/caches/good/store.dat') == false) {
+		$lld = fopen('kad/caches/good/store.dat', 'x');
 		flock($lld, LOCK_EX);
 		flock($lld, LOCK_UN);
 		fclose($lld);
 	}
-	if (filesize("kad/caches/good/store.dat") > $hardlimit2) {
-		$writeover2 = fopen("kad/caches/good/store.dat", "w");
+	if (filesize('kad/caches/good/store.dat') > $hardlimit2) {
+		$writeover2 = fopen('kad/caches/good/store.dat', 'w');
 		flock($writeover2, LOCK_EX);
 		flock($writeover2, LOCK_UN);
 		fclose($writeover2);
 	}
 }
 if ($g1_active == true) {
-	if(file_exists("gnutella/caches/bad/store.dat") == false) {
-		$iiow = fopen("gnutella/caches/bad/store.dat", "x");
+	if(file_exists('gnutella/caches/bad/store.dat') == false) {
+		$iiow = fopen('gnutella/caches/bad/store.dat', 'x');
 		flock($iiow, LOCK_EX);
 		flock($iiow, LOCK_UN);
 		fclose($iiow);
 	}
-	if (filesize("gnutella/caches/bad/store.dat") > $hardlimit2) {
-		$writeover1ww = fopen("gnutella/caches/bad/store.dat", "w");
+	if (filesize('gnutella/caches/bad/store.dat') > $hardlimit2) {
+		$writeover1ww = fopen('gnutella/caches/bad/store.dat', 'w');
 		flock($writeover1ww, LOCK_EX);
 		flock($writeover1ww, LOCK_UN);
 		fclose($writeover1ww);
 	}
 }
 if ($g2_active == true) {
-	if(file_exists("gnutella2/caches/bad/store.dat") == false) {
-		$lldqq = fopen("gnutella2/caches/bad/store.dat", "x");
+	if(file_exists('gnutella2/caches/bad/store.dat') == false) {
+		$lldqq = fopen('gnutella2/caches/bad/store.dat', 'x');
 		flock($lldqq, LOCK_EX);
 		flock($lldqq, LOCK_UN);
 		fclose($lldqq);
 	}
-	if (filesize("gnutella2/caches/bad/store.dat") > $hardlimit2) {
-		$writeover2xx = fopen("gnutella2/caches/bad/store.dat", "w");
+	if (filesize('gnutella2/caches/bad/store.dat') > $hardlimit2) {
+		$writeover2xx = fopen('gnutella2/caches/bad/store.dat', 'w');
 		flock($writeover2xx, LOCK_EX);
 		flock($writeover2xx, LOCK_UN);
 		fclose($writeover2xx);
 	}
 }
 if ($kad_active == true) {
-	if(file_exists("kad/caches/bad/store.dat") == false) {
-		$lldla = fopen("kad/caches/bad/store.dat", "x");
+	if(file_exists('kad/caches/bad/store.dat') == false) {
+		$lldla = fopen('kad/caches/bad/store.dat', 'x');
 		flock($lldla, LOCK_EX);
 		flock($lldla, LOCK_UN);
 		fclose($lldla);
 	}
-	if (filesize("kad/caches/bad/store.dat") > $hardlimit2) {
-		$writeover2kk = fopen("kad/caches/bad/store.dat", "w");
+	if (filesize('kad/caches/bad/store.dat') > $hardlimit2) {
+		$writeover2kk = fopen('kad/caches/bad/store.dat', 'w');
 		flock($writeover2kk, LOCK_EX);
 		flock($writeover2kk, LOCK_UN);
 		fclose($writeover2kk);
@@ -646,26 +646,26 @@ if ($kad_active == true) {
 if ($other_networks_active == true) {
 	foreach($other_networks as $other_net_known) {
 		$other_net_known = strtolower($other_net_known);
-		if(file_exists($other_net_known."/caches/good/store.dat") == false) {
-			$lldla = fopen($other_net_known."/caches/good/store.dat", "x");
+		if(file_exists($other_net_known.'/caches/good/store.dat') == false) {
+			$lldla = fopen($other_net_known.'/caches/good/store.dat', 'x');
 			flock($lldla, LOCK_EX);
 			flock($lldla, LOCK_UN);
 			fclose($lldla);
 		}
-		if (filesize($other_net_known."/caches/good/store.dat") > $hardlimit2) {
-			$writeover2kk = fopen($other_net_known."/caches/good/store.dat", "w");
+		if (filesize($other_net_known.'/caches/good/store.dat') > $hardlimit2) {
+			$writeover2kk = fopen($other_net_known.'/caches/good/store.dat', 'w');
 			flock($writeover2kk, LOCK_EX);
 			flock($writeover2kk, LOCK_UN);
 			fclose($writeover2kk);
 		}
-		if(file_exists($other_net_known."/caches/bad/store.dat") == false) {
-			$lldla = fopen($other_net_known."/caches/bad/store.dat", "x");
+		if(file_exists($other_net_known.'/caches/bad/store.dat') == false) {
+			$lldla = fopen($other_net_known.'/caches/bad/store.dat', 'x');
 			flock($lldla, LOCK_EX);
 			flock($lldla, LOCK_UN);
 			fclose($lldla);
 		}
-		if (filesize($other_net_known."/caches/bad/store.dat") > $hardlimit2) {
-			$writeover2kk = fopen($other_net_known."/caches/bad/store.dat", "w");
+		if (filesize($other_net_known.'/caches/bad/store.dat') > $hardlimit2) {
+			$writeover2kk = fopen($other_net_known.'/caches/bad/store.dat', 'w');
 			flock($writeover2kk, LOCK_EX);
 			flock($writeover2kk, LOCK_UN);
 			fclose($writeover2kk);
@@ -681,42 +681,42 @@ if ($limit_host_list_settings == false || $limit_host_list_settings < 5) {
 }
 $hardlimit3 = $limit_host_list_settings * 1024;
 if ($g1_active == true) {
-	if(file_exists("gnutella/hosts/store.dat") == false) {
-		$ad = fopen("gnutella/hosts/store.dat", "x");
+	if(file_exists('gnutella/hosts/store.dat') == false) {
+		$ad = fopen('gnutella/hosts/store.dat', 'x');
 		flock($ad, LOCK_EX);
 		flock($ad, LOCK_UN);
 		fclose($ad);
 	}
-	if (filesize("gnutella/hosts/store.dat") > $hardlimit3) {
-		$writeover3 = fopen("gnutella/hosts/store.dat", "w");
+	if (filesize('gnutella/hosts/store.dat') > $hardlimit3) {
+		$writeover3 = fopen('gnutella/hosts/store.dat', 'w');
 		flock($writeover3, LOCK_EX);
 		flock($writeover3, LOCK_UN);
 		fclose($writeover3);
 	}
 }
 if ($g2_active == true) {
-	if(file_exists("gnutella2/hosts/store.dat") == false) {
-		$as = fopen("gnutella2/hosts/store.dat", "x");
+	if(file_exists('gnutella2/hosts/store.dat') == false) {
+		$as = fopen('gnutella2/hosts/store.dat', 'x');
 		flock($as, LOCK_EX);
 		flock($as, LOCK_UN);
 		fclose($as);
 	}
-	if (filesize("gnutella2/hosts/store.dat") > $hardlimit3) {
-		$writeover4 = fopen("gnutella2/hosts/store.dat", "w");
+	if (filesize('gnutella2/hosts/store.dat') > $hardlimit3) {
+		$writeover4 = fopen('gnutella2/hosts/store.dat', 'w');
 		flock($writeover4, LOCK_EX);
 		flock($writeover4, LOCK_UN);
 		fclose($writeover4);
 	}
 }
 if ($kad_active == true) {
-	if(file_exists("kad/hosts/store.dat") == false) {
-		$as = fopen("kad/hosts/store.dat", "x");
+	if(file_exists('kad/hosts/store.dat') == false) {
+		$as = fopen('kad/hosts/store.dat', 'x');
 		flock($as, LOCK_EX);
 		flock($as, LOCK_UN);
 		fclose($as);
 	}
-	if (filesize("kad/hosts/store.dat") > $hardlimit3) {
-		$writeover4 = fopen("kad/hosts/store.dat", "w");
+	if (filesize('kad/hosts/store.dat') > $hardlimit3) {
+		$writeover4 = fopen('kad/hosts/store.dat', 'w');
 		flock($writeover4, LOCK_EX);
 		flock($writeover4, LOCK_UN);
 		fclose($writeover4);
@@ -725,14 +725,14 @@ if ($kad_active == true) {
 if ($other_networks_active == true) {
 	foreach($other_networks as $other_net_known) {
 		$other_net_known = strtolower($other_net_known);
-		if(file_exists($other_net_known."/hosts/store.dat") == false) {
-			$lldla = fopen($other_net_known."/hosts/store.dat", "x");
+		if(file_exists($other_net_known.'/hosts/store.dat') == false) {
+			$lldla = fopen($other_net_known.'/hosts/store.dat', 'x');
 			flock($lldla, LOCK_EX);
 			flock($lldla, LOCK_UN);
 			fclose($lldla);
 		}
-		if (filesize($other_net_known."/hosts/store.dat") > $hardlimit2) {
-			$writeover2kk = fopen($other_net_known."/hosts/store.dat", "w");
+		if (filesize($other_net_known.'/hosts/store.dat') > $hardlimit2) {
+			$writeover2kk = fopen($other_net_known.'/hosts/store.dat', 'w');
 			flock($writeover2kk, LOCK_EX);
 			flock($writeover2kk, LOCK_UN);
 			fclose($writeover2kk);
@@ -748,18 +748,18 @@ if ($limit_other_lists_settings == false || $limit_other_lists_settings < 5) {
 }
 $hardlimit4 = $limit_other_lists_settings * 1024;
 //#######Client Info Tracking:
-if(file_exists("info/statistics/client_req.dat") == false) {
-	$acc = fopen("info/statistics/client_req.dat", "x");
+if(file_exists('info/statistics/client_req.dat') == false) {
+	$acc = fopen('info/statistics/client_req.dat', 'x');
 	flock($acc, LOCK_EX);
 	flock($acc, LOCK_UN);
 	fclose($acc);
 }
 ///////////////Checking File Size:
-if (filesize("info/statistics/client_req.dat") > $hardlimit4) {
+if (filesize('info/statistics/client_req.dat') > $hardlimit4) {
 	///////////////Managing the Client Info Tracking:
-	$req_hold_gf = fopen("info/statistics/client_req.dat", "r+");
+	$req_hold_gf = fopen('info/statistics/client_req.dat', 'r+');
 	flock($req_hold_gf, LOCK_EX);
-	$stats_reading_cli = file("info/statistics/client_req.dat");
+	$stats_reading_cli = file('info/statistics/client_req.dat');
 	$cli_counterosoa = count($stats_reading_cli);
 	if ($cli_counterosoa > $throttled_stats_clients && $cli_counterosoa == true) {
 		$throttle_keeper = $cli_counterosoa - $throttled_stats_clients;
@@ -771,27 +771,27 @@ if (filesize("info/statistics/client_req.dat") > $hardlimit4) {
 	flock($req_hold_gf, LOCK_UN);
 	fclose($req_hold_gf);
 	///////////////Checking File Size:
-	if (filesize("info/statistics/client_req.dat") > $hardlimit4) {
-		$writeover5 = fopen("info/statistics/client_req.dat", "w");
+	if (filesize('info/statistics/client_req.dat') > $hardlimit4) {
+		$writeover5 = fopen('info/statistics/client_req.dat', 'w');
 		flock($writeover5, LOCK_EX);
 		flock($writeover5, LOCK_UN);
 		fclose($writeover5);
 	}
 }
 //#######Requests An Hour:
-if(file_exists("info/statistics/requests_hour.dat") == false) {
-	$achg = fopen("info/statistics/requests_hour.dat", "x");
+if(file_exists('info/statistics/requests_hour.dat') == false) {
+	$achg = fopen('info/statistics/requests_hour.dat', 'x');
 	flock($achg, LOCK_EX);
 	flock($achg, LOCK_UN);
 	fclose($achg);
 }
 ///////////////Checking File Size:
-if (filesize("info/statistics/requests_hour.dat") > $hardlimit4) {
+if (filesize('info/statistics/requests_hour.dat') > $hardlimit4) {
 	///////////////Managing the requests tracking:
 	$stats_real_time = time();
-	$req_hold_gr = fopen("info/statistics/requests_hour.dat", "r+");
+	$req_hold_gr = fopen('info/statistics/requests_hour.dat', 'r+');
 	flock($req_hold_gr, LOCK_EX);
-	$stats_reading_hour1 = file("info/statistics/requests_hour.dat");
+	$stats_reading_hour1 = file('info/statistics/requests_hour.dat');
 	flock($req_hold_gr, LOCK_UN);
 	fclose($req_hold_gr);
 	$subtract_hours1 = 0;
@@ -802,7 +802,7 @@ if (filesize("info/statistics/requests_hour.dat") > $hardlimit4) {
 		}
 	}
 	if ($subtract_hours1 == true) {
-		$req_hold_ee = fopen("info/statistics/requests_hour.dat", "r+");
+		$req_hold_ee = fopen('info/statistics/requests_hour.dat', 'r+');
 		flock($req_hold_ee, LOCK_EX);
 		$subtr_req_hours = count($stats_reading_hour1);
 		if ($subtract_hours1 > 0) {
@@ -815,27 +815,27 @@ if (filesize("info/statistics/requests_hour.dat") > $hardlimit4) {
 		fclose($req_hold_ee);
 	}
 	///////////////Checking File Size:
-	if (filesize("info/statistics/requests_hour.dat") > $hardlimit4) {
-		$writeover6 = fopen("info/statistics/requests_hour.dat", "w");
+	if (filesize('info/statistics/requests_hour.dat') > $hardlimit4) {
+		$writeover6 = fopen('info/statistics/requests_hour.dat', 'w');
 		flock($writeover6, LOCK_EX);
 		flock($writeover6, LOCK_UN);
 		fclose($writeover6);
 	}
 }
 //#######Updates An Hour:
-if(file_exists("info/statistics/updates_hour.dat") == false) {
-	$achgssa = fopen("info/statistics/updates_hour.dat", "x");
+if(file_exists('info/statistics/updates_hour.dat') == false) {
+	$achgssa = fopen('info/statistics/updates_hour.dat', 'x');
 	flock($achgssa, LOCK_EX);
 	flock($achgssa, LOCK_UN);
 	fclose($achgssa);
 }
 ///////////////Checking File Size:
-if (filesize("info/statistics/updates_hour.dat") > $hardlimit4) {
+if (filesize('info/statistics/updates_hour.dat') > $hardlimit4) {
 	///////////////Managing the Updates an hour tracking:
 	$stats_real_time1 = time();
-	$req_hold_ga = fopen("info/statistics/updates_hour.dat", "r+");
+	$req_hold_ga = fopen('info/statistics/updates_hour.dat', 'r+');
 	flock($req_hold_ga, LOCK_EX);
-	$stats_reading_hour3 = file("info/statistics/updates_hour.dat");
+	$stats_reading_hour3 = file('info/statistics/updates_hour.dat');
 	flock($req_hold_ga, LOCK_UN);
 	fclose($req_hold_ga);
 	$subtract_hours1 = 0;
@@ -846,7 +846,7 @@ if (filesize("info/statistics/updates_hour.dat") > $hardlimit4) {
 		}
 	}
 	if ($subtract_hours2 == true) {
-		$req_hold_ee2 = fopen("info/statistics/updates_hour.dat", "r+");
+		$req_hold_ee2 = fopen('info/statistics/updates_hour.dat', 'r+');
 		flock($req_hold_ee2, LOCK_EX);
 		$subtr_req_hours2 = count($stats_reading_hour3);
 		if ($subtract_hours2 > 0) {
@@ -859,8 +859,8 @@ if (filesize("info/statistics/updates_hour.dat") > $hardlimit4) {
 		fclose($req_hold_ee2);
 	}
 	///////////////Checking File Size:
-	if (filesize("info/statistics/updates_hour.dat") > $hardlimit4) {	
-		$writeover7 = fopen("info/statistics/updates_hour.dat", "w");
+	if (filesize('info/statistics/updates_hour.dat') > $hardlimit4) {	
+		$writeover7 = fopen('info/statistics/updates_hour.dat', 'w');
 		flock($writeover7, LOCK_EX);
 		flock($writeover7, LOCK_UN);
 		fclose($writeover7);
@@ -872,10 +872,10 @@ if ($ovr_settings == false) {
 }
 $ovr_settings = strtolower($ovr_settings);
 switch ($ovr_settings) {
-	case "yes":
+	case 'yes':
 		$ovr_active = true;
 		break;
-	case "no":
+	case 'no':
 		$ovr_active = false;
 		break;
 	default:
@@ -887,10 +887,10 @@ if ($shuffle_hosts_settings == false) {
 }
 $shuffle_hosts_settings = strtolower($shuffle_hosts_settings);
 switch ($shuffle_hosts_settings) {
-	case "yes":
+	case 'yes':
 		$shuffle_hosts_active = true;
 		break;
-	case "no":
+	case 'no':
 		$shuffle_hosts_active = false;
 		break;
 	default:
@@ -902,10 +902,10 @@ if ($shuffle_urls_settings == false) {
 }
 $shuffle_urls_settings = strtolower($shuffle_urls_settings);
 switch ($shuffle_urls_settings) {
-	case "yes":
+	case 'yes':
 		$shuffle_urls_active = true;
 		break;
-	case "no":
+	case 'no':
 		$shuffle_urls_active = false;
 		break;
 	default:
@@ -918,10 +918,10 @@ if ($log_script_settings == false) {
 }
 $log_script_settings = strtolower($log_script_settings);
 switch ($log_script_settings) {
-	case "yes":
+	case 'yes':
 		$log_php_active = true;
 		break;
-	case "no":
+	case 'no':
 		$log_php_active = false;
 		break;
 	default:
@@ -933,10 +933,10 @@ if ($log_major_settings == false) {
 }
 $log_major_settings = strtolower($log_major_settings);
 switch ($log_major_settings) {
-	case "yes":
+	case 'yes':
 		$log_major_active = true;
 		break;
-	case "no":
+	case 'no':
 		$log_major_active = false;
 		break;
 	default:
@@ -948,10 +948,10 @@ if ($log_minor_settings == false) {
 }
 $log_minor_settings = strtolower($log_minor_settings);
 switch ($log_minor_settings) {
-	case "yes":
+	case 'yes':
 		$log_minor_active = true;
 		break;
-	case "no":
+	case 'no':
 		$log_minor_active = false;
 		break;
 	default:
@@ -972,10 +972,10 @@ if ($web_front_settings == false) {
 }
 $web_front_settings = strtolower($web_front_settings);
 switch ($web_front_settings) {
-	case "yes":
+	case 'yes':
 		$web_front_active = true;
 	break;
-	case "no":
+	case 'no':
 		$web_front_active = false;
 	break;
 	default:
@@ -987,10 +987,10 @@ if ($stats_settings == false) {
 }
 $stats_settings = strtolower($stats_settings);
 switch ($stats_settings) {
-	case "yes":
+	case 'yes':
 		$stats_active = true;
 		break;
-	case "no":
+	case 'no':
 		$stats_active = false;
 		break;
 	default:
@@ -1002,10 +1002,10 @@ if ($personal_settings == false) {
 }
 $personal_settings = strtolower($personal_settings);
 switch ($personal_settings) {
-	case "yes":
+	case 'yes':
 		$personal_active = true;
 		break;
-	case "no":
+	case 'no':
 		$personal_active = false;
 		break;
 	default:
@@ -1035,7 +1035,7 @@ else {
 if ($site_settings == false) {
 	$site_settings = SITE;
 }
-if ($site_settings != false && $site_settings != "http://") {
+if ($site_settings != false && $site_settings != 'http://') {
 	$sitenamer = $site_settings;
 }
 else {

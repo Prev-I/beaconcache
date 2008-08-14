@@ -28,7 +28,7 @@ define("BLOCK_USER_AGENT",	"yes");	//Should The Cache Check An Incoming Client's
 ///Network GWCs Connect Control:
 define("FSOCKOPEN",			"yes");	//Can The Cache Contact Outside Sites With the fsockopen PHP function? (Put no if URLs are not being added)
 define("OTHER_PORTS",		"yes");	//Can The Cache Contact Non-Port 80 Caches? (Firewalled?)
-define("TIMEOUT",			"15");	//Timeout For Connecting Out To Given GWCs.
+define("TIMEOUT",			"30");	//Timeout For Connecting Out To Given GWCs.
 define("REMOTE_UPDATE",		"yes");	//Can The Cache Contact Confirmed Caches With An Update Of Its CACHE_ADDRESS (Address must be typed in to work)?
 define("REMOTE_RETRY", 		"yes");	//Can The Cache Retry Expired URL Listings So They Can Be Relisted Again?
 /////////////////////////////////////////////////
