@@ -174,7 +174,7 @@ if ($kad_active == true) {
 if ($timeout_settings == false) {
 	$timeout_settings = TIMEOUT;
 }
-if ($timeout_settings == false || $timeout_settings > 55) {
+if ($timeout_settings < 2 || $timeout_settings > 55) {
 	$timeout_time = 30;
 }
 else {
@@ -974,10 +974,10 @@ $web_front_settings = strtolower($web_front_settings);
 switch ($web_front_settings) {
 	case 'yes':
 		$web_front_active = true;
-	break;
+		break;
 	case 'no':
 		$web_front_active = false;
-	break;
+		break;
 	default:
 		$web_front_active = false;
 }
