@@ -32,8 +32,8 @@ if ($other_nets_callout == "other-nets") {
 }
 function replace_code($name) {
 	//Length Limiter:
-	if (strlen($name) > 24) {
-		$name = substr($name, 0, 24);
+	if (strlen($name) > 32) {
+		$name = substr($name, 0, 32);
 	}
 	//Client Name Conversion:
 	$name = str_ireplace("GNZL" , "Gnoozle", $name);
@@ -93,8 +93,8 @@ function replace_code($name) {
 }
 function replace_ping_code($name) {
 	//Length Limiter:
-	if (strlen($name) > 24) {
-		$name = substr($name, 0, 24);
+	if (strlen($name) > 32) {
+		$name = substr($name, 0, 32);
 	}
 	//GWC PONG Name Conversion:
 	$name = str_ireplace("PgGWC" , "<a href=\"http://gwc.monnsta.net/\">PgGWC</a>", $name);
