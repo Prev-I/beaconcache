@@ -31,6 +31,10 @@ if ($other_nets_callout == "other-nets") {
 	}
 }
 function replace_code($name) {
+	//Length Limiter:
+	if (strlen($name) > 24) {
+		$name = substr($name, 0, 24);
+	}
 	//Client Name Conversion:
 	$name = str_ireplace("GNZL" , "Gnoozle", $name);
 	$name = str_ireplace("PGII" , "Pocket G2", $name);
@@ -39,7 +43,10 @@ function replace_code($name) {
 	$name = str_ireplace("RAZA" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza</a>", $name);
 	$name = str_ireplace("RAZB" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza Beta</a>", $name);
 	$name = str_ireplace("RZCB" , "<a href=\"http://shareazaplus.sourceforge.net/\">ShareazaPlus</a>", $name);
+	$name = str_ireplace("RAZL" , "ShareazaLite", $name);
+	$name = str_ireplace("FLOX" , "<a href=\"http://sourceforge.net/projects/flox/\">Flox</a>", $name);
 	$name = str_ireplace("DNLI" , "<a href=\"http://dianlei.com/\">Dianlei</a>", $name);
+	$name = str_ireplace("PNTH" , "<a href=\"http://pantheraproject.sourceforge.net/\">Panthera Project</a>", $name);
 	$name = str_ireplace("SNOW" , "<a href=\"http://www.frostwire.com/\">Frostwire</a>", $name);
 	$name = str_ireplace("MMMM" , "<a href=\"http://www.morpheus.com/\">Morpheus</a>", $name);
 	$name = str_ireplace("MRPH" , "<a href=\"http://www.morpheus.com/\">Morpheus</a>", $name);
@@ -85,6 +92,10 @@ function replace_code($name) {
 	return $name;
 }
 function replace_ping_code($name) {
+	//Length Limiter:
+	if (strlen($name) > 24) {
+		$name = substr($name, 0, 24);
+	}
 	//GWC PONG Name Conversion:
 	$name = str_ireplace("PgGWC" , "<a href=\"http://gwc.monnsta.net/\">PgGWC</a>", $name);
 	$name = str_ireplace("GWebCache" , "<a href=\"http://www.gnucleus.com/gwebcache/\">GWebCache</a>", $name);
@@ -92,7 +103,6 @@ function replace_ping_code($name) {
 	$name = str_ireplace("Beacon Cache" , "<a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
 	$name = str_ireplace("Bazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
 	$name = str_ireplace("Skulls" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
-	//$name = str_ireplace("Cannon" , "Cannon", $name);
 	//Returning Output:
 	return $name;
 }

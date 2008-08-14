@@ -547,6 +547,16 @@ function read_clients($throttle) {
 					$total++;
 					break;
 				}
+				case "RAZL": {
+					$razl++;
+					$total++;
+					break;
+				}
+				case "FLOX": {
+					$flox++;
+					$total++;
+					break;
+				}
 				/*case "AP2P": {
 					$ap2p++;
 					$total++;
@@ -668,6 +678,12 @@ function read_clients($throttle) {
 	}
 	if ($rzcb > 0) {
 		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://shareazaplus.sourceforge.net/\">ShareazaPlus</a>:</td><td bgcolor=\"#ECECEC\"> ".$rzcb."</td></tr>\r\n";
+	}
+	if ($razl > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">ShareazaLite:</td><td bgcolor=\"#ECECEC\"> ".$razl."</td></tr>\r\n";
+	}
+	if ($flox > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://sourceforge.net/projects/flox/\">Flox</a>:</td><td bgcolor=\"#ECECEC\"> ".$flox."</td></tr>\r\n";
 	}
 	if ($dnli > 0) {
 		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://dianlei.com/\">Dianlei</a>:</td><td bgcolor=\"#ECECEC\"> ".$dnli."</td></tr>\r\n";
