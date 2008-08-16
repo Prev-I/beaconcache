@@ -330,7 +330,7 @@ if ($throttled_all_listings > 3600 || $throttled_all_listings < 0) {
 if ($limit_g1_hosts_settings == false) {
 	$limit_g1_hosts_settings = LIMIT_G1_HOSTS;
 }
-if ($limit_g1_hosts_settings >= 1 && $limit_g1_hosts_settings <= 1000) {
+if ($limit_g1_hosts_settings >= 1 && $limit_g1_hosts_settings <= 100) {
 	$limit_g1_hosts_num = $limit_g1_hosts_settings;
 }
 else {
@@ -340,7 +340,7 @@ else {
 if ($limit_g1_urls_settings == false) {
 	$limit_g1_urls_settings = LIMIT_G1_URLS;
 }
-if ($limit_g1_urls_settings >= 1 && $limit_g1_urls_settings <= 100) {
+if ($limit_g1_urls_settings >= 1 && $limit_g1_urls_settings <= 50) {
 	$limit_g1_urls_num = $limit_g1_urls_settings;
 }
 else {
@@ -350,7 +350,7 @@ else {
 if ($limit_g2_hosts_settings == false) {
 	$limit_g2_hosts_settings = LIMIT_G2_HOSTS;
 }
-if ($limit_g2_hosts_settings >= 1 && $limit_g2_hosts_settings <= 1000) {
+if ($limit_g2_hosts_settings >= 1 && $limit_g2_hosts_settings <= 100) {
 	$limit_g2_hosts_num = $limit_g2_hosts_settings;
 }
 else {
@@ -360,7 +360,7 @@ else {
 if ($limit_g2_urls_settings == false) {
 	$limit_g2_urls_settings = LIMIT_G2_URLS;
 }
-if ($limit_g2_urls_settings >= 1 && $limit_g2_urls_settings <= 100) {
+if ($limit_g2_urls_settings >= 1 && $limit_g2_urls_settings <= 50) {
 	$limit_g2_urls_num = $limit_g2_urls_settings;
 }
 else {
@@ -370,7 +370,7 @@ else {
 if ($limit_kad_hosts_settings == false) {
 	$limit_kad_hosts_settings = LIMIT_KAD_HOSTS;
 }
-if ($limit_kad_hosts_settings >= 1 && $limit_kad_hosts_settings <= 1000) {
+if ($limit_kad_hosts_settings >= 1 && $limit_kad_hosts_settings <= 100) {
 	$limit_kad_hosts_num = $limit_kad_hosts_settings;
 }
 else {
@@ -380,7 +380,7 @@ else {
 if ($limit_kad_urls_settings == false) {
 	$limit_kad_urls_settings = LIMIT_KAD_URLS;
 }
-if ($limit_kad_urls_settings >= 1 && $limit_kad_urls_settings <= 100) {
+if ($limit_kad_urls_settings >= 1 && $limit_kad_urls_settings <= 50) {
 	$limit_kad_urls_num = $limit_kad_urls_settings;
 }
 else {
@@ -390,7 +390,7 @@ else {
 if ($limit_other_hosts_settings == false) {
 	$limit_other_hosts_settings = LIMIT_OTHER_HOSTS;
 }
-if ($limit_other_hosts_settings >= 1 && $limit_other_hosts_settings <= 1000) {
+if ($limit_other_hosts_settings >= 1 && $limit_other_hosts_settings <= 100) {
 	$limit_other_hosts_num = $limit_other_hosts_settings;
 }
 else {
@@ -400,7 +400,7 @@ else {
 if ($limit_other_urls_settings == false) {
 	$limit_other_urls_settings = LIMIT_OTHER_URLS;
 }
-if ($limit_other_urls_settings >= 1 && $limit_other_urls_settings <= 100) {
+if ($limit_other_urls_settings >= 1 && $limit_other_urls_settings <= 50) {
 	$limit_other_urls_num = $limit_other_urls_settings;
 }
 else {
@@ -410,7 +410,7 @@ else {
 if ($output_g1_hosts_settings == false) {
 	$output_g1_hosts_settings = OUTPUT_G1_HOSTS;
 }
-if ($output_g1_hosts_settings >= 1 && $output_g1_hosts_settings <= 500) {
+if ($output_g1_hosts_settings >= 1 && $output_g1_hosts_settings <= 100) {
 	$output_g1_hosts_num = $output_g1_hosts_settings;
 }
 else {
@@ -420,7 +420,7 @@ else {
 if ($output_g1_urls_settings == false) {
 	$output_g1_urls_settings = OUTPUT_G1_URLS;
 }
-if ($output_g1_urls_settings >= 1 && $output_g1_urls_settings <= 100) {
+if ($output_g1_urls_settings >= 1 && $output_g1_urls_settings <= 50) {
 	$output_g1_urls_num = $output_g1_urls_settings;
 }
 else {
@@ -430,7 +430,7 @@ else {
 if ($output_g2_hosts_settings == false) {
 	$output_g2_hosts_settings = OUTPUT_G2_HOSTS;
 }
-if ($output_g2_hosts_settings >= 1 && $output_g2_hosts_settings <= 500) {
+if ($output_g2_hosts_settings >= 1 && $output_g2_hosts_settings <= 100) {
 	$output_g2_hosts_num = $output_g2_hosts_settings;
 }
 else {
@@ -440,7 +440,7 @@ else {
 if ($output_g2_urls_settings == false) {
 	$output_g2_urls_settings = OUTPUT_G2_URLS;
 }
-if ($output_g2_urls_settings >= 1 && $output_g2_urls_settings <= 100) {
+if ($output_g2_urls_settings >= 1 && $output_g2_urls_settings <= 50) {
 	$output_g2_urls_num = $output_g2_urls_settings;
 }
 else {
@@ -450,7 +450,7 @@ else {
 if ($output_kad_hosts_settings == false) {
 	$output_kad_hosts_settings = OUTPUT_KAD_HOSTS;
 }
-if ($output_kad_hosts_settings >= 1 && $output_kad_hosts_settings <= 500) {
+if ($output_kad_hosts_settings >= 1 && $output_kad_hosts_settings <= 100) {
 	$output_kad_hosts_num = $output_kad_hosts_settings;
 }
 else {
@@ -460,7 +460,7 @@ else {
 if ($output_kad_urls_settings == false) {
 	$output_kad_urls_settings = OUTPUT_KAD_URLS;
 }
-if ($output_kad_urls_settings >= 1 && $output_kad_urls_settings <= 100) {
+if ($output_kad_urls_settings >= 1 && $output_kad_urls_settings <= 50) {
 	$output_kad_urls_num = $output_kad_urls_settings;
 }
 else {
@@ -470,7 +470,7 @@ else {
 if ($output_oth_hosts_settings == false) {
 	$output_oth_hosts_settings = OUTPUT_OTHER_HOSTS;
 }
-if ($output_oth_hosts_settings >= 1 && $output_oth_hosts_settings <= 500) {
+if ($output_oth_hosts_settings >= 1 && $output_oth_hosts_settings <= 100) {
 	$output_oth_hosts_num = $output_oth_hosts_settings;
 }
 else {
@@ -480,7 +480,7 @@ else {
 if ($output_oth_urls_settings == false) {
 	$output_oth_urls_settings = OUTPUT_OTHER_URLS;
 }
-if ($output_oth_urls_settings >= 1 && $output_oth_urls_settings <= 100) {
+if ($output_oth_urls_settings >= 1 && $output_oth_urls_settings <= 50) {
 	$output_oth_urls_num = $output_oth_urls_settings;
 }
 else {
