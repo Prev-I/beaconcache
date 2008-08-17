@@ -20,6 +20,12 @@ include "networking/error_control.php";				//To Limit Errors And Warnings
 //Settings:
 require "setup/config/settings.php";				//Settings Script
 /////////////////////////////////////////////////
+//Processing Online Installer Variables:
+require "setup/config/no_config/install_check.php";	//Checking for variables set by the online installer...
+/////////////////////////////////////////////////
+//Beginning Settings And General File Management:
+require "setup/config/no_config/manage.php";		//Managing some files and settings...
+/////////////////////////////////////////////////
 //Start-Up:
 require "networking/start.php";						//Beginning Processing
 /////////////////////////////////////////////////
@@ -55,11 +61,10 @@ require "networking/handling/housekeeping.php";		//Managing The Listings (Lists 
 /////////////////////////////////////////////////
 //The Cache's HELLO:
 require "networking/handling/pong.php";				//Send a PONG-Type Response
-//#################################################################################
-///Specification Processing:
-//#################################################################################
+/////////////////////////////////////////////////
 //Gnutella Web Cache Specification #2:
 require "networking/handling/spec2/act.php";		//Spec. 2 Processing
+/////////////////////////////////////////////////
 //Gnutella Web Cache Specification #1:
 require "networking/handling/spec1/act.php";		//Spec. 1 Processing
 /////////////////////////////////////////////////

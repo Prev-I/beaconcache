@@ -88,10 +88,4 @@ define("SITE",				"");	//Write your personal website here (Optional).
 define("REPLACE_INSTALLER",	"no");	//If the installer has been run, you can reactivate this page by typing yes.
 ////////###########################
 ///END SETTINGS
-/////////////////////////////////////////////////
-//Processing Online Installer Variables:
-require "setup/config/no_config/install_check.php";					//Checking for variables set by the online installer...
-/////////////////////////////////////////////////
-//Beginning Settings And General File Management:
-require "setup/config/no_config/manage.php";						//Managing some files and settings...
 ?>
