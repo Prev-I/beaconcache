@@ -59,10 +59,10 @@ define("EXPIRE_BAD_GWCS",	"48");	//Number of hours a URL can be blocked.
 define("EXTEND_ADDS",		"72");	//Number of hours a manually added URL can be in the cache.
 /////////////////////////////////////////////////
 ///File Size Limits Control:
-define("LIMIT_IP_LIST",		"10");	//How big shall the IP tracking list be (In Kilobytes)?
+define("LIMIT_IP_LIST",		"500");	//How big shall the IP tracking list be (In Kilobytes)?
 define("LIMIT_CACHE_LIST",	"50");	//How big shall the cache lists be (In Kilobytes)?
 define("LIMIT_HOST_LIST",	"75");	//How big shall the host lists be (In Kilobytes)?
-define("LIMIT_OTHER",		"300");	//How big shall the other files not listed be (In Kilobytes)?
+define("LIMIT_OTHER",		"1000");//How big shall the other files not listed be (In Kilobytes)?
 /////////////////////////////////////////////////
 ///Advanced  Control:
 define("OVERRIDE",			"no");	//Should the override command exist? (Variable ovr=1 for the URL) - (*Experts Only*)

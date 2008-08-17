@@ -679,7 +679,7 @@ if ($start_install == true) {
 								echo($poroto[16]); 
 							}
 							else {
-								echo("10");
+								echo("500");
 							}
 							?>" />
 							<br />
@@ -709,7 +709,7 @@ if ($start_install == true) {
 								echo($poroto[19]); 
 							}
 							else {
-								echo("300");
+								echo("1000");
 							}
 							?>" />
 							<br />

@@ -16,7 +16,6 @@ if(file_exists("setup/config/no_config/installer/vars_set_here.dat") == false) {
 $xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "r+");
 flock($xio, LOCK_EX);
 $xio_scan = file("setup/config/no_config/installer/vars_set_here.dat");
-$xio_scan2 = $xio_scan[0];
 flock($xio, LOCK_UN);
 fclose($xio);
 ////////Should The Settings Page Override The Installer?
@@ -32,63 +31,119 @@ switch ($rep_installer) {
 	default:
 		$rep_installer_active = false;
 }
+//Initializing Some Variables:
+	$cacheaddress_settings = false;
+	$g1_settings = false;
+	$g2_settings = false;
+	$kad_settings = false;
+	$other_networks_settings = false;
+	$timeout_settings = false;
+	$poisoning_settings = false;
+	$flood_settings = false;
+	$retries_allowed_settings = false;
+	$port_nonstandard_settings = false;
+	$fsockopen_settings = false;
+	$limit_g1_hosts_settings = false;
+	$limit_g1_urls_settings = false;
+	$limit_g2_hosts_settings = false;
+	$limit_g2_urls_settings = false;
+	$limit_kad_hosts_settings = false;
+	$limit_kad_urls_settings = false;
+	$expire_hosts_settings = false;
+	$expire_urls_settings = false;
+	$limit_ip_list_settings = false;
+	$limit_cache_list_settings = false;
+	$limit_host_list_settings = false;
+	$limit_other_lists_settings = false;
+	$ovr_settings = false;
+	$web_front_settings = false;
+	$stats_settings = false;
+	$personal_settings = false;
+	$nickname_settings = false;
+	$site_settings = false;
+	$log_major_settings = false;
+	$log_minor_settings = false;
+	$email_settings = false;
+	$expire_ban_gwc_settings = false;
+	$output_g1_hosts_settings = false;
+	$output_g1_urls_settings = false;
+	$output_g2_hosts_settings = false;
+	$output_g2_urls_settings = false;
+	$output_kad_hosts_settings = false;
+	$output_kad_urls_settings = false;
+	$extend_url_add = false;
+	$log_size_split = false;
+	$throttled_stats_clients = false;
+	$shuffle_hosts_settings = false;
+	$shuffle_urls_settings = false;
+	$block_vend_settings = false;
+	$block_ua_header_settings = false;
+	$limit_other_hosts_settings = false;
+	$limit_other_urls_settings = false;
+	$output_oth_hosts_num = false;
+	$output_oth_urls_settings = false;
+	$remote_update_selfurl = false;
+	$log_script_settings = false;
+	$remote_retry_selfurl = false;
+	$throttled_all_listings = false;
 ////////Conditional For The Installer Set Variables Grab:
-if (empty($xio_scan) != true && $rep_installer_active == false) {
+if (empty($xio_scan) == false && $rep_installer_active == false) {
 	////////Grabbing Installer Set Variables.
-	$poroto = explode("|", $xio_scan2);
-	$cacheaddress_settings = $poroto[0];
-	$g1_settings = $poroto[1];
-	$g2_settings = $poroto[2];
-	$kad_settings = $poroto[26];
-	$other_networks_settings = $poroto[3];
-	$timeout_settings = $poroto[4];
-	$poisoning_settings = $poroto[5];
-	$flood_settings = $poroto[6];
-	$retries_allowed_settings = $poroto[7];
-	$port_nonstandard_settings = $poroto[8];
-	$fsockopen_settings = $poroto[9];
-	$limit_g1_hosts_settings = $poroto[10];
-	$limit_g1_urls_settings = $poroto[11];
-	$limit_g2_hosts_settings = $poroto[12];
-	$limit_g2_urls_settings = $poroto[13];
-	$limit_kad_hosts_settings = $poroto[27];
-	$limit_kad_urls_settings = $poroto[28];
-	$expire_hosts_settings = $poroto[14];
-	$expire_urls_settings = $poroto[15];
-	$limit_ip_list_settings = $poroto[16];
-	$limit_cache_list_settings = $poroto[17];
-	$limit_host_list_settings = $poroto[18];
-	$limit_other_lists_settings = $poroto[19];
-	$ovr_settings = $poroto[20];
-	$web_front_settings = $poroto[21];
-	$stats_settings = $poroto[22];
-	$personal_settings = $poroto[23];
-	$nickname_settings = $poroto[24];
-	$site_settings = $poroto[25];
-	$log_major_settings = $poroto[29];
-	$log_minor_settings = $poroto[30];
-	$email_settings = $poroto[31];
-	$expire_ban_gwc_settings = $poroto[32];
-	$output_g1_hosts_settings = $poroto[33];
-	$output_g1_urls_settings = $poroto[34];
-	$output_g2_hosts_settings = $poroto[35];
-	$output_g2_urls_settings = $poroto[36];
-	$output_kad_hosts_settings = $poroto[37];
-	$output_kad_urls_settings = $poroto[38];
-	$extend_url_add = $poroto[39];
-	$log_size_split = $poroto[40];
-	$throttled_stats_clients = $poroto[41];
-	$shuffle_hosts_settings = $poroto[42];
-	$shuffle_urls_settings = $poroto[43];
-	$block_vend_settings = $poroto[44];
-	$block_ua_header_settings = $poroto[45];
-	$limit_other_hosts_settings = $poroto[46];
-	$limit_other_urls_settings = $poroto[47];
-	$output_oth_hosts_num = $poroto[48];
-	$output_oth_urls_settings = $poroto[49];
-	$remote_update_selfurl = $poroto[50];
-	$log_script_settings = $poroto[51];
-	$remote_retry_selfurl = $poroto[52];
-	$throttled_all_listings = $poroto[53];
+	$xio_scan2 = $xio_scan[0];
+	list($cacheaddress_settings,
+	$g1_settings,
+	$g2_settings,
+	$other_networks_settings,
+	$timeout_settings,
+	$poisoning_settings,
+	$flood_settings,
+	$retries_allowed_settings,
+	$port_nonstandard_settings,
+	$fsockopen_settings,
+	$limit_g1_hosts_settings,
+	$limit_g1_urls_settings,
+	$limit_g1_urls_settings,
+	$limit_g2_hosts_settings,
+	$limit_g2_urls_settings,
+	$expire_hosts_settings,
+	$expire_urls_settings,
+	$limit_ip_list_settings,
+	$limit_cache_list_settings,
+	$limit_host_list_settings,
+	$limit_other_lists_settings,
+	$ovr_settings,
+	$web_front_settings,
+	$stats_settings,
+	$personal_settings,
+	$nickname_settings,
+	$site_settings,
+	$kad_settings,
+	$limit_kad_hosts_settings,
+	$limit_kad_urls_settings,
+	$log_major_settings,
+	$log_minor_settings,
+	$email_settings,
+	$expire_ban_gwc_settings,
+	$output_g1_hosts_settings,
+	$output_g1_urls_settings,
+	$output_g2_hosts_settings,
+	$output_g2_urls_settings,
+	$output_kad_hosts_settings,
+	$output_kad_urls_settings,
+	$extend_url_add,
+	$log_size_split,
+	$throttled_stats_clients,
+	$shuffle_hosts_settings,
+	$shuffle_urls_settings,
+	$block_vend_settings,
+	$block_ua_header_settings,
+	$limit_other_hosts_settings,
+	$limit_other_urls_settings,
+	$output_oth_hosts_num,
+	$output_oth_urls_settings,
+	$remote_update_selfurl,
+	$log_script_settings,
+	$remote_retry_selfurl,
+	$throttled_all_listings) = explode("|", $xio_scan2);
 }
 ?>
