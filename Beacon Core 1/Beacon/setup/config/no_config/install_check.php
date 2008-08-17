@@ -102,7 +102,6 @@ if (empty($xio_scan) == false && $rep_installer_active == false) {
 	$fsockopen_settings,
 	$limit_g1_hosts_settings,
 	$limit_g1_urls_settings,
-	$limit_g1_urls_settings,
 	$limit_g2_hosts_settings,
 	$limit_g2_urls_settings,
 	$expire_hosts_settings,
