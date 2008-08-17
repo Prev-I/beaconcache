@@ -29,10 +29,8 @@ require "setup/config/no_config/manage.php";		//Manages the values of the instal
 //Start-Up:
 require "networking/start.php";						//Runtime Checks.
 /////////////////////////////////////////////////
-//Grabbing URL Variables:
-require "networking/handling/universal_vars.php";	//'GET' Variable Grabbing Functions.
-/////////////////////////////////////////////////
 //Loading Core GWC Functions:
+require "networking/handling/universal_vars.php";	//Obtains Variables Submitted By The Clients..
 require "networking/handling/spec1/respond.php";	//Response Resources Script for GWebCache Spec. 1.
 require "networking/handling/spec2/respond.php";	//Response Resources Script for GWebCache Spec. 2.
 require "networking/handling/write.php";			//Writing-To-File Resources Script.
