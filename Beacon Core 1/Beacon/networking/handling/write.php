@@ -31,22 +31,20 @@ function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $lim
 ///#########################Saving The Good URLs:
 //##############
 function good_url_save($network, $cache, $timestamp, $client_name, $datestamp, $cache_name) {
-	if (isset($cache) == true) {
 //##############Processing Given Network:
-		if ($network == true) {
-			$network = strtolower($network);
-			if(file_exists($network.'/caches/good/store.dat') == false) {
-				$createfile = fopen($network.'/caches/good/store.dat', 'w');
-				flock($createfile, LOCK_EX);
-				flock($createfile, LOCK_UN);
-				fclose($createfile);
-			}
-			$writefile = fopen($network.'/caches/good/store.dat', 'a');
-			flock($writefile, LOCK_EX);
-			fwrite($writefile, $cache.'|'.$timestamp.'|'.$client_name.'|'.$datestamp.'|'.$cache_name."\r\n");
-			flock($writefile, LOCK_UN);
-			fclose($writefile);
+	if (isset($network) == true && isset($cache) == true) {
+		$network = strtolower($network);
+		if(file_exists($network.'/caches/good/store.dat') == false) {
+			$createfile = fopen($network.'/caches/good/store.dat', 'w');
+			flock($createfile, LOCK_EX);
+			flock($createfile, LOCK_UN);
+			fclose($createfile);
 		}
+		$writefile = fopen($network.'/caches/good/store.dat', 'a');
+		flock($writefile, LOCK_EX);
+		fwrite($writefile, $cache.'|'.$timestamp.'|'.$client_name.'|'.$datestamp.'|'.$cache_name."\r\n");
+		flock($writefile, LOCK_UN);
+		fclose($writefile);
 	}
 }
 ///#########################Tracking Incoming IP (Writing and Reading):
