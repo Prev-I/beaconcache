@@ -3,28 +3,26 @@
 ///Writing to file functions
 //#############
 ///#########################Saving The Hosts:
-function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $clustering_in, $timeout_list, $engine, $date_stamp, $leafy) {
-	if ($host == true) {
+function host_save($network, $host, $timestamp, $clustering, $client_name, $datestamp, $leaves) {
 //##############Processing Given Network:
-		if ($gnutella_typing == true) {
-			$gnutella_typing = strtolower($gnutella_typing);
-			if(file_exists($gnutella_typing.'/hosts/store.dat') == false) {
-				$create = fopen($gnutella_typing.'/hosts/store.dat', 'w');
-				flock($create, LOCK_EX);
-				flock($create, LOCK_UN);
-				fclose($create);
-			}
-			$reader = fopen($gnutella_typing.'/hosts/store.dat', 'a');
-			flock($reader, LOCK_EX);
-			if ($clustering_in == false) {
-				fwrite($reader, $host.'|'.$host_age.'|none|'.$engine.'|'.$date_stamp.'|'.$leafy."\r\n");
-			}
-			elseif ($clustering_in == true && $clustering_in != null) {
-				fwrite($reader, $host.'|'.$host_age.'|'.$clustering_in.'|'.$engine.'|'.$date_stamp.'|'.$leafy."\r\n");
-			}
-			flock($reader, LOCK_UN);
-			fclose($reader);
+	if (isset($network) == true && isset($host) == true) {
+		$network = strtolower($network);
+		if(file_exists($network.'/hosts/store.dat') == false) {
+			$createfile = fopen($network.'/hosts/store.dat', 'w');
+			flock($createfile, LOCK_EX);
+			flock($createfile, LOCK_UN);
+			fclose($createfile);
 		}
+		$writefile = fopen($network.'/hosts/store.dat', 'a');
+		flock($writefile, LOCK_EX);
+		if (isset($clustering) == true) {
+			fwrite($writefile, $host.'|'.$timestamp.'|'.$clustering.'|'.$client_name.'|'.$datestamp.'|'.$leaves."\r\n");
+		}
+		else {
+			fwrite($writefile, $host.'|'.$timestamp.'|none|'.$client_name.'|'.$datestamp.'|'.$leaves."\r\n");
+		}
+		flock($writefile, LOCK_UN);
+		fclose($writefile);
 	}
 }
 //##############
