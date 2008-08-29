@@ -15,7 +15,7 @@ function host_save($network, $host, $timestamp, $clustering, $client_name, $date
 		}
 		$writefile = fopen($network.'/hosts/store.dat', 'a');
 		flock($writefile, LOCK_EX);
-		if (isset($clustering) == true) {
+		if ($clustering == true) {
 			fwrite($writefile, $host.'|'.$timestamp.'|'.$clustering.'|'.$client_name.'|'.$datestamp.'|'.$leaves."\r\n");
 		}
 		else {
@@ -55,7 +55,7 @@ function too_early($incoming_judge, $connect_times) {
 	}
 	///////////////Managing IP Tracking:
 	$expire_ip_tracking = 3300;
-	$control_reader = fopen('tracking/store.dat', 'r+');
+	$control_reader = fopen('tracking/store.dat', 'r');
 	flock($control_reader, LOCK_EX);
 	$obtain_ip_tracking = file('tracking/store.dat');
 	$ip_tracking_counter = count($obtain_ip_tracking);
@@ -81,7 +81,7 @@ function too_early($incoming_judge, $connect_times) {
 	flock($control_reader, LOCK_UN);
 	fclose($control_reader);
 	///////////////Reading and writing IP Tracking:
-	$reader10 = fopen('tracking/store.dat', 'a+');
+	$reader10 = fopen('tracking/store.dat', 'a');
 	flock($reader10, LOCK_EX);
 	$age_now = time();
 	$counter = 0;

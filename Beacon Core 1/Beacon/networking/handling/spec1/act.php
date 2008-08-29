@@ -76,7 +76,7 @@ if ($cache_spec == "1") {
 					$ip_bad = true;
 				}
 				if ($o_count == false && $ip_inprocessing == true) {
-					host_save("gnutella", $ip_inprocessing, $timer_gnutella_host3, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, "", $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
+					host_save('gnutella', $ip_inprocessing, $timer_gnutella_host3, false, $client_engine, $date_sve_reada, $leaves);
 					echo (output_info_old($g1_callout, $g2_callout, "", "update", "ok", ""));
 				}
 				elseif ($ip_alrd == true) {

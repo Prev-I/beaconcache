@@ -93,7 +93,7 @@ if ($cache_spec == "2") {
 					$ip_bad == true;
 				}
 				if ($q_count == false && $ip_inprocessing == true) {
-					host_save($which_gnutella, $ip_inprocessing, $timer_oth_host, $limit_g1_hosts_num, $limit_g2_hosts_num, $limit_kad_hosts_num, $cluster_out, $expire_hosts_num, $client_engine, $date_sve_reada, $leaves);
+					host_save($which_gnutella, $ip_inprocessing, $timer_oth_host, $cluster_out, $client_engine, $date_sve_reada, $leaves);
 					if ($ok_safer == true) {
 						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, "", "update", "ok_safe", "", "", ""));
 					}
