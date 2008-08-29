@@ -420,7 +420,7 @@ if ($cache_spec == "2") {
 						}
 					}
 					if ($skipapade == false) {
-						good_url_save($which_gnutella, $cache_url_inprocessing, $timer_oth_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $client_engine, $date_sve_reada, $pong_found);
+						good_url_save($which_gnutella, $cache_url_inprocessing, $timer_oth_host, $client_engine, $date_sve_reada, $pong_found);
 					}
 					if ($single_thread == true) {
 						flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
@@ -543,7 +543,7 @@ if ($cache_spec == "2") {
 							if ($oth_ip_hosts_read[0] == null) {
 								$pong_oth_output .= "I|NO-HOSTS\r\n";
 								$pong_oth_output .= "I|No ".$which_gnutella." hosts detected\r\n";	//No other networks hosts exist!
-								$pong_oth_output .= "h|0.0.0.0:0\r\n";
+								$pong_oth_output .= "H|0.0.0.0:0\r\n";
 							}
 							if ($oth_ip_hosts_read[$i] == null) {
 								//$i = $output_oth_hosts_num;	//To get out of the loop.

@@ -30,20 +30,20 @@ function host_save($gnutella_typing, $host, $host_age, $limit_g1_hosts_num, $lim
 //##############
 ///#########################Saving The Good URLs:
 //##############
-function good_url_save($gnutella_typing2, $alt_cache_url, $cache_age, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $timeout_list2, $engine, $date_stamp, $pong_http_response) {
+function good_url_save($network, $alt_cache_url, $cache_age, $client_name, $timestamp, $name_from_pong) {
 	if ($alt_cache_url == true) {
 //##############Processing Given Network:
-		if ($gnutella_typing2 == true) {
-			$gnutella_typing2 = strtolower($gnutella_typing2);
-			if(file_exists($gnutella_typing2."/caches/good/store.dat") == false) {
-				$create = fopen($gnutella_typing2."/caches/good/store.dat", "x");
-				flock($create, LOCK_EX);
-				flock($create, LOCK_UN);
-				fclose($create);
+		if ($network == true) {
+			$network = strtolower($network);
+			if(file_exists($network.'/caches/good/store.dat') == false) {
+				$createfile = fopen($network."/caches/good/store.dat", 'w');
+				flock($createfile, LOCK_EX);
+				flock($createfile, LOCK_UN);
+				fclose($createfile);
 			}
-			$reader = fopen($gnutella_typing2."/caches/good/store.dat", "a");
+			$reader = fopen($network.'/caches/good/store.dat', 'a');
 			flock($reader, LOCK_EX);
-			fwrite($reader, $alt_cache_url."|".$cache_age."|".$engine."|".$date_stamp."|".$pong_http_response."\r\n");
+			fwrite($reader, $alt_cache_url.'|'.$cache_age.'|'.$client_name.'|'.$timestamp.'|'.$name_from_pong."\r\n");
 			flock($reader, LOCK_UN);
 			fclose($reader);
 		}
