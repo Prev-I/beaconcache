@@ -455,7 +455,7 @@ function good_gwc_check($network) {
 						}
 					}
 					if ($skipapade == false) {
-						good_url_save($which_gnutella, $cache_url_inprocessing, $timer_oth_host, $limit_g1_urls_num, $limit_g2_urls_num, $limit_kad_urls_num, $expire_urls_num, $client_engine, $date_sve_reada, $pong_found);
+						good_url_save($which_gnutella, $cache_url_inprocessing, $timer_oth_host, $client_engine, $date_sve_reada, $pong_found);
 					}
 					if ($single_thread == true) {
 						flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
