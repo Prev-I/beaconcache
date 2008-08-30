@@ -528,11 +528,23 @@ if ($cache_spec == '2') {
 					if ($cluster_outputs[$gh] == 'none') {
 						$cluster_outputs[$gh] = false;
 					}
+					if ($oth_ip_hosts_read[$gh] != null) {
+						$trim_test = trim($oth_ip_hosts_read[$gh]);
+						if (empty($trim_test) == true) {
+							$oth_ip_hosts_read[$gh] = null;
+						}
+					}
 					$oth_age_hosts_diff[$gh] = $time_rd2 - $oth_age_hosts_read[$gh];
 					$gh--;
 				}
 				while ($gh_gh >= 0) {
 					list($oth_url_caches_read[$gh_gh], $oth_age_caches_read[$gh_gh], , ) = explode('|', $getting_caches_oth[$gh_gh]);
+					if ($oth_url_caches_read[$gh_gh] != null) {
+						$trim_test = trim($oth_url_caches_read[$gh_gh]);
+						if (empty($trim_test) == true) {
+							$oth_url_caches_read[$gh_gh] = null;
+						}
+					}
 					$oth_age_caches_diff[$gh_gh] = $time_rd2 - $oth_age_caches_read[$gh_gh];
 					$gh_gh--;
 				}

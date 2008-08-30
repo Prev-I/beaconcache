@@ -458,11 +458,23 @@ if ($cache_spec == "1") {
 			}
 			while ($k >= 0) {
 				list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], , , ) = explode("|", $getting_hosts_g1[$k]);
+				if ($g1_ip_hosts_read[$k] != null) {
+					$trim_test = trim($g1_ip_hosts_read[$k]);
+					if (empty($trim_test) == true) {
+						$g1_ip_hosts_read[$k] = null;
+					}
+				}
 				$g1_age_hosts_diff[$k] = $time_rd1 - $g1_age_hosts_read[$k];
 				$k--;
 			}
 			while ($k_k >= 0) {
 				list($g1_url_caches_read[$k_k], $g1_age_caches_read[$k_k], , ) = explode("|", $getting_caches_g1[$k_k]);
+				if ($g1_url_caches_read[$k_k] != null) {
+					$trim_test = trim($g1_url_caches_read[$k_k]);
+					if (empty($trim_test) == true) {
+						$g1_url_caches_read[$k_k] = null;
+					}
+				}
 				$g1_age_caches_diff[$k_k] = $time_rd1 - $g1_age_caches_read[$k_k];
 				$k_k--;
 			}
