@@ -54,7 +54,7 @@ function bad_gwc_check($delete_time, $network, $cache_url_submit) {
 	}
 	//Scanning Given Network File:
 	if ($existed_net == false) {
-		$control_net = fopen($network.'/caches/bad/store.dat', 'r');
+		$control_net = fopen($network.'/caches/bad/store.dat', 'r+');
 		flock($control_net, LOCK_EX);
 		$obtain_net = file($network.'/caches/bad/store.dat');
 		foreach ($obtain_net as $url_look) {
@@ -444,7 +444,7 @@ function good_gwc_check($network) {
 								$url_check_stri3 = stripos($url_scan_each, $cache_url_cleansed);
 								$url_check_stri4 = stripos($cache_url_cleansed, $url_scan_each);
 							}
-							if ($url_check_stri3 === false && $url_check_stri4 === false) {
+							if ($url_check_against1 == true || $url_check_against2 == true || $url_check_against1 === 0 || $url_check_against2 === 0) {
 								$url_check_save = false;
 							}
 						}
