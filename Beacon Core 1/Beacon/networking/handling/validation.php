@@ -61,17 +61,39 @@ if ($cache_url_inprocessing == true) {
 	elseif (strstr($cache_url_inprocessing, '192.168.') == true) {
 		$null_that_url = true;
 	}
+	include 'setup/config/banned_urls.php';
+	$banned_url_now = false;
+	if (is_array($banned_urls) == true) {
+		foreach ($banned_urls as $banned_url_each) {
+			if ($cache_url_inprocessing != '' || $banned_url_each != '') {
+				if ($banned_url_each == $cache_url_inprocessing) {
+					$banned_url_now = true;
+					break;
+				}
+			}
+		}
+	}
 ////////Validating URL Against Acceptable Protocols:
 	elseif (strstr($cache_url_inprocessing, '://') == true) {
 		$cache_acceptable_proto = explode('://', $cache_url_inprocessing);
 		if ($cache_acceptable_proto[0] != 'http') {
 			header('Content-Type: text/plain');	
 			if ($cache_spec == '2') {
-				log_major($log_size_split, $log_major_active, 'BAD URL (NON - HTTP) / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given URL: '.$cache_url_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
+				if ($banned_url_now == false) {
+					log_major($log_size_split, $log_major_active, 'BAD URL (NON - HTTP) / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given URL: '.$cache_url_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
+				}
+				else {
+					log_major($log_size_split, $log_major_active, 'BAD URL (BANNED) / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given URL: '.$cache_url_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
+				}
 				die(output_info('', '', '', '', '', 'update', 'warning', 'invalid_url', '', ''));
 			}
 			elseif ($cache_spec == '1') {
-				log_major($log_size_split, $log_major_active, 'BAD URL (NON - HTTP) / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given URL: '.$cache_url_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
+				if ($banned_url_now == false) {
+					log_major($log_size_split, $log_major_active, 'BAD URL (NON - HTTP) / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given URL: '.$cache_url_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
+				}
+				else {
+					log_major($log_size_split, $log_major_active, 'BAD URL (BANNED) / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given URL: '.$cache_url_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
+				}
 				die(output_info_old('', '', '', 'update', 'warning', 'invalid_url'));
 			}
 		}
