@@ -34,7 +34,8 @@ function bad_gwc_add($network, $cache_url_submit) {
 		$control_network = fopen($network.'/caches/bad/store.dat', 'a+');
 		flock($control_network, LOCK_EX);
 		$time_a = time();
-		$cache_url_submit .= '|'.$time_a;
+		$cache_url_submit = trim($cache_url_submit);
+		$cache_url_submit .= '|'.$time_a."\r\n";
 		fwrite($control_network, $cache_url_submit);
 		flock($control_network, LOCK_UN);
 		fclose($control_network);
