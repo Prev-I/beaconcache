@@ -65,7 +65,7 @@ if ($cache_url_inprocessing == true) {
 	$banned_url_now = false;
 	if (is_array($banned_urls) == true) {
 		foreach ($banned_urls as $banned_url_each) {
-			if ($cache_url_inprocessing != '' || $banned_url_each != '') {
+			if ($banned_url_each != '') {
 				if ($banned_url_each == $cache_url_inprocessing) {
 					$banned_url_now = true;
 					break;
