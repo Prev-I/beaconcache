@@ -76,7 +76,7 @@ if ($cache_url_inprocessing == true) {
 ////////Validating URL Against Acceptable Protocols:
 	elseif (strstr($cache_url_inprocessing, '://') == true) {
 		$cache_acceptable_proto = explode('://', $cache_url_inprocessing);
-		if ($cache_acceptable_proto[0] != 'http') {
+		if ($cache_acceptable_proto[0] != 'http' || $banned_url_now == true) {
 			header('Content-Type: text/plain');	
 			if ($cache_spec == '2') {
 				if ($banned_url_now == false) {
