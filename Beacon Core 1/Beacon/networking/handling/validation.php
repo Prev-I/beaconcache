@@ -61,6 +61,9 @@ if ($cache_url_inprocessing == true) {
 	elseif (strstr($cache_url_inprocessing, '192.168.') == true) {
 		$null_that_url = true;
 	}
+	else {
+		$null_that_url = false;
+	}
 	include 'setup/config/banned_urls.php';
 	$banned_url_now = false;
 	if (is_array($banned_urls) == true) {
@@ -74,9 +77,10 @@ if ($cache_url_inprocessing == true) {
 		}
 	}
 ////////Validating URL Against Acceptable Protocols:
-	elseif (strstr($cache_url_inprocessing, '://') == true) {
+	if (strstr($cache_url_inprocessing, '://') == true) {
 		$cache_acceptable_proto = explode('://', $cache_url_inprocessing);
 		if ($cache_acceptable_proto[0] != 'http' || $banned_url_now == true) {
+			save_warning();
 			header('Content-Type: text/plain');	
 			if ($cache_spec == '2') {
 				if ($banned_url_now == false) {
@@ -97,9 +101,6 @@ if ($cache_url_inprocessing == true) {
 				die(output_info_old('', '', '', 'update', 'warning', 'invalid_url'));
 			}
 		}
-	}
-	else {
-		$null_that_url = false;
 	}
 	if ($null_that_url == true) {
 		save_warning();
