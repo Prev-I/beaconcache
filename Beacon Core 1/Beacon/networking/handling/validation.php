@@ -20,7 +20,7 @@ function browser_check($user_gnut_agent) {
 	}
 }
 $browser_decider = browser_check($user_agent_super_glob);
-if ($browser_decider == true && $local_override == false && $block_vend_active == true) {
+if ($browser_decider == true && $local_override == false && $block_ua_header_active == true) {
 	if ($ip_inprocessing == true) {
 		save_warning();
 		header("Content-Type: text/plain");	
