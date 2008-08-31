@@ -3,8 +3,8 @@
 ///Banning Clients:
 //##################
 ////////Checking For Partial Execution:
-if ($gwc_php != "yes") {
-	die("Partial Execution NOT Allowed");
+if ($gwc_php != 'yes') {
+	die('Partial Execution NOT Allowed');
 }
 //Initializing some variables
 if (isset($local_override) == false) {
@@ -13,23 +13,23 @@ if (isset($local_override) == false) {
 /////Checking for local override:
 if ($local_override == false) {
 ////////Blocking MUTE_net On Spec 1 (Can Be Used On Spec 2):
-	if (stristr($user_agent_super_glob, "Mutella") == false && $client == "MUTE") { //If not Mutella, then possible block...
-		if ($which_gnutella != "mute" && $which_gnutella != "mute_net") {	//If net parameter is not mute or mute_net, then block...
+	if (stristr($user_agent_super_glob, 'Mutella') == false && $client == 'MUTE') { //If not Mutella, then possible block...
+		if ($which_gnutella != 'mute' && $which_gnutella != 'mute_net') {	//If net parameter is not mute or mute_net, then block...
 			save_warning();
 			header("HTTP/1.1 404 Not Found\r\n");
-			header("Content-Type: text/plain");	
-			if ($cache_spec == "2") {
-				log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-				die(output_info("", "", "", "", "", "bad", "warning", "banned", "", ""));
+			header('Content-Type: text/plain');	
+			if ($cache_spec == '2') {
+				log_major($log_size_split, $log_major_active, 'MUTE_net Client Detected / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
+				die(output_info('', '', '', '', '', 'bad', 'warning', 'banned', '', ''));
 			}
-			elseif ($cache_spec == "1") {
-				log_major($log_size_split, $log_major_active, "MUTE_net Client Detected / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-				die(output_info_old("", "", "", "bad", "warning", "mute"));
+			elseif ($cache_spec == '1') {
+				log_major($log_size_split, $log_major_active, 'MUTE_net Client Detected / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
+				die(output_info_old('', '', '', 'bad', 'warning', 'mute'));
 			}
 		}
 	}
 /////////////////
-	include "setup/config/ban_clients.php";
+	include 'setup/config/ban_clients.php';
 /////////////////
 $banned_client_connected = false;	//Initializing Variable
 ////////Blocking Bad User-Agents:
@@ -60,14 +60,14 @@ $banned_client_connected = false;	//Initializing Variable
 	if ($banned_client_connected == true) {
 		save_warning();
 		header("HTTP/1.1 404 Not Found\r\n");
-		header("Content-Type: text/plain");	
-		if ($cache_spec == "2") {
-			log_major($log_size_split, $log_major_active, "BANNED CLIENT / NET: ".$which_gnutella." / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die(output_info("", "", "", "", "", "bad", "warning", "banned", "", ""));
+		header('Content-Type: text/plain');	
+		if ($cache_spec == '2') {
+			log_major($log_size_split, $log_major_active, 'BANNED CLIENT / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
+			die(output_info('', '', '', '', '', 'bad', 'warning', 'banned', '', ''));
 		}
-		elseif ($cache_spec == "1") {
-			log_major($log_size_split, $log_major_active, "BANNED CLIENT / NET: gnutella / Specification ".$cache_spec." / IP detected: ".$incoming_ip." / VENDOR CODE: ".$which_client_ban." / USER-AGENT: ".$user_agent_super_glob);
-			die(output_info_old("", "", "", "bad", "warning", "banned"));
+		elseif ($cache_spec == '1') {
+			log_major($log_size_split, $log_major_active, 'BANNED CLIENT / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
+			die(output_info_old('', '', '', 'bad', 'warning', 'banned'));
 		}
 	}
 }

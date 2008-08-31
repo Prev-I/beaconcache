@@ -65,10 +65,10 @@ if ($cache_spec == '2') {
 				}
 //Checking For Duplicates
 				if(file_exists('tracking/thread_track_'.$which_gnutella.'_ip.dat') == false) {
-					$achgssa = fopen('tracking/thread_track_'.$which_gnutella.'_ip.dat', 'w');
-					flock($achgssa, LOCK_EX);
-					flock($achgssa, LOCK_UN);
-					fclose($achgssa);
+					$thread_lockcreate = fopen('tracking/thread_track_'.$which_gnutella.'_ip.dat', 'w');
+					flock($thread_lockcreate, LOCK_EX);
+					flock($thread_lockcreate, LOCK_UN);
+					fclose($thread_lockcreate);
 				}
 				$thread_lockdown = fopen('tracking/thread_track_'.$which_gnutella.'_ip.dat', 'r');
 				flock($thread_lockdown, LOCK_EX);
@@ -102,11 +102,6 @@ if ($cache_spec == '2') {
 					log_minor($log_size_split, $log_minor_active, 'IP Updated Already / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
 				}
 				elseif ($ip_bad == true) {
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'warning', 'rejected_ip', '', ''));
-					save_warning();
-					log_minor($log_size_split, $log_minor_active, 'IP BAD / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
-				}
-				else {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'warning', 'rejected_ip', '', ''));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, 'IP BAD / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
@@ -486,7 +481,7 @@ if ($cache_spec == '2') {
 			}
 			else {
 				while ($gh >= 0) {
-					list($oth_ip_hosts_read[$gh], $oth_age_hosts_read[$gh], $cluster_outputs[$gh], , ) = explode('|', $getting_hosts_oth[$gh]);
+					list($oth_ip_hosts_read[$gh], $oth_age_hosts_read[$gh], $cluster_outputs[$gh]) = explode('|', $getting_hosts_oth[$gh]);
 					if ($cluster_outputs[$gh] == 'none') {
 						$cluster_outputs[$gh] = false;
 					}
@@ -500,7 +495,7 @@ if ($cache_spec == '2') {
 					$gh--;
 				}
 				while ($gh_gh >= 0) {
-					list($oth_url_caches_read[$gh_gh], $oth_age_caches_read[$gh_gh], , ) = explode('|', $getting_caches_oth[$gh_gh]);
+					list($oth_url_caches_read[$gh_gh], $oth_age_caches_read[$gh_gh]) = explode('|', $getting_caches_oth[$gh_gh]);
 					if ($oth_url_caches_read[$gh_gh] != null) {
 						$trim_test = trim($oth_url_caches_read[$gh_gh]);
 						if (empty($trim_test) == true) {

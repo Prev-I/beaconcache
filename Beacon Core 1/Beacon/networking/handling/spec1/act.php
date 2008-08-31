@@ -49,10 +49,10 @@ if ($cache_spec == '1') {
 					}
 				}
 				if(file_exists('tracking/thread_track_gnutella_ip.dat') == false) {
-					$achgssa = fopen('tracking/thread_track_gnutella_ip.dat', 'w');
-					flock($achgssa, LOCK_EX);
-					flock($achgssa, LOCK_UN);
-					fclose($achgssa);
+					$thread_lockcreate = fopen('tracking/thread_track_gnutella_ip.dat', 'w');
+					flock($thread_lockcreate, LOCK_EX);
+					flock($thread_lockcreate, LOCK_UN);
+					fclose($thread_lockcreate);
 				}
 				$thread_lockdown = fopen('tracking/thread_track_gnutella_ip.dat', 'r');
 				flock($thread_lockdown, LOCK_EX);
@@ -77,7 +77,9 @@ if ($cache_spec == '1') {
 					host_save('gnutella', $ip_inprocessing, $timer_gnutella_host3, false, $client_engine, $date_sve_reada, $leaves);
 					echo (output_info_old($g1_callout, $g2_callout, '', 'update', 'ok', ''));
 				}
-				elseif ($ip_alrd == true) {
+				flock($thread_lockdown, LOCK_UN);	//Allowing The Next Thread To Continue...
+				fclose($thread_lockdown);
+				if ($ip_alrd == true) {
 					echo (output_info_old($g1_callout, $g2_callout, '', 'update', 'ok', ''));
 					echo (output_info_old($g1_callout, $g2_callout, '', 'update', 'warning', 'ip_already'));
 					save_warning();
@@ -88,16 +90,6 @@ if ($cache_spec == '1') {
 					echo (output_info_old($g1_callout, $g2_callout, '', 'update', 'warning', 'rejected_ip'));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, 'IP BAD / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
-				}
-				else {
-					echo (output_info_old($g1_callout, $g2_callout, '', 'update', 'ok', ''));
-					echo (output_info_old($g1_callout, $g2_callout, '', 'update', 'warning', 'rejected_ip'));
-					save_warning();
-					log_minor($log_size_split, $log_minor_active, 'IP BAD / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
-				}
-				if ($single_thread == true) {
-					flock($thread_lockdown, LOCK_UN);	//Allowing The Next Thread To Continue...
-					fclose($thread_lockdown);
 				}
 			}
 			if ($cache_url_inprocessing == true) {
@@ -353,10 +345,10 @@ if ($cache_spec == '1') {
 				}
 				if ($d_count == false && $cache_url_inprocessing != false) {
 					if (file_exists('tracking/thread_track_gnutella_url.dat') == false) {
-						$achgssa = fopen('tracking/thread_track_gnutella_url.dat', 'w');
-						flock($achgssa, LOCK_EX);
-						flock($achgssa, LOCK_UN);
-						fclose($achgssa);
+						$thread_lockcreate = fopen('tracking/thread_track_gnutella_url.dat', 'w');
+						flock($thread_lockcreate, LOCK_EX);
+						flock($thread_lockcreate, LOCK_UN);
+						fclose($thread_lockcreate);
 					}
 					$thread_lockdown = fopen('tracking/thread_track_gnutella_url.dat', 'r');
 					flock($thread_lockdown, LOCK_EX);
@@ -443,7 +435,7 @@ if ($cache_spec == '1') {
 				$getting_caches_g1 = array_reverse($getting_caches_g1, false);
 			}
 			while ($k >= 0) {
-				list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k], , , ) = explode('|', $getting_hosts_g1[$k]);
+				list($g1_ip_hosts_read[$k], $g1_age_hosts_read[$k]) = explode('|', $getting_hosts_g1[$k]);
 				if ($g1_ip_hosts_read[$k] != null) {
 					$trim_test = trim($g1_ip_hosts_read[$k]);
 					if (empty($trim_test) == true) {
@@ -454,7 +446,7 @@ if ($cache_spec == '1') {
 				$k--;
 			}
 			while ($k_k >= 0) {
-				list($g1_url_caches_read[$k_k], $g1_age_caches_read[$k_k], , ) = explode('|', $getting_caches_g1[$k_k]);
+				list($g1_url_caches_read[$k_k], $g1_age_caches_read[$k_k]) = explode('|', $getting_caches_g1[$k_k]);
 				if ($g1_url_caches_read[$k_k] != null) {
 					$trim_test = trim($g1_url_caches_read[$k_k]);
 					if (empty($trim_test) == true) {

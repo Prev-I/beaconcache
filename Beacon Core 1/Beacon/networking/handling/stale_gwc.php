@@ -23,7 +23,7 @@ function bad_gwc_add($network, $cache_url_submit) {
 		flock($control_network, LOCK_UN);
 		fclose($control_network);
 		foreach ($obtain_network as $url_look) {
-			list($url_look, ) = explode('|', $url_look);
+			list($url_look) = explode('|', $url_look);
 			if ($url_look == $cache_url_submit) {
 				$go_return = true;
 				break;
@@ -421,13 +421,13 @@ function good_gwc_check($network) {
 				}
 				if ($c_count == false && $cache_url_inprocessing != false) {
 					if(file_exists('tracking/thread_track_'.$which_gnutella.'_url.dat') == false) {
-						$achgssa = fopen('tracking/thread_track_'.$which_gnutella.'_url.dat', 'w');
-						flock($achgssa, LOCK_EX);
-						flock($achgssa, LOCK_UN);
-						fclose($achgssa);
+						$thread_lockcreate = fopen('tracking/thread_track_'.$which_gnutella.'_url.dat', 'w');
+						flock($thread_lockcreate, LOCK_EX);
+						flock($thread_lockcreate, LOCK_UN);
+						fclose($thread_lockcreate);
 					}
-					$altreader111122 = fopen('tracking/thread_track_'.$which_gnutella.'_url.dat', 'r');
-					flock($altreader111122, LOCK_EX);
+					$thread_lockdown = fopen('tracking/thread_track_'.$which_gnutella.'_url.dat', 'r');
+					flock($thread_lockdown, LOCK_EX);
 					$control_reader = fopen($which_gnutella.'/caches/good/store.dat', 'r');
 					flock($control_reader, LOCK_EX);
 					$url_scan_loop = file($which_gnutella.'/caches/good/store.dat');
@@ -447,21 +447,14 @@ function good_gwc_check($network) {
 							}
 						}
 					}
-					flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
-					fclose($altreader111122);
+					flock($thread_lockdown, LOCK_UN);	//Allowing The Next Thread To Continue...
+					fclose($thread_lockdown);
 				}
 				elseif ($already_updated == true) {
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, 'URL Updated Already / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / Given URL: '.$cache_url_inprocessing.' / IP detected: '.$incoming_ip.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
 				}
 				elseif ($existed_alittle == true) {
-					if ($for_realz == false) {
-						bad_gwc_add($which_gnutella, $cache_url_inprocessing);
-					}
-					save_warning();
-					log_minor($log_size_split, $log_minor_active, 'URL BAD / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / Given URL: '.$cache_url_inprocessing.' / IP detected: '.$incoming_ip.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
-				}
-				else {
 					if ($for_realz == false) {
 						bad_gwc_add($which_gnutella, $cache_url_inprocessing);
 					}
