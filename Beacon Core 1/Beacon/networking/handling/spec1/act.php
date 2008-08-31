@@ -347,38 +347,36 @@ if ($cache_spec == '1') {
 					}
 				}
 //Wrap-Up
-					if ($cache_url_inprocessing == false) {
-						$d_count++;
-						$existed_alittle = true;
+				if ($cache_url_inprocessing == false) {
+					$d_count++;
+					$existed_alittle = true;
+				}
+				if ($d_count == false && $cache_url_inprocessing != false) {
+					if (file_exists('tracking/thread_track_gnutella_url.dat') == false) {
+						$achgssa = fopen('tracking/thread_track_gnutella_url.dat', 'w');
+						flock($achgssa, LOCK_EX);
+						flock($achgssa, LOCK_UN);
+						fclose($achgssa);
 					}
-					if ($d_count == false && $cache_url_inprocessing != false) {
-						if (file_exists('tracking/thread_track_gnutella_url.dat') == false) {
-							$achgssa = fopen('tracking/thread_track_gnutella_url.dat', 'w');
-							flock($achgssa, LOCK_EX);
-							flock($achgssa, LOCK_UN);
-							fclose($achgssa);
-						}
-						$thread_lockdown = fopen('tracking/thread_track_gnutella_url.dat', 'r');
-						flock($thread_lockdown, LOCK_EX);
-						$control_reader = fopen('gnutella/caches/good/store.dat', 'r');
-						flock($control_reader, LOCK_EX);
-						$gnutella_url_scan_loop = file('gnutella/caches/good/store.dat');
-						flock($control_reader, LOCK_UN);
-						fclose($control_reader);
-						if (empty($gnutella_url_scan_loop) == false) {
-							foreach ($gnutella_url_scan_loop as $gnutella_url_scan_each) {
-								list($gnutella_url_scan_each) = explode('|', $gnutella_url_scan_each);
-								list( , $gnutella_url_scan_each) = explode('://', $gnutella_url_scan_each);
-								list($gnutella_url_scan_each) = explode(':', $gnutella_url_scan_each);
-								if ($cache_submitted_clean == true && $gnutella_url_scan_each == true) {
-									$url_check_stri3 = stripos($gnutella_url_scan_each, $cache_submitted_clean);
-									$url_check_stri4 = stripos($cache_submitted_clean, $gnutella_url_scan_each);
-								}
-								if ($url_check_stri3 === false && $url_check_stri4 === false) {
-									good_url_save('gnutella', $cache_url_inprocessing, $timer_gnutella_host3, $client_engine, $date_sve_reada, $pong_found);
-								}
-								
+					$thread_lockdown = fopen('tracking/thread_track_gnutella_url.dat', 'r');
+					flock($thread_lockdown, LOCK_EX);
+					$control_reader = fopen('gnutella/caches/good/store.dat', 'r');
+					flock($control_reader, LOCK_EX);
+					$gnutella_url_scan_loop = file('gnutella/caches/good/store.dat');
+					flock($control_reader, LOCK_UN);
+					fclose($control_reader);
+					if (empty($gnutella_url_scan_loop) == false) {
+						foreach ($gnutella_url_scan_loop as $gnutella_url_scan_each) {
+							list($gnutella_url_scan_each) = explode('|', $gnutella_url_scan_each);
+							list( , $gnutella_url_scan_each) = explode('://', $gnutella_url_scan_each);
+							list($gnutella_url_scan_each) = explode(':', $gnutella_url_scan_each);
+							if ($cache_submitted_clean == true && $gnutella_url_scan_each == true) {
+								$url_check_stri3 = stripos($gnutella_url_scan_each, $cache_submitted_clean);
+								$url_check_stri4 = stripos($cache_submitted_clean, $gnutella_url_scan_each);
 							}
+							if ($url_check_stri3 === false && $url_check_stri4 === false) {
+								good_url_save('gnutella', $cache_url_inprocessing, $timer_gnutella_host3, $client_engine, $date_sve_reada, $pong_found);
+							}		
 						}
 					}
 					flock($thread_lockdown, LOCK_UN);	//Allowing The Next Thread To Continue...
