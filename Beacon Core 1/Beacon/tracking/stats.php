@@ -2,14 +2,14 @@
 ////Writing The Stats
 //Writing the update time stamp:
 function stats_write_update() {
-	if(file_exists("info/statistics/updates_hour.dat") == false) {
-		$stats1 = fopen("info/statistics/updates_hour.dat", "x");
+	if(file_exists('info/statistics/updates_hour.dat') == false) {
+		$stats1 = fopen('info/statistics/updates_hour.dat', 'x');
 		flock($stats1, LOCK_EX);
 		flock($stats1, LOCK_UN);
 		fclose($stats1);
 	}
 	$stats_aa = time();
-	$stats_1 = fopen("info/statistics/updates_hour.dat", "a");
+	$stats_1 = fopen('info/statistics/updates_hour.dat', 'a');
 	flock($stats_1, LOCK_EX);
 	fwrite($stats_1, $stats_aa."\r\n");
 	flock($stats_1, LOCK_UN);
@@ -17,43 +17,43 @@ function stats_write_update() {
 }
 //Writing the number of requests total and per-hour:
 function stats_write_request() {
-	if(file_exists("info/statistics/requests_total.dat") == false) {
-		$stats2 = fopen("info/statistics/requests_total.dat", "x");
+	if(file_exists('info/statistics/requests_total.dat') == false) {
+		$stats2 = fopen('info/statistics/requests_total.dat', 'x');
 		flock($stats2, LOCK_EX);
 		flock($stats2, LOCK_UN);
 		fclose($stats2);
 	}
-	$stats_2 = fopen("info/statistics/requests_total.dat", "r+");
+	$stats_2 = fopen('info/statistics/requests_total.dat', 'r+');
 	flock($stats_2, LOCK_EX);
-	$stats2_counter_first = file("info/statistics/requests_total.dat");
+	$stats2_counter_first = file('info/statistics/requests_total.dat');
 	ftruncate($stats_2, 0);
 	$stats2_counter_result = $stats2_counter_first[0] + 1;
 	fwrite($stats_2, $stats2_counter_result);
 	flock($stats_2, LOCK_UN);
 	fclose($stats_2);
-	if(file_exists("info/statistics/requests_hour.dat") == false) {
-		$stats3 = fopen("info/statistics/requests_hour.dat", "x");
+	if(file_exists('info/statistics/requests_hour.dat') == false) {
+		$stats3 = fopen('info/statistics/requests_hour.dat', 'x');
 		flock($stats3, LOCK_EX);
 		flock($stats3, LOCK_UN);
 		fclose($stats3);
 	}
 	$stats_ab = time();
-	$stats_3 = fopen("info/statistics/requests_hour.dat", "a");
+	$stats_3 = fopen('info/statistics/requests_hour.dat', 'a');
 	flock($stats_3, LOCK_EX);
 	fwrite($stats_3, $stats_ab."\r\n");
 	flock($stats_3, LOCK_UN);
 	fclose($stats_3);
 }
 function stats_write_extended() {
-	if(file_exists("info/statistics/extended_total.dat") == false) {
-		$stats2 = fopen("info/statistics/extended_total.dat", "x");
+	if(file_exists('info/statistics/extended_total.dat') == false) {
+		$stats2 = fopen('info/statistics/extended_total.dat', 'x');
 		flock($stats2, LOCK_EX);
 		flock($stats2, LOCK_UN);
 		fclose($stats2);
 	}
-	$stats_2 = fopen("info/statistics/extended_total.dat", "r+");
+	$stats_2 = fopen('info/statistics/extended_total.dat', 'r+');
 	flock($stats_2, LOCK_EX);
-	$stats2_counter_first = file("info/statistics/extended_total.dat");
+	$stats2_counter_first = file('info/statistics/extended_total.dat');
 	ftruncate($stats_2, 0);
 	$stats2_counter_result = $stats2_counter_first[0] + 1;
 	fwrite($stats_2, $stats2_counter_result);
@@ -62,32 +62,32 @@ function stats_write_extended() {
 }
 //Writing the number of specs. requested each:
 function write_spec($speccer) {
-	if ($speccer == "1") {
-		if(file_exists("info/statistics/spec1.dat") == false) {
-			$fgffdgk = fopen("info/statistics/spec1.dat", "x");
+	if ($speccer == '1') {
+		if(file_exists('info/statistics/spec1.dat') == false) {
+			$fgffdgk = fopen('info/statistics/spec1.dat', 'x');
 			flock($fgffdgk, LOCK_EX);
 			flock($fgffdgk, LOCK_UN);
 			fclose($fgffdgk);
 		}
-		$stats_speccer1 = fopen("info/statistics/spec1.dat", "r+");
+		$stats_speccer1 = fopen('info/statistics/spec1.dat', 'r+');
 		flock($stats_speccer1, LOCK_EX);
-		$speccer1_read = file("info/statistics/spec1.dat");
+		$speccer1_read = file('info/statistics/spec1.dat');
 		ftruncate($stats_speccer1, 0);
 		$speccer1_final = $speccer1_read[0] + 1;
 		fwrite($stats_speccer1, $speccer1_final);
 		flock($stats_speccer1, LOCK_UN);
 		fclose($stats_speccer1);
 	}
-	if ($speccer == "2") {
-		if(file_exists("info/statistics/spec2.dat") == false) {
-			$confirmok = fopen("info/statistics/spec2.dat", "x");
+	if ($speccer == '2') {
+		if(file_exists('info/statistics/spec2.dat') == false) {
+			$confirmok = fopen('info/statistics/spec2.dat', 'x');
 			flock($confirmok, LOCK_EX);
 			flock($confirmok, LOCK_UN);
 			fclose($confirmok);
 		}
-		$stats_speccer2 = fopen("info/statistics/spec2.dat", "r+");
+		$stats_speccer2 = fopen('info/statistics/spec2.dat', 'r+');
 		flock($stats_speccer2, LOCK_EX);
-		$speccer2_read = file("info/statistics/spec2.dat");
+		$speccer2_read = file('info/statistics/spec2.dat');
 		ftruncate($stats_speccer2, 0);
 		$speccer2_final = $speccer2_read[0] + 1;
 		fwrite($stats_speccer2, $speccer2_final);
@@ -119,31 +119,31 @@ function save_net_hits($network) {
 //Saving client name and version:
 function save_client($client, $version) {
 	if ($version == false || $version == null) {
-		$version = "none";
+		$version = 'none';
 	}
-	if (file_exists("info/statistics/client_req.dat") == false) {
-		$stats_cli = fopen("info/statistics/client_req.dat", "x");
+	if (file_exists('info/statistics/client_req.dat') == false) {
+		$stats_cli = fopen('info/statistics/client_req.dat', 'x');
 		flock($stats_cli, LOCK_EX);
 		flock($stats_cli, LOCK_UN);
 		fclose($stats_cli);
 	}
-	$cli_sv = fopen("info/statistics/client_req.dat", "a");
+	$cli_sv = fopen('info/statistics/client_req.dat', 'a');
 	flock($cli_sv, LOCK_EX);
-	fwrite($cli_sv, $client."|".$version."\r\n");
+	fwrite($cli_sv, $client.'|'.$version."\r\n");
 	flock($cli_sv, LOCK_UN);
 	fclose($cli_sv);
 }
 //Writing the number of warnings:
 function save_warning() {
-	if(file_exists("info/statistics/warnings.dat") == false) {
-		$stats_w = fopen("info/statistics/warnings.dat", "x");
+	if(file_exists('info/statistics/warnings.dat') == false) {
+		$stats_w = fopen('info/statistics/warnings.dat', 'x');
 		flock($stats_w, LOCK_EX);
 		flock($stats_w, LOCK_UN);
 		fclose($stats_w);
 	}
-	$w_sv = fopen("info/statistics/warnings.dat", "r+");
+	$w_sv = fopen('info/statistics/warnings.dat', 'r+');
 	flock($w_sv, LOCK_EX);
-	$za = file("info/statistics/warnings.dat");
+	$za = file('info/statistics/warnings.dat');
 	ftruncate($w_sv, 0);
 	$val_w = $za[0] + 1;
 	fwrite($w_sv, $val_w."\r\n");
@@ -152,15 +152,15 @@ function save_warning() {
 }
 //Writing the number of poisionings:
 function write_poison() {
-	if(file_exists("info/statistics/poison.dat") == false) {
-		$stats_w = fopen("info/statistics/poison.dat", "x");
+	if(file_exists('info/statistics/poison.dat') == false) {
+		$stats_w = fopen('info/statistics/poison.dat', 'x');
 		flock($stats_w, LOCK_EX);
 		flock($stats_w, LOCK_UN);
 		fclose($stats_w);
 	}
-	$w_sv = fopen("info/statistics/poison.dat", "r+");
+	$w_sv = fopen('info/statistics/poison.dat', 'r+');
 	flock($w_sv, LOCK_EX);
-	$za = file("info/statistics/poison.dat");
+	$za = file('info/statistics/poison.dat');
 	ftruncate($w_sv, 0);
 	$val_w = $za[0] + 1;
 	fwrite($w_sv, $val_w."\r\n");
@@ -189,17 +189,17 @@ function read_net_hits($network) {
 ////Reading The Stats
 //Read-out the number of requests an hour:
 function stats_hour() {
-	if(file_exists("info/statistics/requests_hour.dat") == false) {
-		$stats_qq = fopen("info/statistics/requests_hour.dat", "x");
+	if(file_exists('info/statistics/requests_hour.dat') == false) {
+		$stats_qq = fopen('info/statistics/requests_hour.dat', 'x');
 		flock($stats_qq, LOCK_EX);
 		flock($stats_qq, LOCK_UN);
 		fclose($stats_qq);
 	}
 	///////////////Managing the requests tracking:
 	$stats_real_time = time();
-	$req_hold_gr = fopen("info/statistics/requests_hour.dat", "r+");
+	$req_hold_gr = fopen('info/statistics/requests_hour.dat', 'r+');
 	flock($req_hold_gr, LOCK_EX);
-	$stats_reading_hour1 = file("info/statistics/requests_hour.dat");
+	$stats_reading_hour1 = file('info/statistics/requests_hour.dat');
 	flock($req_hold_gr, LOCK_UN);
 	fclose($req_hold_gr);
 	$subtract_hours1 = 0;
@@ -210,7 +210,7 @@ function stats_hour() {
 		}
 	}
 	if ($subtract_hours1 == true) {
-		$req_hold_ee = fopen("info/statistics/requests_hour.dat", "r+");
+		$req_hold_ee = fopen('info/statistics/requests_hour.dat', 'r+');
 		flock($req_hold_ee, LOCK_EX);
 		$subtr_req_hours = count($stats_reading_hour1);
 		if ($subtract_hours1 > 0) {
@@ -223,10 +223,10 @@ function stats_hour() {
 		fclose($req_hold_ee);
 	}
 	///////////////Reading:
-	$w_satapa_q = fopen("info/statistics/requests_hour.dat", "r+");
+	$w_satapa_q = fopen('info/statistics/requests_hour.dat', 'r+');
 	flock($w_satapa_q, LOCK_EX);
 	$stats_real_time = time();
-	$stats_reading_hour = file("info/statistics/requests_hour.dat");
+	$stats_reading_hour = file('info/statistics/requests_hour.dat');
 	flock($w_satapa_q, LOCK_UN);
 	fclose($w_satapa_q);
 	foreach ($stats_reading_hour as $time_stats) {
@@ -239,17 +239,17 @@ function stats_hour() {
 }
 //Read-out the number of updates an hour:
 function stats_update() {
-	if(file_exists("info/statistics/updates_hour.dat") == false) {
-		$stats_pp = fopen("info/statistics/updates_hour.dat", "x");
+	if(file_exists('info/statistics/updates_hour.dat') == false) {
+		$stats_pp = fopen('info/statistics/updates_hour.dat', 'x');
 		flock($stats_pp, LOCK_EX);
 		flock($stats_pp, LOCK_UN);
 		fclose($stats_pp);
 	}
 	///////////////Managing the Updates an hour tracking:
 	$stats_real_time1 = time();
-	$req_hold_ga = fopen("info/statistics/updates_hour.dat", "r+");
+	$req_hold_ga = fopen('info/statistics/updates_hour.dat', 'r+');
 	flock($req_hold_ga, LOCK_EX);
-	$stats_reading_hour3 = file("info/statistics/updates_hour.dat");
+	$stats_reading_hour3 = file('info/statistics/updates_hour.dat');
 	flock($req_hold_ga, LOCK_UN);
 	fclose($req_hold_ga);
 	$subtract_hours1 = 0;
@@ -260,7 +260,7 @@ function stats_update() {
 		}
 	}
 	if ($subtract_hours2 == true) {
-		$req_hold_ee2 = fopen("info/statistics/updates_hour.dat", "r+");
+		$req_hold_ee2 = fopen('info/statistics/updates_hour.dat', 'r+');
 		flock($req_hold_ee2, LOCK_EX);
 		$subtr_req_hours2 = count($stats_reading_hour3);
 		if ($subtract_hours2 > 0) {
@@ -273,10 +273,10 @@ function stats_update() {
 		fclose($req_hold_ee2);
 	}
 	///////////////Reading:
-	$w_satapa_q = fopen("info/statistics/updates_hour.dat", "r+");
+	$w_satapa_q = fopen('info/statistics/updates_hour.dat', 'r+');
 	flock($w_satapa_q, LOCK_EX);
 	$stats_real_time = time();
-	$stats_reading_update = file("info/statistics/updates_hour.dat");
+	$stats_reading_update = file('info/statistics/updates_hour.dat');
 	flock($w_satapa_q, LOCK_UN);
 	fclose($w_satapa_q);
 	foreach ($stats_reading_update as $time_stats2) {
@@ -289,16 +289,16 @@ function stats_update() {
 }
 //Read-out the clients detected:
 function read_clients($throttle) {
-	if(file_exists("info/statistics/client_req.dat") == false) {
-		$stahkhjja = fopen("info/statistics/client_req.dat", "x");
+	if(file_exists('info/statistics/client_req.dat') == false) {
+		$stahkhjja = fopen('info/statistics/client_req.dat', 'x');
 		flock($stahkhjja, LOCK_EX);
 		flock($stahkhjja, LOCK_UN);
 		fclose($stahkhjja);
 	}
 	///////////////Managing the Client Info Tracking:
-	$req_hold_gf = fopen("info/statistics/client_req.dat", "r+");
+	$req_hold_gf = fopen('info/statistics/client_req.dat', 'r+');
 	flock($req_hold_gf, LOCK_EX);
-	$stats_reading_cli = file("info/statistics/client_req.dat");
+	$stats_reading_cli = file('info/statistics/client_req.dat');
 	$cli_counterosoa = count($stats_reading_cli);
 	if ($cli_counterosoa > $throttle && $cli_counterosoa == true) {
 		$throttle_keeper = $cli_counterosoa - $throttle;
@@ -310,14 +310,14 @@ function read_clients($throttle) {
 	flock($req_hold_gf, LOCK_UN);
 	fclose($req_hold_gf);
 	///////////////Reading:
-	$w_satapa_q = fopen("info/statistics/client_req.dat", "r+");
+	$w_satapa_q = fopen('info/statistics/client_req.dat', 'r+');
 	flock($w_satapa_q, LOCK_EX);
-	$all_clients = file("info/statistics/client_req.dat");
+	$all_clients = file('info/statistics/client_req.dat');
 	flock($w_satapa_q, LOCK_UN);
 	fclose($w_satapa_q);
 	$cli_counter = count($all_clients);
 	while($cli_counter >= 0) {
-		list($cl_[$cli_counter], $ver[$cli_counter]) = explode("|", $all_clients[$cli_counter]);
+		list($cl_[$cli_counter], $ver[$cli_counter]) = explode('|', $all_clients[$cli_counter]);
 		$cli_counter--;
 	}
 	//Initializing Some Variables:
@@ -367,268 +367,268 @@ function read_clients($throttle) {
 		foreach ($cl_ as $clier) {
 			$clier = substr($clier , 0, 4);
 			switch($clier) {
-				case "LIME": {
+				case 'LIME': {
 					$lime++;
 					$total++;
 					break;
 				}
-				case "BEAR": {
+				case 'BEAR': {
 					$bear++;
 					$total++;
 					break;
 				}
-				case "RAZA": {
+				case 'RAZA': {
 					$raza++;
 					$total++;
 					break;
 				}
-				case "RAZB": {
+				case 'RAZB': {
 					$razb++;
 					$total++;
 					break;
 				}
-				case "RZCB": {
+				case 'RZCB': {
 					$rzcb++;
 					$total++;
 					break;
 				}
-				case "DNLI": {
+				case 'DNLI': {
 					$dnli++;
 					$total++;
 					break;
 				}
-				case "SNOW": {
+				case 'SNOW': {
 					$snow++;
 					$total++;
 					break;
 				}
-				case "MMMM": {
+				case 'MMMM': {
 					$mrph++;
 					$total++;
 					break;
 				}
-				case "MRPH": {
+				case 'MRPH': {
 					$mrph++;
 					$total++;
 					break;
 				}
-				case "COCO": {
+				case 'COCO': {
 					$coco++;
 					$total++;
 					break;
 				}
-				case "PHEX": {
+				case 'PHEX': {
 					$phex++;
 					$total++;
 					break;
 				}
-				case "MESH": {
+				case 'MESH': {
 					$mesh++;
 					$total++;
 					break;
 				}
-				case "GOLD": {
+				case 'GOLD': {
 					$gold++;
 					$total++;
 					break;
 				}
-				case "MLDK": {
+				case 'MLDK': {
 					$mldk++;
 					$total++;
 					break;
 				}
-				case "MUTE": {
+				case 'MUTE': {
 					$mute++;
 					$total++;
 					break;
 				}
-				case "MTLL": {
+				case 'MTLL': {
 					$mtll++;
 					$total++;
 					break;
 				}
-				case "GIFT": {
+				case 'GIFT': {
 					$gift++;
 					$total++;
 					break;
 				}
-				case "QTEL": {
+				case 'QTEL': {
 					$qtel++;
 					$total++;
 					break;
 				}
-				case "GNUC": {
+				case 'GNUC': {
 					$gnuc++;
 					$total++;
 					break;
 				}
-				case "GNUT": {
+				case 'GNUT': {
 					$gnut++;
 					$total++;
 					break;
 				}
-				case "GDNA": {
+				case 'GDNA': {
 					$gdna++;
 					$total++;
 					break;
 				}
-				case "AGIO": {
+				case 'AGIO': {
 					$agio++;
 					$total++;
 					break;
 				}
-				case "iswi": {
+				case 'iswi': {
 					$iswi++;
 					$total++;
 					break;
 				}
-				case "ACQL": {
+				case 'ACQL': {
 					$acql++;
 					$total++;
 					break;
 				}
-				case "ACQX": {
+				case 'ACQX': {
 					$acql++;
 					$total++;
 					break;
 				}
-				case "GTKG": {
+				case 'GTKG': {
 					$gtkg++;
 					$total++;
 					break;
 				}
-				case "TFLS": {
+				case 'TFLS': {
 					$tfls++;
 					$total++;
 					break;
 				}
-				/*case "AMUS": {
+				/*case 'AMUS': {
 					$amus++;
 					$total++;
 					break;
 				}
-				case "FNET": {
+				case 'FNET': {
 					$fnet++;
 					$total++;
 					break;
 				}*/
-				case "KIWI": {
+				case 'KIWI': {
 					$kiwi++;
 					$total++;
 					break;
 				}
-				case "SWAP": {
+				case 'SWAP': {
 					$swap++;
 					$total++;
 					break;
 				}
-				case "MNAP": {
+				case 'MNAP': {
 					$mnap++;
 					$total++;
 					break;
 				}
-				case "JTEL": {
+				case 'JTEL': {
 					$jtel++;
 					$total++;
 					break;
 				}
-				case "GNZL": {
+				case 'GNZL': {
 					$gnzl++;
 					$total++;
 					break;
 				}
-				case "NOVA": {
+				case 'NOVA': {
 					$nova++;
 					$total++;
 					break;
 				}
-				case "PNTH": {
+				case 'PNTH': {
 					$pnth++;
 					$total++;
 					break;
 				}
-				case "RAZL": {
+				case 'RAZL': {
 					$razl++;
 					$total++;
 					break;
 				}
-				case "FLOX": {
+				case 'FLOX': {
 					$flox++;
 					$total++;
 					break;
 				}
-				/*case "AP2P": {
+				/*case 'AP2P': {
 					$ap2p++;
 					$total++;
 					break;
 				}*/
-				case "PGII": {
+				case 'PGII': {
 					$pocketg2++;
 					$total++;
 					break;
 				}
-				case "GCII": {	//PHPGnuCacheII GWC
+				case 'GCII': {	//PHPGnuCacheII GWC
 					$test++;
 					$total++;
 					break;
 				}
-				case "CHTC": {	//CheaterCache GWC
+				case 'CHTC': {	//CheaterCache GWC
 					$test++;
 					$total++;
 					break;
 				}
-				case "TEST": {	//Other GWCs
+				case 'TEST': {	//Other GWCs
 					$test++;
 					$total++;
 					break;
 				}
-				case "SKLL": {	//Skulls GWC
+				case 'SKLL': {	//Skulls GWC
 					$test++;
 					$total++;
 					break;
 				}
-				case "BAZK": {	//Bazooka GWC
+				case 'BAZK': {	//Bazooka GWC
 					$test++;
 					$total++;
 					break;
 				}
-				case "CANN": {	//Skulls clone...
+				case 'CANN': {	//Skulls clone...
 					$test++;
 					$total++;
 					break;
 				}
-				case "JGWC": {	//Jumswebcache
+				case 'JGWC': {	//Jumswebcache
 					$test++;
 					$total++;
 					break;
 				}
-				case "PGDB": {	//Just in case the format is changed for the scanner :D
+				case 'PGDB': {	//Just in case the format is changed for the scanner :D
 					$pgdb++;
 					$total++;
 					break;
 				}
-				case "WURM": {	//Kevogod's GWC Scanner
+				case 'WURM': {	//Kevogod's GWC Scanner
 					$wurm++;
 					$total++;
 					break;
 				}
-				case "BCON": {	//Beacon Cache GWC Self-Input
+				case 'BCON': {	//Beacon Cache GWC Self-Input
 					$url_submit++;
 					$total++;
 					break;
 				}
-				/*case "AENE": {	//Aenea G2 Hub Scanner
+				/*case 'AENE': {	//Aenea G2 Hub Scanner
 					$aene++;
 					$total++;
 					break;
 				}*/
-				case " ": {
+				case ' ': {
 					break;
 				}
 				case "\r\n": {
 					break;
 				}
-				case "": {
+				case '': {
 					break;
 				}
 				case null: {
@@ -646,10 +646,10 @@ function read_clients($throttle) {
 	if (empty($all_clients) != true) {
 		foreach ($ver as $veriois) {
 			$veriois = substr($veriois , 0, 4);
-			if ($veriois == "PGDB") {
+			if ($veriois == 'PGDB') {
 				$pgdb++;
 			}
-			if ($veriois == "BCON") {
+			if ($veriois == 'BCON') {
 				$bcon++;
 			}
 		}
@@ -794,7 +794,7 @@ function read_clients($throttle) {
 				$building_arr_others[$other_client_seen]++;
 			}
 			foreach ($building_arr_others as $separated_other_names=>$separated_other_values) {
-				$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">".$separated_other_names.":</td><td bgcolor=\"#ECECEC\"> ".$separated_other_values."</td></tr>\r\n";
+				$clientlist .= '<tr><td bgcolor=#DDDDFF>'.$separated_other_names.':</td><td bgcolor=#ECECEC> '.$separated_other_values."</td></tr>\r\n";
 			}
 		}
 	}
