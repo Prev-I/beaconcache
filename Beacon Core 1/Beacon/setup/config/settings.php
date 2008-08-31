@@ -24,6 +24,7 @@ define("CONNECTS_ALLOWED",	"5");	//How May Connects In A Hour To Tolerate Before
 define("POISONING",			"yes");	//Should The Cache Check An Incoming IP Against The IP Variable To Prevent Cache Poisoning?
 define("BLOCK_VEND",		"yes");	//Should The Cache Check An Incoming Client's Vendor Code Against The Blocked Vendor Codes?
 define("BLOCK_USER_AGENT",	"yes");	//Should The Cache Check An Incoming Client's User-Agent Header Against The Blocked User-Agents?
+define("BLOCK_BROWSER",		"yes");	//Should The Cache Check An Incoming Client's User-Agent Header Against The Blocked Browser User-Agents On Updates?
 /////////////////////////////////////////////////
 ///Network GWCs Connect Control:
 define("FSOCKOPEN",			"yes");	//Can The Cache Contact Outside Sites With the fsockopen PHP function? (Put no if URLs are not being added)

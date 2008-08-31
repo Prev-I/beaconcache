@@ -86,6 +86,7 @@ switch ($rep_installer) {
 	$log_script_settings = false;
 	$remote_retry_selfurl = false;
 	$throttled_all_listings = false;
+	$block_browser_header_settings = false;
 ////////Conditional For The Installer Set Variables Grab:
 if (empty($xio_scan) == false && $rep_installer_active == false) {
 	////////Grabbing Installer Set Variables.
@@ -143,6 +144,7 @@ if (empty($xio_scan) == false && $rep_installer_active == false) {
 	$remote_update_selfurl,
 	$log_script_settings,
 	$remote_retry_selfurl,
-	$throttled_all_listings) = explode("|", $xio_scan2);
+	$throttled_all_listings,
+	$block_browser_header_settings) = explode("|", $xio_scan2);
 }
 ?>

@@ -312,6 +312,21 @@ switch ($block_ua_header_settings) {
 	default:
 		$block_ua_header_active = true;
 }
+////////Browser User-Agent Block Check:
+if ($block_browser_header_settings == false) {
+	$block_browser_header_settings = BLOCK_BROWSER;
+}
+$block_browser_header_settings = strtolower($block_browser_header_settings);
+switch ($block_browser_header_settings) {
+	case 'yes':
+		$block_browser_header_active = true;
+		break;
+	case 'no':
+		$block_browser_header_active = false;
+		break;
+	default:
+		$block_browser_header_active = true;
+}
 //#######Throttle Client Tracking Limit.
 if ($throttled_stats_clients == false) {
 	$throttled_stats_clients = STATS_THROTTLE;

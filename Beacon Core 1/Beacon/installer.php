@@ -242,6 +242,11 @@ if ($start_install == true) {
 	$submitter54 = $_POST['throttle_rebuilds'];
 		$submitter54 = remove_escapes_installer($submitter54);
 		$final_installer_write .= $submitter54;
+		$final_installer_write .= '|';
+	$submitter55 = $_POST['block_browser'];
+		$submitter55 = remove_escapes_installer($submitter55);
+		$final_installer_write .= $submitter55;
+		$final_installer_write .= '|';
 	$xio = fopen("setup/config/no_config/installer/vars_set_here.dat", "w+");
 	flock($xio, LOCK_EX);
 	fwrite($xio, $final_installer_write);
@@ -363,6 +368,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<br />
 							<label for="fsockopen">Enable fsockopen:</label>
 							<input type="text" id="fsockopen" name="fsockopen" value="<?php 
 							if ($poroto[9] == true) {	
@@ -442,6 +448,16 @@ if ($start_install == true) {
 								echo("yes");
 							}
 							?>" />
+							<br />
+							<label for="block_browser">Enable BROWSER User Agent Header Blocking?:</label>
+							<input type="text" id="block_browser" name="block_browser" value="<?php 
+							if ($poroto[54] == true) {	
+								echo($poroto[54]); 
+							}
+							else {
+								echo("yes");
+							}
+							?>" />
                             <br />
 							<label for="throttle_rebuilds">Listings Rebuilding Throttle In Seconds (type 0 for real-time):</label>
 							<input type="text" id="throttle_rebuilds" name="throttle_rebuilds" value="<?php 
@@ -472,6 +488,7 @@ if ($start_install == true) {
 								echo("5");
 							}
 							?>" />
+							<br />
 							<br />
 							<label for="g1_hosts">Max. Gnutella hosts:</label>
 							<input type="text" id="g1_hosts" name="g1_hosts" value="<?php 
@@ -553,6 +570,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<br />
 							<label for="g1_hosts_out">Max. Gnutella hosts for output:</label>
 							<input type="text" id="g1_hosts_out" name="g1_hosts_out" value="<?php 
 							if ($poroto[33] == true) {	
@@ -633,6 +651,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<br />
 							<label for="expire_hosts">How many hours should a host be in the cache for?:</label>
 							<input type="text" id="expire_hosts" name="expire_hosts" value="<?php 
 							if ($poroto[14] == true) {	
@@ -672,6 +691,7 @@ if ($start_install == true) {
 								echo("72");
 							}
 							?>" />
+							<br />
 							<br />
 							<label for="limit_ip_list">Max. size of the IP tracking list (Kilobytes):</label>
 							<input type="text" id="limit_ip_list" name="limit_ip_list" value="<?php 
@@ -713,6 +733,7 @@ if ($start_install == true) {
 							}
 							?>" />
 							<br />
+							<br />
 							<label for="override">Should the override variable ovr=1 exist?:</label>
 							<input type="text" id="override" name="override" value="<?php 
 							if ($poroto[20] == true) {	
@@ -742,6 +763,7 @@ if ($start_install == true) {
 								echo("yes");
 							}
 							?>" />
+							<br />
 							<br />
 							<label for="log_script">Log Script Errors?:</label>
 							<input type="text" id="log_script" name="log_script" value="<?php 
@@ -782,6 +804,7 @@ if ($start_install == true) {
 								echo("250");
 							}
 							?>" />
+							<br />
 							<br />
 							<label for="web_front">Should the web front exist?:</label>
 							<input type="text" id="web_front" name="web_front" value="<?php 
@@ -901,6 +924,7 @@ $poroto = explode("|", $xio_scan2);
 	echo($red1." Limit Before Flood Detected - ".$poroto[7].$red2);
 	echo($red1." Block By Vendor Codes? - ".$poroto[44].$red2);
 	echo($red1." Block By User-Agent Headers? - ".$poroto[45].$red2);
+	echo($red1." Block By BROWSER User-Agent Headers? - ".$poroto[54].$red2);
 	echo($red1." Throttle Of Listings Rebuilds (In Seconds) - ".$poroto[53].$red2);
 	echo($red1." Can Beacon Connect To Non-Port 80 Caches? - ".$poroto[8].$red2);
 	echo($red1." Fsockopen Enabled? - ".$poroto[9].$red2);
