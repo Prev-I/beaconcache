@@ -47,14 +47,16 @@ if ($local_override == false) {
 //////////////////////Banning Output:
 ////////Banned Update:
 	if ($banned_ip_update == true) {
-		header("HTTP/1.1 404 Not Found\r\n");
-		header('Content-Type: text/plain');		
 		if ($cache_spec == '2') {
+			header("HTTP/1.1 404 Not Found\r\n");
+			header('Content-Type: text/plain');		
 			save_warning();
 			log_major($log_size_split, $log_major_active, 'BANNED IP UPDATE / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
 			die(output_info('', '', '', '', '', 'bad', 'warning', 'banned', '', ''));
 		}
 		elseif ($cache_spec == '1') {
+			header("HTTP/1.1 404 Not Found\r\n");
+			header('Content-Type: text/plain');		
 			save_warning();
 			log_major($log_size_split, $log_major_active, 'BANNED IP UPDATE / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
 			die(output_info_old('', '', '', 'bad', 'warning', 'banned'));

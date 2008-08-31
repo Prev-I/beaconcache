@@ -355,10 +355,10 @@ if ($cache_spec == '1') {
 					$gnutella_url_scan_loop = file('gnutella/caches/good/store.dat');
 					flock($control_reader, LOCK_UN);
 					fclose($control_reader);
+					$thread_lockdown = fopen('tracking/thread_track_gnutella_url.dat', 'r');
+					flock($thread_lockdown, LOCK_EX);
+					$url_check_save = true;
 					if (empty($gnutella_url_scan_loop) == false) {
-						$thread_lockdown = fopen('tracking/thread_track_gnutella_url.dat', 'r');
-						flock($thread_lockdown, LOCK_EX);
-						$url_check_save = true;
 						foreach ($gnutella_url_scan_loop as $gnutella_url_scan_each) {
 							list($gnutella_url_scan_each) = explode('|', $gnutella_url_scan_each);
 							list( , $gnutella_url_scan_each) = explode('://', $gnutella_url_scan_each);
@@ -371,13 +371,13 @@ if ($cache_spec == '1') {
 								$url_check_save = false;
 							}		
 						}
-						if ($url_check_save == true) {
-							good_url_save('gnutella', $cache_url_inprocessing, $timer_gnutella_host3, $client_engine, $date_sve_reada, $pong_found);
-							echo (output_info_old($g1_callout, $g2_callout, '', 'update', 'ok', ''));
-						}
-						flock($thread_lockdown, LOCK_UN);	//Allowing The Next Thread To Continue...
-						fclose($thread_lockdown);
 					}
+					if ($url_check_save == true) {
+						good_url_save('gnutella', $cache_url_inprocessing, $timer_gnutella_host3, $client_engine, $date_sve_reada, $pong_found);
+						echo (output_info_old($g1_callout, $g2_callout, '', 'update', 'ok', ''));
+					}
+					flock($thread_lockdown, LOCK_UN);	//Allowing The Next Thread To Continue...
+					fclose($thread_lockdown);
 				}
 				elseif ($already_updated == true) {
 					echo (output_info_old($g1_callout, $g2_callout, '', 'update', 'ok', ''));	
