@@ -36,15 +36,15 @@ if ($cache_spec == '2') {
 			if ($ip_inprocessing == true) {
 /////IP File Check:
 				if (file_exists($which_gnutella.'/hosts/store.dat') == false) {
-					$creation1 = fopen($which_gnutella.'/hosts/store.dat', 'x');
+					$creation1 = fopen($which_gnutella.'/hosts/store.dat', 'w');
 					flock($creation1, LOCK_EX);
 					flock($creation1, LOCK_UN);
 					fclose($creation1);
 				}
 ////////IP Variable Poisoning Protection:
 				if ($poisoning_active == true) {
-					$ip_dissasib = explode(':', $ip_inprocessing);
-					if ($ip_dissasib[0] != $incoming_ip && $ip_dissasib[0] == true) {
+					list($ip_dissasib) = explode(':', $ip_inprocessing);
+					if ($ip_dissasib != $incoming_ip) {
 						$q_count++;
 						write_poison();
 						log_major($log_size_split, $log_major_active, 'Poisoning detected / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
@@ -52,38 +52,36 @@ if ($cache_spec == '2') {
 				}
 /////IP Variable Check:
 				list($ip_check, $ip_check_port) = explode(':', $ip_inprocessing);
-				if ($ip_check[0] == false) {									//Checking For IP Number
+				if ($ip_check == false) {									//Checking For IP Number
 					$q_count++;
 				}
-				if ($ip_check_port[0] == false || $ip_check_port[0] > 65535) {	//Checking For Port Number
+				if ($ip_check_port == false || $ip_check_port > 65535) {	//Checking For Port Number
 					$q_count++;
 				}
 				else {
-					if(ctype_digit($ip_check_port[0]) == false) {
+					if(ctype_digit($ip_check_port) == false) {
 						$q_count++;
 					}
 				}
 //Checking For Duplicates
-				if ($single_thread == true) {
-					if(file_exists('tracking/thread_track_'.$which_gnutella.'_ip.dat') == false) {
-						$achgssa = fopen('tracking/thread_track_'.$which_gnutella.'_ip.dat', 'x');
-						flock($achgssa, LOCK_EX);
-						flock($achgssa, LOCK_UN);
-						fclose($achgssa);
-					}
-					$altreader111122 = fopen('tracking/thread_track_'.$which_gnutella.'_ip.dat', 'r+');
-					flock($altreader111122, LOCK_EX);
+				if(file_exists('tracking/thread_track_'.$which_gnutella.'_ip.dat') == false) {
+					$achgssa = fopen('tracking/thread_track_'.$which_gnutella.'_ip.dat', 'w');
+					flock($achgssa, LOCK_EX);
+					flock($achgssa, LOCK_UN);
+					fclose($achgssa);
 				}
-				$control_reader = fopen($which_gnutella.'/hosts/store.dat', 'r+');
+				$thread_lockdown = fopen('tracking/thread_track_'.$which_gnutella.'_ip.dat', 'r');
+				flock($thread_lockdown, LOCK_EX);
+				$control_reader = fopen($which_gnutella.'/hosts/store.dat', 'r');
 				flock($control_reader, LOCK_EX);
-				$double_checker = file($which_gnutella.'/hosts/store.dat');
+				$ip_scanning_loop = file($which_gnutella.'/hosts/store.dat');
 				flock($control_reader, LOCK_UN);
 				fclose($control_reader);
-				list($double_cip, ) = explode(':', $ip_inprocessing);
-				for ($double_check22 = $limit_other_hosts_num; $double_check22 >= 0; $double_check22--) {
-					list($double_chek_ipper[$double_check22], , ) = explode('|', $double_checker[$double_check22]);
-					list($double_che_ipper[$double_check22], ) = explode(':', $double_chek_ipper[$double_check22]);
-					if ($double_che_ipper[$double_check22] == $double_cip) {
+				list($ip_scanning_no_port) = explode(':', $ip_inprocessing);
+				foreach ($ip_scanning_loop as $ip_scanning_each) {
+					list($ip_scanning_each) = explode('|', $ip_scanning_each);
+					list($ip_scanning_each) = explode(':', $ip_scanning_each);
+					if ($ip_scanning_each == $ip_scanning_no_port) {
 						$q_count++;
 						$ip_alrd = true;
 					}
@@ -94,14 +92,11 @@ if ($cache_spec == '2') {
 				}
 				if ($q_count == false && $ip_inprocessing == true) {
 					host_save($which_gnutella, $ip_inprocessing, $timer_oth_host, $cluster_out, $client_engine, $date_sve_reada, $leaves);
-					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'ok_safe', '', '', ''));
-					}
-					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'ok', 'ip_ok', '', ''));
-					}
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'ok', 'ip_ok', '', ''));
 				}
-				elseif ($ip_alrd == true) {
+				flock($thread_lockdown, LOCK_UN);	//Allowing The Next Thread To Continue...
+				fclose($thread_lockdown);
+				if ($ip_alrd == true) {
 					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'ok', 'ip_already', '', ''));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, 'IP Updated Already / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
@@ -116,49 +111,44 @@ if ($cache_spec == '2') {
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, 'IP BAD / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
 				}
-				if ($single_thread == true) {
-					flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
-					fclose($altreader111122);
-				}
 				echo ('I|update|period|'.$expire_hosts_num."\r\n");
 			}
 			if ($cache_url_inprocessing == true) {
 //##############URL Check:
 //URL File Check:
 				if (file_exists($which_gnutella.'/caches/good/store.dat') == false) {
-					$creation6 = fopen($which_gnutella.'/caches/good/store.dat', 'x');
+					$creation6 = fopen($which_gnutella.'/caches/good/store.dat', 'w');
 					flock($creation6, LOCK_EX);
 					flock($creation6, LOCK_UN);
 					fclose($creation6);
 				}
 //Checking For Duplicates:
-				$control_reader = fopen($which_gnutella.'/caches/good/store.dat', 'r+');
+				$control_reader = fopen($which_gnutella.'/caches/good/store.dat', 'r');
 				flock($control_reader, LOCK_EX);
-				$double_checker = file($which_gnutella.'/caches/good/store.dat');
+				$url_scan_stored = file($which_gnutella.'/caches/good/store.dat');
 				flock($control_reader, LOCK_UN);
 				fclose($control_reader);
-				$this_cache_detect2 = 'http://'.$this_cache_detect;
-				list( , $this_cache_detect3) = explode('://', $this_cache_detect2);
-				list($this_cache_detect3, ) = explode(':', $this_cache_detect3);
-				list( , $cache_url_inprocessing_porcessed_agg) = explode('://', $cache_url_inprocessing);
-				list($cache_url_inprocessing_porcessed_agg, ) = explode(':', $cache_url_inprocessing_porcessed_agg);
-				if (!empty($double_checker) == true) {
-					for ($double_check22 = $limit_other_urls_num; $double_check22 >= 0; $double_check22--) {
-						list($double_chek_ipper[$double_check22], ) = explode('|', $double_checker[$double_check22]);
-						list( , $double_chek_ipper[$double_check22]) = explode('://', $double_chek_ipper[$double_check22]);
-						list($double_chek_ipper[$double_check22], ) = explode(':', $double_chek_ipper[$double_check22]);
-						if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
-							$url_check_stri1 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
-							$url_check_stri2 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
+				$this_cache_detect3 = $this_cache_detect;
+				list($this_cache_detect3) = explode(':', $this_cache_detect3);
+				list( , $cache_submitted_clean) = explode('://', $cache_url_inprocessing);
+				list($cache_submitted_clean) = explode(':', $cache_submitted_clean);
+				if (empty($url_scan_stored) == false) {
+					foreach ($url_scan_stored as $url_scan_stored2) {
+						list($url_scan_stored3) = explode('|', $url_scan_stored2);
+						list( , $url_scan_stored3) = explode('://', $url_scan_stored3);
+						list($url_scan_stored3) = explode(':', $url_scan_stored3);
+						if ($cache_submitted_clean == true && $url_scan_stored3 == true) {
+							$url_check_stri1 = stripos($url_scan_stored3, $cache_submitted_clean);
+							$url_check_stri2 = stripos($cache_submitted_clean, $url_scan_stored3);
 						}
-						if ($url_check_stri1 == true || $url_check_stri2 == true) {
+						if ($url_check_stri1 == true || $url_check_stri2 == true || $url_check_stri1 !== false || $url_check_stri2 !== false) {
 							$c_count++;
 							$already_updated = true;
 						}
 					}
 				}
-				if ($cache_url_inprocessing_porcessed_agg == true) {
-					if (stristr($this_cache_detect3, $cache_url_inprocessing_porcessed_agg) == true || stristr($cache_url_inprocessing_porcessed_agg, $this_cache_detect3) == true) {
+				if ($cache_submitted_clean == true) {
+					if (stristr($this_cache_detect3, $cache_submitted_clean) == true || stristr($cache_submitted_clean, $this_cache_detect3) == true) {
 						$c_count++;
 						$already_updated = true;
 					}
@@ -168,12 +158,12 @@ if ($cache_spec == '2') {
 					$for_realz = true;
 				}
 //URL Connection Test:
-				if (strstr($cache_url_inprocessing, 'nyud.net') == true) {
+				if (stripos($cache_url_inprocessing, 'nyud.net') == true) {
 					$c_count++;																//nyud.net NOT allowed: Not a direct gwc link!
 					$existed_alittle = true;
 					$no_connecting = true;
 				}
-				if (strstr($cache_url_inprocessing, 'http://') == true) {
+				if (strpos($cache_url_inprocessing, 'http://') === 0) {
 					$cache_url_arr = explode('://', $cache_url_inprocessing);
 				}
 				else {
@@ -387,59 +377,40 @@ if ($cache_spec == '2') {
 					$existed_alittle = true;
 				}
 				if ($c_count == false && $cache_url_inprocessing != false) {
-					if ($single_thread == true) {
-						if(file_exists('tracking/thread_track_'.$which_gnutella.'_url.dat') == false) {
-							$achgssa = fopen('tracking/thread_track_'.$which_gnutella.'_url.dat', 'x');
-							flock($achgssa, LOCK_EX);
-							flock($achgssa, LOCK_UN);
-							fclose($achgssa);
-						}
-						$altreader111122 = fopen('tracking/thread_track_'.$which_gnutella.'_url.dat', 'r+');
-						flock($altreader111122, LOCK_EX);
+					if(file_exists('tracking/thread_track_'.$which_gnutella.'_url.dat') == false) {
+						$thread_lockcreate = fopen('tracking/thread_track_'.$which_gnutella.'_url.dat', 'w');			//Creating file locking file
+						flock($thread_lockcreate, LOCK_EX);
+						flock($thread_lockcreate, LOCK_UN);
+						fclose($thread_lockcreate);
 					}
-					$control_reader = fopen($which_gnutella.'/caches/good/store.dat', 'r+');
-					flock($control_reader, LOCK_EX);
-					$double_checker = file($which_gnutella.'/caches/good/store.dat');
-					flock($control_reader, LOCK_UN);
-					fclose($control_reader);
-					if (!empty($double_checker) == true) {
-						for ($double_check22 = $limit_other_urls_num; $double_check22 >= 0; $double_check22--) {
-							list($double_chek_ipper[$double_check22], ) = explode('|', $double_checker[$double_check22]);
-							list( , $double_chek_ipper[$double_check22]) = explode('://', $double_chek_ipper[$double_check22]);
-							list($double_chek_ipper[$double_check22], ) = explode(':', $double_chek_ipper[$double_check22]);
-							if ($cache_url_inprocessing_porcessed_agg == true && $double_chek_ipper[$double_check22] == true) {
-								$url_check_stri3 = stristr($double_chek_ipper[$double_check22], $cache_url_inprocessing_porcessed_agg);
-								$url_check_stri4 = stristr($cache_url_inprocessing_porcessed_agg, $double_chek_ipper[$double_check22]);
+					$thread_lockdown = fopen('tracking/thread_track_'.$which_gnutella.'_url.dat', 'r');		//Opening file to be used for locking the thread
+					flock($thread_lockdown, LOCK_EX);														//Locking thread
+					$reading_cachefile = fopen($which_gnutella.'/caches/good/store.dat', 'r');				//Opening cache file
+					flock($reading_cachefile, LOCK_EX);														//Locking cache file from being edited by other processes
+					$url_scanning = file($which_gnutella.'/caches/good/store.dat');							//Grabbing data from cache file
+					flock($reading_cachefile, LOCK_UN);														//Unlocking cache file
+					fclose($reading_cachefile);																//Closing cache file
+					if (empty($url_scanning) == false) {
+						foreach ($url_scanning as $url_scanning2) {
+							list($url_scan_check1) = explode('|', $url_scanning2);
+							list( , $url_scan_check1) = explode('://', $url_scan_check1);
+							list($url_scan_check1) = explode(':', $url_scan_check1);
+							if ($cache_submitted_clean == true && $url_scan_check1 == true) {
+								$url_check_against1 = stripos($url_scan_check1, $cache_submitted_clean);
+								$url_check_against2 = stripos($cache_submitted_clean, $url_scan_check1);
 							}
-							if ($url_check_stri3 == true || $url_check_stri4 == true) {
-								$skipapade = true;
+							if ($url_check_against1 === false && $url_check_against2 === false) {
+								good_url_save($which_gnutella, $cache_url_inprocessing, $timer_oth_host, $client_engine, $date_sve_reada, $pong_found);
+								echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'ok', 'url_ok', '', ''));
 							}
-							else {
-								$skipapade = false;
-							}
+							
 						}
 					}
-					if ($skipapade == false) {
-						good_url_save($which_gnutella, $cache_url_inprocessing, $timer_oth_host, $client_engine, $date_sve_reada, $pong_found);
-					}
-					if ($single_thread == true) {
-						flock($altreader111122, LOCK_UN);	//Allowing The Next Thread To Continue...
-						fclose($altreader111122);
-					}
-					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'ok_safe', '', '', ''));
-					}
-					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'ok', 'url_ok', '', ''));
-					}
+					flock($thread_lockdown, LOCK_UN);
+					fclose($thread_lockdown);
 				}
-				elseif ($already_updated == true) {
-					if ($ok_safer == true) {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'ok_safe', '', '', ''));
-					}
-					else {
-						echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'ok', 'already', '', ''));
-					}
+				if ($already_updated == true) {
+					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'ok', 'already', '', ''));
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, 'URL Updated Already / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / Given URL: '.$cache_url_inprocessing.' / IP detected: '.$incoming_ip.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
 				}
@@ -451,15 +422,6 @@ if ($cache_spec == '2') {
 					save_warning();
 					log_minor($log_size_split, $log_minor_active, 'URL BAD / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / Given URL: '.$cache_url_inprocessing.' / IP detected: '.$incoming_ip.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
 				}
-				else {
-					if ($for_realz == false) {
-						bad_gwc_add($which_gnutella, $cache_url_inprocessing);
-					}
-					echo (output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'update', 'warning', 'rejected_url', '', ''));
-					save_warning();
-					log_minor($log_size_split, $log_minor_active, 'URL BAD / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / Given URL: '.$cache_url_inprocessing.' / IP detected: '.$incoming_ip.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
-				}
-				//echo ("I|update|period|".$expire_urls_num."\r\n");
 				//echo ($url_final."\r\n".$folder_carry_later."\r\n".$conngets);		//Uncomment for debugging fsockopen!!! It's useful! :P
 			}
 		}
@@ -494,7 +456,7 @@ if ($cache_spec == '2') {
 			}
 			save_net_hits($which_gnutella);
 			$time_rd2 = time();
-			$reader5_reader = fopen($which_gnutella.'/hosts/store.dat', 'r+');
+			$reader5_reader = fopen($which_gnutella.'/hosts/store.dat', 'r');
 			flock($reader5_reader, LOCK_EX);
 			$getting_hosts_oth = file($which_gnutella.'/hosts/store.dat');
 			if ($shuffle_hosts_active == true) {
@@ -502,7 +464,7 @@ if ($cache_spec == '2') {
 			}
 			flock($reader5_reader, LOCK_UN);
 			fclose($reader5_reader);
-			$reader6_reader = fopen($which_gnutella.'/hosts/store.dat', 'r+');
+			$reader6_reader = fopen($which_gnutella.'/hosts/store.dat', 'r');
 			flock($reader6_reader, LOCK_EX);
 			$getting_caches_oth = file($which_gnutella.'/caches/good/store.dat');
 			if ($shuffle_urls_active == true) {
@@ -612,7 +574,7 @@ if ($cache_spec == '2') {
 //##############Statfile:
 	if ($statfile == true) {
 		stats_write_extended();	//Extended Feature Requests Stats
-		$rer5statew_rde = fopen('info/statistics/requests_total.dat', 'r+');
+		$rer5statew_rde = fopen('info/statistics/requests_total.dat', 'r');
 		flock($rer5statew_rde, LOCK_EX);
 		$stats_total = file('info/statistics/requests_total.dat');
 		flock($rer5statew_rde, LOCK_UN);
