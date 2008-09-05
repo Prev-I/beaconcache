@@ -23,15 +23,16 @@ $very_short_name .= '%20'.$just_cache_vs;			//Appending Version Information To T
 //Detecting PHP Version:
 if (function_exists('phpversion') == true) {
 	$phpvs_detect_dirty = phpversion();
-	$phpvs_detect_cleaned = substr($phpvs_detect_dirty, 0, 1);
-	if ($phpvs_detect_cleaned < '5') { 
+	$phpvs_detect_cleaned = (float) $phpvs_detect_dirty;
+	$phpvs_detect_cleaned = floor($phpvs_detect_cleaned);
+	if ($phpvs_detect_cleaned < 4.4) {
 		trigger_error('Please upgrade your PHP build to the version 5 series, thank you.', 256);
 	}
 }
 //Testing For File Creating / Writing:
 if (function_exists('fopen') == true) {				//Does fopen exist?
 	if(file_exists('setup/test.dat') == false) {	//Does this file exist?
-		$acc = fopen('setup/test.dat', 'x');		//Create the test file.
+		$acc = fopen('setup/test.dat', 'w');		//Create the test file.
 		flock($acc, LOCK_EX);
 		flock($acc, LOCK_UN);
 		fclose($acc);

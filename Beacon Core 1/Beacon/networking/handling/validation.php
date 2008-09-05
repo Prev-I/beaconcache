@@ -77,8 +77,7 @@ if ($cache_url_inprocessing == true) {
 		}
 	}
 ////////Validating URL Against Acceptable Protocols:
-	$cache_acceptable_proto = explode('://', $cache_url_inprocessing);
-	if ($cache_acceptable_proto[0] != 'http' || $banned_url_now == true) {
+	if (stripos($cache_url_inprocessing, 'http') === false || $banned_url_now == true) {
 		save_warning();
 		header('Content-Type: text/plain');	
 		if ($cache_spec == '2') {
@@ -130,7 +129,7 @@ if ($ip_inprocessing == true) {
 		}
 	}
 	$ip_tested_agg = ip2long($ip_tested_agh);
-	if ($ip_tested_agg == false || $ip_tested_agg == $ip_tested_agh) {
+	if ($ip_tested_agg == -1 || $ip_tested_agg === false || $ip_tested_agg == $ip_tested_agh) {
 		save_warning();
 		header('Content-Type: text/plain');	
 		if ($cache_spec == '2') {
