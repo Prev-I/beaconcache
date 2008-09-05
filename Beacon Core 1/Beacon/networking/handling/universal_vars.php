@@ -38,8 +38,7 @@ function var_net() {
 ///////////The Get Variable To Send Hosts And URLs Or Not:
 function var_get() {
 	if (isset($_GET['get']) == true) {
-		$send = $_GET['get'];
-		return $send;
+		return true;
 	}
 	else {
 		return false;
@@ -48,8 +47,7 @@ function var_get() {
 ///////////The Update Variable To Gain Updates Or Not:
 function var_updates() {
 	if (isset($_GET['update']) == true) {
-		$receive = $_GET['update'];
-		return $receive;
+		return true;
 	}
 	else {
 		return false;
@@ -124,8 +122,7 @@ function var_leaves() {
 ///////////The Statfile Variable To Gain Updates Or Not:
 function var_statfile() {
 	if (isset($_GET['statfile']) == true) {
-		$statfile_given = $_GET['statfile'];
-		return $statfile_given;
+		return true;
 	}
 	else {
 		return false;
@@ -134,8 +131,7 @@ function var_statfile() {
 ///////////The Support Variable For Cache Details
 function var_support() {
 	if (isset($_GET['support']) == true) {
-		$supp_given = $_GET['support'];
-		return $supp_given;
+		return true;
 	}
 	else {
 		return false;
@@ -144,8 +140,7 @@ function var_support() {
 ///////////The Info Variable To Give Details On The Cache:
 function var_info() {
 	if (isset($_GET['info']) == true) {
-		$info_given = $_GET['info'];
-		return $info_given;
+		return true;
 	}
 	else {
 		return false;
@@ -154,8 +149,7 @@ function var_info() {
 ///////////The Ping Variable For HELLO:
 function var_ping_first() {
 	if (isset($_GET['ping']) == true) {
-		$pinger_first_given = $_GET['ping'];
-		return $pinger_first_given;
+		return true;
 	}
 	else {
 		return false;
@@ -164,8 +158,7 @@ function var_ping_first() {
 ///////////The Hostfile Variable For Hosts:
 function var_hostfile() {
 	if (isset($_GET['hostfile']) == true) {
-		$hostfile_given = $_GET['hostfile'];
-		return $hostfile_given;
+		return true;
 	}
 	else {
 		return false;
@@ -174,8 +167,7 @@ function var_hostfile() {
 ///////////The URLfile Variable For URLs:
 function var_urlfile() {
 	if (isset($_GET['urlfile']) == true) {
-		$urlfile_given = $_GET['urlfile'];
-		return $urlfile_given;
+		return true;
 	}
 	else {
 		return false;
@@ -184,8 +176,7 @@ function var_urlfile() {
 ///////////The GWCS Variable For URLs:
 function var_gwcs() {
 	if (isset($_GET['gwcs']) == true) {
-		$gwcs_given = $_GET['gwcs'];
-		return $gwcs_given;
+		return true;
 	}
 	else {
 		return false;
@@ -194,8 +185,7 @@ function var_gwcs() {
 ///////////The bfile Variable Asking For Hosts & Urls:
 function var_bfile() {
 	if (isset($_GET['bfile']) == true) {
-		$bfile_given = $_GET['bfile'];
-		return $bfile_given;
+		return true;
 	}
 	else {
 		return false;
@@ -204,8 +194,7 @@ function var_bfile() {
 ///////////The Multi Variable:
 function var_multi() {
 	if (isset($_GET['multi']) == true) {
-		$multi_given = $_GET['multi'];
-		return $multi_given;
+		return true;
 	}
 	else {
 		return false;
@@ -214,8 +203,7 @@ function var_multi() {
 ///////////The Cache Variable:
 function var_cachevar() {
 	if (isset($_GET['cache']) == true) {
-		$cachevar_given = $_GET['cache'];
-		return $cachevar_given;
+		return true;
 	}
 	else {
 		return false;
@@ -244,8 +232,7 @@ function var_gwc_compression() {
 ///////////The Data Variable(*Not Implemented*):
 function var_data() {
 	if (isset($_GET['data']) == true) {
-		$data_given = $_GET['data'];
-		return $data_given;
+		return true;
 	}
 	else {
 		return false;
@@ -274,33 +261,33 @@ function var_ukhl() {
 ///////////The ipv6 Variable For Requesting IPv6 IP Addresses(*Not Implemented*):
 function var_ipv6() {
 	if (isset($_GET['ipv6']) == true) {
-		$ipv6_given = $_GET['ipv6'];
-		if ($ipv6_given == '0') {
-			return '0';		//IPv4 only
+		$ipv6_given = (int) $_GET['ipv6'];
+		if ($ipv6_given === 0) {
+			return 4;		//IPv4 only
 		}
-		elseif ($ipv6_given == '1') {
-			return '1';	//Any IP (v4 and v6)
+		elseif ($ipv6_given == 1) {
+			return 5;		//Any IP (v4 and v6)
 		}
-		elseif ($ipv6_given == '2') {
-			return '2';		//IPv6 only
+		elseif ($ipv6_given == 2) {
+			return 6;		//IPv6 only
 		}
 		else {
-			return '3';	//Any IP (v4 and v6)
+			return 5;		//Any IP (v4 and v6)
 		}
 	}
 	else {
-		return '0';			//IPv4 assumed
+		return 4;			//IPv4 assumed
 	}
 }
 ///////////Skimming GET Variables Of PHP Escape Codes:
 function remove_escapes($task_str) {
-	$task_str = str_ireplace("\r", "", $task_str);
-	$task_str = str_ireplace("\n", "", $task_str);
-	$task_str = str_ireplace("\0", "", $task_str);
-	$task_str = str_ireplace("\v", "", $task_str);
-	$task_str = str_ireplace("\f", "", $task_str);
-	$task_str = str_ireplace("\t", "", $task_str);
-	$task_str = str_ireplace("|", "", $task_str);
+	$task_str = str_ireplace("\r", '', $task_str);
+	$task_str = str_ireplace("\n", '', $task_str);
+	$task_str = str_ireplace("\0", '', $task_str);
+	$task_str = str_ireplace("\v", '', $task_str);
+	$task_str = str_ireplace("\f", '', $task_str);
+	$task_str = str_ireplace("\t", '', $task_str);
+	$task_str = str_ireplace('|', '', $task_str);
 	return $task_str;
 }
 ?>
