@@ -24,7 +24,7 @@ $very_short_name .= '%20'.$just_cache_vs;			//Appending Version Information To T
 if (function_exists('phpversion') == true) {
 	$phpvs_detect_dirty = phpversion();
 	$phpvs_detect_cleaned = (float) $phpvs_detect_dirty;
-	$phpvs_detect_cleaned = floor($phpvs_detect_cleaned);
+	$phpvs_detect_cleaned = round($phpvs_detect_cleaned, 1);
 	if ($phpvs_detect_cleaned < 4.4) {
 		trigger_error('Please upgrade your PHP build to the version 5 series, thank you.', 256);
 	}
