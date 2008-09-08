@@ -1,30 +1,30 @@
 <?php
 ////////Checking For Partial Execution:
-if ($gwc_php != "yes") {
-	die("Partial Execution NOT Allowed");
+if ($gwc_php != 'yes') {
+	die('Partial Execution NOT Allowed');
 }
 ////////Redirection For The URL-ADD:
-if (isset($_POST["urladd"]) == true) {
-	$submitter = $_POST["urladd"];
-	header("Location: http://".$this_cache_detect."?net=gnutella&client=".$very_short_name2."&version=".$just_cache_vs."&update=1&url=".$submitter);
+if (isset($_POST['urladd']) == true) {
+	$submitter = $_POST['urladd'];
+	header('Location: http://'.$this_cache_detect.'?net=gnutella&client='.$very_short_name2.'&version='.$just_cache_vs.'&update=1&url='.$submitter);
 	exit;
 }
-if (isset($_POST["urladd2"]) == true) {
-	$submitter2 = $_POST["urladd2"];
-	header("Location: http://".$this_cache_detect."?net=gnutella2&client=".$very_short_name2."&version=".$just_cache_vs."&update=1&url=".$submitter2);
+if (isset($_POST['urladd2']) == true) {
+	$submitter2 = $_POST['urladd2'];
+	header('Location: http://'.$this_cache_detect.'?net=gnutella2&client='.$very_short_name2.'&version='.$just_cache_vs.'&update=1&url='.$submitter2);
 	exit;
 }
-if (isset($_POST["urladd3"]) == true) {
-	$submitter3 = $_POST["urladd3"];
-	header("Location: http://".$this_cache_detect."?net=kad&client=".$very_short_name2."&version=".$just_cache_vs."&update=1&url=".$submitter3);
+if (isset($_POST['urladd3']) == true) {
+	$submitter3 = $_POST['urladd3'];
+	header('Location: http://'.$this_cache_detect.'?net=kad&client='.$very_short_name2.'&version='.$just_cache_vs.'&update=1&url='.$submitter3);
 	exit;
 }
-if ($other_nets_callout == "other-nets") {
+if ($other_nets_callout == 'other-nets') {
 	$oth_count_hhg = 4;
 	foreach($other_networks as $other_ch_nt_ll) {
-		if (isset($_POST["urladd".$oth_count_hhg]) == true) {
-			$submitter_oth = $_POST["urladd".$oth_count_hhg];
-			header("Location: http://".$this_cache_detect."?net=".$other_ch_nt_ll."&client=".$very_short_name2."&version=".$just_cache_vs."&update=1&url=".$submitter_oth);
+		if (isset($_POST['urladd'.$oth_count_hhg]) == true) {
+			$submitter_oth = $_POST['urladd'.$oth_count_hhg];
+			header('Location: http://'.$this_cache_detect.'?net='.$other_ch_nt_ll.'&client='.$very_short_name2.'&version='.$just_cache_vs.'&update=1&url='.$submitter_oth);
 			exit;
 		}
 		$oth_count_hhg++;
@@ -36,58 +36,59 @@ function replace_code($name) {
 		$name = substr($name, 0, 32);
 	}
 	//Client Name Conversion:
-	$name = str_ireplace("GNZL" , "Gnoozle", $name);
-	$name = str_ireplace("PGII" , "Pocket G2", $name);
-	$name = str_ireplace("LIME" , "<a href=\"http://limewire.com/\">LimeWire</a>", $name);
-	$name = str_ireplace("BEAR" , "<a href=\"http://en.wikipedia.org/wiki/BearShare\">BearShare</a>", $name);
-	$name = str_ireplace("RAZA" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza</a>", $name);
-	$name = str_ireplace("RAZB" , "<a href=\"http://shareaza.sourceforge.net\">Shareaza Beta</a>", $name);
-	$name = str_ireplace("RZCB" , "<a href=\"http://shareazaplus.sourceforge.net/\">ShareazaPlus</a>", $name);
-	$name = str_ireplace("RAZL" , "ShareazaLite", $name);
-	$name = str_ireplace("FLOX" , "<a href=\"http://sourceforge.net/projects/flox/\">Flox</a>", $name);
-	$name = str_ireplace("DNLI" , "<a href=\"http://dianlei.com/\">Dianlei</a>", $name);
-	$name = str_ireplace("PNTH" , "<a href=\"http://pantheraproject.sourceforge.net/\">Panthera Project</a>", $name);
-	$name = str_ireplace("SNOW" , "<a href=\"http://www.frostwire.com/\">Frostwire</a>", $name);
-	$name = str_ireplace("MMMM" , "<a href=\"http://www.morpheus.com/\">Morpheus</a>", $name);
-	$name = str_ireplace("MRPH" , "<a href=\"http://www.morpheus.com/\">Morpheus</a>", $name);
-	$name = str_ireplace("COCO" , "<a href=\"http://www.alpha-programming.co.uk/software/cocognut/\">CocoGnut</a>", $name);
-	$name = str_ireplace("PHEX" , "<a href=\"http://www.phex.org\">Phex</a>", $name);
-	$name = str_ireplace("MESH" , "<a href=\"http://en.wikipedia.org/wiki/IMesh\">iMesh</a>", $name);
-	$name = str_ireplace("GOLD" , "<a href=\"http://www.aresgold.com/\">Ares Gold</a>", $name);
-	$name = str_ireplace("MLDK" , "<a href=\"http://mldonkey.sourceforge.net/Main_Page\">MLDonkey</a>", $name);
-	$name = str_ireplace("MUTE" , "<a href=\"http://mutella.sourceforge.net/\">Mutella</a>", $name);
-	$name = str_ireplace("MTLL" , "<a href=\"http://mutella.sourceforge.net/\">Mutella</a>", $name);
-	$name = str_ireplace("GIFT" , "<a href=\"http://gift.sourceforge.net/\">giFT</a>", $name);
-	$name = str_ireplace("QTEL" , "<a href=\"http://qtella.sourceforge.net/\">Qtella</a>", $name);
-	$name = str_ireplace("GNUC" , "<a href=\"http://www.gnucleus.com/Gnucleus/\">Gnucleus </a>", $name);	//Client And Version All In Client Variable
-	$name = str_ireplace("GDNA" , "<a href=\"http://www.gnucleus.com/GnucDNA/\">GnucDNA</a>", $name);
-	$name = str_ireplace("GNUT" , "<a href=\"http://www.mrob.com/gnut/\">Gnut</a>", $name);
-	$name = str_ireplace("AGIO" , "<a href=\"http://sourceforge.net/projects/agio\">Adagio</a>", $name);
-	$name = str_ireplace("iswip" , "<a href=\"http://www.hillmanminx.net/iswipe/\">iSwipe </a>", $name);	//Client And Version All In Client Variable
-	$name = str_ireplace("ACQL" , "<a href=\"http://acqlite.sourceforge.net/\">Acqlite</a>", $name);
-	$name = str_ireplace("ACQX" , "<a href=\"http://www.acquisitionx.com/\">Acquisition</a>", $name);
-	$name = str_ireplace("GTKG" , "<a href=\"http://gtk-gnutella.sourceforge.net/en/?page=news\">GTK Gnutella</a>", $name);
-	$name = str_ireplace("TFLS" , "<a href=\"http://www.trustyfiles.com/\">TrustyFiles</a>", $name);
-	$name = str_ireplace("NOVA" , "<a href=\"http://novap2p.sourceforge.net/\">Nova P2P</a>", $name);
-	$name = str_ireplace("KIWI" , "<a href=\"http://www.kiwialpha.com/\">Kiwi Alpha</a>", $name);
-	$name = str_ireplace("SWAP" , "<a href=\"http://www.revolutionarystuff.com/swapper/\">Swapper</a>", $name);
-	$name = str_ireplace("MNAP" , "<a href=\"http://mynapster.sourceforge.net/\">MyNapster</a>", $name);
-	$name = str_ireplace("JTEL" , "<a href=\"http://jtella.sourceforge.net/\">JTella</a>", $name);
+	$name = str_ireplace('GNZL' , 'Gnoozle', $name);
+	$name = str_ireplace('PGII' , 'Pocket G2', $name);
+	$name = str_ireplace('LIME' , '<a href="http://limewire.com/">LimeWire</a>', $name);
+	$name = str_ireplace('BEAR' , '<a href="http://en.wikipedia.org/wiki/BearShare">BearShare</a>', $name);
+	$name = str_ireplace('RAZA' , '<a href="http://shareaza.sourceforge.net">Shareaza</a>', $name);
+	$name = str_ireplace('RAZB' , '<a href="http://shareaza.sourceforge.net">Shareaza Beta</a>', $name);
+	$name = str_ireplace('RZCB' , '<a href="http://shareazaplus.sourceforge.net/">ShareazaPlus</a>', $name);
+	$name = str_ireplace('RAZL' , 'ShareazaLite', $name);
+	$name = str_ireplace('FLOX' , '<a href="http://sourceforge.net/projects/flox/">Flox</a>', $name);
+	$name = str_ireplace('DNLI' , '<a href="http://dianlei.com/">Dianlei</a>', $name);
+	$name = str_ireplace('PNTH' , '<a href="http://pantheraproject.sourceforge.net/">Panthera Project</a>', $name);
+	$name = str_ireplace('SNOW' , '<a href="http://www.frostwire.com/">Frostwire</a>', $name);
+	$name = str_ireplace('MMMM' , '<a href="http://www.morpheus.com/">Morpheus</a>', $name);
+	$name = str_ireplace('MRPH' , '<a href="http://www.morpheus.com/">Morpheus</a>', $name);
+	$name = str_ireplace('COCO' , '<a href="http://www.alpha-programming.co.uk/software/cocognut/">CocoGnut</a>', $name);
+	$name = str_ireplace('PHEX' , '<a href="http://www.phex.org">Phex</a>', $name);
+	$name = str_ireplace('MESH' , '<a href="http://en.wikipedia.org/wiki/IMesh">iMesh</a>', $name);
+	$name = str_ireplace('GOLD' , '<a href="http://www.aresgold.com/">Ares Gold</a>', $name);
+	$name = str_ireplace('MLDK' , '<a href="http://mldonkey.sourceforge.net/Main_Page">MLDonkey</a>', $name);
+	$name = str_ireplace('MUTE' , '<a href="http://mutella.sourceforge.net/">Mutella</a>', $name);
+	$name = str_ireplace('MTLL' , '<a href="http://mutella.sourceforge.net/">Mutella</a>', $name);
+	$name = str_ireplace('GIFT' , '<a href="http://gift.sourceforge.net/">giFT</a>', $name);
+	$name = str_ireplace('QTEL' , '<a href="http://qtella.sourceforge.net/">Qtella</a>', $name);
+	$name = str_ireplace('GNUC' , '<a href="http://www.gnucleus.com/Gnucleus/">Gnucleus </a>', $name);	//Client And Version All In Client Variable
+	$name = str_ireplace('GDNA' , '<a href="http://www.gnucleus.com/GnucDNA/">GnucDNA</a>', $name);
+	$name = str_ireplace('GNUT' , '<a href="http://www.mrob.com/gnut/">Gnut</a>', $name);
+	$name = str_ireplace('AGIO' , '<a href="http://sourceforge.net/projects/agio">Adagio</a>', $name);
+	$name = str_ireplace('iswip' , '<a href="http://www.hillmanminx.net/iswipe/">iSwipe </a>', $name);	//Client And Version All In Client Variable
+	$name = str_ireplace('ACQL' , '<a href="http://acqlite.sourceforge.net/">Acqlite</a>', $name);
+	$name = str_ireplace('ACQX' , '<a href="http://www.acquisitionx.com/">Acquisition</a>', $name);
+	$name = str_ireplace('GTKG' , '<a href="http://gtk-gnutella.sourceforge.net/en/?page=news">GTK Gnutella</a>', $name);
+	$name = str_ireplace('TFLS' , '<a href="http://www.trustyfiles.com/">TrustyFiles</a>', $name);
+	$name = str_ireplace('NOVA' , '<a href="http://novap2p.sourceforge.net/">Nova P2P</a>', $name);
+	$name = str_ireplace('KIWI' , '<a href="http://www.kiwialpha.com/">Kiwi Alpha</a>', $name);
+	$name = str_ireplace('SWAP' , '<a href="http://www.revolutionarystuff.com/swapper/">Swapper</a>', $name);
+	$name = str_ireplace('MNAP' , '<a href="http://mynapster.sourceforge.net/">MyNapster</a>', $name);
+	$name = str_ireplace('JTEL' , '<a href="http://jtella.sourceforge.net/">JTella</a>', $name);
+	$name = str_ireplace('FOXY' , '<a href="http://tw.gofoxy.net/">Foxy P2P</a>', $name);
 	//GWC Name Conversion:
-	$name = str_ireplace("GCII" , "GWC / <a href=\"http://gwcii.sourceforge.net/\">PHPGnuCacheII</a>", $name);
-	$name = str_ireplace("CHTC" , "GWC / CheaterCache", $name);
-	$name = str_ireplace("TEST PGDBScan" , "<a href=\"http://gcachescan.jonatkins.com/\">Jon Atkins GWC Scan</a>", $name);
-	$name = str_ireplace("TEST BCON" , "GWC / <a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
-	$name = str_ireplace("TESTBazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka GWC</a>", $name);
-	$name = str_ireplace("CANN" , "Cannon", $name);
-	$name = str_ireplace("JGWC" , "Jums Web Cache", $name);
-	$name = str_ireplace("WURM" , "<a href=\"http://kevogod.trillinux.org/\">Wurm Scanner</a>", $name);
-	$name = str_ireplace("BAZK" , "GWC / <a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
-	$name = str_ireplace("SKLL" , "GWC / <a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
-	$name = str_ireplace("BCON" , "URL-ADD / <a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
-	$name = str_ireplace("TEST 1" , "GWC Ping", $name);
+	$name = str_ireplace('GCII' , 'GWC / <a href="http://gwcii.sourceforge.net/">PHPGnuCacheII</a>', $name);
+	$name = str_ireplace('CHTC' , 'GWC / CheaterCache', $name);
+	$name = str_ireplace('TEST PGDBScan' , '<a href="http://gcachescan.jonatkins.com/">Jon Atkins GWC Scan</a>', $name);
+	$name = str_ireplace('TEST BCON' , 'GWC / <a href="http://sourceforge.net/projects/beaconcache">Beacon Cache</a>', $name);
+	$name = str_ireplace('TESTBazooka' , '<a href="http://www.bazookanetworks.com">Bazooka GWC</a>', $name);
+	$name = str_ireplace('CANN' , 'Cannon', $name);
+	$name = str_ireplace('JGWC' , 'Jums Web Cache', $name);
+	$name = str_ireplace('WURM' , '<a href="http://kevogod.trillinux.org/">Wurm Scanner</a>', $name);
+	$name = str_ireplace('BAZK' , 'GWC / <a href="http://www.bazookanetworks.com">Bazooka</a>', $name);
+	$name = str_ireplace('SKLL' , 'GWC / <a href="http://sourceforge.net/projects/skulls/">Skulls</a>', $name);
+	$name = str_ireplace('BCON' , 'URL-ADD / <a href="http://sourceforge.net/projects/beaconcache">Beacon Cache</a>', $name);
+	$name = str_ireplace('TEST 1' , 'GWC Ping', $name);
 	//Defaulting GWC Ping Conversion:
-	$name = str_ireplace("TEST" , "GWC Ping", $name);
+	$name = str_ireplace('TEST' , 'GWC Ping', $name);
 	//Returning Output:
 	return $name;
 }
@@ -97,12 +98,12 @@ function replace_ping_code($name) {
 		$name = substr($name, 0, 32);
 	}
 	//GWC PONG Name Conversion:
-	$name = str_ireplace("PgGWC" , "<a href=\"http://gwc.monnsta.net/\">PgGWC</a>", $name);
-	$name = str_ireplace("GWebCache" , "<a href=\"http://www.gnucleus.com/gwebcache/\">GWebCache</a>", $name);
-	$name = str_ireplace("PHPGnuCacheII" , "<a href=\"http://gwcii.sourceforge.net/\">PHPGnuCacheII</a>", $name);
-	$name = str_ireplace("Beacon Cache" , "<a href=\"http://sourceforge.net/projects/beaconcache\">Beacon Cache</a>", $name);
-	$name = str_ireplace("Bazooka" , "<a href=\"http://www.bazookanetworks.com\">Bazooka</a>", $name);
-	$name = str_ireplace("Skulls" , "<a href=\"http://sourceforge.net/projects/skulls/\">Skulls</a>", $name);
+	$name = str_ireplace('PgGWC' , '<a href="http://gwc.monnsta.net/">PgGWC</a>', $name);
+	$name = str_ireplace('GWebCache' , '<a href="http://www.gnucleus.com/gwebcache/">GWebCache</a>', $name);
+	$name = str_ireplace('PHPGnuCacheII' , '<a href="http://gwcii.sourceforge.net/">PHPGnuCacheII</a>', $name);
+	$name = str_ireplace('Beacon Cache' , '<a href="http://sourceforge.net/projects/beaconcache">Beacon Cache</a>', $name);
+	$name = str_ireplace('Bazooka' , '<a href="http://www.bazookanetworks.com">Bazooka</a>', $name);
+	$name = str_ireplace('Skulls' , '<a href="http://sourceforge.net/projects/skulls/">Skulls</a>', $name);
 	//Returning Output:
 	return $name;
 }
@@ -122,26 +123,26 @@ function color_me_well() {
 <?php
 ///Checking for what view to display...
 if (isset($_GET['netmain']) == true) {
-	$display = "main";			//Main
+	$display = 'main';			//Main
 }
 elseif (isset($_GET['nethost']) == true && $stats_active == true) {
-	$display = "hosts";			//Host Listings
+	$display = 'hosts';			//Host Listings
 }
 elseif (isset($_GET['neturl']) == true && $stats_active == true) {
-	$display = "urls";			//URL Listings
+	$display = 'urls';			//URL Listings
 }
 elseif (isset($_GET['webstats']) == true && $stats_active == true) {
-	$display = "stats";			//Statistics
+	$display = 'stats';			//Statistics
 }
 elseif (isset($_GET['netsupp']) == true) {
-	$display = "support";		//Support
+	$display = 'support';		//Support
 }
 else {
-	$display = "main";			//Main
+	$display = 'main';			//Main
 }
 ///Color Control
-$color_control1 = "#ECECEC";
-$color_control2 = "#E3E3E3";
+$color_control1 = '#ECECEC';
+$color_control2 = '#E3E3E3';
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
@@ -178,10 +179,10 @@ $color_control2 = "#E3E3E3";
 	<body bgcolor="#EAFFEA">
 <?php
 //Super Awesome Information:    :P
-echo("<!--Your IP: ".$incoming_ip." -->\r\n");
-echo("<!--Detected Cache URL: ".$this_cache_detect." -->\r\n");
-echo("<!--Set Cache URL: ".$cacheaddress." -->\r\n");
-echo("<!--Your User-Agent: ".$user_agent_super_glob." -->\r\n");
+echo('<!--Your IP: '.$incoming_ip." -->\r\n");
+echo('<!--Detected Cache URL: '.$this_cache_detect." -->\r\n");
+echo('<!--Set Cache URL: '.$cacheaddress." -->\r\n");
+echo('<!--Your User-Agent: '.$user_agent_super_glob." -->\r\n");
 ?>
 		<br />
 		<div align="center">
@@ -1105,17 +1106,13 @@ if ($display == "stats") {	//Cache Stats
                         </center>
 						<br />
 						<p><b>Per-Client Hits:</b></p>
-						<table>
+						<center>
+							<table>
 <?php
-		if (file_exists("info/statistics/client_req.dat") == false) {
-			$stahkhjj = fopen("info/statistics/client_req.dat", "x");
-			flock($stahkhjj, LOCK_EX);
-			flock($stahkhjj, LOCK_UN);
-			fclose($stahkhjj);
-		}
-		echo(read_clients($throttled_stats_clients));
+		echo(read_clients($throttled_stats_clients));	//The Client Hits Table
 ?>
-						</table>
+							</table>
+						</center>
 					</td>
 				</tr>
 <?php

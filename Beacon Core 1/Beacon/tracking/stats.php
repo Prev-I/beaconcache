@@ -361,6 +361,9 @@ function read_clients($throttle) {
 	$wurm = 0;
 	$total = 0;
 	$pocketg2 = 0;
+	$foxy = 0;
+	$razl = 0;
+	$flox = 0;
 	$clientlist = null;
 	if (empty($all_clients) != true) {
 	//Skimming For Client Name:
@@ -502,16 +505,6 @@ function read_clients($throttle) {
 					$total++;
 					break;
 				}
-				/*case 'AMUS': {
-					$amus++;
-					$total++;
-					break;
-				}
-				case 'FNET': {
-					$fnet++;
-					$total++;
-					break;
-				}*/
 				case 'KIWI': {
 					$kiwi++;
 					$total++;
@@ -557,11 +550,11 @@ function read_clients($throttle) {
 					$total++;
 					break;
 				}
-				/*case 'AP2P': {
-					$ap2p++;
+				case 'FOXY': {
+					$foxy++;
 					$total++;
 					break;
-				}*/
+				}
 				case 'PGII': {
 					$pocketg2++;
 					$total++;
@@ -617,11 +610,6 @@ function read_clients($throttle) {
 					$total++;
 					break;
 				}
-				/*case 'AENE': {	//Aenea G2 Hub Scanner
-					$aene++;
-					$total++;
-					break;
-				}*/
 				case ' ': {
 					break;
 				}
@@ -659,7 +647,7 @@ function read_clients($throttle) {
 	$mute = $mtll + $mute;			//Mutella Vendor Code Combine...
 	//Client Unique Requests Output Combine:
 	if ($total > 0) {
-		$clientlist .= "<tr><td bgcolor=\"#AFAFCC\"><b>Total:</b></td><td bgcolor=\"#ECECEC\"> ".$total."</td></tr>\r\n";
+		$clientlist .= '<tr><td bgcolor="#AFAFCC"><b>Total:</b></td><td bgcolor="#ECECEC"> '.$total."</td></tr>\r\n";
 	}
 	else {
 		$clientlist .= "<tr><td align=\"center\" colspan=\"2\" bgcolor=\"#AFAFCC\"><b>None</b></td></tr>\r\n";
@@ -762,6 +750,9 @@ function read_clients($throttle) {
 	}
 	if ($pnth > 0) {
 		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://pantheraproject.sourceforge.net/\">Panthera Project</a>:</td><td bgcolor=\"#ECECEC\"> ".$pnth."</td></tr>\r\n";
+	}
+	if ($foxy > 0) {
+		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\"><a href=\"http://tw.gofoxy.net/\">Foxy P2P:</td><td bgcolor=\"#ECECEC\"> ".$foxy."</td></tr>\r\n";
 	}
 	if ($gnzl > 0) {
 		$clientlist .= "<tr><td bgcolor=\"#DDDDFF\">Gnoozle:</td><td bgcolor=\"#ECECEC\"> ".$gnzl."</td></tr>\r\n";
