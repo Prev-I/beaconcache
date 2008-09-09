@@ -984,7 +984,7 @@ if ($display == "stats") {	//Cache Stats
 				<tr align="left">
 					<td bgcolor="#FFFFFF">
 						<br />
-						<p><b>Total GWC "Specification" Judgements:</b></p>
+						<center><p><b>Total Hits By Specification:</b></p></center>
 						<center>
                             <table>
                                 <tr align="left">
@@ -1030,7 +1030,7 @@ if ($display == "stats") {	//Cache Stats
                             </table>
                         </center>
 						<br />
-						<p><b>Hits Per Network:</b></p>
+						<center><p><b>Hits Per Network:</b></p></center>
 						<center>
                             <table>
 <?php
@@ -1105,7 +1105,7 @@ if ($display == "stats") {	//Cache Stats
                             </table>
                         </center>
 						<br />
-						<p><b>Per-Client Hits:</b></p>
+						<center><p><b>Per-Client Hits:</b></p></center>
 						<center>
 							<table>
 <?php
