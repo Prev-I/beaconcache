@@ -474,6 +474,7 @@ if ($display == "hosts") {	//Host Listings
 				fclose($stats);
 				$dd_counta10 = count($stats_file_reads10);
 				$dd_countb10 = $dd_counta10;
+				$stats_file_host10 = array();
 				while ($dd_counta10 >= 0) {
 					$dd_counta10--;
 					list($stats_file_host10[$dd_counta10], $stats_file_age10[$dd_counta10], , $host10_engine[$dd_counta10], $host10_date[$dd_counta10], $leavod10[$dd_counta10]) = explode("|", $stats_file_reads10[$dd_counta10]);
@@ -693,6 +694,7 @@ if ($display == "urls") {	//URL Listings
 				fclose($stats);
 				$dd_counta20 = count($stats_file_reads20);
 				$dd_countb20 = $dd_counta20;
+				$stats_file_host20 = array();
 				while ($dd_counta20 >= 0) {
 					$dd_counta20--;
 					list($stats_file_host20[$dd_counta20], $stats_file_age20[$dd_counta20], $host20_engine[$dd_counta20], $host20_date[$dd_counta20], $pong_hits_4_jesus20[$dd_counta20]) = explode("|", $stats_file_reads20[$dd_counta20]);
