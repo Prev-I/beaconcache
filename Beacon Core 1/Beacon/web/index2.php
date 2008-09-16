@@ -125,10 +125,10 @@ function color_me_well() {
 if (isset($_GET['netmain']) == true) {
 	$display = 'main';			//Main
 }
-elseif (isset($_GET['nethost']) == true && $stats_active == true) {
+elseif (isset($_GET['nethost']) == true) {
 	$display = 'hosts';			//Host Listings
 }
-elseif (isset($_GET['neturl']) == true && $stats_active == true) {
+elseif (isset($_GET['neturl']) == true) {
 	$display = 'urls';			//URL Listings
 }
 elseif (isset($_GET['webstats']) == true && $stats_active == true) {
@@ -197,11 +197,11 @@ echo('<!--Your User-Agent: '.$user_agent_super_glob." -->\r\n");
 				<tr align="left">
 					<td class="light1">
 						<a href="?netmain=1" class="nulled">Main</a> / 
+ 						<a href="?nethost=1" class="nulled">Hosts</a> /
+						<a href="?neturl=1" class="nulled">Alternative Caches</a> /
 <?php 
 	if ($stats_active == true) {
  ?>
- 						<a href="?nethost=1" class="nulled">Hosts</a> /
-						<a href="?neturl=1" class="nulled">Alternative Caches</a> /
 						<a href="?webstats=1" class="nulled">Cache Stats</a> /
 <?php
 	}
@@ -299,7 +299,6 @@ if ($display == "main") {	//Main
 <?php
 }
 if ($display == "hosts") {	//Host Listings
-	if ($stats_active == true) {
 ?>
 				<tr align="left">
 					<td class="color2">
@@ -510,10 +509,8 @@ if ($display == "hosts") {	//Host Listings
 					</td>
 				</tr>
 <?php
-	}
 }
 if ($display == "urls") {	//URL Listings
-	if ($stats_active == true) {
 ?>
 				<tr align="left">
 					<td class="color2">
@@ -788,7 +785,6 @@ if ($display == "urls") {	//URL Listings
 					</td>
 				</tr>
 <?php
-	}
 }
 if ($display == "stats") {	//Cache Stats
 	if ($stats_active == true) {
