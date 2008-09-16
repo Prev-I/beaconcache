@@ -570,7 +570,7 @@ if ($cache_spec == '2') {
 	}
 //#############################################################################################END Requests
 //##############Statfile:
-	if ($statfile == true) {
+	if ($statfile == true && $stats_active == true) {
 		stats_write_extended();	//Extended Feature Requests Stats
 		$rer5statew_rde = fopen('info/statistics/requests_total.dat', 'r');
 		flock($rer5statew_rde, LOCK_EX);
