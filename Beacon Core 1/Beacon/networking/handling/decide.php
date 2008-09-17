@@ -52,9 +52,12 @@ if ($bfile == true) {
 if ($gwcs == true) {					
 	$urlfile = '1';
 }
-////////KAD Alternate Name Workaround:
+////////Renaming some networks to their correct names
 if ($which_gnutella == 'kademlia') {
-	$which_gnutella = 'kad';
+	$which_gnutella = 'kad';		//KAD
+}
+elseif ($which_gnutella == 'gnutella1') {
+	$which_gnutella = 'gnutella';	//Gnutella
 }
 ////////Very Old IP Updating From Spec. 1:
 if ($ip_inprocessing_old == true) {
