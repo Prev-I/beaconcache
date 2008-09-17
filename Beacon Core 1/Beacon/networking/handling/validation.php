@@ -12,11 +12,17 @@ function browser_check($user_gnut_agent) {
 	$user_find5 = stristr($user_gnut_agent, 'firefox');
 	$user_find6 = stristr($user_gnut_agent, 'opera');
 	$user_find7 = stristr($user_gnut_agent, 'blankuseragent');
+	$user_exception = strpos($user_gnut_agent, 'Mozilla/4.0');	//GnucDNA User-Agent (Found comment in GnucDNA's GnuCache.cpp: "Get past blocking some "universities" do")
 	if ($user_find == true || $user_find2 == true || $user_find3 == true || $user_find4 == true || $user_find5 == true || $user_find6 == true || $user_find7 == true) {
-		return true;	//Browser detected - no IP updates allowed
+		if ($user_exception === false) {
+			return true;	//Browser detected - no IP updates allowed
+		}
+		else {
+			return false;	//GnucDNA Workaround
+		}
 	}
 	else {
-		return false;	//No browser detected :)
+		return false;		//No browser detected :)
 	}
 }
 $browser_decider = browser_check($user_agent_super_glob);
