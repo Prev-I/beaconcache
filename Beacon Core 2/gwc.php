@@ -13,9 +13,9 @@ class gwc {
 	public $warn;
 	public $error;
 	public $internals;
-	const $cache_name = 'Beacon Cache';
-	const $cache version = '0.1.0';
-	const $cache_vend = 'BCII';
+	const CACHE_NAME = 'Beacon Cache';
+	const CACHE_VERSION = '0.1.0';
+	const CACHE_VENDOR = 'BCII';
 	function __construct() {
 		gwc::get_vars();
 		gwc::process_variables();
