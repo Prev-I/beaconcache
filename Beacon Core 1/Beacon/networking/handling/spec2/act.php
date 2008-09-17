@@ -640,6 +640,11 @@ if ($cache_spec == '2') {
 			echo($supp_output_detailing);
 		}
 	}
+	else {
+		save_warning();
+		log_minor($log_size_split, $log_minor_active, 'NET Disabled / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip);
+		die(output_info_old($g1_callout, $g2_callout, '', 'bad', 'error', 'network').output_info($which_gnutella, $g1_callout, $g2_callout, $kad_callout, '', 'bad', 'warning', 'network', '', ''));
+	}
 //WTF - Incomplete Request... :P
 	if ($hostfile == false && $urlfile == false && $do_request == false && $statfile == false && $do_ping == false && $give_info == false && $add_support == false && $ping == false) {
 		save_warning();
