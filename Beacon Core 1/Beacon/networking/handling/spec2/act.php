@@ -569,74 +569,76 @@ if ($cache_spec == '2') {
 		}
 	}
 //#############################################################################################END Requests
+	if (($other_net_known_check == true && $other_nets_callout == 'other-nets') or ($which_gnutella == 'gnutella' && $g1_callout == 'gnutella') or ($which_gnutella == 'gnutella2' && $g2_callout == 'gnutella2') or ($which_gnutella == 'kad' && $kad_callout == 'kad')) {
 //##############Statfile:
-	if ($statfile == true && $stats_active == true) {
-		stats_write_extended();	//Extended Feature Requests Stats
-		$rer5statew_rde = fopen('info/statistics/requests_total.dat', 'r');
-		flock($rer5statew_rde, LOCK_EX);
-		$stats_total = file('info/statistics/requests_total.dat');
-		flock($rer5statew_rde, LOCK_UN);
-		fclose($rer5statew_rde);
-		if ($stats_total[0] == false) {
-			$stats_total[0] = '0';
+		if ($statfile == true && $stats_active == true) {
+			stats_write_extended();	//Extended Feature Requests Stats
+			$rer5statew_rde = fopen('info/statistics/requests_total.dat', 'r');
+			flock($rer5statew_rde, LOCK_EX);
+			$stats_total = file('info/statistics/requests_total.dat');
+			flock($rer5statew_rde, LOCK_UN);
+			fclose($rer5statew_rde);
+			if ($stats_total[0] == false) {
+				$stats_total[0] = '0';
+			}
+			$stats_hour = stats_hour();
+			if ($stats_hour == false) {
+				$stats_hour = '0';
+			}
+			$stats_update = stats_update();
+			if ($stats_update == false) {
+				$stats_update = '0';
+			}
+			echo ($stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update."\r\n");	//Outputting Stats
 		}
-		$stats_hour = stats_hour();
-		if ($stats_hour == false) {
-			$stats_hour = '0';
-		}
-		$stats_update = stats_update();
-		if ($stats_update == false) {
-			$stats_update = '0';
-		}
-		echo ($stats_total[0]."\r\n".$stats_hour."\r\n".$stats_update."\r\n");	//Outputting Stats
-	}
 //##############Info Of Cache:
-	if ($give_info == true) {
-		stats_write_extended();	//Extended Feature Requests Stats
-		$info_output_detailing = 'I|name|'.$this_cache."\r\n";
-		$info_output_detailing .= 'I|ver|'.$just_cache_vs."\r\n";
-		$info_output_detailing .= 'I|gwc-site|'.'http://sourceforge.net/projects/beaconcache/'."\r\n";
-		$info_output_detailing .= 'I|open-source|'.'1'."\r\n";
-		if ($personal_active == true) {
-			if ($nickname == true) {
-				$info_output_detailing .= 'I|maintainer|'.$nickname."\r\n";
+		if ($give_info == true) {
+			stats_write_extended();	//Extended Feature Requests Stats
+			$info_output_detailing = 'I|name|'.$this_cache."\r\n";
+			$info_output_detailing .= 'I|ver|'.$just_cache_vs."\r\n";
+			$info_output_detailing .= 'I|gwc-site|'.'http://sourceforge.net/projects/beaconcache/'."\r\n";
+			$info_output_detailing .= 'I|open-source|'.'1'."\r\n";
+			if ($personal_active == true) {
+				if ($nickname == true) {
+					$info_output_detailing .= 'I|maintainer|'.$nickname."\r\n";
+				}
+				if ($email == true) {
+					$info_output_detailing .= 'I|maintainer|email|'.$email."\r\n";
+				}
+				if ($sitenamer == true) {
+					$info_output_detailing .= 'I|maintainer-site|'.$sitenamer."\r\n";
+				}
 			}
-			if ($email == true) {
-				$info_output_detailing .= 'I|maintainer|email|'.$email."\r\n";
-			}
-			if ($sitenamer == true) {
-				$info_output_detailing .= 'I|maintainer-site|'.$sitenamer."\r\n";
-			}
+			echo($info_output_detailing);
 		}
-		echo($info_output_detailing);
-	}
 //##############Support Of Cache:
-	if ($add_support == true) {
-		stats_write_extended();	//Extended Feature Requests Stats
-		if ($g1_callout == true) {
-			$supp_output_detailing = 'I|support|'.$g1_callout."\r\n";
-		}
-		if ($g2_callout == true) {
-			$supp_output_detailing .= 'I|support|'.$g2_callout."\r\n";
-		}
-		if ($kad_callout == true) {
-			$supp_output_detailing .= 'I|support|'.$kad_callout."\r\n";
-		}
-		if ($other_nets_callout == true) {
-			foreach($other_networks as $other_net_known) {
-				$supp_output_detailing .= 'I|support|'.$other_net_known."\r\n";
+		if ($add_support == true) {
+			stats_write_extended();	//Extended Feature Requests Stats
+			if ($g1_callout == true) {
+				$supp_output_detailing = 'I|support|'.$g1_callout."\r\n";
 			}
+			if ($g2_callout == true) {
+				$supp_output_detailing .= 'I|support|'.$g2_callout."\r\n";
+			}
+			if ($kad_callout == true) {
+				$supp_output_detailing .= 'I|support|'.$kad_callout."\r\n";
+			}
+			if ($other_nets_callout == true) {
+				foreach($other_networks as $other_net_known) {
+					$supp_output_detailing .= 'I|support|'.$other_net_known."\r\n";
+				}
+			}
+			$supp_output_detailing .= 'I|compression|'.'none'."\r\n";
+			if ($fsockopen_active == true) {
+				$supp_output_detailing .= 'I|url|'.'1'."\r\n";
+			}
+			elseif ($fsockopen_active == false) {
+				$supp_output_detailing .= 'I|url|'.'0'."\r\n";
+			}
+			$supp_output_detailing .= 'I|uhc|'.'0'."\r\n";
+			$supp_output_detailing .= 'I|ukhl|'.'0'."\r\n";
+			echo($supp_output_detailing);
 		}
-		$supp_output_detailing .= 'I|compression|'.'none'."\r\n";
-		if ($fsockopen_active == true) {
-			$supp_output_detailing .= 'I|url|'.'1'."\r\n";
-		}
-		elseif ($fsockopen_active == false) {
-			$supp_output_detailing .= 'I|url|'.'0'."\r\n";
-		}
-		$supp_output_detailing .= 'I|uhc|'.'0'."\r\n";
-		$supp_output_detailing .= 'I|ukhl|'.'0'."\r\n";
-		echo($supp_output_detailing);
 	}
 //WTF - Incomplete Request... :P
 	if ($hostfile == false && $urlfile == false && $do_request == false && $statfile == false && $do_ping == false && $give_info == false && $add_support == false && $ping == false) {
