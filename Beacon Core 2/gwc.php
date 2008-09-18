@@ -105,6 +105,9 @@ class gwc {
 		}
 		elseif ($this->gwc_variables['cluster'] || $this->gwc_variables['x_leaves']) {
 			$this->spec = 2;
+			if (this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false) {
+				$this->warn[] = 'Improper Request';
+			}
 		}
 	}
 }
