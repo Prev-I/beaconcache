@@ -78,9 +78,15 @@ class gwc {
 			$this->warn[] = 'Client Name Required';
 		}
 		elseif (strlen($this->gwc_variables['client']) <= 4) {
-			if ($this->gwc_variables['version'] === false) {
+			if (strlen($this->gwc_variables['client']) < 4) {
+				$this->warn[] = 'Improper Client Name';
+			}
+			elseif ($this->gwc_variables['version'] === false) {
 				$this->warn[] = 'Version Number Required';
 			}
+		}
+		elseif (strlen($this->gwc_variables['client']) > 20) {
+			$this->warn[] = 'Improper Client Name';
 		}
 		if ($this->gwc_variables['net'] === false) {
 			$this->gwc_variables['net'] = 'gnutella';
