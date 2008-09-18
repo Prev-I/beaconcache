@@ -28,6 +28,7 @@ class gwc {
 	const CACHE_VERSION = '0.1.0';
 	const CACHE_VENDOR = 'BCII';
 	function __construct() {
+		gwc::server_variables();
 		gwc::get_vars();
 		gwc::process_variables();
 		gwc::specification();
