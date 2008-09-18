@@ -7,8 +7,6 @@ class sql {
 }
 class gwc {
 	public $externals;
-	public $fspec;
-	public $lspec;
 	public $spec;
 	public $warn;
 	public $error;
