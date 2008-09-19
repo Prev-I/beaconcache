@@ -1,22 +1,4 @@
 <?php
-class flatfile {
-}
-class shared_mem {
-}
-class sql {
-}
-class banning {
-	function __construct() {
-		banning::ip();
-	}
-	private function ip() {
-		
-	}
-	private function url() {
-	}
-	public function track() {
-	}
-}
 class gwc {
 	public $externals;
 	public $spec;
@@ -121,6 +103,24 @@ class gwc {
 				$this->warn[] = 'Improper Request';
 			}
 		}
+	}
+	public function process_request() {
+		if ($this->spec == 1) {
+			$this->proto_1();
+		}
+		elseif ($this->spec == 2) {
+			$this->proto_2();
+		}
+		else {
+			$this->web_front();
+		}
+	}
+	public function proto_1() {
+	}
+	public function proto_2() {
+	}
+	public function web_front() {
+		echo('<b>Beacon Cache Core II</b> - Coming Soon!');
 	}
 }
 $main = new gwc();
