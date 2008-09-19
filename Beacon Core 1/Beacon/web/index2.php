@@ -81,7 +81,7 @@ function replace_code($name) {
 	$name = str_ireplace('TEST BCON' , 'GWC / <a href="http://sourceforge.net/projects/beaconcache">Beacon Cache</a>', $name);
 	$name = str_ireplace('TESTBazooka' , '<a href="http://www.bazookanetworks.com">Bazooka GWC</a>', $name);
 	$name = str_ireplace('CANN' , 'Cannon', $name);
-	$name = str_ireplace('JGWC' , 'Jums Web Cache', $name);
+	$name = str_ireplace('JGWC' , '<a href="http://www1.mager.org/GWebCache/">Jums Web Cache</a>', $name);
 	$name = str_ireplace('WURM' , '<a href="http://kevogod.trillinux.org/">Wurm Scanner</a>', $name);
 	$name = str_ireplace('BAZK' , 'GWC / <a href="http://www.bazookanetworks.com">Bazooka</a>', $name);
 	$name = str_ireplace('SKLL' , 'GWC / <a href="http://sourceforge.net/projects/skulls/">Skulls</a>', $name);
@@ -100,7 +100,8 @@ function replace_ping_code($name) {
 		$name = substr($name, 0, 32);
 	}
 	//GWC PONG Name Conversion:
-	$name = str_ireplace('PgGWC' , '<a href="http://gwc.monnsta.net/">PgGWC</a>', $name);
+	$name = str_ireplace('Cachechu' , '<a href="http://code.google.com/p/cachechu/">Cachechu</a>', $name);
+	$name = str_ireplace('jumswebcache' , '<a href="http://www1.mager.org/GWebCache/">jumswebcache</a>', $name);
 	$name = str_ireplace('GWebCache' , '<a href="http://www.gnucleus.com/gwebcache/">GWebCache</a>', $name);
 	$name = str_ireplace('PHPGnuCacheII' , '<a href="http://gwcii.sourceforge.net/">PHPGnuCacheII</a>', $name);
 	$name = str_ireplace('Beacon Cache' , '<a href="http://sourceforge.net/projects/beaconcache">Beacon Cache</a>', $name);
