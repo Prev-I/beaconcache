@@ -14,7 +14,6 @@ class gwc {
 		gwc::get_vars();
 		gwc::process_variables();
 		gwc::specification();
-		gwc::process_request();
 	}
 	public function server_variables() {
 		if (isset($_SERVER)) {
@@ -62,55 +61,50 @@ class gwc {
 		}
 	}
 	public function specification() {
-		$this->spec = 1;
-		if ($this->gwc_variables['client'] === false) {
-			$this->warn[] = 'Client Name Required';
-		}
-		elseif (strlen($this->gwc_variables['client']) <= 4) {
-			if (strlen($this->gwc_variables['client']) < 4) {
+		if (isset($this->gwc_variables)) {
+			$this->spec = 1;
+			if ($this->gwc_variables['client'] === false) {
+				$this->warn[] = 'Client Name Required';
+			}
+			elseif (strlen($this->gwc_variables['client']) <= 4) {
+				if (strlen($this->gwc_variables['client']) < 4) {
+					$this->warn[] = 'Improper Client Name';
+				}
+				elseif ($this->gwc_variables['version'] === false) {
+					$this->warn[] = 'Version Number Required';
+				}
+			}
+			elseif (strlen($this->gwc_variables['client']) > 20) {
 				$this->warn[] = 'Improper Client Name';
 			}
-			elseif ($this->gwc_variables['version'] === false) {
-				$this->warn[] = 'Version Number Required';
+			if ($this->gwc_variables['net'] === false) {
+				$this->gwc_variables['net'] = 'gnutella';
 			}
-		}
-		elseif (strlen($this->gwc_variables['client']) > 20) {
-			$this->warn[] = 'Improper Client Name';
-		}
-		if ($this->gwc_variables['net'] === false) {
-			$this->gwc_variables['net'] = 'gnutella';
-		}
-		else {
-			$this->spec = 2;
-		}
-		if ($this->gwc_variables['get']) {
-			$this->spec = 2;
-		}
-		elseif ($this->gwc_variables['info']) {
-			$this->spec = 2;
-		}
-		elseif ($this->gwc_variables['support']) {
-			$this->spec = 2;
-		}
-		if ($this->gwc_variables['update']) {
-			$this->spec = 2;
-			if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false) {
-				$this->warn[] = 'Improper Update';
+			else {
+				$this->spec = 2;
 			}
-		}
-		elseif ($this->gwc_variables['cluster'] || $this->gwc_variables['x_leaves']) {
-			$this->spec = 2;
-			if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false) {
-				$this->warn[] = 'Improper Request';
+			if ($this->gwc_variables['get']) {
+				$this->spec = 2;
 			}
-		}
-	}
-	public function process_request() {
-		if ($this->spec == 1) {
-			$this->proto_1();
-		}
-		elseif ($this->spec == 2) {
-			$this->proto_2();
+			elseif ($this->gwc_variables['info']) {
+				$this->spec = 2;
+			}
+			elseif ($this->gwc_variables['support']) {
+				$this->spec = 2;
+			}
+			if ($this->gwc_variables['update']) {
+				$this->spec = 2;
+				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false) {
+					$this->warn[] = 'Improper Update';
+				}
+			}
+			elseif ($this->gwc_variables['cluster'] || $this->gwc_variables['x_leaves']) {
+				$this->spec = 2;
+				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false) {
+					$this->warn[] = 'Improper Request';
+				}
+			}
+			($this->spec == 1) ? $this->proto_1() : $this->proto_2();
 		}
 		else {
 			$this->web_front();
