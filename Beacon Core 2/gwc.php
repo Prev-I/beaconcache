@@ -14,7 +14,7 @@ class gwc {
 		gwc::get_vars();
 		gwc::process_variables();
 		gwc::specification();
-		gwwc::process_request();
+		gwc::process_request();
 	}
 	public function server_variables() {
 		if (isset($_SERVER)) {
