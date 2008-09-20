@@ -101,8 +101,8 @@ function replace_ping_code($name) {
 	}
 	//GWC PONG Name Conversion:
 	$name = str_ireplace('Cachechu' , '<a href="http://code.google.com/p/cachechu/">Cachechu</a>', $name);
-	$name = str_ireplace('jumswebcache' , '<a href="http://www1.mager.org/GWebCache/">jumswebcache</a>', $name);
 	$name = str_ireplace('GWebCache' , '<a href="http://www.gnucleus.com/gwebcache/">GWebCache</a>', $name);
+	$name = str_ireplace('jumswebcache' , '<a href="http://www1.mager.org/GWebCache/">jumswebcache</a>', $name);
 	$name = str_ireplace('PHPGnuCacheII' , '<a href="http://gwcii.sourceforge.net/">PHPGnuCacheII</a>', $name);
 	$name = str_ireplace('Beacon Cache' , '<a href="http://sourceforge.net/projects/beaconcache">Beacon Cache</a>', $name);
 	$name = str_ireplace('Bazooka' , '<a href="http://www.bazookanetworks.com">Bazooka</a>', $name);
