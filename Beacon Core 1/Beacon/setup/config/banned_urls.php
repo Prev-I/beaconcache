@@ -16,6 +16,21 @@ $banned_urls[] = 'http://gwc.snack-donation.com/skulls.php';
 $banned_urls[] = 'http://invalidsubdomain.toddenrentieren.net/gcache.php';
 $banned_urls[] = 'http://home.no.net/dforsb/gnet/index.php';
 $banned_urls[] = 'http://e.sears.com/a/tA-lvD$AM$zVoAOVOWAAMHVT7Lx/sear63';
+$banned_urls[] = 'http://t.az.is.teh.r0x0r.gtkg.de/';
+$banned_urls[] = 'http://overbeer.ghostwhitecrab.de/';
+$banned_urls[] = 'http://gwc1.nouiz.org/servlet/GWebCache/req';
+$banned_urls[] = 'http://www.andi-benni-mexz-carly-pfunds-tobadill.dr.ag/';
+$banned_urls[] = 'http://www.melissazone.com/gwebcache/gcache.php';
+$banned_urls[] = 'http://www.ryannet.net/gwebcache/gcache.php';
+$banned_urls[] = 'http://geocities.com/prae2rian/GNUTELLA.net';
+$banned_urls[] = 'http://www.markus-wolf-home.de/GWebCache/gcache.php';
+$banned_urls[] = 'http://dr-ag-dr-ag-dr-op.dr.ag/skulls.php';
+$banned_urls[] = 'http://torrent.delvedown.com/cgi-bin/perlgcache.cgi';
+$banned_urls[] = 'http://gwc2.mycroft.at/bazooka.php';
+$banned_urls[] = 'http://www.gamerspage.com/lynn.asp';
+$banned_urls[] = 'http://www.la-forza.com/gnucache/gcache.php';
+$banned_urls[] = 'http://www.zadox.com/gwebcache';
+$banned_urls[] = 'http://www.iwolfnet.com/gcache/gcache.asp';
 //To add a banned URL, just add a $banned_urls[] = ""; on a separate line
 // and fill in the target network name between the "".
 ?>
