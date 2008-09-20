@@ -5,20 +5,19 @@
 ////////Blocking Browser Updates(IE, Firefox, etc.):
 function browser_check($user_gnut_agent) {
 	$name_browsed = false;
-	$user_find = stristr($user_gnut_agent, 'mozilla');
-	$user_find2 = stristr($user_gnut_agent, 'gecko');
-	$user_find3 = stristr($user_gnut_agent, 'MSIE');
-	$user_find4 = stristr($user_gnut_agent, 'windows');
-	$user_find5 = stristr($user_gnut_agent, 'firefox');
-	$user_find6 = stristr($user_gnut_agent, 'opera');
-	$user_find7 = stristr($user_gnut_agent, 'blankuseragent');
-	$user_exception = strpos($user_gnut_agent, 'Mozilla/4.0');	//GnucDNA User-Agent (Found comment in GnucDNA's GnuCache.cpp: "Get past blocking some "universities" do")
-	if ($user_find == true || $user_find2 == true || $user_find3 == true || $user_find4 == true || $user_find5 == true || $user_find6 == true || $user_find7 == true) {
-		if ($user_exception === false) {
-			return true;	//Browser detected - no IP updates allowed
+	$user_find = stripos($user_gnut_agent, 'mozilla');
+	$user_find2 = stripos($user_gnut_agent, 'gecko');
+	$user_find3 = stripos($user_gnut_agent, 'MSIE');
+	$user_find4 = stripos($user_gnut_agent, 'windows');
+	$user_find5 = stripos($user_gnut_agent, 'firefox');
+	$user_find6 = stripos($user_gnut_agent, 'opera');
+	$user_find7 = strpos($user_gnut_agent, 'blankuseragent');
+	if ($user_find !== false || $user_find2 !== false || $user_find3 !== false || $user_find4 !== false || $user_find5 !== false || $user_find6 !== false || $user_find7 !== false) {
+		if ($user_gnut_agent == 'Mozilla/4.0') {
+			return false;	//GnucDNA Workaround - GnucDNA User-Agent (Found comment in GnucDNA's GnuCache.cpp: "Get past blocking some "universities" do")
 		}
 		else {
-			return false;	//GnucDNA Workaround
+			return true;	//Browser detected - no IP updates allowed
 		}
 	}
 	else {
@@ -55,16 +54,16 @@ if ($client == false && $cache_spec != 'none') {
 }
 ////////Validating URL Against Local Addresses:
 if ($cache_url_inprocessing == true) {
-	if (strstr($cache_url_inprocessing, '0.0.0.0') == true) {
+	if (strpos($cache_url_inprocessing, '0.0.0.0') !== false) {
 		$null_that_url = true;
 	}
-	elseif (strstr($cache_url_inprocessing, '127.0.0.1') == true) {
+	elseif (strpos($cache_url_inprocessing, '127.0.0.1') !== false) {
 		$null_that_url = true;
 	}
-	elseif (stristr($cache_url_inprocessing, 'localhost') == true) {
+	elseif (stripos($cache_url_inprocessing, 'localhost') !== false) {
 		$null_that_url = true;
 	}
-	elseif (strstr($cache_url_inprocessing, '192.168.') == true) {
+	elseif (strpos($cache_url_inprocessing, '192.168.') !== false) {
 		$null_that_url = true;
 	}
 	else {
@@ -87,7 +86,7 @@ if ($cache_url_inprocessing == true) {
 		}
 	}
 ////////Validating URL Against Acceptable Protocols:
-	if (stripos($cache_url_inprocessing, 'http') === false || $banned_url_now == true) {
+	if (stripos($cache_url_inprocessing, 'http') !== 0 || $banned_url_now == true) {
 		save_warning();
 		header('Content-Type: text/plain');	
 		if ($cache_spec == '2') {
