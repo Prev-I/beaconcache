@@ -153,12 +153,7 @@ if ($cache_spec == '2') {
 					$for_realz = true;
 				}
 //URL Connection Test:
-				if (stripos($cache_url_inprocessing, 'nyud.net') == true) {
-					$c_count++;																//nyud.net NOT allowed: Not a direct gwc link!
-					$existed_alittle = true;
-					$no_connecting = true;
-				}
-				if (strpos($cache_url_inprocessing, 'http://') === 0) {
+				if (stripos($cache_url_inprocessing, 'http://') === 0) {
 					$cache_url_arr = explode('://', $cache_url_inprocessing);
 				}
 				else {

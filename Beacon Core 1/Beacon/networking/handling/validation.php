@@ -79,6 +79,10 @@ if ($cache_url_inprocessing == true) {
 					$banned_url_now = true;
 					break;
 				}
+				elseif (stripos($cache_url_inprocessing, 'nyud.net') !== false) {
+					$banned_url_now = true;
+					break;
+				}
 			}
 		}
 	}
