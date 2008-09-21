@@ -24,21 +24,6 @@ function browser_check($user_gnut_agent) {
 		return false;		//No browser detected :)
 	}
 }
-$browser_decider = browser_check($user_agent_super_glob);
-if ($browser_decider == true && $local_override == false && $block_browser_header_active == true) {
-	if ($ip_inprocessing == true) {
-		save_warning();
-		header('Content-Type: text/plain');	
-		if ($cache_spec == '2') {
-			log_major($log_size_split, $log_major_active, 'WEB BROWSER DETECTED UPDATING IP / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
-			die(output_info('', '', '', '', '', 'bad', 'warning', 'browser', '', ''));
-		}
-		elseif ($cache_spec == '1') {
-			log_major($log_size_split, $log_major_active, 'WEB BROWSER DETECTED UPDATING IP / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$which_client_ban.' / USER-AGENT: '.$user_agent_super_glob);
-			die(output_info_old('', '', '', 'bad', 'warning', 'browser'));
-		}
-	}
-}
 ////////Client Variable Judgement:
 if ($client == false && $cache_spec != 'none') {
 	save_warning();
@@ -50,6 +35,21 @@ if ($client == false && $cache_spec != 'none') {
 	elseif ($cache_spec == '1') {
 		log_major($log_size_split, $log_major_active, 'Missing Client Name / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / USER-AGENT: '.$user_agent_super_glob);
 		die(output_info_old('', '', '', 'bad', 'warning', 'cli_missing'));
+	}
+}
+$browser_decider = browser_check($user_agent_super_glob);
+if ($browser_decider == true && $local_override == false && $block_browser_header_active == true) {
+	if ($ip_inprocessing == true) {
+		save_warning();
+		header('Content-Type: text/plain');	
+		if ($cache_spec == '2') {
+			log_major($log_size_split, $log_major_active, 'WEB BROWSER DETECTED UPDATING IP / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$client.(($version == true) ? $version : '').' / USER-AGENT: '.$user_agent_super_glob);
+			die(output_info('', '', '', '', '', 'bad', 'warning', 'browser', '', ''));
+		}
+		elseif ($cache_spec == '1') {
+			log_major($log_size_split, $log_major_active, 'WEB BROWSER DETECTED UPDATING IP / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given IP: '.$ip_inprocessing.' / VENDOR CODE: '.$client.(($version == true) ? $version : '').' / USER-AGENT: '.$user_agent_super_glob);
+			die(output_info_old('', '', '', 'bad', 'warning', 'browser'));
+		}
 	}
 }
 ////////Validating URL Against Local Addresses:
