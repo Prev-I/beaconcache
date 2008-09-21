@@ -1,4 +1,10 @@
 <?php
+class data_manage {
+}
+class files {
+}
+class sql {
+}
 class spec1 {
 	public $runtime;
 	public $execute;
@@ -46,8 +52,7 @@ class spec2 {
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip']) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url']) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
-		if ($this->runtime->gwc_variables['get']) {	$this->hosts();	}
-		if ($this->runtime->gwc_variables['get']) {	$this->urls();	}
+		if ($this->runtime->gwc_variables['get']) {	$this->hosts(); $this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 	}
 	public function ping() {
