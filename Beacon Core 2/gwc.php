@@ -198,7 +198,7 @@ class gwc {
 		$handle_spec1 = new spec1($this);
 	}
 	public function proto_2() {
-		//$handle_spec2 = new spec2($this);
+		$handle_spec2 = new spec2($this);
 	}
 	public function web_front() {
 		echo('<b>Beacon Cache Core II</b> - Coming Soon!');
