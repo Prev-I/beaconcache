@@ -13,6 +13,7 @@ class spec1 {
 		spec1::decide();
 	}
 	public function decide() {
+		if (isset($this->runtime->warn)) {	die($this->warn());	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip']) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url']) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
@@ -40,6 +41,11 @@ class spec1 {
 		if (isset($this->execute['ok']) == false) { echo("OK\r\n"); };
 		$this->execute['ok'] = true;
 	}
+	public function warn() {
+		foreach ($this->runtime->warn as $warned) {
+			echo('WARNING: '.$warned."\r\n");
+		}
+	}
 }
 class spec2 {
 		public $runtime;
@@ -49,6 +55,7 @@ class spec2 {
 		spec2::decide();
 	}
 	public function decide() {
+		if (isset($this->runtime->warn)) {	die($this->warn());	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip']) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url']) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
@@ -74,6 +81,11 @@ class spec2 {
 	public function cache_url($url) {
 		if (isset($this->execute['ok']) == false) { echo("I|update|OK\r\n"); };
 		$this->execute['ok'] = true;
+	}
+	public function warn() {
+		foreach ($this->runtime->warn as $warned) {
+			echo('I|WARNING|'.$warned."\r\n");
+		}
 	}
 }
 class gwc {
