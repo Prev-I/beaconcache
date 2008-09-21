@@ -36,7 +36,39 @@ class spec1 {
 	}
 }
 class spec2 {
-	function __construct() {
+		public $runtime;
+	public $execute;
+	function __construct($runtime) {
+		$this->runtime = $runtime;
+		spec2::decide();
+	}
+	public function decide() {
+		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
+		if ($this->runtime->gwc_variables['ip']) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
+		if ($this->runtime->gwc_variables['url']) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
+		if ($this->runtime->gwc_variables['get']) {	$this->hosts();	}
+		if ($this->runtime->gwc_variables['get']) {	$this->urls();	}
+		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
+	}
+	public function ping() {
+		echo('I|pong|'.gwc::CACHE_NAME.' '.gwc::CACHE_VERSION."\r\n");
+	}
+	public function hosts() {
+		echo("H|0.0.0.0:0\r\n");
+	}
+	public function urls() {
+		echo('U|http://'.$this->runtime->env_variables['url']."\r\n");
+	}
+	public function stats() {
+	}
+	public function cache_host($ip) {
+		if (isset($this->execute['ok']) == false) { echo("I|update|OK\r\n"); };
+		$this->execute['ok'] = true;
+		
+	}
+	public function cache_url($url) {
+		if (isset($this->execute['ok']) == false) { echo("I|update|OK\r\n"); };
+		$this->execute['ok'] = true;
 	}
 }
 class gwc {
