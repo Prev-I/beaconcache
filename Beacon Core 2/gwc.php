@@ -1,4 +1,44 @@
 <?php
+class spec1 {
+	public $runtime;
+	public $execute;
+	function __construct($runtime) {
+		$this->runtime = $runtime;
+		spec1::decide();
+	}
+	public function decide() {
+		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
+		if ($this->runtime->gwc_variables['ip']) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
+		if ($this->runtime->gwc_variables['url']) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
+		if ($this->runtime->gwc_variables['hostfile']) {	$this->hosts();	}
+		if ($this->runtime->gwc_variables['urlfile']) {	$this->urls();	}
+		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
+	}
+	public function ping() {
+		echo('PONG '.gwc::CACHE_NAME.' '.gwc::CACHE_VERSION."\r\n");
+	}
+	public function hosts() {
+		echo("0.0.0.0:0\r\n");
+	}
+	public function urls() {
+		echo('http://'.$this->runtime->env_variables['url']."\r\n");
+	}
+	public function stats() {
+	}
+	public function cache_host($ip) {
+		if (isset($this->execute['ok']) == false) { echo("OK\r\n"); };
+		$this->execute['ok'] = true;
+		
+	}
+	public function cache_url($url) {
+		if (isset($this->execute['ok']) == false) { echo("OK\r\n"); };
+		$this->execute['ok'] = true;
+	}
+}
+class spec2 {
+	function __construct() {
+	}
+}
 class gwc {
 	public $externals;
 	public $spec;
@@ -22,6 +62,7 @@ class gwc {
 			(isset($_SERVER['HTTP_USER_AGENT'])) ? $this->env_variables['user_agent'] = $_SERVER['HTTP_USER_AGENT'] : $this->env_variables['user_agent'] = false;
 			(isset($_SERVER['SERVER_NAME'])) ? $this->env_variables['server_name'] = $_SERVER['SERVER_NAME'] : (($_SERVER['SERVER_HOST']) ? $this->env_variables['server_name'] = $_SERVER['SERVER_HOST'] : die('ERROR: Server name not detected!'));
 			(isset($_SERVER['PHP_SELF'])) ? ($this->env_variables['url'] = $this->env_variables['server_name'].(($this->env_variables['port'] != 80) ? ':'.$this->env_variables['port'] : '').$_SERVER['PHP_SELF']) : die('ERROR: File directory reference not detected!');
+			(isset($_SERVER['HTTP_X_FORWARDED_FOR'])) ? $this->env_variables['give_rem_ip'] = $_SERVER['HTTP_X_FORWARDED_FOR'] : $this->env_variables['give_rem_ip'] = $this->env_variables['client_ip'];
 		}
 		else {
 			die('ERROR: Environment variables missing!');
@@ -38,9 +79,9 @@ class gwc {
 	public function process_variables() {
 		if (isset($this->externals)) {
 			(isset($this->externals['url'])) ? $this->gwc_variables['url'] = $this->externals['url'] : $this->gwc_variables['url'] = false;
-			(isset($this->externals['url1'])) ? $this->gwc_variables['url'] = $this->externals['url1'] : $this->gwc_variables['url'] = false;
+			(isset($this->externals['url1'])) ? $this->gwc_variables['url'] = $this->externals['url1'] : $this->gwc_variables['url1'] = false;
 			(isset($this->externals['ip'])) ? $this->gwc_variables['ip'] = $this->externals['ip'] : $this->gwc_variables['ip'] = false;
-			(isset($this->externals['ip1'])) ? $this->gwc_variables['ip'] = $this->externals['ip1'] : $this->gwc_variables['ip'] = false;
+			(isset($this->externals['ip1'])) ? $this->gwc_variables['ip'] = $this->externals['ip1'] : $this->gwc_variables['ip1'] = false;
 			(isset($this->externals['client'])) ? $this->gwc_variables['client'] = $this->externals['client'] : $this->gwc_variables['client'] = false;
 			(isset($this->externals['version'])) ? $this->gwc_variables['version'] = $this->externals['version'] : $this->gwc_variables['version'] = false;
 			(isset($this->externals['net'])) ? $this->gwc_variables['net'] = $this->externals['net'] : $this->gwc_variables['net'] = false;
@@ -109,15 +150,23 @@ class gwc {
 					$this->warn[] = 'Improper Request';
 				}
 			}
+			$this->headers();
 			($this->spec == 1) ? $this->proto_1() : $this->proto_2();
 		}
 		else {
 			$this->web_front();
 		}
 	}
+	public function headers() {
+		header('Content-Type: text/plain');
+		header('X-Remote-IP: '.$this->env_variables['give_rem_ip']);
+		header('X-GWC-URL: '.$this->env_variables['url']);
+	}
 	public function proto_1() {
+		$handle_spec1 = new spec1($this);
 	}
 	public function proto_2() {
+		//$handle_spec2 = new spec2($this);
 	}
 	public function web_front() {
 		echo('<b>Beacon Cache Core II</b> - Coming Soon!');
