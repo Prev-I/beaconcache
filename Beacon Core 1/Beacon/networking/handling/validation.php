@@ -71,6 +71,7 @@ if ($cache_url_inprocessing == true) {
 	}
 	include 'setup/config/banned_urls.php';
 	$banned_url_now = false;
+	//Permanently Banned URLs:
 	if (is_array($banned_urls) == true) {
 		foreach ($banned_urls as $banned_url_each) {
 			if ($banned_url_each != '') {
@@ -78,12 +79,12 @@ if ($cache_url_inprocessing == true) {
 					$banned_url_now = true;
 					break;
 				}
-				elseif (stripos($cache_url_inprocessing, 'nyud.net') !== false) {
-					$banned_url_now = true;
-					break;
-				}
 			}
 		}
+	}
+	//nyud.net based-URLs Banned:
+	if (stripos($cache_url_inprocessing, 'nyud.net') !== false) {
+		$banned_url_now = true;
 	}
 ////////Validating URL Against Acceptable Protocols:
 	if (stripos($cache_url_inprocessing, 'http') !== 0 || $banned_url_now == true) {
