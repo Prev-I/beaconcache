@@ -260,7 +260,7 @@ class gwc {
 	public function headers() {
 		header('Content-Type: text/plain');
 		header('X-Remote-IP: '.$this->env_variables['give_rem_ip']);
-		header('X-GWC-URL: '.$this->env_variables['url']);
+		header('X-GWC-URL: http://'.$this->env_variables['url']);
 	}
 	public function proto_1() {
 		$handle_spec1 = new spec1($this);
