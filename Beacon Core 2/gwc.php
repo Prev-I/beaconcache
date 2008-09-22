@@ -5,6 +5,40 @@ class files {
 }
 class sql {
 }
+class update {
+	public $info;
+	public $success;
+	public $warnings;
+	function __construct($info, $type) {
+		$this->info = $info;
+		$this->success = false;
+		$this->warnings = array();
+		switch ($type) {
+			case 'ip':
+				$this->ip_validate();
+				break;
+			case 'url':
+				$this->url_validate();
+				break;
+		}
+	}
+	public function ip_validate() {
+		if (strlen($this->info->gwc_variables['ip']) > 8) {
+			$this->success = true;
+		}
+		else {
+			$this->warnings[] = 'Invalid IP';
+		}
+	}
+	public function url_validate() {
+		if (strlen($this->info->gwc_variables['url']) > 10) {
+			$this->success = true;
+		}
+		else {
+			$this->warnings[] = 'Invalid URL';
+		}
+	}
+}
 class spec1 {
 	public $runtime;
 	public $execute;
@@ -13,10 +47,10 @@ class spec1 {
 		spec1::decide();
 	}
 	public function decide() {
-		if (isset($this->runtime->warn)) {	die($this->warn());	}
+		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
-		if ($this->runtime->gwc_variables['ip']) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
-		if ($this->runtime->gwc_variables['url']) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
+		if ($this->runtime->gwc_variables['ip']) {	$this->cache_host();	}
+		if ($this->runtime->gwc_variables['url']) {	$this->cache_url();	}
 		if ($this->runtime->gwc_variables['hostfile']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile']) {	$this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
@@ -32,30 +66,36 @@ class spec1 {
 	}
 	public function stats() {
 	}
-	public function cache_host($ip) {
+	public function cache_host() {
+		$update_host = new update($this->runtime, 'ip');
 		if (isset($this->execute['ok']) == false) { echo("OK\r\n"); };
 		$this->execute['ok'] = true;
-		
+		if ($update_host->success == false) {
+			$this->warn($update_host->warnings);
+		}
 	}
-	public function cache_url($url) {
+	public function cache_url() {
+		$update_url = new update($this->runtime, 'url');
 		if (isset($this->execute['ok']) == false) { echo("OK\r\n"); };
-		$this->execute['ok'] = true;
+		if ($update_url->success == false) {
+			$this->warn($update_url->warnings);
+		}
 	}
-	public function warn() {
-		foreach ($this->runtime->warn as $warned) {
+	public function warn($warnings) {
+		foreach ($warnings as $warned) {
 			echo('WARNING: '.$warned."\r\n");
 		}
 	}
 }
 class spec2 {
-		public $runtime;
+	public $runtime;
 	public $execute;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		spec2::decide();
 	}
 	public function decide() {
-		if (isset($this->runtime->warn)) {	die($this->warn());	}
+		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip']) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url']) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
@@ -74,17 +114,28 @@ class spec2 {
 	public function stats() {
 	}
 	public function cache_host($ip) {
-		if (isset($this->execute['ok']) == false) { echo("I|update|OK\r\n"); };
-		$this->execute['ok'] = true;
+		$update_host = new update($this->runtime, 'ip');
+		if ($update_host->success == true) {
+			if (isset($this->execute['ok']) == false) { echo("I|update|OK\r\n"); };
+			$this->execute['ok'] = true;
+		}
+		else {
+			$this->warn($update_host->warnings, 'update|OK|');
+		}
 		
 	}
 	public function cache_url($url) {
-		if (isset($this->execute['ok']) == false) { echo("I|update|OK\r\n"); };
-		$this->execute['ok'] = true;
+		$update_url = new update($this->runtime, 'url');
+		if ($update_url->success == true) {
+			if (isset($this->execute['ok']) == false) { echo("I|update|OK\r\n"); };
+		}
+		else {
+			$this->warn($update_url->warnings, 'update|OK|');
+		}
 	}
-	public function warn() {
-		foreach ($this->runtime->warn as $warned) {
-			echo('I|WARNING|'.$warned."\r\n");
+	public function warn($warnings, $type=false) {
+		foreach ($warnings as $warned) {
+			echo('I|'.(($type != false) ? $type : '').'WARNING|'.$warned."\r\n");
 		}
 	}
 }
@@ -109,7 +160,7 @@ class gwc {
 			(isset($_SERVER['REMOTE_ADDR'])) ? $this->env_variables['client_ip'] = $_SERVER['REMOTE_ADDR'] : die('ERROR: Remote IP not detected!');
 			(isset($_SERVER['SERVER_PORT'])) ? $this->env_variables['port'] = $_SERVER['SERVER_PORT'] : $this->env_variables['port'] = 80;
 			(isset($_SERVER['HTTP_USER_AGENT'])) ? $this->env_variables['user_agent'] = $_SERVER['HTTP_USER_AGENT'] : $this->env_variables['user_agent'] = false;
-			(isset($_SERVER['SERVER_NAME'])) ? $this->env_variables['server_name'] = $_SERVER['SERVER_NAME'] : (($_SERVER['SERVER_HOST']) ? $this->env_variables['server_name'] = $_SERVER['SERVER_HOST'] : die('ERROR: Server name not detected!'));
+			(isset($_SERVER['SERVER_NAME'])) ? $this->env_variables['server_name'] = $_SERVER['SERVER_NAME'] : ((isset($_SERVER['SERVER_HOST'])) ? $this->env_variables['server_name'] = $_SERVER['SERVER_HOST'] : die('ERROR: Server name not detected!'));
 			(isset($_SERVER['PHP_SELF'])) ? ($this->env_variables['url'] = $this->env_variables['server_name'].(($this->env_variables['port'] != 80) ? ':'.$this->env_variables['port'] : '').$_SERVER['PHP_SELF']) : die('ERROR: File directory reference not detected!');
 			(isset($_SERVER['HTTP_X_FORWARDED_FOR'])) ? $this->env_variables['give_rem_ip'] = $_SERVER['HTTP_X_FORWARDED_FOR'] : $this->env_variables['give_rem_ip'] = $this->env_variables['client_ip'];
 		}
