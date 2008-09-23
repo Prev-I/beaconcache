@@ -68,7 +68,7 @@ class spec1 {
 	}
 	public function cache_host() {
 		$update_host = new update($this->runtime, 'ip');
-		if (isset($this->execute['ok']) == false) { echo("OK\r\n"); };
+		echo("OK\r\n");
 		$this->execute['ok'] = true;
 		if ($update_host->success == false) {
 			$this->warn($update_host->warnings);
@@ -76,7 +76,9 @@ class spec1 {
 	}
 	public function cache_url() {
 		$update_url = new update($this->runtime, 'url');
-		if (isset($this->execute['ok']) == false) { echo("OK\r\n"); };
+		if (isset($this->execute['ok']) == false) {
+			echo("OK\r\n");
+		}
 		if ($update_url->success == false) {
 			$this->warn($update_url->warnings);
 		}
@@ -89,7 +91,6 @@ class spec1 {
 }
 class spec2 {
 	public $runtime;
-	public $execute;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		spec2::decide();
