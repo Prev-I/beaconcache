@@ -27,7 +27,7 @@ class update {
 			$this->success = true;
 		}
 		else {
-			$this->warnings[] = 'Invalid IP';
+			$this->warnings[0] = 'Invalid IP';
 		}
 	}
 	public function url_validate() {
@@ -35,7 +35,7 @@ class update {
 			$this->success = true;
 		}
 		else {
-			$this->warnings[] = 'Invalid URL';
+			$this->warnings[0] = 'Invalid URL';
 		}
 	}
 }
@@ -115,27 +115,16 @@ class spec2 {
 	}
 	public function cache_host($ip) {
 		$update_host = new update($this->runtime, 'ip');
-		if ($update_host->success == true) {
-			if (isset($this->execute['ok']) == false) { echo("I|update|OK\r\n"); };
-			$this->execute['ok'] = true;
-		}
-		else {
-			$this->warn($update_host->warnings, 'update|OK|');
-		}
+		echo('I|update|OK'.(($update_host->success) ? '|HOST|GOOD' : '|HOST|WARNING|BAD|'.$update_host->warnings[0])."\r\n");
 		
 	}
 	public function cache_url($url) {
 		$update_url = new update($this->runtime, 'url');
-		if ($update_url->success == true) {
-			if (isset($this->execute['ok']) == false) { echo("I|update|OK\r\n"); };
-		}
-		else {
-			$this->warn($update_url->warnings, 'update|OK|');
-		}
+		echo('I|update|OK'.(($update_url->success) ? '|URL|GOOD' : '|URL|WARNING|BAD|'.$update_url->warnings[0])."\r\n");
 	}
-	public function warn($warnings, $type=false) {
+	public function warn($warnings) {
 		foreach ($warnings as $warned) {
-			echo('I|'.(($type != false) ? $type : '').'WARNING|'.$warned."\r\n");
+			echo('I|WARNING|'.$warned."\r\n");
 		}
 	}
 }
