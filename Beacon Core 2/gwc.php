@@ -49,8 +49,8 @@ class spec1 {
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
-		if ($this->runtime->gwc_variables['ip']) {	$this->cache_host();	}
-		if ($this->runtime->gwc_variables['url']) {	$this->cache_url();	}
+		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
+		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
 		if ($this->runtime->gwc_variables['hostfile']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile']) {	$this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
@@ -98,8 +98,8 @@ class spec2 {
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
-		if ($this->runtime->gwc_variables['ip']) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
-		if ($this->runtime->gwc_variables['url']) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
+		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
+		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
 		if ($this->runtime->gwc_variables['get']) {	$this->hosts(); $this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 	}
@@ -213,6 +213,13 @@ class gwc {
 			elseif (strlen($this->gwc_variables['client']) > 20) {
 				$this->warn[] = 'Improper Client Name';
 			}
+			if ($this->gwc_variables['bfile']) {
+				$this->gwc_variables['hostfile'] = true;
+				$this->gwc_variables['urlfile'] = true;
+			}
+			elseif ($this->gwc_variables['gwcs']) {
+				$this->gwc_variables['urlfile'] = true;
+			}
 			if ($this->gwc_variables['net'] === false) {
 				$this->gwc_variables['net'] = 'gnutella';
 			}
@@ -234,10 +241,24 @@ class gwc {
 					$this->warn[] = 'Improper Update';
 				}
 			}
-			elseif ($this->gwc_variables['cluster'] || $this->gwc_variables['x_leaves']) {
+			elseif ($this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false) {
 				$this->spec = 2;
 				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false) {
-					$this->warn[] = 'Improper Request';
+					$this->warn[] = 'Improper Update';
+				}
+			}
+			if ($this->gwc_variables['client']) {
+				if ($this->spec == 1) {
+					if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false && $this->gwc_variables['hostfile'] == false &&
+					$this->gwc_variables['urlfile'] == false && $this->gwc_variables['statfile'] == false && $this->gwc_variables['gwcs'] == false && $this->gwc_variables['ping'] == false) {
+						$this->warn[] = 'Incomplete Request';
+					}
+				}
+				elseif ($this->spec == 2) {
+					if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false && $this->gwc_variables['statfile'] == false &&
+					$this->gwc_variables['ping'] == false && $this->gwc_variables['get'] == false && $this->gwc_variables['info'] == false && $this->gwc_variables['support'] == false) {
+						$this->warn[] = 'Incomplete Request';
+					}
 				}
 			}
 			$this->headers();
