@@ -24,10 +24,35 @@ class update {
 	}
 	public function ip_validate() {
 		if (strlen($this->info->gwc_variables['ip']) > 8) {
-			$this->success = true;
+			list($ipv4_no_port, $port) = explode(':', $this->info->gwc_variables['ip']);
+			$ipv4 = explode('.', $ipv4_no_port);
+			if (count($ipv4) == 4) {
+				foreach ($ipv4 as $ipv4_segment) {
+					if (strlen($ipv4_segment) >= 1 && strlen($ipv4_segment) <= 3) {
+						if (ctype_digit($ipv4_segment) === true) {
+							if ($ipv4_segment > 255) {
+								$this->warnings[0] = 'IP numerical segment out-of-bounds';
+								break;
+							}
+						}
+						else {
+							$this->warnings[0] = 'IP numerical segment contains illegal format';
+							break;
+						}
+					}
+					else {
+						$this->warnings[0] = 'IP numerical segment too large';
+						 break;
+					}
+				}
+				(!isset($this->warnings[0])) ? ((strlen($port) >= 1 && strlen($port) <= 5) ? ((ctype_digit($port)) ? (($port >= 1 && $port <= 65535) ? (($ipv4_no_port == $this->info->env_variables['client_ip']) ? $this->success = true :  $this->warnings[0] = 'IP number does not match the IP of the client') : $this->warnings[0] = 'Port number out of bounds') : $this->warnings[0] = 'Port number contains illegal characters') : $this->warnings[0] = 'Illegal length of the port number') : $this->warnings[0] = $this->warnings[0];
+			}
+			else {
+				$this->warnings[0] = 'IP segment count wrong';
+			}
 		}
 		else {
-			$this->warnings[0] = 'Invalid IP';
+			$this->warnings[0] = 'IP too short';
 		}
 	}
 	public function url_validate() {
