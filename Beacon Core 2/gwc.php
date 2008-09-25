@@ -1,5 +1,57 @@
 <?php
+class settings {
+	//Core Settings
+	const CACHE_NAME = 'Beacon Cache';
+	const CACHE_VERSION = '0.1.0';
+	const CACHE_VENDOR = 'BCII';
+	const STORAGE = 'flat';	//types - mysql, flat, postgre
+	const HOSTS_IN = 25;
+	const HOSTS_OUT = 25;
+	const NETWORKS = array('gnutella', 'gnutella2');
+	const WEB_FRONT = true;
+	//Banning:
+	const BANNED = array(
+		'38.107.160',
+		'38.107.161',
+		'38.107.162',
+		'38.107.163',
+		'72.172.87',
+		'72.172.88',
+		'72.172.89',
+		'72.172.90',
+		'72.172.91',
+	);
+	const VENDOR_CODE_BAN = array(
+		'FOXY',
+		'MESH',
+	);
+	const USER_AGENT_BAN = array(
+		'etomi',
+		'360Share',
+		'Shareaza PRO',
+		'WinMX',
+		'MP3Rocket'
+	);
+}
 class data_manage {
+	public $flow;
+	public $ID;
+	public $runtime;
+	function __construct($runtime, $flow, $ID) {
+		$this->ID = $ID;
+		$this->flow = $flow;
+		$this->runtime = $runtime;
+		switch ($this->flow) {
+			case 'up':
+				break;
+			case 'down':
+				break;
+			default:
+				die('ERROR: Data system flow error!');
+		}
+	}
+	public function retrieve() {
+	}
 }
 class files {
 }
@@ -19,8 +71,14 @@ class update {
 				break;
 			case 'url':
 				$this->url_validate();
-				break;
 		}
+	}
+	public function save() {
+		case 'ip':
+			$ip_upline = new data_manage($this->info, 'up', );
+			break;
+		case 'url':
+			$url_upline = new data_manage();
 	}
 	public function ip_validate() {
 		if (strlen($this->info->gwc_variables['ip']) > 8) {
@@ -54,6 +112,7 @@ class update {
 		else {
 			$this->warnings[0] = 'IP too short';
 		}
+		($this->success) ? $this->save('ip') : return;
 	}
 	public function url_validate() {
 		if (strlen($this->info->gwc_variables['url']) > 10) {
@@ -81,7 +140,7 @@ class spec1 {
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 	}
 	public function ping() {
-		echo('PONG '.gwc::CACHE_NAME.' '.gwc::CACHE_VERSION."\r\n");
+		echo('PONG '.settings::CACHE_NAME.' '.settings::CACHE_VERSION."\r\n");
 	}
 	public function hosts() {
 		echo("0.0.0.0:0\r\n");
@@ -129,7 +188,7 @@ class spec2 {
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 	}
 	public function ping() {
-		echo('I|pong|'.gwc::CACHE_NAME.' '.gwc::CACHE_VERSION."\r\n");
+		echo('I|pong|'.settings::CACHE_NAME.' '.settings::CACHE_VERSION."\r\n");
 	}
 	public function hosts() {
 		echo("H|0.0.0.0:0\r\n");
@@ -161,9 +220,6 @@ class gwc {
 	public $error;
 	public $env_variables;
 	public $gwc_variables;
-	const CACHE_NAME = 'Beacon Cache';
-	const CACHE_VERSION = '0.1.0';
-	const CACHE_VENDOR = 'BCII';
 	function __construct() {
 		gwc::server_variables();
 		gwc::get_vars();
