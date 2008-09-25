@@ -7,10 +7,10 @@ class settings {
 	const STORAGE = 'flat';	//types - mysql, flat, postgre
 	const HOSTS_IN = 25;
 	const HOSTS_OUT = 25;
-	const NETWORKS = array('gnutella', 'gnutella2');
 	const WEB_FRONT = true;
+	public $NETWORKS = array('gnutella', 'gnutella2');
 	//Banning:
-	const BANNED = array(
+	public $BANNED = array(
 		'38.107.160',
 		'38.107.161',
 		'38.107.162',
@@ -21,11 +21,11 @@ class settings {
 		'72.172.90',
 		'72.172.91',
 	);
-	const VENDOR_CODE_BAN = array(
+	public $VENDOR_CODE_BAN = array(
 		'FOXY',
 		'MESH',
 	);
-	const USER_AGENT_BAN = array(
+	public $USER_AGENT_BAN = array(
 		'etomi',
 		'360Share',
 		'Shareaza PRO',
@@ -73,12 +73,14 @@ class update {
 				$this->url_validate();
 		}
 	}
-	public function save() {
-		case 'ip':
-			$ip_upline = new data_manage($this->info, 'up', );
-			break;
-		case 'url':
-			$url_upline = new data_manage();
+	public function save($type) {
+		switch ($type) {
+			case 'ip':
+				$ip_upline = new data_manage($this->info, 'up', $this->info->gwc_variables['ip']);
+				break;
+			case 'url':
+				$url_upline = new data_manage($this->info, 'up', $this->info->gwc_variables['url']);
+		}
 	}
 	public function ip_validate() {
 		if (strlen($this->info->gwc_variables['ip']) > 8) {
@@ -112,7 +114,7 @@ class update {
 		else {
 			$this->warnings[0] = 'IP too short';
 		}
-		($this->success) ? $this->save('ip') : return;
+		($this->success) ? $this->save('ip') : $this->success = false;
 	}
 	public function url_validate() {
 		if (strlen($this->info->gwc_variables['url']) > 10) {
@@ -181,7 +183,7 @@ class spec2 {
 	}
 	public function network() {
 		($this->runtime->gwc_variables['net'] === false || $this->runtime->gwc_variables['net'] == 'gnutella1') ? $this->runtime->gwc_variables['net'] = 'gnutella' : $this->runtime->gwc_variables['net'] = $this->runtime->gwc_variables['net'];
-		(array_search($this->runtime->gwc_variables['net'], settings::NETWORKS) === false) ? this->decide() : die('ERROR: Network not supported'."\r\n");
+		(array_search($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) !== false) ? $this->decide() : die('ERROR: Network not supported'."\r\n");
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
@@ -347,6 +349,7 @@ class gwc {
 				}
 			}
 			$this->headers();
+			$this->settings = new settings();
 			($this->spec == 1) ? $this->proto_1() : $this->proto_2();
 		}
 		else {
