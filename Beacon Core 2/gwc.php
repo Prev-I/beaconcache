@@ -19,11 +19,11 @@ class settings {
 		'72.172.88',
 		'72.172.89',
 		'72.172.90',
-		'72.172.91',
+		'72.172.91'
 	);
 	public $VENDOR_CODE_BAN = array(
 		'FOXY',
-		'MESH',
+		'MESH'
 	);
 	public $USER_AGENT_BAN = array(
 		'etomi',
@@ -353,7 +353,7 @@ class gwc {
 			($this->spec == 1) ? $this->proto_1() : $this->proto_2();
 		}
 		else {
-			$this->web_front();
+			(settings::WEB_FRONT) ? $this->web_front() : die('This is '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.'/Core II');
 		}
 	}
 	public function headers() {
