@@ -177,7 +177,11 @@ class spec2 {
 	public $runtime;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
-		spec2::decide();
+		spec2::network();
+	}
+	public function network() {
+		($this->runtime->gwc_variables['net'] === false || $this->runtime->gwc_variables['net'] == 'gnutella1') ? $this->runtime->gwc_variables['net'] = 'gnutella' : $this->runtime->gwc_variables['net'] = $this->runtime->gwc_variables['net'];
+		(array_search($this->runtime->gwc_variables['net'], settings::NETWORKS) === false) ? this->decide() : die('ERROR: Network not supported'."\r\n");
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
