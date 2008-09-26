@@ -53,6 +53,29 @@ class data_manage {
 	public function retrieve() {
 	}
 }
+class client_check {
+	public $runtime;
+	function __construct($runtime) {
+		$this->runtime = $runtime;
+		client_check::bans();
+	}
+	private function bans() {
+		if (isset($this->runtime->BANNED)) {
+			if (array_search($this->runtime->env_variables['client_ip'], $this->runtime->settings->BANNED)) {	$this->runtime->warn[] = 'Banned IP Address';	}
+		}
+		if (isset($this->runtime->VENDOR_CODE_BAN) && isset($this->runtime->gwc_variables['client'])) {
+			if (array_search($this->runtime->gwc_variables['client'], $this->runtime->settings->VENDOR_CODE_BAN)) {	$this->runtime->warn[] = 'Banned Vendor Code';	}
+		}
+		if ($this->runtime->env_variables['user_agent']) {
+			if (isset($this->runtime->USER_AGENT_BAN)) {
+				if (array_search($this->runtime->env_variables['user_agent'], $this->runtime->settings->USER_AGENT_BAN)) {	$this->runtime->warn[] = 'Banned User Agent';	}
+			}
+		}
+		elseif ($this->runtime->gwc_variables['ip']) {
+			$this->runtime->warn[] = 'Clients with no user-agent banned from updating IP addresses';
+		}
+	}
+}
 class files {
 }
 class sql {
@@ -226,6 +249,8 @@ class gwc {
 	public $error;
 	public $env_variables;
 	public $gwc_variables;
+	public $settings;
+	private $bans;
 	function __construct() {
 		gwc::server_variables();
 		gwc::get_vars();
@@ -350,6 +375,7 @@ class gwc {
 			}
 			$this->headers();
 			$this->settings = new settings();
+			$this->bans = new client_check($this);
 			($this->spec == 1) ? $this->proto_1() : $this->proto_2();
 		}
 		else {
