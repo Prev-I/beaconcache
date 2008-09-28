@@ -55,24 +55,27 @@ class data_manage {
 }
 class client_check {
 	public $runtime;
+	public $warn;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		client_check::bans();
 	}
 	private function bans() {
-		if (isset($this->runtime->BANNED)) {
-			if (array_search($this->runtime->env_variables['client_ip'], $this->runtime->settings->BANNED)) {	$this->runtime->warn[] = 'Banned IP Address';	}
+		if (isset($this->runtime->settings->BANNED)) {
+			foreach ($this->runtime->settings->BANNED as $bad_ip) {
+				if ($bad_ip == substr($this->runtime->env_variables['client_ip'], 0, strlen($bad_ip)))	{	$this->warn[] = 'Banned IP Address';	}
+			}
 		}
-		if (isset($this->runtime->VENDOR_CODE_BAN) && isset($this->runtime->gwc_variables['client'])) {
-			if (array_search($this->runtime->gwc_variables['client'], $this->runtime->settings->VENDOR_CODE_BAN)) {	$this->runtime->warn[] = 'Banned Vendor Code';	}
+		if (isset($this->runtime->settings->VENDOR_CODE_BAN) && isset($this->runtime->gwc_variables['client'])) {
+			if (in_array($this->runtime->gwc_variables['client'], $this->runtime->settings->VENDOR_CODE_BAN)) {	$this->warn[] = 'Banned Vendor Code';	}
 		}
 		if ($this->runtime->env_variables['user_agent']) {
-			if (isset($this->runtime->USER_AGENT_BAN)) {
-				if (array_search($this->runtime->env_variables['user_agent'], $this->runtime->settings->USER_AGENT_BAN)) {	$this->runtime->warn[] = 'Banned User Agent';	}
+			if (isset($this->runtime->settings->USER_AGENT_BAN)) {
+				if (in_array($this->runtime->env_variables['user_agent'], $this->runtime->settings->USER_AGENT_BAN)) {	$this->warn[] = 'Banned User Agent';	}
 			}
 		}
 		elseif ($this->runtime->gwc_variables['ip']) {
-			$this->runtime->warn[] = 'Clients with no user-agent banned from updating IP addresses';
+			$this->warn[] = 'Clients with no user-agent banned from updating IP addresses';
 		}
 	}
 }
@@ -206,7 +209,7 @@ class spec2 {
 	}
 	public function network() {
 		($this->runtime->gwc_variables['net'] === false || $this->runtime->gwc_variables['net'] == 'gnutella1') ? $this->runtime->gwc_variables['net'] = 'gnutella' : $this->runtime->gwc_variables['net'] = $this->runtime->gwc_variables['net'];
-		(array_search($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) !== false) ? $this->decide() : die('ERROR: Network not supported'."\r\n");
+		(in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS)) ? $this->decide() : die('ERROR: Network not supported'."\r\n");
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
@@ -214,6 +217,8 @@ class spec2 {
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
 		if ($this->runtime->gwc_variables['get']) {	$this->hosts(); $this->urls();	}
+		else {	if ($this->runtime->gwc_variables['hostfile']) {	$this->hosts();	}
+		if ($this->runtime->gwc_variables['urlfile']) {	$this->urls();	}	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 	}
 	public function ping() {
@@ -367,7 +372,7 @@ class gwc {
 					}
 				}
 				elseif ($this->spec == 2) {
-					if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false && $this->gwc_variables['statfile'] == false &&
+					if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false && $this->gwc_variables['statfile'] == false && $this->gwc_variables['urlfile'] == false && $this->gwc_variables['hostfile'] == false &&
 					$this->gwc_variables['ping'] == false && $this->gwc_variables['get'] == false && $this->gwc_variables['info'] == false && $this->gwc_variables['support'] == false) {
 						$this->warn[] = 'Incomplete Request';
 					}
@@ -376,6 +381,7 @@ class gwc {
 			$this->headers();
 			$this->settings = new settings();
 			$this->bans = new client_check($this);
+			if (isset($this->bans->warn)) {	(isset($this->warn)) ? $this->warn = array_merge($this->warn, $this->bans->warn) : $this->warn = $this->bans->warn;	}
 			($this->spec == 1) ? $this->proto_1() : $this->proto_2();
 		}
 		else {
