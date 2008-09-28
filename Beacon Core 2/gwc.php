@@ -67,11 +67,13 @@ class client_check {
 			}
 		}
 		if (isset($this->runtime->settings->VENDOR_CODE_BAN) && isset($this->runtime->gwc_variables['client'])) {
-			if (in_array($this->runtime->gwc_variables['client'], $this->runtime->settings->VENDOR_CODE_BAN)) {	$this->warn[] = 'Banned Vendor Code';	}
+			foreach ($this->runtime->settings->VENDOR_CODE_BAN as $bad_vendor) {
+				if ($bad_vendor == substr($this->runtime->gwc_variables['client'], 0, strlen($bad_vendor)))	{	$this->warn[] = 'Banned Vendor Code';	}
+			}
 		}
-		if ($this->runtime->env_variables['user_agent']) {
-			if (isset($this->runtime->settings->USER_AGENT_BAN)) {
-				if (in_array($this->runtime->env_variables['user_agent'], $this->runtime->settings->USER_AGENT_BAN)) {	$this->warn[] = 'Banned User Agent';	}
+		if ($this->runtime->env_variables['user_agent'] && isset($this->runtime->settings->USER_AGENT_BAN)) {
+			foreach ($this->runtime->settings->USER_AGENT_BAN as $bad_user_agent) {
+				if ($bad_user_agent == substr($this->runtime->env_variables['user_agent'], 0, strlen($bad_user_agent))) {	$this->warn[] = 'Banned User Agent';	}
 			}
 		}
 		elseif ($this->runtime->gwc_variables['ip']) {
