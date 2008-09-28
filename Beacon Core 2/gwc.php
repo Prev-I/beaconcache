@@ -197,7 +197,7 @@ class spec1 {
 	public $execute;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
-		(is_array($this->runtime->settings->NETWORKS)) ? (in_array('gnutella', $this->runtime->settings->NETWORKS) ? spec1::decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
+		(is_array($this->runtime->settings->NETWORKS)) ? (in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) ? spec1::decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
@@ -367,8 +367,8 @@ class gwc {
 			(isset($this->externals['multi'])) ? $this->gwc_variables['multi'] = true : $this->gwc_variables['multi'] = false;
 			(isset($this->externals['cache'])) ? $this->gwc_variables['cache'] = true : $this->gwc_variables['cache'] = false;
 			(isset($this->externals['update'])) ? $this->gwc_variables['update'] = true : $this->gwc_variables['update'] = false;
-			($this->gwc_variables['url'] || $this->gwc_variables['ip'] || $this->gwc_variables['client'] ||$this->gwc_variables['version'] ||
-			$this->gwc_variables['net'] || $this->gwc_variables['cluster'] || $this->gwc_variables['x_leaves'] || $this->gwc_variables['get'] ||
+			($this->gwc_variables['url'] !== false || $this->gwc_variables['ip'] !== false || $this->gwc_variables['client'] !== false || $this->gwc_variables['version'] !== false ||
+			$this->gwc_variables['net'] !== false || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['get'] ||
 			$this->gwc_variables['hostfile'] || $this->gwc_variables['urlfile'] || $this->gwc_variables['bfile'] || $this->gwc_variables['statfile'] ||
 			$this->gwc_variables['gwcs'] || $this->gwc_variables['ping'] || $this->gwc_variables['info'] || $this->gwc_variables['support'] ||
 			$this->gwc_variables['multi'] || $this->gwc_variables['cache'] || $this->gwc_variables['update']) ? $this->gwc_variables = $this->gwc_variables : $this->gwc_variables = false;
@@ -384,7 +384,7 @@ class gwc {
 				if (strlen($this->gwc_variables['client']) < 4) {
 					$this->warn[] = 'Improper Client Name';
 				}
-				elseif ($this->gwc_variables['version'] === false) {
+				elseif ($this->gwc_variables['version'] === false || strlen($this->gwc_variables['version']) === 0) {
 					$this->warn[] = 'Version Number Required';
 				}
 			}
@@ -400,6 +400,10 @@ class gwc {
 			}
 			if ($this->gwc_variables['net'] === false) {
 				$this->gwc_variables['net'] = 'gnutella';
+			}
+			elseif (strlen($this->gwc_variables['net']) === 0) {
+				$this->gwc_variables['net'] = 'gnutella';
+				$this->spec = 2;
 			}
 			else {
 				$this->spec = 2;
@@ -425,7 +429,7 @@ class gwc {
 					$this->warn[] = 'Improper Update';
 				}
 			}
-			if ($this->gwc_variables['client']) {
+			if ($this->gwc_variables['client'] !== false) {
 				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false && $this->gwc_variables['hostfile'] == false &&
 				$this->gwc_variables['urlfile'] == false && $this->gwc_variables['statfile'] == false && $this->gwc_variables['gwcs'] == false && $this->gwc_variables['ping'] == false &&
 				$this->gwc_variables['get'] == false && $this->gwc_variables['info'] == false && $this->gwc_variables['support'] == false) {
