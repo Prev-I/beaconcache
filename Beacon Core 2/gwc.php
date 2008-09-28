@@ -36,6 +36,9 @@ class settings {
 		'WinMX',
 		'MP3Rocket'
 	);
+	public $NET_SPEC1 = array(
+		'mute'=>'MUTE0.5.1'
+	);
 }
 class data_manage {
 	public $flow;
@@ -406,6 +409,7 @@ class gwc {
 				$this->spec = 2;
 			}
 			else {
+				$this->gwc_variables['net'] = strtolower($this->gwc_variables['net']);
 				$this->spec = 2;
 			}
 			if ($this->gwc_variables['get']) {
@@ -452,6 +456,20 @@ class gwc {
 		header('X-GWC-URL: http://'.$this->env_variables['url']);
 	}
 	public function proto_1() {
+		foreach ($this->settings->NET_SPEC1 as $key=>$value) {
+			if ($this->gwc_variables['client'] !== false) {
+				$joined_vend = $this->gwc_variables['client'];
+				if ($this->gwc_variables['version']) {
+					$joined_vend .= $this->gwc_variables['version'];
+				}
+			}
+			else {
+				break;
+			}
+			if ($joined_vend == $value) {
+				$this->gwc_variables['net'] = $key;
+			}
+		}
 		$handle_spec1 = new spec1($this);
 	}
 	public function proto_2() {
