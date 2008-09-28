@@ -7,6 +7,7 @@ class settings {
 	const STORAGE = 'flat';	//types - mysql, flat, postgre
 	const HOSTS_IN = 25;
 	const HOSTS_OUT = 25;
+	const FSOCKOPEN = true;
 	const WEB_FRONT = true;
 	public $NETWORKS = array('gnutella', 'gnutella2');
 	//Banning:
@@ -158,7 +159,7 @@ class spec1 {
 	public $execute;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
-		spec1::decide();
+		(is_array($this->runtime->settings->NETWORKS)) ? (in_array('gnutella', $this->runtime->settings->NETWORKS) ? spec1::decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
@@ -211,7 +212,7 @@ class spec2 {
 	}
 	public function network() {
 		($this->runtime->gwc_variables['net'] === false || $this->runtime->gwc_variables['net'] == 'gnutella1') ? $this->runtime->gwc_variables['net'] = 'gnutella' : $this->runtime->gwc_variables['net'] = $this->runtime->gwc_variables['net'];
-		(in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS)) ? $this->decide() : die('ERROR: Network not supported'."\r\n");
+		(is_array($this->runtime->settings->NETWORKS)) ? (in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) ? $this->decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
@@ -222,6 +223,8 @@ class spec2 {
 		else {	if ($this->runtime->gwc_variables['hostfile']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile']) {	$this->urls();	}	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
+		if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
+		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
 	}
 	public function ping() {
 		echo('I|pong|'.settings::CACHE_NAME.' '.settings::CACHE_VERSION."\r\n");
@@ -232,8 +235,6 @@ class spec2 {
 	public function urls() {
 		echo('U|http://'.$this->runtime->env_variables['url']."\r\n");
 	}
-	public function stats() {
-	}
 	public function cache_host($ip) {
 		$update_host = new update($this->runtime, 'ip');
 		echo('I|update|OK'.(($update_host->success) ? '|HOST|GOOD' : '|HOST|WARNING|BAD|'.$update_host->warnings[0])."\r\n");
@@ -242,6 +243,26 @@ class spec2 {
 	public function cache_url($url) {
 		$update_url = new update($this->runtime, 'url');
 		echo('I|update|OK'.(($update_url->success) ? '|URL|GOOD' : '|URL|WARNING|BAD|'.$update_url->warnings[0])."\r\n");
+	}
+	public function stats() {
+	}
+	public function extra($type) {
+		switch ($type) {
+			case 'info':
+				echo('I|name|'.settings::CACHE_NAME."\r\n");
+				echo('I|ver|'.settings::CACHE_VERSION."\r\n");
+				echo('I|gwc-site|http://sourceforge.net/projects/beaconcache/'."\r\n");
+				echo('I|open-source|1'."\r\n");
+				break;
+			case 'support':
+				if (is_array($this->runtime->settings->NETWORKS)) {
+					foreach ($this->runtime->settings->NETWORKS as $network) {
+						echo('I|support|'.$network."\r\n");
+					}
+				}
+				echo('I|url|'.((settings::FSOCKOPEN) ? '1' : '0')."\r\n");
+				break;
+		}
 	}
 	public function warn($warnings) {
 		foreach ($warnings as $warned) {
@@ -367,17 +388,10 @@ class gwc {
 				}
 			}
 			if ($this->gwc_variables['client']) {
-				if ($this->spec == 1) {
-					if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false && $this->gwc_variables['hostfile'] == false &&
-					$this->gwc_variables['urlfile'] == false && $this->gwc_variables['statfile'] == false && $this->gwc_variables['gwcs'] == false && $this->gwc_variables['ping'] == false) {
-						$this->warn[] = 'Incomplete Request';
-					}
-				}
-				elseif ($this->spec == 2) {
-					if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false && $this->gwc_variables['statfile'] == false && $this->gwc_variables['urlfile'] == false && $this->gwc_variables['hostfile'] == false &&
-					$this->gwc_variables['ping'] == false && $this->gwc_variables['get'] == false && $this->gwc_variables['info'] == false && $this->gwc_variables['support'] == false) {
-						$this->warn[] = 'Incomplete Request';
-					}
+				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false && $this->gwc_variables['hostfile'] == false &&
+				$this->gwc_variables['urlfile'] == false && $this->gwc_variables['statfile'] == false && $this->gwc_variables['gwcs'] == false && $this->gwc_variables['ping'] == false &&
+				$this->gwc_variables['get'] == false && $this->gwc_variables['info'] == false && $this->gwc_variables['support'] == false) {
+					$this->warn[] = 'Incomplete Request';
 				}
 			}
 			$this->headers();
