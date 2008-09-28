@@ -9,7 +9,10 @@ class settings {
 	const HOSTS_OUT = 25;
 	const FSOCKOPEN = true;
 	const WEB_FRONT = true;
-	public $NETWORKS = array('gnutella', 'gnutella2');
+	public $NETWORKS = array(
+		'gnutella',
+		'gnutella2'
+	);
 	//Banning:
 	public $BANNED = array(
 		'38.107.160',
@@ -147,10 +150,45 @@ class update {
 	}
 	public function url_validate() {
 		if (strlen($this->info->gwc_variables['url']) > 10) {
-			$this->success = true;
+			if (strpos($this->info->gwc_variables['url'], 'http://') === 0) {
+				if (strpos($this->info->gwc_variables['url'], 'nyud.net') === false) {
+					$url_without_http = substr($this->info->gwc_variables['url'], 7);
+					$first_dot = strpos($url_without_http, '.');
+					$first_slash = strpos($url_without_http, '/');
+					if ($first_dot !== false && $first_slash !== false) {
+						if ($first_slash > 3) {
+							if ($first_dot < $first_slash) {
+								$last_slash = strrpos($url_without_http, '/');
+								$last_q_mark = strrpos($url_without_http, '?');
+								if ($last_q_mark === false || $last_slash > $last_q_mark) {
+									$this->success = true;
+								}
+								else {
+									$this->warnings[0] = 'No query string in the URL allowed';
+								}
+							}
+							else {
+								$this->warnings[0] = 'Impossible URL';
+							}
+						}
+						else {
+							$this->warnings[0] = 'Domain is too short';
+						}
+					}
+					else {
+						$this->warnings[0] = 'Missing needed URL character';
+					}
+				}
+				else {
+					$this->warnings[0] = 'nyud.net not allowed';
+				}
+			}
+			else {
+				$this->warnings[0] = 'HTTP only';
+			}
 		}
 		else {
-			$this->warnings[0] = 'Invalid URL';
+			$this->warnings[0] = 'URL too short';
 		}
 	}
 }
