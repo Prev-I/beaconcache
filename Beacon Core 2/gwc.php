@@ -8,6 +8,7 @@ class settings {
 	const HOSTS_IN = 25;
 	const HOSTS_OUT = 25;
 	const FSOCKOPEN = true;
+	const TIMEOUT = 30;
 	const WEB_FRONT = true;
 	public $NETWORKS = array(
 		'gnutella',
@@ -164,7 +165,7 @@ class update {
 								$last_slash = strrpos($url_without_http, '/');
 								$last_q_mark = strrpos($url_without_http, '?');
 								if ($last_q_mark === false || $last_slash > $last_q_mark) {
-									$this->success = true;
+									$this->test_gwc($url_without_http, $this->info->gwc_variables['net']);
 								}
 								else {
 									$this->warnings[0] = 'No query string in the URL allowed';
@@ -192,6 +193,80 @@ class update {
 		}
 		else {
 			$this->warnings[0] = 'URL too short';
+		}
+	}
+	public function test_gwc($url, $network) {
+		$port = 80;
+		if ($this->runtime->env_variables['url'] != $url) {
+			$domain_length = strpos($url, '/');
+			$domain = substr($url, 0, $domain_length);
+			$folder = substr($url, $domain_length);
+			if ($port_begin = strpos($domain, ':')) {
+				$port = substr($domain, $port_begin);
+				if (ctype_digit($port) !== true) {
+					$this->warnings[0] = 'Port number contains illegal characters';
+				}
+			}
+			if (!isset($this->warnings[0]) && settings::FSOCKOPEN) {
+				$query_base = '?client=TEST&version='.settings::CACHE_VENDOR.'%20'.settings::CACHE_VERSION;
+				$query_net = '&net='.$network;
+				$query_ping = '&ping=1';
+				$query_get = '&get=1';
+				$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
+				if ($socket) {
+					$writing = 'GET '.$folder.$query_base.$query_net.$query_ping." HTTP/1.0\r\n";
+					$writing .= 'Host: '.$domain."\r\n";
+					$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
+					$writing .= 'Connection: Close'."\r\n\r\n";
+					fwrite($socket, $writing);
+					while(!feof($socket)) {
+						$line = fgets($socket);
+						$content .= $line;
+						if (stripos($line, '<') !== false) {
+							$this->warnings[0] = 'HTML-like format detected ';
+							break;
+						}
+						elseif (stripos($line, 'ERROR: Network not supported') !== false) {
+							$this->warnings[0] = 'Network not supported';
+							break;
+						}
+						elseif (stripos($line, 'ERROR') !== false) {
+							$this->warnings[0] = 'Ping Error';
+							break;
+						}
+						elseif (stripos($line, 'I|net-not-supported') !== false) {
+							$this->warnings[0] = 'Network not supported';
+							break;
+						}
+						elseif (strpos($line, 'PONG') !== false) {
+							$this->info->pong = substr($line, 5);
+						}
+						elseif (stripos($line, 'i|pong|') !== false) {
+							$this->info->pong = substr($line, 7);
+							$end_ping = strpos($this->info->pong, '|');
+							if ($end_ping !== false) {
+								$this->info->pong = substr($this->info->pong, 0, $end_ping);
+							}
+						}
+					}
+					//echo($content);
+					fclose($socket);
+					if (!isset($this->warnings[0])) {
+						$this->save('url');
+						$this->success = true;
+					}
+				}
+				else {
+					$this->warnings[0] = 'Failed to connect';
+				}
+			}
+			elseif (!isset($this->warnings[0]) && !settings::FSOCKOPEN) {
+				$this->save('url');
+				$this->success = true;
+			}
+		}
+		else {
+			$this->warnings[0] = 'URL is of this script';
 		}
 	}
 }
