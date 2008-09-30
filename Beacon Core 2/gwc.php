@@ -206,6 +206,9 @@ class update {
 				if (ctype_digit($port) !== true) {
 					$this->warnings[0] = 'Port number contains illegal characters';
 				}
+				elseif ($port == 80) {
+					str_replace(':80/', '/', $this->runtime->env_variables['url']);
+				}
 			}
 			if (!isset($this->warnings[0]) && settings::FSOCKOPEN) {
 				$query_base = '?client=TEST&version='.settings::CACHE_VENDOR.'%20'.settings::CACHE_VERSION;
