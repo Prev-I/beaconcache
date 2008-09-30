@@ -41,6 +41,51 @@ class settings {
 		'mute'=>'MUTE0.5.1'
 	);
 }
+class files {
+	private $runtime;
+	function __construct($runtime) {
+		$this->runtime = $runtime;
+		switch ($this->runtime->flow) {
+			case 'up':
+				files::update();
+				break;
+			case 'down':
+				files::request();
+		}
+	}
+	private function update() {
+		switch ($this->runtime->ID) {
+			case 'ip':
+				$this->ip_update();
+				break;
+			case 'url':
+				$this->url_update();
+		}
+	}
+	private function request() {
+		switch ($this->runtime->ID) {
+			case 'ip':
+				$this->ip_request();
+				break;
+			case 'url':
+				$this->url_request();
+		}
+	}
+	private function ip_request() {
+	}
+	private function ip_update() {
+	}
+	private function url_request() {
+	}
+	private function url_update() {
+	}
+}
+class mysql {
+	private $runtime;
+	function __construct($runtime) {
+		$this->runtime = $runtime;
+	}
+}
 class data_manage {
 	public $flow;
 	public $ID;
@@ -49,16 +94,16 @@ class data_manage {
 		$this->ID = $ID;
 		$this->flow = $flow;
 		$this->runtime = $runtime;
-		switch ($this->flow) {
-			case 'up':
-				break;
-			case 'down':
-				break;
-			default:
-				die('ERROR: Data system flow error!');
-		}
+		data_manage::decide();
 	}
-	public function retrieve() {
+	public function decide() {
+		switch (settings::STORAGE) {
+			case 'flat':
+				$data = new files($this);
+				break;
+			case 'mysql':
+				$data = new mysql($this);
+		}
 	}
 }
 class client_check {
@@ -89,10 +134,6 @@ class client_check {
 		}
 	}
 }
-class files {
-}
-class sql {
-}
 class update {
 	public $info;
 	public $success;
@@ -112,10 +153,10 @@ class update {
 	public function save($type) {
 		switch ($type) {
 			case 'ip':
-				$ip_upline = new data_manage($this->info, 'up', $this->info->gwc_variables['ip']);
+				$ip_upline = new data_manage($this->info, 'up', $type);
 				break;
 			case 'url':
-				$url_upline = new data_manage($this->info, 'up', $this->info->gwc_variables['url']);
+				$url_upline = new data_manage($this->info, 'up', $type);
 		}
 	}
 	public function ip_validate() {
