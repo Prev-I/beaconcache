@@ -202,12 +202,13 @@ class update {
 			$domain = substr($url, 0, $domain_length);
 			$folder = substr($url, $domain_length);
 			if ($port_begin = strpos($domain, ':')) {
+				$port_begin++;
 				$port = substr($domain, $port_begin);
 				if (ctype_digit($port) !== true) {
 					$this->warnings[0] = 'Port number contains illegal characters';
 				}
 				elseif ($port == 80) {
-					str_replace(':80/', '/', $this->runtime->env_variables['url']);
+					 $this->runtime->env_variables['url'] = str_replace(':80/', '/', $this->runtime->env_variables['url']);
 				}
 			}
 			if (!isset($this->warnings[0]) && settings::FSOCKOPEN) {
