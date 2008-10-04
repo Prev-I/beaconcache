@@ -140,7 +140,7 @@ if ($do_ping == false && $do_request == false && $cache_spec == '2') {
 }
 ////////Web Front If No Variables Detected
 if ($client == false && $ping == false && $version == false && $hostfile == false && $urlfile == false && $gwcs == false && $bfile == false && $which_gnutella == false) {
-	if ($do_ping == false && $do_request == false && $cluster == false && $multi == false && $statfile == false && $give_info == false && $add_support == false) {
+	if ($do_ping == false && $do_request == false && $cluster == false && $multi == false && $statfile == false && $give_info == false && $add_support == false && $cache_url_inprocessing == false && $ip_inprocessing == false) {
 		$cache_spec = 'none';
 	}
 }

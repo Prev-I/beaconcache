@@ -36,6 +36,7 @@ function replace_code($name) {
 		$name = substr($name, 0, 32);
 	}
 	//Client Name Conversion:
+	(stripos($name, ' ')) ? $name = $name : $name .= ' ';
 	$name = str_ireplace('GNZL' , 'Gnoozle', $name);
 	$name = str_ireplace('PGII' , 'Pocket G2', $name);
 	$name = str_ireplace('LIME' , '<a href="http://limewire.com/">LimeWire</a>', $name);
