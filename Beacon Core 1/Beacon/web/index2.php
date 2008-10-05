@@ -35,8 +35,10 @@ function replace_code($name) {
 	if (strlen($name) > 32) {
 		$name = substr($name, 0, 32);
 	}
+	//Space Adder:
+	$name2 = $name;
+	(stripos($name, ' ') != 4) ? $name = substr($name2, 0, 4).' '.$name = substr($name2, 4) : $name = $name2;
 	//Client Name Conversion:
-	(stripos($name, ' ')) ? $name = $name : $name .= ' ';
 	$name = str_ireplace('GNZL' , 'Gnoozle', $name);
 	$name = str_ireplace('PGII' , 'Pocket G2', $name);
 	$name = str_ireplace('LIME' , '<a href="http://limewire.com/">LimeWire</a>', $name);

@@ -70,6 +70,34 @@ if ($cache_url_inprocessing == true) {
 	else {
 		$null_that_url = false;
 	}
+////////Validating URL Against Injecting Exploit Terms:
+	if (strpos($cache_url_inprocessing, '<') !== false) {
+		$inval_that_url = true;
+	}
+	elseif (stripos($cache_url_inprocessing, 'MWebCache') !== false) {
+		$inval_that_url = true;
+	}
+	elseif (stripos($cache_url_inprocessing, 'pong') !== false) {
+		$inval_that_url = true;
+	}
+	elseif (stripos($cache_url_inprocessing, 'i|') !== false) {
+		$inval_that_url = true;
+	}
+	elseif (stripos($cache_url_inprocessing, 'h|') !== false) {
+		$inval_that_url = true;
+	}
+	elseif (stripos($cache_url_inprocessing, 'u|') !== false) {
+		$inval_that_url = true;
+	}
+	elseif (stripos($cache_url_inprocessing, 'error') !== false) {
+		$inval_that_url = true;
+	}
+	elseif (stripos($cache_url_inprocessing, 'warning') !== false) {
+		$inval_that_url = true;
+	}
+	else {
+		$inval_that_url = true;
+	}
 	include 'setup/config/banned_urls.php';
 	$banned_url_now = false;
 	//Permanently Banned URLs:
@@ -110,7 +138,7 @@ if ($cache_url_inprocessing == true) {
 			die(output_info_old($g1_callout, $g2_callout, '', 'update', 'ok', '').output_info_old('', '', '', 'update', 'warning', 'invalid_url'));
 		}
 	}
-	if ($null_that_url == true) {
+	elseif ($null_that_url == true) {
 		save_warning();
 		header('Content-Type: text/plain');	
 		if ($cache_spec == '2') {
@@ -119,6 +147,18 @@ if ($cache_url_inprocessing == true) {
 		}
 		elseif ($cache_spec == '1') {
 			log_major($log_size_split, $log_major_active, 'BAD URL (ATTEMPTED LOOPBACK / LOCAL) / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given URL: '.$cache_url_inprocessing.' / VENDOR CODE: '.$client.(($version == true) ? $version : '').' / USER-AGENT: '.$user_agent_super_glob);
+			die(output_info_old($g1_callout, $g2_callout, '', 'update', 'ok', '').output_info_old('', '', '', 'update', 'warning', 'invalid_url'));
+		}
+	}
+	elseif ($inval_that_url == true) {
+		save_warning();
+		header('Content-Type: text/plain');	
+		if ($cache_spec == '2') {
+			log_major($log_size_split, $log_major_active, 'BAD URL (EXPLOIT TERMS) / NET: '.$which_gnutella.' / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given URL: '.$cache_url_inprocessing.' / VENDOR CODE: '.$client.(($version == true) ? $version : '').' / USER-AGENT: '.$user_agent_super_glob);
+			die(output_info('', '', '', '', '', 'update', 'warning', 'invalid_url', '', ''));
+		}
+		elseif ($cache_spec == '1') {
+			log_major($log_size_split, $log_major_active, 'BAD URL (EXPLOIT TERMS) / NET: gnutella / Specification '.$cache_spec.' / IP detected: '.$incoming_ip.' / Given URL: '.$cache_url_inprocessing.' / VENDOR CODE: '.$client.(($version == true) ? $version : '').' / USER-AGENT: '.$user_agent_super_glob);
 			die(output_info_old($g1_callout, $g2_callout, '', 'update', 'ok', '').output_info_old('', '', '', 'update', 'warning', 'invalid_url'));
 		}
 	}
