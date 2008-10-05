@@ -96,7 +96,7 @@ if ($cache_url_inprocessing == true) {
 		$inval_that_url = true;
 	}
 	else {
-		$inval_that_url = true;
+		$inval_that_url = false;
 	}
 	include 'setup/config/banned_urls.php';
 	$banned_url_now = false;
