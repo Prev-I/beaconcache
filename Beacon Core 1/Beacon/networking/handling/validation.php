@@ -74,12 +74,6 @@ if ($cache_url_inprocessing == true) {
 	if (strpos($cache_url_inprocessing, '<') !== false) {
 		$inval_that_url = true;
 	}
-	elseif (stripos($cache_url_inprocessing, 'MWebCache') !== false) {
-		$inval_that_url = true;
-	}
-	elseif (stripos($cache_url_inprocessing, 'pong') !== false) {
-		$inval_that_url = true;
-	}
 	elseif (stripos($cache_url_inprocessing, 'i|') !== false) {
 		$inval_that_url = true;
 	}
@@ -87,12 +81,6 @@ if ($cache_url_inprocessing == true) {
 		$inval_that_url = true;
 	}
 	elseif (stripos($cache_url_inprocessing, 'u|') !== false) {
-		$inval_that_url = true;
-	}
-	elseif (stripos($cache_url_inprocessing, 'error') !== false) {
-		$inval_that_url = true;
-	}
-	elseif (stripos($cache_url_inprocessing, 'warning') !== false) {
 		$inval_that_url = true;
 	}
 	else {
