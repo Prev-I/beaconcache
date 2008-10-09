@@ -5,8 +5,13 @@ class settings {
 	const CACHE_VERSION = '0.1.0';
 	const CACHE_VENDOR = 'BCII';
 	const STORAGE = 'flat';	//types - mysql, flat, postgre
+	const FOLDER = 'data';	//Folder or table name for the GWC data.
 	const HOSTS_IN = 25;
 	const HOSTS_OUT = 25;
+	const URLS_IN = 25;
+	const URLS_OUT = 25;
+	const SHUFFLE_HOSTS = true;
+	const SHUFFLE_URLS = true;
 	const FSOCKOPEN = true;
 	const TIMEOUT = 30;
 	const WEB_FRONT = true;
@@ -43,8 +48,16 @@ class settings {
 }
 class files {
 	private $runtime;
+	public $contents;
+	public $output;
+	private $file;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
+		$this->file = settings::FOLDER.'/'.$this->runtime->ID.'_'.$this->runtime->runtime->gwc_variables['net'].'.dat';
+		if (!file_exists(settings::FOLDER)) {
+			mkdir(settings::FOLDER);
+		}
+		$this->check_exists($this->file);
 		switch ($this->runtime->flow) {
 			case 'up':
 				files::update();
@@ -71,13 +84,50 @@ class files {
 				$this->url_request();
 		}
 	}
+	private function check_exists($name) {
+		if (!file_exists($name)) {
+			$file = fopen($name, 'x');
+			fclose($file);
+		}
+	}
+	private function grab() {
+		$file = fopen($this->file, 'r');
+		flock($file, LOCK_EX);
+		$contents = file($this->file);
+		flock($file, LOCK_EX);
+		fclose($file);
+		return $contents;
+	}
+	private function add() {
+		$file = fopen($this->file, 'a');
+		flock($file, LOCK_EX);
+		fwrite($file, $this->runtime->runtime->gwc_variables['ip']."\r\n");
+		flock($file, LOCK_EX);
+		fclose($file);
+	}
 	private function ip_request() {
+		$contents = $this->grab();
+		$this->contents = $contents;
+		(settings::SHUFFLE_HOSTS) ? shuffle($contents) : $contents = $contents;
+		if (is_array($contents)) {
+			$contents = array_slice($contents, 0, settings::HOSTS_OUT);
+		}
+		$this->output = $contents;
 	}
 	private function ip_update() {
+		this->add();
 	}
 	private function url_request() {
+		$contents = $this->grab();
+		$this->contents = $contents;
+		(settings::SHUFFLE_URLS) ? shuffle($contents) : $contents = $contents;
+		if (is_array($contents)) {
+			$contents = array_slice($contents, 0, settings::URLS_OUT);
+		}
+		$this->output = $contents;
 	}
 	private function url_update() {
+		this->add();
 	}
 }
 class mysql {
