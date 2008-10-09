@@ -381,28 +381,30 @@ function good_gwc_check($network) {
 											$existed_alittle = true;
 										}
 									}
-									elseif ($bad_html1 !== false) {
-										if ($bad_html1 < $http_pos) {
-											$c_count++;
-											$existed_alittle = true;
+									else {
+										if ($bad_html1 !== false) {
+											if ($bad_html1 < $http_pos) {
+												$c_count++;
+												$existed_alittle = true;
+											}
 										}
-									}
-									elseif ($blowup1 !== false) {
-										if ($blowup1 < $http_pos) {
-											$c_count++;
-											$existed_alittle = true;
+										if ($blowup1 !== false) {
+											if ($blowup1 < $http_pos) {
+												$c_count++;
+												$existed_alittle = true;
+											}
 										}
-									}
-									elseif ($blowup2 !== false) {
-										if ($blowup2 < $http_pos) {
-											$c_count++;
-											$existed_alittle = true;
+										if ($blowup2 !== false) {
+											if ($blowup2 < $http_pos) {
+												$c_count++;
+												$existed_alittle = true;
+											}
 										}
-									}
-									elseif ($success_qee !== false) {
-										if ($success_qee < $http_pos) {
-											$c_count++;
-											$existed_alittle = true;
+										if ($success_qee !== false) {
+											if ($success_qee < $http_pos) {
+												$c_count++;
+												$existed_alittle = true;
+											}
 										}
 									}
 									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
