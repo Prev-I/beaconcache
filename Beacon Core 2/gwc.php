@@ -576,18 +576,23 @@ class gwc {
 		header('X-GWC-URL: http://'.$this->env_variables['url']);
 	}
 	public function proto_1() {
+		if ($this->gwc_variables['client'] !== false) {
+			$joined_vend = $this->gwc_variables['client'];
+			if ($this->gwc_variables['version']) {
+				$joined_vend .= $this->gwc_variables['version'];
+			}
+		}
+		else {
+			$joined_vend = false;
+		}
 		foreach ($this->settings->NET_SPEC1 as $key=>$value) {
-			if ($this->gwc_variables['client'] !== false) {
-				$joined_vend = $this->gwc_variables['client'];
-				if ($this->gwc_variables['version']) {
-					$joined_vend .= $this->gwc_variables['version'];
+			if ($joined_vend !== false) {
+				if ($joined_vend == $value) {
+					$this->gwc_variables['net'] = $key;
 				}
 			}
 			else {
 				break;
-			}
-			if ($joined_vend == $value) {
-				$this->gwc_variables['net'] = $key;
 			}
 		}
 		$handle_spec1 = new spec1($this);
