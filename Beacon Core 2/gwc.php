@@ -115,7 +115,7 @@ class files {
 		$this->output = $contents;
 	}
 	private function ip_update() {
-		this->add();
+		$this->add();
 	}
 	private function url_request() {
 		$contents = $this->grab();
@@ -127,7 +127,7 @@ class files {
 		$this->output = $contents;
 	}
 	private function url_update() {
-		this->add();
+		$this->add();
 	}
 }
 class mysql {
