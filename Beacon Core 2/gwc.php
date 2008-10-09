@@ -101,30 +101,28 @@ class files {
 	private function add() {
 		$file = fopen($this->file, 'a');
 		flock($file, LOCK_EX);
-		fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID]."\r\n");
+		fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.time()."\r\n");
 		flock($file, LOCK_EX);
 		fclose($file);
 	}
-	private function ip_request() {
+	private function all_requests($shuffle, $number_out) {
 		$contents = $this->grab();
 		$this->contents = $contents;
-		(settings::SHUFFLE_HOSTS) ? shuffle($contents) : $contents = $contents;
+		($shuffle) ? shuffle($contents) : $contents = $contents;
 		if (is_array($contents)) {
-			$contents = array_slice($contents, 0, settings::HOSTS_OUT);
+			$contents = array_slice($contents, 0, $number_out);
+			$contents = array_unique($contents);
 		}
 		$this->output = $contents;
+	}
+	private function ip_request() {
+		$this->all_requests(settings::SHUFFLE_HOSTS, settings::HOSTS_OUT);
 	}
 	private function ip_update() {
 		$this->add();
 	}
 	private function url_request() {
-		$contents = $this->grab();
-		$this->contents = $contents;
-		(settings::SHUFFLE_URLS) ? shuffle($contents) : $contents = $contents;
-		if (is_array($contents)) {
-			$contents = array_slice($contents, 0, settings::URLS_OUT);
-		}
-		$this->output = $contents;
+		$this->all_requests(settings::SHUFFLE_URLS, settings::URLS_OUT);
 	}
 	private function url_update() {
 		$this->add();
