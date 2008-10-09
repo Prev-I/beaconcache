@@ -4,9 +4,10 @@
 ////////////////////////////////////////
 ////////##Vendor Code Ban:
 ////////////////////////////////////////
-$clients_to_ban[] = "XOLO";
+////////Remove the "//" to activate the XOLO and/or BEAR bans.
+//$clients_to_ban[] = "XOLO";
+//$clients_to_ban[] = "BEAR";
 $clients_to_ban[] = "MESH";
-$clients_to_ban[] = "BEAR";
 $clients_to_ban[] = "FOXY";
 ////////////////////////////////////////
 ////////##User-Agent Header Ban:

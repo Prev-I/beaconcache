@@ -1,13 +1,13 @@
 <?php
 //////////////////////IP Blocklist for the cache when "over-ride" hasn't been activated.
 /////////////Specific IP Addresses:
-$ip_block_list[] = "127.0.0.1";
 $ip_block_list[] = "255.255.255.255";
 /////////////IP Ranges:
 $ip_block_list_vague[] = "0";
 $ip_block_list_vague[] = "10.";
 $ip_block_list_vague[] = "38.";		//Spammer Range
 //$ip_block_list_vague[] = "192.";
+$ip_block_list_vague[] = "127.0.0.";
 $ip_block_list_vague[] = "172.16.";
 $ip_block_list_vague[] = "172.17.";
 $ip_block_list_vague[] = "172.18.";
@@ -39,4 +39,5 @@ $ip_block_list_vague[] = "72.172.88";
 $ip_block_list_vague[] = "72.172.89";
 $ip_block_list_vague[] = "72.172.90";
 $ip_block_list_vague[] = "72.172.91";
+$ip_block_list_vague[] = "129.47.128";
 ?>
