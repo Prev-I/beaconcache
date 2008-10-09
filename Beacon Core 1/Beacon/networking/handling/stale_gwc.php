@@ -353,18 +353,57 @@ function good_gwc_check($network) {
 								}
 								fclose($connecting);
 								if ($c_count == 0 && $existed_alittle == false) {
-									$bad_html1 = strstr($conngets, '<');
-									$success_qee = stristr($conngets, 'pong');
+									$bad_html1 = strpos($conngets, '<');
+									$blowup1 = stripos($conngets, 'warning');
+									$blowup2 = stripos($conngets, 'error');
+									$success_qee = stripos($conngets, 'pong');
+									$http_pos = stripos($conngets, 'http://');
 									$spec2_only_grab1 = stristr($conngets, 'i|');
 									$spec2_only_grab2 = stristr($conngets, 'u|');
 									$spec2_only_grab2_bad = stristr($conngets, 'u||');
 									$spec2_only_grab3 = stristr($conngets, 'h|');
 									$spec2_only_grab3_bad = stristr($conngets, 'h||');
-									$blowup1 = stristr($conngets, 'warning');
-									$blowup2 = stristr($conngets, 'error');
-									if ($bad_html1 == true || $blowup1 == true || $blowup2 == true) {
-										$c_count++;
-										$existed_alittle = true;
+									if ($http_pos === false) {
+										if ($bad_html1 !== false) {
+											$c_count++;
+											$existed_alittle = true;
+										}
+										elseif ($blowup1 !== false) {
+											$c_count++;
+											$existed_alittle = true;
+										}
+										elseif ($blowup2 !== false) {
+											$c_count++;
+											$existed_alittle = true;
+										}
+										elseif ($success_qee !== false) {
+											$c_count++;
+											$existed_alittle = true;
+										}
+									}
+									elseif ($bad_html1 !== false) {
+										if ($bad_html1 < $http_pos) {
+											$c_count++;
+											$existed_alittle = true;
+										}
+									}
+									elseif ($blowup1 !== false) {
+										if ($blowup1 < $http_pos) {
+											$c_count++;
+											$existed_alittle = true;
+										}
+									}
+									elseif ($blowup2 !== false) {
+										if ($blowup2 < $http_pos) {
+											$c_count++;
+											$existed_alittle = true;
+										}
+									}
+									elseif ($success_qee !== false) {
+										if ($success_qee < $http_pos) {
+											$c_count++;
+											$existed_alittle = true;
+										}
 									}
 									if ($spec2_only_grab1 == false && $spec2_only_grab2 == false && $spec2_only_grab3 == false) {
 										if ($which_gnutella != 'gnutella') {
@@ -377,10 +416,6 @@ function good_gwc_check($network) {
 										}
 									}
 									elseif ($spec2_only_grab2_bad == true || $spec2_only_grab3_bad == true) {
-										$c_count++;
-										$existed_alittle = true;
-									}
-									if ($success_qee == true) {
 										$c_count++;
 										$existed_alittle = true;
 									}
