@@ -12,6 +12,8 @@ class settings {
 	const URLS_OUT = 25;
 	const SHUFFLE_HOSTS = true;
 	const SHUFFLE_URLS = true;
+	const EXPIRE_HOSTS = 10;
+	const EXPIRE_URLS = 10;
 	const FSOCKOPEN = true;
 	const TIMEOUT = 30;
 	const WEB_FRONT = true;
@@ -65,6 +67,13 @@ class files {
 			case 'down':
 				files::request();
 		}
+		switch ($this->runtime->ID) {
+			case 'ip':
+				$this->bad_check(settings::EXPIRE_HOSTS, HOSTS_IN);
+				break;
+			case 'url':
+				$this->bad_check(settings::EXPIRE_URLS, URLS_IN);
+		}
 	}
 	private function update() {
 		switch ($this->runtime->ID) {
@@ -97,6 +106,45 @@ class files {
 		flock($file, LOCK_EX);
 		fclose($file);
 		return $contents;
+	}
+	private function bad_check($expire_horizon, $max_lines) {
+		$data = $this->grab();
+		foreach ($data as $per_line) {
+			$host = false;
+			$time = false;
+			list($host, $time) = explode('|', $per_line);
+			if (!$host) {
+				if (!$time) {
+					$time = (int) trim($time);
+					$time_diff = time() - $time;
+					$time_time = (int) $expire_horizon;
+					$time_time *= 3600;
+					if ($time_diff > $time_time) {
+						continue;
+					}
+				}
+				else {
+					continue;
+				}
+			}
+			else {
+				continue;
+			}
+			$contents[] = $per_line;
+		}
+		$counted = count($contents);
+		while ($counted > $max_lines) {
+			$contents = array_shift($contents);
+		}
+		$contents_ = '';
+		foreach ($contents as $per_line__) {
+			$contents_ .= $per_line__;
+		}
+		$file = fopen($this->file, 'a');
+		flock($file, LOCK_EX);
+		fwrite($file, $contents_."\r\n");
+		flock($file, LOCK_EX);
+		fclose($file);
 	}
 	private function add() {
 		$file = fopen($this->file, 'a');
