@@ -69,10 +69,10 @@ class files {
 		}
 		switch ($this->runtime->ID) {
 			case 'ip':
-				$this->bad_check(settings::EXPIRE_HOSTS, HOSTS_IN);
+				$this->bad_check(settings::EXPIRE_HOSTS, settings::HOSTS_IN);
 				break;
 			case 'url':
-				$this->bad_check(settings::EXPIRE_URLS, URLS_IN);
+				$this->bad_check(settings::EXPIRE_URLS, settings::URLS_IN);
 		}
 	}
 	private function update() {
@@ -112,10 +112,11 @@ class files {
 		foreach ($data as $per_line) {
 			$host = false;
 			$time = false;
+			$per_line = trim($per_line);
 			list($host, $time) = explode('|', $per_line);
-			if (!$host) {
-				if (!$time) {
-					$time = (int) trim($time);
+			if ($host) {
+				if ($time) {
+					$time = trim($time);
 					$time_diff = time() - $time;
 					$time_time = (int) $expire_horizon;
 					$time_time *= 3600;
@@ -130,21 +131,24 @@ class files {
 			else {
 				continue;
 			}
-			$contents[] = $per_line;
+			$contents[] = $per_line."\r\n";
 		}
-		$counted = count($contents);
-		while ($counted > $max_lines) {
-			$contents = array_shift($contents);
+		if (is_array($contents)) {
+			$counted = count($contents);
+			while ($counted > $max_lines) {
+				array_shift($contents);
+				$counted = count($contents);
+			}
+			$contents_ = '';
+			foreach ($contents as $per_line__) {
+				$contents_ .= $per_line__;
+			}
+			$file = fopen($this->file, 'w');
+			flock($file, LOCK_EX);
+			fwrite($file, $contents_);
+			flock($file, LOCK_EX);
+			fclose($file);
 		}
-		$contents_ = '';
-		foreach ($contents as $per_line__) {
-			$contents_ .= $per_line__;
-		}
-		$file = fopen($this->file, 'a');
-		flock($file, LOCK_EX);
-		fwrite($file, $contents_."\r\n");
-		flock($file, LOCK_EX);
-		fclose($file);
 	}
 	private function add() {
 		$file = fopen($this->file, 'a');
@@ -159,7 +163,6 @@ class files {
 		($shuffle) ? shuffle($contents) : $contents = $contents;
 		if (is_array($contents)) {
 			$contents = array_slice($contents, 0, $number_out);
-			$contents = array_unique($contents);
 		}
 		$this->output = $contents;
 	}
