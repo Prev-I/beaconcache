@@ -115,6 +115,7 @@ class files {
 			$per_line = trim($per_line);
 			list($host, $time) = explode('|', $per_line);
 			if ($host) {
+				list($host) = explode(':', $host);
 				if ($time) {
 					$time = trim($time);
 					$time_diff = time() - $time;
@@ -131,7 +132,7 @@ class files {
 			else {
 				continue;
 			}
-			$contents[] = $per_line."\r\n";
+			$contents[$host] = $per_line."\r\n";
 		}
 		if (is_array($contents)) {
 			$counted = count($contents);
@@ -162,7 +163,9 @@ class files {
 		$this->contents = $contents;
 		($shuffle) ? shuffle($contents) : $contents = $contents;
 		if (is_array($contents)) {
-			$contents = array_slice($contents, 0, $number_out);
+			if (count($contents) > $number_out) {
+				$contents = array_slice($contents, 0, $number_out);
+			}
 		}
 		$this->output = $contents;
 	}
@@ -189,6 +192,7 @@ class data_manage {
 	public $flow;
 	public $ID;
 	public $runtime;
+	public $data;
 	function __construct($runtime, $flow, $ID) {
 		$this->ID = $ID;
 		$this->flow = $flow;
@@ -198,10 +202,10 @@ class data_manage {
 	public function decide() {
 		switch (settings::STORAGE) {
 			case 'flat':
-				$data = new files($this);
+				$this->data = new files($this);
 				break;
 			case 'mysql':
-				$data = new mysql($this);
+				$this->data = new mysql($this);
 		}
 	}
 }
@@ -237,6 +241,8 @@ class update {
 	public $info;
 	public $success;
 	public $warnings;
+	public $ip_upline;
+	public $url_upline;
 	function __construct($info, $type) {
 		$this->info = $info;
 		$this->success = false;
@@ -252,10 +258,10 @@ class update {
 	public function save($type) {
 		switch ($type) {
 			case 'ip':
-				$ip_upline = new data_manage($this->info, 'up', $type);
+				$this->ip_upline = new data_manage($this->info, 'up', $type);
 				break;
 			case 'url':
-				$url_upline = new data_manage($this->info, 'up', $type);
+				$this->url_upline = new data_manage($this->info, 'up', $type);
 		}
 	}
 	public function ip_validate() {
@@ -434,10 +440,30 @@ class spec1 {
 		echo('PONG '.settings::CACHE_NAME.' '.settings::CACHE_VERSION."\r\n");
 	}
 	public function hosts() {
-		echo("0.0.0.0:0\r\n");
+		$grab = new data_manage($this->runtime, 'down', 'ip');
+		if (isset($grab->data->contents)) {
+			foreach ($grab->data->contents as $ip) {
+				$ip = trim($ip);
+				list($host) = explode('|', $ip);
+				echo($host."\r\n");
+			}
+		}
+		else {
+			echo("0.0.0.0:0\r\n");
+		}
 	}
 	public function urls() {
-		echo('http://'.$this->runtime->env_variables['url']."\r\n");
+		$grab = new data_manage($this->runtime, 'down', 'url');
+		if (isset($grab->data->contents)) {
+			foreach ($grab->data->contents as $url) {
+				$url = trim($url);
+				list($host) = explode('|', $url);
+				echo($host."\r\n");
+			}
+		}
+		else {
+			echo('http://'.$this->runtime->env_variables['url']."\r\n");
+		}
 	}
 	public function stats() {
 	}
@@ -490,10 +516,32 @@ class spec2 {
 		echo('I|pong|'.settings::CACHE_NAME.' '.settings::CACHE_VERSION."\r\n");
 	}
 	public function hosts() {
-		echo("H|0.0.0.0:0\r\n");
+		$grab = new data_manage($this->runtime, 'down', 'ip');
+		if (isset($grab->data->contents)) {
+			foreach ($grab->data->contents as $ip) {
+				$ip = trim($ip);
+				list($host, $time) = explode('|', $ip);
+				$time_ = time() - $time;
+				echo('H|'.$host.'|'.$time_."\r\n");
+			}
+		}
+		else {
+			echo("H|0.0.0.0:0\r\n");
+		}
 	}
 	public function urls() {
-		echo('U|http://'.$this->runtime->env_variables['url']."\r\n");
+		$grab = new data_manage($this->runtime, 'down', 'url');
+		if (isset($grab->data->contents)) {
+			foreach ($grab->data->contents as $url) {
+				$url = trim($url);
+				list($host, $time) = explode('|', $url);
+				$time_ = time() - $time;
+				echo('U|'.$host.'|'.$time_."\r\n");
+			}
+		}
+		else {
+			echo('U|http://'.$this->runtime->env_variables['url']."\r\n");
+		}
 	}
 	public function cache_host($ip) {
 		$update_host = new update($this->runtime, 'ip');
