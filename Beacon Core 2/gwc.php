@@ -101,7 +101,7 @@ class files {
 	private function add() {
 		$file = fopen($this->file, 'a');
 		flock($file, LOCK_EX);
-		fwrite($file, $this->runtime->runtime->gwc_variables['ip']."\r\n");
+		fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID]."\r\n");
 		flock($file, LOCK_EX);
 		fclose($file);
 	}
