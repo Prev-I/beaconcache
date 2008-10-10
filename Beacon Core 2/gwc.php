@@ -100,10 +100,10 @@ class files {
 		}
 	}
 	private function grab() {
-		$file = fopen($this->file, 'r');
+		$file = fopen($this->file, 'r+');
 		flock($file, LOCK_EX);
 		$contents = file($this->file);
-		flock($file, LOCK_EX);
+		flock($file, LOCK_UN);
 		fclose($file);
 		return $contents;
 	}
@@ -150,15 +150,24 @@ class files {
 		$file = fopen($this->file, 'w');
 		flock($file, LOCK_EX);
 		fwrite($file, $contents_);
-		flock($file, LOCK_EX);
+		flock($file, LOCK_UN);
 		fclose($file);
 	}
 	private function add() {
-		$file = fopen($this->file, 'a');
-		flock($file, LOCK_EX);
-		fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.time()."\r\n");
-		flock($file, LOCK_EX);
-		fclose($file);
+		$contents = $this->grab();
+		$do_add = true;
+		if (is_array($contents)) {
+			if (in_array($this->runtime->runtime->gwc_variables[$this->runtime->ID], $contents)) {
+				$do_add = false;
+			}
+		}
+		if ($do_add) {
+			$file = fopen($this->file, 'a');
+			flock($file, LOCK_EX);
+			fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.time()."\r\n");
+			flock($file, LOCK_UN);
+			fclose($file);
+		}
 	}
 	private function all_requests($shuffle, $number_out) {
 		$contents = $this->grab();
