@@ -934,19 +934,25 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			</table>
 		</center>
 		<br />
+		[
 <?php
 		foreach ($this->settings->NETWORKS as $network) {
 ?>
+		<a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>?display=<?php echo($network); ?>"><?php echo($network); ?></a>
+<?
+		}
+?>
+] 
 		<center>
 			<table border="2">
 				<tr>
 					<td bgcolor="#CCCCCC">
-					<center><?php echo($network); ?></center>
+						<center><?php echo($network); ?></center>
 					</td>
 				</tr>
 				<tr>
 					<td bgcolor="#CCCCCC">
-					<center>Hosts:</center>
+						<center>Hosts:</center>
 					</td>
 				</tr>
 				<tr>
@@ -958,7 +964,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</tr>
 				<tr>
 					<td bgcolor="#CCCCCC">
-					<center>URLs:</center>
+						<center>URLs:</center>
 					</td>
 				</tr>
 				<tr>
