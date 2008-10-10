@@ -115,7 +115,9 @@ class files {
 			$per_line = trim($per_line);
 			list($host, $time) = explode('|', $per_line);
 			if ($host) {
-				list($host) = explode(':', $host);
+				if ($this->runtime->ID == 'ip') {
+					list($host) = explode(':', $host);
+				}
 				if ($time) {
 					$time = trim($time);
 					$time_diff = time() - $time;
@@ -134,22 +136,22 @@ class files {
 			}
 			$contents[$host] = $per_line."\r\n";
 		}
+		$contents_ = '';
 		if (is_array($contents)) {
 			$counted = count($contents);
 			while ($counted > $max_lines) {
 				array_shift($contents);
 				$counted = count($contents);
 			}
-			$contents_ = '';
 			foreach ($contents as $per_line__) {
 				$contents_ .= $per_line__;
 			}
-			$file = fopen($this->file, 'w');
-			flock($file, LOCK_EX);
-			fwrite($file, $contents_);
-			flock($file, LOCK_EX);
-			fclose($file);
 		}
+		$file = fopen($this->file, 'w');
+		flock($file, LOCK_EX);
+		fwrite($file, $contents_);
+		flock($file, LOCK_EX);
+		fclose($file);
 	}
 	private function add() {
 		$file = fopen($this->file, 'a');
@@ -441,8 +443,8 @@ class spec1 {
 	}
 	public function hosts() {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
-		if (isset($grab->data->contents)) {
-			foreach ($grab->data->contents as $ip) {
+		if (isset($grab->data->output)) {
+			foreach ($grab->data->output as $ip) {
 				$ip = trim($ip);
 				list($host) = explode('|', $ip);
 				echo($host."\r\n");
@@ -454,8 +456,8 @@ class spec1 {
 	}
 	public function urls() {
 		$grab = new data_manage($this->runtime, 'down', 'url');
-		if (isset($grab->data->contents)) {
-			foreach ($grab->data->contents as $url) {
+		if (isset($grab->data->output)) {
+			foreach ($grab->data->output as $url) {
 				$url = trim($url);
 				list($host) = explode('|', $url);
 				echo($host."\r\n");
@@ -517,8 +519,8 @@ class spec2 {
 	}
 	public function hosts() {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
-		if (isset($grab->data->contents)) {
-			foreach ($grab->data->contents as $ip) {
+		if (isset($grab->data->output)) {
+			foreach ($grab->data->output as $ip) {
 				$ip = trim($ip);
 				list($host, $time) = explode('|', $ip);
 				$time_ = time() - $time;
@@ -531,8 +533,8 @@ class spec2 {
 	}
 	public function urls() {
 		$grab = new data_manage($this->runtime, 'down', 'url');
-		if (isset($grab->data->contents)) {
-			foreach ($grab->data->contents as $url) {
+		if (isset($grab->data->output)) {
+			foreach ($grab->data->output as $url) {
 				$url = trim($url);
 				list($host, $time) = explode('|', $url);
 				$time_ = time() - $time;
