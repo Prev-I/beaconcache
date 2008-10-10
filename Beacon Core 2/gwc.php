@@ -364,6 +364,7 @@ class update {
 				$query_net = '&net='.$network;
 				$query_ping = '&ping=1';
 				$query_get = '&get=1';
+				$pong_found = false;
 				$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 				if ($socket) {
 					$writing = 'GET '.$folder.$query_base.$query_net.$query_ping." HTTP/1.0\r\n";
@@ -391,9 +392,11 @@ class update {
 							break;
 						}
 						elseif (strpos($line, 'PONG') !== false) {
+							$pong_found = true;
 							$this->info->pong = substr($line, 5);
 						}
 						elseif (stripos($line, 'i|pong|') !== false) {
+							$pong_found = true;
 							$this->info->pong = substr($line, 7);
 							$end_ping = strpos($this->info->pong, '|');
 							if ($end_ping !== false) {
@@ -401,6 +404,7 @@ class update {
 							}
 						}
 					}
+					($pong_found) ? $pong_found = $pong_found : $this->warnings[0] = 'No PONG found';
 					//echo($content);
 					fclose($socket);
 					if (!isset($this->warnings[0])) {
