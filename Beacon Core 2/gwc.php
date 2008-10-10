@@ -154,10 +154,14 @@ class files {
 		fclose($file);
 	}
 	private function add() {
-		$contents = $this->grab();
+		$contents_ = $this->grab();
 		$do_add = true;
-		if (is_array($contents)) {
-			if (in_array($this->runtime->runtime->gwc_variables[$this->runtime->ID], $contents)) {
+		if (is_array($contents_)) {
+			list($host) = explode('|', $this->runtime->runtime->gwc_variables[$this->runtime->ID]);
+			foreach ($contents_ as $line) {
+				list($contents[]) = explode('|', $line);
+			}
+			if (in_array($host, $contents)) {
 				$do_add = false;
 			}
 		}
@@ -368,7 +372,21 @@ class update {
 					 $this->runtime->env_variables['url'] = str_replace(':80/', '/', $this->runtime->env_variables['url']);
 				}
 			}
-			if (!isset($this->warnings[0]) && settings::FSOCKOPEN) {
+			$do_add = true;
+			$grab = new data_manage($this->runtime, 'down', 'url');
+			if (isset($grab->data->output)) {
+				if (is_array($contents_)) {
+					list($host_check_) = explode('|', $this->runtime->runtime->gwc_variables[$this->runtime->ID]);
+					foreach ($contents_ as $line) {
+						list($contents[]) = explode('|', $line);
+					}
+					if (in_array($host_check_, $contents)) {
+						$do_add = false;
+						$this->success = true;
+					}
+				}
+			}
+			if (!isset($this->warnings[0]) && settings::FSOCKOPEN && $do_add) {
 				$query_base = '?client=TEST&version='.settings::CACHE_VENDOR.'%20'.settings::CACHE_VERSION;
 				$query_net = '&net='.$network;
 				$query_ping = '&ping=1';
