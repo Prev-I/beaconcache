@@ -363,7 +363,7 @@ class update {
 				$query_base = '?client=TEST&version='.settings::CACHE_VENDOR.'%20'.settings::CACHE_VERSION;
 				$query_net = '&net='.$network;
 				$query_ping = '&ping=1';
-				$query_get = '&get=1';
+				$query_get = '&get=1&hostfile=1';
 				$pong_found = false;
 				$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 				if ($socket) {
@@ -374,7 +374,6 @@ class update {
 					fwrite($socket, $writing);
 					while(!feof($socket)) {
 						$line = fgets($socket);
-						$content .= $line;
 						if (stripos($line, '<') !== false) {
 							$this->warnings[0] = 'HTML-like format detected ';
 							break;
@@ -404,12 +403,93 @@ class update {
 							}
 						}
 					}
-					($pong_found) ? $pong_found = $pong_found : $this->warnings[0] = 'No PONG found';
-					//echo($content);
 					fclose($socket);
+					($pong_found) ? $pong_found = false : $this->warnings[0] = 'No PONG found';
 					if (!isset($this->warnings[0])) {
-						$this->save('url');
-						$this->success = true;
+						$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
+						if ($socket) {
+							$content = '';
+							$writing = 'GET '.$folder.$query_base.$query_net.$query_get." HTTP/1.0\r\n";
+							$writing .= 'Host: '.$domain."\r\n";
+							$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
+							$writing .= 'Connection: Close'."\r\n\r\n";
+							fwrite($socket, $writing);
+							while(!feof($socket)) {
+								$line = fgets($socket);
+								$content .= $line;
+								if (stripos($line, '<') === 0) {
+									$this->warnings[0] = 'HTML-like format detected ';
+									break;
+								}
+								elseif (stripos($line, 'ERROR: Network not supported') === 0) {
+									$this->warnings[0] = 'Network not supported';
+									break;
+								}
+								elseif (stripos($line, 'ERROR') === 0) {
+									$this->warnings[0] = 'Ping Error';
+									break;
+								}
+								elseif (stripos($line, 'I|net-not-supported') === 0) {
+									$this->warnings[0] = 'Network not supported';
+									break;
+								}
+								elseif (strpos($line, 'PONG') === 0) {
+									$pong_found = true;
+									break;
+								}
+								elseif (stripos($line, 'i|pong|') === 0) {
+									$pong_found = true;
+									break;
+								}
+								if (substr_count($line, '.') == 3) {
+									if (strpos($line, ':') !== false) {
+										$flat_ip = true;
+									}
+								}
+							}
+							fclose($socket);
+							$http_pos = stripos($content, 'http://');
+							if ($http_pos !== false && !isset($this->warnings[0])) {
+								$new_content = substr($content, 0, $http_pos);
+								if (stripos($new_content, '<') !== false) {
+									$this->warnings[0] = 'HTML-like format detected ';
+								}
+								elseif (stripos($new_content, 'ERROR: Network not supported') !== false) {
+									$this->warnings[0] = 'Network not supported';
+								}
+								elseif (stripos($new_content, 'ERROR') !== false) {
+									$this->warnings[0] = 'Ping Error';
+								}
+								elseif (stripos($new_content, 'I|net-not-supported') !== false) {
+									$this->warnings[0] = 'Network not supported';
+								}
+								elseif (strpos($new_content, 'PONG') !== false) {
+									$pong_found = true;
+								}
+								elseif (stripos($new_content, 'i|pong|') !== false) {
+									$pong_found = true;
+								}
+							}
+							if (stripos($content, 'h|') === false && stripos($content, 'u|') === false && stripos($content, 'i|') === false) {
+								if ($network != 'gnutella') {
+									$this->warnings[0] = 'No GWC-type(v2) output detected';
+								}
+								elseif ($http_pos !== false) {
+									$this->warnings[0] = 'Invalid GWC-type(v1) output detected';
+								}
+								elseif ($flat_ip === false && $http_pos === false) {
+									$this->warnings[0] = 'No GWC-type(v1) output detected';
+								}
+							}
+							($pong_found) ? $this->warnings[0] = 'PONG found on no ping' : $pong_found = false;
+							if (!isset($this->warnings[0])) {
+								$this->save('url');
+								$this->success = true;
+							}
+						}
+						else {
+							$this->warnings[0] = 'Failed to connect';
+						}
 					}
 				}
 				else {
