@@ -892,10 +892,15 @@ class web_front {
 		}
 	}
 	public function display() {
-	echo('<center><b>Beacon Cache Core II</b>!</center><br>');
 		$this->settings = new settings();
 		foreach ($this->settings->NETWORKS as $network) {
 ?>
+<html>
+<head>
+<title><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION) ?> Core II</title>
+</head>
+<body>
+<center><b>Beacon Cache Core II</b>!</center><br>
 <center>
 <table border="2">
 	<tr>
@@ -931,6 +936,8 @@ class web_front {
 </center>
 <br>
 <br>
+</body>
+</html>
 <?php
 		}
 	}
