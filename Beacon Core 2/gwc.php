@@ -873,8 +873,8 @@ class web_front {
 	public function grab_hosts($network) {
 		$this->gwc_variables['net'] = $network;
 		$grab = new data_manage($this, 'down', 'ip');
-		if (isset($grab->data->output)) {
-			foreach ($grab->data->output as $ip) {
+		if (isset($grab->data->contents)) {
+			foreach ($grab->data->contents as $ip) {
 				$ip = trim($ip);
 				list($host) = explode('|', $ip);
 				echo('<center>'.$host."</center>\r\n");
@@ -884,63 +884,95 @@ class web_front {
 	public function grab_urls($network) {
 		$this->gwc_variables['net'] = $network;
 		$grab = new data_manage($this, 'down', 'url');
-		foreach ($grab->data->output as $url) {
-			$url = trim($url);
-			list($host, $time) = explode('|', $url);
-			$time_ = time() - $time;
-			echo('<center>'.$host."</center>\r\n");
+		if (isset($grab->data->contents)) {
+			foreach ($grab->data->contents as $url) {
+				$url = trim($url);
+				list($host) = explode('|', $url);
+				echo('<center>'.$host."</center>\r\n");
+			}
 		}
 	}
 	public function display() {
 		$this->settings = new settings();
 ?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-"http://www.w3.org/TR/html4/loose.dtd">
-<html>
-<head>
-<title><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION) ?> Core II</title>
-</head>
-<body>
-<center><b>Beacon Cache Core II</b>!</center><br>
+<!DOCTYPE html
+PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<title><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION) ?> Core II</title>
+		<style type="text/css">
+			#background	{
+				background-color: #FFFFFF;
+			}
+			#title	{
+				width: 95%;
+				background-color: #DEDEFF;
+				outline-color: #FFCCCC;
+				outline-width: thin;
+				outline-style: solid;
+			}
+			#title_text	{
+				color: #FF8888;
+			}
+			.table_top_cell	{
+				
+			}
+			.table_cell	{
+				
+			}
+		</style>
+	</head>
+	<body id="background">
+		<center>
+			<table id="title">
+				<tr>
+					<td>
+						<center><span id="title_text">Beacon Cache Core II!</span></center>
+					</td>
+				</tr>
+			</table>
+		</center>
+		<br />
 <?php
 		foreach ($this->settings->NETWORKS as $network) {
 ?>
-<center>
-<table border="2">
-	<tr>
-		<td bgcolor="#CCCCCC">
-		<center><?php echo($network); ?></center>
-		</td>
-	</tr>
-	<tr>
-		<td bgcolor="#CCCCCC">
-		<center>Hosts:</center>
-		</td>
-	</tr>
-	<tr>
-		<td>
+		<center>
+			<table border="2">
+				<tr>
+					<td bgcolor="#CCCCCC">
+					<center><?php echo($network); ?></center>
+					</td>
+				</tr>
+				<tr>
+					<td bgcolor="#CCCCCC">
+					<center>Hosts:</center>
+					</td>
+				</tr>
+				<tr>
+					<td>
 <?php
 	$this->grab_hosts($network);
 ?>
-		</td>
-	</tr>
-	<tr>
-		<td bgcolor="#CCCCCC">
-		<center>URLs:</center>
-		</td>
-	</tr>
-	<tr>
-		<td>
+					</td>
+				</tr>
+				<tr>
+					<td bgcolor="#CCCCCC">
+					<center>URLs:</center>
+					</td>
+				</tr>
+				<tr>
+					<td>
 <?php
 	$this->grab_urls($network);
 ?>
-		</td>
-	</tr>
-</table>
-</center>
-<br>
-<br>
-</body>
+					</td>
+				</tr>
+			</table>
+		</center>
+		<br />
+		<br />
+	</body>
 </html>
 <?php
 		}
