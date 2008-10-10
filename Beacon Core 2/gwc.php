@@ -877,7 +877,7 @@ class web_front {
 			foreach ($grab->data->output as $ip) {
 				$ip = trim($ip);
 				list($host) = explode('|', $ip);
-				echo('<center>'.$host."</center><br>\r\n");
+				echo('<center>'.$host."</center>\r\n");
 			}
 		}
 	}
@@ -888,12 +888,11 @@ class web_front {
 			$url = trim($url);
 			list($host, $time) = explode('|', $url);
 			$time_ = time() - $time;
-			echo('<center>'.$host."</center><br>\r\n");
+			echo('<center>'.$host."</center>\r\n");
 		}
 	}
 	public function display() {
 		$this->settings = new settings();
-		foreach ($this->settings->NETWORKS as $network) {
 ?>
 <html>
 <head>
@@ -901,6 +900,9 @@ class web_front {
 </head>
 <body>
 <center><b>Beacon Cache Core II</b>!</center><br>
+<?php
+		foreach ($this->settings->NETWORKS as $network) {
+?>
 <center>
 <table border="2">
 	<tr>
