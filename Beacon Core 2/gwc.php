@@ -861,7 +861,52 @@ class gwc {
 		$handle_spec2 = new spec2($this);
 	}
 	public function web_front() {
-		echo('<b>Beacon Cache Core II</b> - Coming Soon!');
+		echo('<center><b>Beacon Cache Core II</b>!</center><br>');
+		$this->settings = new settings();
+		foreach ($this->settings->NETWORKS as $network) {
+			$this->gwc_variables['net'] = $network;
+			$this->gwc_variables['url'] = false;
+			$this->gwc_variables['ip'] = false;
+?>
+<center>
+<table border="2">
+	<tr>
+		<td bgcolor="#CCCCCC">
+		<center><?php echo($network); ?></center>
+		</td>
+	</tr>
+	<tr>
+		<td bgcolor="#CCCCCC">
+		<center>Hosts:</center>
+		</td>
+	</tr>
+	<tr>
+		<td>
+<?php
+	$this->gwc_variables['urlfile'] = false;
+	$this->gwc_variables['hostfile'] = true;
+	$handle_spec1 = new spec1($this);
+?>
+		</td>
+	</tr>
+	<tr>
+		<td bgcolor="#CCCCCC">
+		<center>URLs:</center>
+		</td>
+	</tr>
+	<tr>
+		<td>
+<?php
+	$this->gwc_variables['urlfile'] = true;
+	$this->gwc_variables['hostfile'] = false;
+	$handle_spec1 = new spec1($this);
+?>
+		</td>
+	</tr>
+</table>
+</center>
+<?php
+		}
 	}
 }
 $main = new gwc();
