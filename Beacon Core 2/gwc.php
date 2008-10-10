@@ -861,12 +861,40 @@ class gwc {
 		$handle_spec2 = new spec2($this);
 	}
 	public function web_front() {
-		echo('<center><b>Beacon Cache Core II</b>!</center><br>');
+		$webfront = new web_front($this);
+	}
+}
+class web_front {
+	public $settings;
+	function __construct($runtime) {
+		$this->runtime = $runtime;
+		web_front::display();
+	}
+	public function grab_hosts($network) {
+		$this->gwc_variables['net'] = $network;
+		$grab = new data_manage($this, 'down', 'ip');
+		if (isset($grab->data->output)) {
+			foreach ($grab->data->output as $ip) {
+				$ip = trim($ip);
+				list($host) = explode('|', $ip);
+				echo('<center>'.$host."</center><br>\r\n");
+			}
+		}
+	}
+	public function grab_urls($network) {
+		$this->gwc_variables['net'] = $network;
+		$grab = new data_manage($this, 'down', 'url');
+		foreach ($grab->data->output as $url) {
+			$url = trim($url);
+			list($host, $time) = explode('|', $url);
+			$time_ = time() - $time;
+			echo('<center>'.$host."</center><br>\r\n");
+		}
+	}
+	public function display() {
+	echo('<center><b>Beacon Cache Core II</b>!</center><br>');
 		$this->settings = new settings();
 		foreach ($this->settings->NETWORKS as $network) {
-			$this->gwc_variables['net'] = $network;
-			$this->gwc_variables['url'] = false;
-			$this->gwc_variables['ip'] = false;
 ?>
 <center>
 <table border="2">
@@ -883,9 +911,7 @@ class gwc {
 	<tr>
 		<td>
 <?php
-	$this->gwc_variables['urlfile'] = false;
-	$this->gwc_variables['hostfile'] = true;
-	$handle_spec1 = new spec1($this);
+	$this->grab_hosts($network);
 ?>
 		</td>
 	</tr>
@@ -897,14 +923,14 @@ class gwc {
 	<tr>
 		<td>
 <?php
-	$this->gwc_variables['urlfile'] = true;
-	$this->gwc_variables['hostfile'] = false;
-	$handle_spec1 = new spec1($this);
+	$this->grab_urls($network);
 ?>
 		</td>
 	</tr>
 </table>
 </center>
+<br>
+<br>
 <?php
 		}
 	}
