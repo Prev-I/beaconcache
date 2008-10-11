@@ -907,32 +907,26 @@ class web_front {
 		$this->runtime = $runtime;
 		web_front::display();
 	}
+	public function convert_age($timestamp) {
+		$timestamp = 0;	$hour = 0;	$minute = 0;	$minute_handle = 0;	$second = 0;
+		$timestamp_diff = time() - $timestamp;
+		$hour = $timestamp_diff / 3600;
+		$hour = floor($hour);
+		if ($timestamp_diff - ($hour * 3600) >= 0) {	$minute_handle = $timestamp_diff - ($hour * 3600);	}
+		$minute = $minute_handle / 60;
+		$minute = floor($minute);
+		if ($minute_handle - ($minute * 60) >= 0) {	$second = $minute_handle - ($minute * 60);	}
+		return $hour.':'.$minute.':'.$second;
+	}
 	public function grab_hosts($network, &$track) {
 		$this->gwc_variables['net'] = $network;
 		$grab = new data_manage($this, 'down', 'ip');
 		if (isset($grab->data->contents)) {
 			foreach ($grab->data->contents as $ip) {
 				$ip = trim($ip);
-				$client = '';
-				$host = '';
-				$timestamp = 0;
-				$hour = 0;
-				$minute = 0;
-				$minute_handle = 0;
-				$second = 0;
+				$client = '';	$host = '';
 				list($host, $timestamp, $client) = explode('|', $ip);
-				$timestamp_diff = time() - $timestamp;
-				$hour = $timestamp_diff / 3600;
-				$hour = floor($hour);
-				if ($timestamp_diff - ($hour * 3600) >= 0) {
-					$minute_handle = $timestamp_diff - ($hour * 3600);
-				}
-				$minute = $minute_handle / 60;
-				$minute = floor($minute);
-				if ($minute_handle - ($minute * 60) >= 0) {
-					$second = $minute_handle - ($minute * 60);
-				}
-				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Client: '.$client.'</td><td class="cell3">Age: '.$hour.':'.$minute.':'.$second.'</td></tr>'."\r\n");
+				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Client: '.$client.'</td><td class="cell3">Age: '.convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -943,26 +937,9 @@ class web_front {
 		if (isset($grab->data->contents)) {
 			foreach ($grab->data->contents as $url) {
 				$url = trim($url);
-				$client = '';
-				$host = '';
-				$timestamp = 0;
-				$hour = 0;
-				$minute = 0;
-				$minute_handle = 0;
-				$second = 0;
+				$client = '';	$host = '';
 				list($host, $timestamp, $client) = explode('|', $url);
-				$timestamp_diff = time() - $timestamp;
-				$hour = $timestamp_diff / 3600;
-				$hour = floor($hour);
-				if ($timestamp_diff - ($hour * 3600) >= 0) {
-					$minute_handle = $timestamp_diff - ($hour * 3600);
-				}
-				$minute = $minute_handle / 60;
-				$minute = floor($minute);
-				if ($minute_handle - ($minute * 60) >= 0) {
-					$second = $minute_handle - ($minute * 60);
-				}
-				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Client: '.$client.'</td><td class="cell3">Age: '.$hour.':'.$minute.':'.$second.'</td></tr>'."\r\n");
+				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Client: '.$client.'</td><td class="cell3">Age: '.convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
