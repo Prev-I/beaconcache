@@ -554,29 +554,25 @@ class spec1 {
 	}
 	public function hosts() {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
-		if (isset($grab->data->output)) {
+		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
 				$ip = trim($ip);
 				list($host) = explode('|', $ip);
 				echo($host."\r\n");
 			}
 		}
-		else {
-			echo("0.0.0.0:0\r\n");
-		}
+		else {	echo("0.0.0.0:0\r\n");	}
 	}
 	public function urls() {
 		$grab = new data_manage($this->runtime, 'down', 'url');
-		if (isset($grab->data->output)) {
+		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
 				$url = trim($url);
 				list($host) = explode('|', $url);
 				echo($host."\r\n");
 			}
 		}
-		else {
-			echo('http://'.$this->runtime->env_variables['url']."\r\n");
-		}
+		else {	echo('http://'.$this->runtime->env_variables['url']."\r\n");	}
 	}
 	public function stats() {
 	}
@@ -630,7 +626,7 @@ class spec2 {
 	}
 	public function hosts() {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
-		if (isset($grab->data->output)) {
+		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
 				$ip = trim($ip);
 				list($host, $time) = explode('|', $ip);
@@ -638,13 +634,11 @@ class spec2 {
 				echo('H|'.$host.'|'.$time_."\r\n");
 			}
 		}
-		else {
-			echo("H|0.0.0.0:0\r\n");
-		}
+		else {	echo("H|0.0.0.0:0\r\n");	}
 	}
 	public function urls() {
 		$grab = new data_manage($this->runtime, 'down', 'url');
-		if (isset($grab->data->output)) {
+		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
 				$url = trim($url);
 				list($host, $time) = explode('|', $url);
@@ -652,9 +646,7 @@ class spec2 {
 				echo('U|'.$host.'|'.$time_."\r\n");
 			}
 		}
-		else {
-			echo('U|http://'.$this->runtime->env_variables['url']."\r\n");
-		}
+		else {	echo('U|http://'.$this->runtime->env_variables['url']."\r\n");	}
 	}
 	public function cache_host($ip) {
 		$update_host = new update($this->runtime, 'ip');
@@ -915,11 +907,14 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			#title_text	{
 				color: #FF8888;
 			}
+			.table_net_cell	{
+				background-color: #BABABA;
+			}
 			.table_top_cell	{
-				
+				background-color: #CCCCCC;
 			}
 			.table_cell	{
-				
+				background-color: #EDEDED;
 			}
 		</style>
 	</head>
@@ -952,29 +947,29 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<center>
 			<table border="2">
 				<tr>
-					<td bgcolor="#CCCCCC">
+					<td class="table_net_cell">
 						<center><?php echo($network); ?></center>
 					</td>
 				</tr>
 				<tr>
-					<td bgcolor="#CCCCCC">
+					<td class="table_top_cell">
 						<center>Hosts:</center>
 					</td>
 				</tr>
 				<tr>
-					<td>
+					<td class="table_cell">
 <?php
 	$this->grab_hosts($network);
 ?>
 					</td>
 				</tr>
 				<tr>
-					<td bgcolor="#CCCCCC">
+					<td class="table_top_cell">
 						<center>URLs:</center>
 					</td>
 				</tr>
 				<tr>
-					<td>
+					<td class="table_cell">
 <?php
 	$this->grab_urls($network);
 ?>
