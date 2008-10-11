@@ -907,13 +907,13 @@ class web_front {
 		$this->runtime = $runtime;
 		web_front::display();
 	}
-	public function grab_hosts($network) {
+	public function grab_hosts($network, &$track) {
 		$this->gwc_variables['net'] = $network;
 		$grab = new data_manage($this, 'down', 'ip');
 		if (isset($grab->data->contents)) {
 			foreach ($grab->data->contents as $ip) {
 				$ip = trim($ip);
-				$client = 'N/A';
+				$client = '';
 				$host = '';
 				$timestamp = 0;
 				$hour = 0;
@@ -932,17 +932,18 @@ class web_front {
 				if ($minute_handle - ($minute * 60) >= 0) {
 					$second = $minute_handle - ($minute * 60);
 				}
-				echo('<center><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a> (Client: '.$client.') (Age: '.$hour.':'.$minute.':'.$second.')</center>'."\r\n");
+				echo('<tr><td class="table_cell'.((!$track) ? '' : '2').'"><center><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a> (Client: '.$client.') (Age: '.$hour.':'.$minute.':'.$second.')</center></td></tr>'."\r\n");
+				(!$track) ? $track = true : $track = false;
 			}
 		}
 	}
-	public function grab_urls($network) {
+	public function grab_urls($network, &$track) {
 		$this->gwc_variables['net'] = $network;
 		$grab = new data_manage($this, 'down', 'url');
 		if (isset($grab->data->contents)) {
 			foreach ($grab->data->contents as $url) {
 				$url = trim($url);
-				$client = 'N/A';
+				$client = '';
 				$host = '';
 				$timestamp = 0;
 				$hour = 0;
@@ -961,7 +962,8 @@ class web_front {
 				if ($minute_handle - ($minute * 60) >= 0) {
 					$second = $minute_handle - ($minute * 60);
 				}
-				echo('<center><a href="'.$host.'" target="_blank">'.$host.'</a> (Client: '.$client.') (Age: '.$hour.':'.$minute.':'.$second.')</center>'."\r\n");
+				echo('<tr><td class="table_cell'.((!$track) ? '' : '2').'"><center><a href="'.$host.'" target="_blank">'.$host.'</a> (Client: '.$client.') (Age: '.$hour.':'.$minute.':'.$second.')</center></td></tr>'."\r\n");
+				(!$track) ? $track = true : $track = false;
 			}
 		}
 	}
@@ -1012,6 +1014,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				background-color: #CCCCCC;
 			}
 			.table_cell	{
+				background-color: #DCDCDC;
+			}
+			.table_cell2	{
 				background-color: #EDEDED;
 			}
 		</style>
@@ -1041,6 +1046,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		if (isset($this->runtime->externals['display'])) {
 			if (in_array($this->runtime->externals['display'], $this->settings->NETWORKS)) {
 				$network = $this->runtime->externals['display'];
+				$color_track = false;
 ?>
 		<center>
 			<table class="data_table">
@@ -1054,25 +1060,17 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 						<center>Hosts:</center>
 					</td>
 				</tr>
-				<tr>
-					<td class="table_cell">
 <?php
-	$this->grab_hosts($network);
+				$this->grab_hosts($network, $color_track);
 ?>
-					</td>
-				</tr>
 				<tr>
 					<td class="table_top_cell">
 						<center>URLs:</center>
 					</td>
 				</tr>
-				<tr>
-					<td class="table_cell">
 <?php
-	$this->grab_urls($network);
+				$this->grab_urls($network, $color_track);
 ?>
-					</td>
-				</tr>
 			</table>
 		</center>
 		<br />
