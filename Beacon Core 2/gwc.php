@@ -1043,15 +1043,19 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			.table_net_cell	{
 				background-color: #BABABA;
 				font-weight: bold;
+				text-align: center;
 			}
 			.table_top_cell	{
 				background-color: #CCCCCC;
+				text-align: center;
 			}
 			.table_cell	{
 				background-color: #DCDCDC;
+				text-align: left;
 			}
 			.table_cell2	{
 				background-color: #EDEDED;
+				text-align: left;
 			}
 			.cell1 {
 				padding-left: 5px;
@@ -1098,12 +1102,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			<table class="data_table">
 				<tr>
 					<td class="table_net_cell" colspan="3">
-						<center><?php echo($network); ?></center>
+						<?php echo($network); ?>
 					</td>
 				</tr>
 				<tr>
 					<td class="table_top_cell" colspan="3">
-						<center>Hosts:</center>
+						Hosts:
 					</td>
 				</tr>
 <?php
@@ -1111,7 +1115,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 ?>
 				<tr>
 					<td class="table_top_cell" colspan="3">
-						<center>URLs:</center>
+						URLs:
 					</td>
 				</tr>
 <?php
