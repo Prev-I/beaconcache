@@ -930,7 +930,6 @@ class web_front {
 		$client = str_ireplace('RZCB' , '<a href="http://shareazaplus.sourceforge.net/" target="_blank">ShareazaPlus</a>', $client);
 		$client = str_ireplace('RAZL' , 'ShareazaLite', $client);
 		$client = str_ireplace('FLOX' , '<a href="http://sourceforge.net/projects/flox/" target="_blank">Flox</a>', $client);
-		$client = str_ireplace('DNLI' , '<a href="http://dianlei.com/" target="_blank">Dianlei</a>', $client);
 		$client = str_ireplace('PNTH' , '<a href="http://pantheraproject.sourceforge.net/" target="_blank">Panthera Project</a>', $client);
 		$client = str_ireplace('SNOW' , '<a href="http://www.frostwire.com/" target="_blank">Frostwire</a>', $client);
 		$client = str_ireplace('MMMM' , '<a href="http://www.morpheus.com/" target="_blank">Morpheus</a>', $client);
