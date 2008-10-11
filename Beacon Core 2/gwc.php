@@ -401,16 +401,16 @@ class update {
 				}
 			}
 			$do_add = true;
-			$grab = new data_manage($this->runtime, 'down', 'url');
-			if (isset($grab->data->output)) {
-				if (is_array($contents_)) {
-					list($host_check_) = explode('|', $this->runtime->runtime->gwc_variables[$this->runtime->ID]);
-					foreach ($contents_ as $line) {
-						list($contents[]) = explode('|', $line);
-					}
-					if (in_array($host_check_, $contents)) {
-						$do_add = false;
-						$this->success = true;
+			$grab = new data_manage($this->info, 'down', 'url');
+			if (isset($grab->data->contents)) {
+				if (is_array($grab->data->contents)) {
+					foreach ($grab->data->contents as $listing) {
+						list($bracketless_url) = explode('|', $listing);
+						if ($this->info->gwc_variables['url'] == $bracketless_url) {
+							$do_add = false;
+							$this->success = true;
+							break;
+						}
 					}
 				}
 			}
