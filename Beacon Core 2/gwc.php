@@ -908,7 +908,7 @@ class web_front {
 		web_front::display();
 	}
 	public function convert_age($timestamp) {
-		$timestamp = 0;	$hour = 0;	$minute = 0;	$minute_handle = 0;	$second = 0;
+		$hour = 0;	$minute = 0;	$minute_handle = 0;	$second = 0;
 		$timestamp_diff = time() - $timestamp;
 		$hour = $timestamp_diff / 3600;
 		$hour = floor($hour);
@@ -924,9 +924,9 @@ class web_front {
 		if (isset($grab->data->contents)) {
 			foreach ($grab->data->contents as $ip) {
 				$ip = trim($ip);
-				$client = '';	$host = '';
+				$client = '';	$host = '';	$timestamp = 0;
 				list($host, $timestamp, $client) = explode('|', $ip);
-				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Client: '.$client.'</td><td class="cell3">Age: '.convert_age($timestamp).'</td></tr>'."\r\n");
+				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Client: '.$client.'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -937,9 +937,9 @@ class web_front {
 		if (isset($grab->data->contents)) {
 			foreach ($grab->data->contents as $url) {
 				$url = trim($url);
-				$client = '';	$host = '';
+				$client = '';	$host = '';	$timestamp = 0;
 				list($host, $timestamp, $client) = explode('|', $url);
-				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Client: '.$client.'</td><td class="cell3">Age: '.convert_age($timestamp).'</td></tr>'."\r\n");
+				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Client: '.$client.'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
