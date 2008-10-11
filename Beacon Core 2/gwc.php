@@ -932,7 +932,7 @@ class web_front {
 				if ($minute_handle - ($minute * 60) >= 0) {
 					$second = $minute_handle - ($minute * 60);
 				}
-				echo('<tr><td class="table_cell'.((!$track) ? '' : '2').'"><center><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a> (Client: '.$client.') (Age: '.$hour.':'.$minute.':'.$second.')</center></td></tr>'."\r\n");
+				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Client: '.$client.'</td><td class="cell3">Age: '.$hour.':'.$minute.':'.$second.'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -962,7 +962,7 @@ class web_front {
 				if ($minute_handle - ($minute * 60) >= 0) {
 					$second = $minute_handle - ($minute * 60);
 				}
-				echo('<tr><td class="table_cell'.((!$track) ? '' : '2').'"><center><a href="'.$host.'" target="_blank">'.$host.'</a> (Client: '.$client.') (Age: '.$hour.':'.$minute.':'.$second.')</center></td></tr>'."\r\n");
+				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Client: '.$client.'</td><td class="cell3">Age: '.$hour.':'.$minute.':'.$second.'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -1019,6 +1019,18 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			.table_cell2	{
 				background-color: #EDEDED;
 			}
+			.cell1 {
+				padding-left: 5px;
+				padding-right: 25px;
+			}
+			.cell2 {
+				padding-left: 10px;
+				padding-right: 10px;
+			}
+			.cell3 {
+				padding-left: 5px;
+				padding-right: 5px;
+			}
 		</style>
 	</head>
 	<body id="background">
@@ -1051,12 +1063,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<center>
 			<table class="data_table">
 				<tr>
-					<td class="table_net_cell">
+					<td class="table_net_cell" colspan="3">
 						<center><?php echo($network); ?></center>
 					</td>
 				</tr>
 				<tr>
-					<td class="table_top_cell">
+					<td class="table_top_cell" colspan="3">
 						<center>Hosts:</center>
 					</td>
 				</tr>
@@ -1064,7 +1076,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				$this->grab_hosts($network, $color_track);
 ?>
 				<tr>
-					<td class="table_top_cell">
+					<td class="table_top_cell" colspan="3">
 						<center>URLs:</center>
 					</td>
 				</tr>
