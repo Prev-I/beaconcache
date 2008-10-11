@@ -900,15 +900,21 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			#title	{
 				width: 95%;
 				background-color: #DEDEFF;
-				outline-color: #FFCCCC;
-				outline-width: thin;
-				outline-style: solid;
+				border-color: #FFCCCC;
+				border-width: thin;
+				border-style: solid;
 			}
 			#title_text	{
 				color: #FF8888;
 			}
+			.data_table {
+				border-color: #000000;
+				border-width: medium;
+				border-style: solid;
+			}
 			.table_net_cell	{
 				background-color: #BABABA;
+				font-weight: bold;
 			}
 			.table_top_cell	{
 				background-color: #CCCCCC;
@@ -945,7 +951,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				$network = $this->runtime->externals['display'];
 ?>
 		<center>
-			<table border="2">
+			<table class="data_table">
 				<tr>
 					<td class="table_net_cell">
 						<center><?php echo($network); ?></center>
