@@ -44,6 +44,15 @@ class settings {
 		'WinMX',
 		'MP3Rocket'
 	);
+	public $BROWSER_DETECT = array(
+		'opera',
+		'MSIE',
+		'gecko',
+		'windows',
+		'firefox',
+		'infopath',
+		'mozilla'
+	);
 	public $NET_SPEC1 = array(
 		'mute'=>'MUTE0.5.1'
 	);
@@ -242,9 +251,21 @@ class client_check {
 				if ($bad_vendor == substr($this->runtime->gwc_variables['client'], 0, strlen($bad_vendor)))	{	$this->warn[] = 'Banned Vendor Code';	}
 			}
 		}
-		if ($this->runtime->env_variables['user_agent'] && isset($this->runtime->settings->USER_AGENT_BAN)) {
-			foreach ($this->runtime->settings->USER_AGENT_BAN as $bad_user_agent) {
-				if ($bad_user_agent == substr($this->runtime->env_variables['user_agent'], 0, strlen($bad_user_agent))) {	$this->warn[] = 'Banned User Agent';	}
+		if ($this->runtime->env_variables['user_agent']) {
+			if (isset($this->runtime->settings->USER_AGENT_BAN)) {
+				foreach ($this->runtime->settings->USER_AGENT_BAN as $bad_user_agent) {
+					if ($bad_user_agent == substr($this->runtime->env_variables['user_agent'], 0, strlen($bad_user_agent))) {	$this->warn[] = 'Banned User Agent';	}
+				}
+			}
+			if (isset($this->runtime->settings->BROWSER_DETECT) && $this->runtime->gwc_variables['ip']) {
+				if ($this->runtime->env_variables['user_agent'] != 'Mozilla/4.0') {
+					foreach ($this->runtime->settings->BROWSER_DETECT as $browser_user_agent) {
+						if (stripos($this->runtime->env_variables['user_agent'], $browser_user_agent) !== false) {
+							$this->warn[] = 'Browser banned from updating an IP address';
+							break;
+						}
+					}
+				}
 			}
 		}
 		elseif ($this->runtime->gwc_variables['ip']) {
