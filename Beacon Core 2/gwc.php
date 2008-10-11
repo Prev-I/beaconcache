@@ -1,28 +1,28 @@
 <?php
 class settings {
-	//Core Settings
 	const CACHE_NAME = 'Beacon Cache';
 	const CACHE_VERSION = '0.1.0';
 	const CACHE_VENDOR = 'BCII';
-	const STORAGE = 'flat';	//types - mysql, flat, postgre
-	const FOLDER = 'data';	//Folder or table name for the GWC data.
-	const HOSTS_IN = 25;
-	const HOSTS_OUT = 25;
-	const URLS_IN = 25;
-	const URLS_OUT = 25;
-	const SHUFFLE_HOSTS = true;
-	const SHUFFLE_URLS = true;
-	const EXPIRE_HOSTS = 10;
-	const EXPIRE_URLS = 10;
-	const FSOCKOPEN = true;
-	const TIMEOUT = 30;
-	const WEB_FRONT = true;
-	public $NETWORKS = array(
+/////////////////////////////////////////////BEGIN Settings
+	const STORAGE = 'flat';		//types - mysql, flat, postgre
+	const FOLDER = 'data';		//Folder or table name for the GWC data.
+	const HOSTS_IN = 25;		//How many hosts to store
+	const HOSTS_OUT = 25;		//How many hosts to output
+	const URLS_IN = 25;			//How many URLs to store
+	const URLS_OUT = 25;		//How many URLs to output
+	const SHUFFLE_HOSTS = true;	//Shall the cache shuffle hostss?
+	const SHUFFLE_URLS = true;	//Shall the cache shuffle URLs?
+	const EXPIRE_HOSTS = 10;	//At how many hours shall a host expire?
+	const EXPIRE_URLS = 10;		//At how many hours shall a URL expire?
+	const FSOCKOPEN = true;		//Can this cache use sockets?
+	const NON_HTTP = true;		//Can this cache connect on ports other than port 80 for sockets?
+	const TIMEOUT = 30;			//Timeout for the sockets
+	const WEB_FRONT = true;		//Shall a web front be displayed?
+	public $NETWORKS = array(	//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
 	);
-	//Banning:
-	public $BANNED = array(
+	public $BANNED = array(		//Banned IPs configured here.
 		'38.107.160',
 		'38.107.161',
 		'38.107.162',
@@ -33,18 +33,18 @@ class settings {
 		'72.172.90',
 		'72.172.91'
 	);
-	public $VENDOR_CODE_BAN = array(
+	public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here,
 		'FOXY',
 		'MESH'
 	);
-	public $USER_AGENT_BAN = array(
+	public $USER_AGENT_BAN = array(		//User agent bans configured here,
 		'etomi',
 		'360Share',
 		'Shareaza PRO',
 		'WinMX',
 		'MP3Rocket'
 	);
-	public $BROWSER_DETECT = array(
+	public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here,
 		'opera',
 		'MSIE',
 		'gecko',
@@ -53,10 +53,11 @@ class settings {
 		'infopath',
 		'mozilla'
 	);
-	public $NET_SPEC1 = array(
+	public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage.
 		'mute'=>'MUTE0.5.1'
 	);
 }
+/////////////////////////////////////////////END Settings
 class files {
 	private $runtime;
 	public $contents;
@@ -382,7 +383,7 @@ class update {
 	}
 	public function test_gwc($url, $network) {
 		$port = 80;
-		if ($this->runtime->env_variables['url'] != $url) {
+		if ($this->info->env_variables['url'] != $url) {
 			$domain_length = strpos($url, '/');
 			$domain = substr($url, 0, $domain_length);
 			$folder = substr($url, $domain_length);
@@ -394,6 +395,9 @@ class update {
 				}
 				elseif ($port == 80) {
 					 $this->runtime->env_variables['url'] = str_replace(':80/', '/', $this->runtime->env_variables['url']);
+				}
+				if ($port != 80 && !settings::NON_HTTP && settings::FSOCKOPEN) {
+					$this->warnings[0] = 'Port of URL is out of reach for this cache';
 				}
 			}
 			$do_add = true;
@@ -459,6 +463,7 @@ class update {
 					if (!isset($this->warnings[0])) {
 						$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 						if ($socket) {
+							$flat_ip = false;
 							$content = '';
 							$writing = 'GET '.$folder.$query_base.$query_net.$query_get." HTTP/1.0\r\n";
 							$writing .= 'Host: '.$domain."\r\n";
@@ -528,9 +533,15 @@ class update {
 								elseif ($http_pos !== false) {
 									$this->warnings[0] = 'Invalid GWC-type(v1) output detected';
 								}
-								elseif ($flat_ip === false && $http_pos === false) {
+								elseif ($flat_ip == false && $http_pos === false) {
 									$this->warnings[0] = 'No GWC-type(v1) output detected';
 								}
+							}
+							elseif (stripos($content, 'h||') !== false || stripos($content, 'u||') !== false) {
+								$this->warnings[0] = 'Invalid GWC-type(v2) output detected';
+							}
+							elseif ($flat_ip == false && stripos($content, 'h|') !== false) {
+								$this->warnings[0] = 'Invalid GWC-type(v2) IP output detected';
 							}
 							($pong_found) ? $this->warnings[0] = 'PONG found on no ping' : $pong_found = false;
 							if (!isset($this->warnings[0])) {
