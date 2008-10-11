@@ -105,12 +105,12 @@ class files {
 	}
 	private function check_exists($name) {
 		if (!file_exists($name)) {
-			$file = fopen($name, 'x');
+			$file = fopen($name, 'w');
 			fclose($file);
 		}
 	}
 	private function grab() {
-		$file = fopen($this->file, 'r+');
+		$file = fopen($this->file, 'r');
 		flock($file, LOCK_EX);
 		$contents = file($this->file);
 		flock($file, LOCK_UN);
