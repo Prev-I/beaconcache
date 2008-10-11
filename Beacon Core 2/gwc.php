@@ -934,7 +934,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			</table>
 		</center>
 		<br />
-		[
+		<center> Networks: [ 
 <?php
 		foreach ($this->settings->NETWORKS as $network) {
 ?>
@@ -942,7 +942,13 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?
 		}
 ?>
-] 
+]</center>
+<br />
+<?php
+		if (isset($this->runtime->externals['display'])) {
+			if (in_array($this->runtime->externals['display'], $this->settings->NETWORKS)) {
+				$network = $this->runtime->externals['display'];
+?>
 		<center>
 			<table border="2">
 				<tr>
@@ -978,10 +984,26 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		</center>
 		<br />
 		<br />
+		<center>[ <a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">Main</a> ]</center>
+<?php
+			}
+			else {
+?>
+		<center>
+			<b>Unknown parameter given.</b>
+		</center>
+<?php
+			}
+		}
+		else {
+?>
+		<center>This web cache supports: <?php echo(implode(', ', $this->settings->NETWORKS)); ?></center>
+<?php
+		}
+?>
 	</body>
 </html>
 <?php
-		}
 	}
 }
 $main = new gwc();
