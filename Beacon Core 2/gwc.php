@@ -446,6 +446,11 @@ class update {
 							break;
 						}
 						elseif (strpos($line, 'PONG') !== false) {
+							if (strpos($line, 'PONG MWebCache') !== false) {
+								if ($network != 'mute') {
+									$this->warnings[0] = 'Bugged Mute-Net cache detected';
+								}
+							}
 							$pong_found = true;
 							$this->info->pong = substr($line, 5);
 						}
