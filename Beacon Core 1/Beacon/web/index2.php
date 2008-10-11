@@ -88,6 +88,7 @@ function replace_code($name) {
 	$name = str_ireplace('WURM' , '<a href="http://kevogod.trillinux.org/">Wurm Scanner</a>', $name);
 	$name = str_ireplace('BAZK' , 'GWC / <a href="http://www.bazookanetworks.com">Bazooka</a>', $name);
 	$name = str_ireplace('SKLL' , 'GWC / <a href="http://sourceforge.net/projects/skulls/">Skulls</a>', $name);
+	$name = str_ireplace('BCII' , 'GWC / <a href="http://sourceforge.net/projects/beaconcache">Beacon Cache 2</a>', $name);
 	$name = str_ireplace('BCON' , 'URL-ADD / <a href="http://sourceforge.net/projects/beaconcache">Beacon Cache</a>', $name);
 	//GWC Test Ping Client Code:
 	$name = str_ireplace('TEST 1.0' , 'GWC Ping', $name);

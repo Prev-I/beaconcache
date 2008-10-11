@@ -391,6 +391,7 @@ function read_clients($throttle) {
 		$test = 0;
 		$pgdb = 0;
 		$bcon = 0;
+		$bcii = 0;
 		$url_submit = 0;
 		$unknown = 0;
 		$wurm = 0;
@@ -675,6 +676,9 @@ function read_clients($throttle) {
 				if ($veriois == 'BCON') {
 					$bcon++;
 				}
+				if ($veriois == 'BCII') {
+					$bcii++;
+				}
 			}
 		}
 		$test = $test - $pgdb;			//Because the scanner is seen as a GWCache too.
@@ -809,6 +813,9 @@ function read_clients($throttle) {
 		}
 		if ($bcon > 0) {
 			$clientlist .= $beginning.'<a href="http://sourceforge.net/projects/beaconcache/">Beacon Cache</a>'.$midway.$bcon.$ending;
+		}
+		if ($bcii > 0) {
+			$clientlist .= $beginning.'<a href="http://sourceforge.net/projects/beaconcache/">Beacon Cache 2</a>'.$midway.$bcii.$ending;
 		}
 		if ($url_submit > 0) {
 			$clientlist .= $beginning.'URL Submit'.$midway.$url_submit.$ending;
