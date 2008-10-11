@@ -156,8 +156,9 @@ class files {
 				$contents_ .= $per_line__;
 			}
 		}
-		$file = fopen($this->file, 'w');
+		$file = fopen($this->file, 'r+');
 		flock($file, LOCK_EX);
+		ftruncate($file, 0);
 		fwrite($file, $contents_);
 		flock($file, LOCK_UN);
 		fclose($file);
@@ -643,7 +644,8 @@ class spec2 {
 		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
 	}
 	public function ping() {
-		echo('I|pong|'.settings::CACHE_NAME.' '.settings::CACHE_VERSION."\r\n");
+		echo('I|pong|'.settings::CACHE_NAME.' '.settings::CACHE_VERSION.'|'.implode('-', $this->runtime->settings->NETWORKS)."\r\n");
+		echo('I|networks|'.implode('|', $this->runtime->settings->NETWORKS)."\r\n");
 	}
 	public function hosts() {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
