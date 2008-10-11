@@ -469,6 +469,7 @@ class update {
 						$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 						if ($socket) {
 							$flat_ip = false;
+							$flat_ip2 = false;
 							$content = '';
 							$writing = 'GET '.$folder.$query_base.$query_net.$query_get." HTTP/1.0\r\n";
 							$writing .= 'Host: '.$domain."\r\n";
@@ -505,6 +506,9 @@ class update {
 								if (substr_count($line, '.') == 3) {
 									if (strpos($line, ':') !== false) {
 										$flat_ip = true;
+										if (stripos($line, 'h|') === 0) {
+											$flat_ip2 = true;
+										}
 									}
 								}
 							}
@@ -545,7 +549,7 @@ class update {
 							elseif (stripos($content, 'h||') !== false || stripos($content, 'u||') !== false) {
 								$this->warnings[0] = 'Invalid GWC-type(v2) output detected';
 							}
-							elseif ($flat_ip == false && stripos($content, 'h|') !== false) {
+							elseif ($flat_ip2 == false && stripos($content, 'h|') !== false) {
 								$this->warnings[0] = 'Invalid GWC-type(v2) IP output detected';
 							}
 							($pong_found) ? $this->warnings[0] = 'PONG found on no ping' : $pong_found = false;
