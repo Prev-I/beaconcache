@@ -1021,6 +1021,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				border-color: #FFCCCC;
 				border-width: thin;
 				border-style: solid;
+				text-align: center;
 			}
 			a.title_text:link {
 				color: #FF8888;
@@ -1075,7 +1076,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			<table id="title">
 				<tr>
 					<td>
-						<center><a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank">Beacon Cache Core II!</a></center>
+						<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank">Beacon Cache Core II!</a>
 					</td>
 				</tr>
 			</table>
