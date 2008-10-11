@@ -178,13 +178,14 @@ class files {
 		if ($do_add) {
 			$file = fopen($this->file, 'a');
 			flock($file, LOCK_EX);
-			fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.time()."\r\n");
+			fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.time().'|'.$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '')."\r\n");
 			flock($file, LOCK_UN);
 			fclose($file);
 		}
 	}
 	private function all_requests($shuffle, $number_out) {
 		$contents = $this->grab();
+		$contents = array_reverse($contents);
 		$this->contents = $contents;
 		($shuffle) ? shuffle($contents) : $contents = $contents;
 		if (is_array($contents)) {
@@ -272,7 +273,7 @@ class client_check {
 		elseif ($this->runtime->gwc_variables['ip']) {
 			$this->warn[] = 'Clients with no user-agent banned from updating IP addresses';
 		}
-		(isset($this->warn)) ? header('HTTP/1.1 404 Not Found'); : $this->runtime = $this->runtime;
+		(isset($this->warn)) ? header('HTTP/1.1 404 Not Found') : $this->runtime = $this->runtime;
 	}
 }
 class update {
@@ -892,8 +893,26 @@ class web_front {
 		if (isset($grab->data->contents)) {
 			foreach ($grab->data->contents as $ip) {
 				$ip = trim($ip);
-				list($host) = explode('|', $ip);
-				echo('<center>'.$host."</center>\r\n");
+				$client = 'N/A';
+				$host = '';
+				$timestamp = 0;
+				$hour = 0;
+				$minute = 0;
+				$minute_handle = 0;
+				$second = 0;
+				list($host, $timestamp, $client) = explode('|', $ip);
+				$timestamp_diff = time() - $timestamp;
+				$hour = $timestamp_diff / 3600;
+				$hour = floor($hour);
+				if ($timestamp_diff - ($hour * 3600) >= 0) {
+					$minute_handle = $timestamp_diff - ($hour * 3600);
+				}
+				$minute = $minute_handle / 60;
+				$minute = floor($minute);
+				if ($minute_handle - ($minute * 60) >= 0) {
+					$second = $minute_handle - ($minute * 60);
+				}
+				echo('<center><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a> (Client: '.$client.') (Age: '.$hour.':'.$minute.':'.$second.')</center>'."\r\n");
 			}
 		}
 	}
@@ -903,8 +922,26 @@ class web_front {
 		if (isset($grab->data->contents)) {
 			foreach ($grab->data->contents as $url) {
 				$url = trim($url);
-				list($host) = explode('|', $url);
-				echo('<center>'.$host."</center>\r\n");
+				$client = 'N/A';
+				$host = '';
+				$timestamp = 0;
+				$hour = 0;
+				$minute = 0;
+				$minute_handle = 0;
+				$second = 0;
+				list($host, $timestamp, $client) = explode('|', $url);
+				$timestamp_diff = time() - $timestamp;
+				$hour = $timestamp_diff / 3600;
+				$hour = floor($hour);
+				if ($timestamp_diff - ($hour * 3600) >= 0) {
+					$minute_handle = $timestamp_diff - ($hour * 3600);
+				}
+				$minute = $minute_handle / 60;
+				$minute = floor($minute);
+				if ($minute_handle - ($minute * 60) >= 0) {
+					$second = $minute_handle - ($minute * 60);
+				}
+				echo('<center><a href="'.$host.'" target="_blank">'.$host.'</a> (Client: '.$client.') (Age: '.$hour.':'.$minute.':'.$second.')</center>'."\r\n");
 			}
 		}
 	}
@@ -978,8 +1015,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?
 		}
 ?>
-]</center>
-<br />
+		]</center>
+		<br />
 <?php
 		if (isset($this->runtime->externals['display'])) {
 			if (in_array($this->runtime->externals['display'], $this->settings->NETWORKS)) {
