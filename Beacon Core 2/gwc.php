@@ -925,7 +925,16 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				border-width: thin;
 				border-style: solid;
 			}
-			#title_text	{
+			a.title_text:link {
+				color: #FF8888;
+			}
+			a.title_text:visited {
+				color: #FF8888;
+			}
+			a.title_text:hover {
+				color: #FF8888;
+			}
+			a.title_text:active {
 				color: #FF8888;
 			}
 			.data_table {
@@ -950,7 +959,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			<table id="title">
 				<tr>
 					<td>
-						<center><span id="title_text">Beacon Cache Core II!</span></center>
+						<center><a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank">Beacon Cache Core II!</a></center>
 					</td>
 				</tr>
 			</table>
