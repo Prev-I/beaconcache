@@ -272,6 +272,7 @@ class client_check {
 		elseif ($this->runtime->gwc_variables['ip']) {
 			$this->warn[] = 'Clients with no user-agent banned from updating IP addresses';
 		}
+		(isset($this->warn)) ? header('HTTP/1.1 404 Not Found'); : $this->runtime = $this->runtime;
 	}
 }
 class update {
