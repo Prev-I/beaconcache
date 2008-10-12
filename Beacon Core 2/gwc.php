@@ -395,7 +395,7 @@ class update {
 					$this->warnings[0] = 'Port number contains illegal characters';
 				}
 				elseif ($port == 80) {
-					 $this->runtime->env_variables['url'] = str_replace(':80/', '/', $this->runtime->env_variables['url']);
+					 $this->info->env_variables['url'] = str_replace(':80/', '/', $this->info->env_variables['url']);
 				}
 				if ($port != 80 && !settings::NON_HTTP && settings::FSOCKOPEN) {
 					$this->warnings[0] = 'Port of URL is out of reach for this cache';
