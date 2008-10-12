@@ -1,0 +1,80 @@
+--------------------------------------
+Beacon Cache (Core 2)
+--------------------------------------
+How To Configure:
+	- You must configure the settings within the gwc.php file
+		- within the settings class
+--------------------------------------
+List Of The Settings:
+	STORAGE
+		- What storage method should be used?
+		- only 'flat' is supported for now.
+		- format: text
+	FOLDER
+		- Folder or table name for the GWC data.
+		- format: text
+	CACHE_ADDRESS
+		- If included, this address will be enforced.
+		- Makes sure that there are entries to the GWC through one address.
+		- format: text
+	HOSTS_IN
+		- How many hosts to store.
+		- format: integer (number)
+	HOSTS_OUT
+		- How many hosts to output.
+		- format: integer (number)
+	URLS_IN
+		- How many URLs to store.
+		- format: integer (number)
+	URLS_OUT
+		- How many URLs to output.
+		- format: integer (number)
+	SHUFFLE_HOSTS
+		- Shall the cache shuffle hosts on output?
+		- format: true / false
+	SHUFFLE_URLS
+		- Shall the cache shuffle URLs on output?
+		- format: true / false
+	EXPIRE_HOSTS
+		- At how many hours shall a host expire?
+		- It also is the minimum update time allowed for a host.
+		- format: integer (number)
+	EXPIRE_URLS
+		- At how many hours shall a URL expire?
+		- format: integer (number)
+	DEFAULT_NET
+		- The defaulting network of this cache.
+			- The network of specification 1.
+			- The network of specification 2 when no network is present.
+		- format: text
+	FSOCKOPEN
+		- Can this cache use sockets?
+		- format: true / false
+	NON_HTTP
+		- Can this cache connect on ports other than port 80 for sockets?
+		- format: true / false
+	TIMEOUT
+		- Timeout for the sockets.
+		- format: integer (number)
+	WEB_FRONT
+		- Shall a web front be displayed?
+		- format: true / false
+	NETWORKS
+		- List of allowed networks.
+		- format: array (comma separated)
+	BANNED
+		- Banned IPs and IP ranges.
+		- format: array (comma separated)
+	VENDOR_CODE_BAN
+		- Banned vendor codes.
+		- format: array (comma separated)
+	USER_AGENT_BAN
+		- Banned user-agent headers.
+		- format: array (comma separated)
+	BROWSER_DETECT
+		- User-agent matchings for browser detection.
+		- Used to prevent IP updates through Internet browsers.
+		- format: array (comma separated)
+	NET_SPEC1
+		- Used to isolate certain specification 1 clients to prevent network leakage.
+		- format: array (comma separated)

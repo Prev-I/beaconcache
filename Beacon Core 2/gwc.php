@@ -7,18 +7,18 @@ class settings {
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
 	const FOLDER = 'data';				//Folder or table name for the GWC data.
 	const CACHE_ADDRESS = '';			//If included,  this address will be enforced.
-	const HOSTS_IN = 25;				//How many hosts to store
-	const HOSTS_OUT = 25;				//How many hosts to output
-	const URLS_IN = 25;					//How many URLs to store
-	const URLS_OUT = 25;				//How many URLs to output
-	const SHUFFLE_HOSTS = true;			//Shall the cache shuffle hostss?
-	const SHUFFLE_URLS = true;			//Shall the cache shuffle URLs?
+	const HOSTS_IN = 25;				//How many hosts to store.
+	const HOSTS_OUT = 25;				//How many hosts to output.
+	const URLS_IN = 25;					//How many URLs to store.
+	const URLS_OUT = 25;				//How many URLs to output.
+	const SHUFFLE_HOSTS = true;			//Shall the cache shuffle hosts on output?
+	const SHUFFLE_URLS = true;			//Shall the cache shuffle URLs on output?
 	const EXPIRE_HOSTS = 10;			//At how many hours shall a host expire?
 	const EXPIRE_URLS = 10;				//At how many hours shall a URL expire?
 	const DEFAULT_NET = 'gnutella';		//The defaulting network of this cache.
 	const FSOCKOPEN = true;				//Can this cache use sockets?
 	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
-	const TIMEOUT = 30;					//Timeout for the sockets
+	const TIMEOUT = 30;					//Timeout for the sockets.
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
