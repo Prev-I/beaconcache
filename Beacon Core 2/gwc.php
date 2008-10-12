@@ -4,25 +4,26 @@ class settings {
 	const CACHE_VERSION = '0.1.0';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
-	const STORAGE = 'flat';		//types - mysql, flat, postgre
-	const FOLDER = 'data';		//Folder or table name for the GWC data.
-	const HOSTS_IN = 25;		//How many hosts to store
-	const HOSTS_OUT = 25;		//How many hosts to output
-	const URLS_IN = 25;			//How many URLs to store
-	const URLS_OUT = 25;		//How many URLs to output
-	const SHUFFLE_HOSTS = true;	//Shall the cache shuffle hostss?
-	const SHUFFLE_URLS = true;	//Shall the cache shuffle URLs?
-	const EXPIRE_HOSTS = 10;	//At how many hours shall a host expire?
-	const EXPIRE_URLS = 10;		//At how many hours shall a URL expire?
-	const FSOCKOPEN = true;		//Can this cache use sockets?
-	const NON_HTTP = true;		//Can this cache connect on ports other than port 80 for sockets?
-	const TIMEOUT = 30;			//Timeout for the sockets
-	const WEB_FRONT = true;		//Shall a web front be displayed?
-	public $NETWORKS = array(	//Configure here to enable certain networks to bootstrap from this cache.
+	const STORAGE = 'flat';				//types - mysql, flat, postgre
+	const FOLDER = 'data';				//Folder or table name for the GWC data.
+	const HOSTS_IN = 25;				//How many hosts to store
+	const HOSTS_OUT = 25;				//How many hosts to output
+	const URLS_IN = 25;					//How many URLs to store
+	const URLS_OUT = 25;				//How many URLs to output
+	const SHUFFLE_HOSTS = true;			//Shall the cache shuffle hostss?
+	const SHUFFLE_URLS = true;			//Shall the cache shuffle URLs?
+	const EXPIRE_HOSTS = 10;			//At how many hours shall a host expire?
+	const EXPIRE_URLS = 10;				//At how many hours shall a URL expire?
+	const DEFAULT_NET = 'gnutella';		//The defaulting network of this cache.
+	const FSOCKOPEN = true;				//Can this cache use sockets?
+	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
+	const TIMEOUT = 30;					//Timeout for the sockets
+	const WEB_FRONT = true;				//Shall a web front be displayed?
+	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
 	);
-	public $BANNED = array(		//Banned IPs configured here.
+	public $BANNED = array(			//Banned IPs configured here.
 		'38.107.160',
 		'38.107.161',
 		'38.107.162',
@@ -819,10 +820,10 @@ class gwc {
 				$this->gwc_variables['urlfile'] = true;
 			}
 			if ($this->gwc_variables['net'] === false) {
-				$this->gwc_variables['net'] = 'gnutella';
+				$this->gwc_variables['net'] = settings::DEFAULT_NET;
 			}
 			elseif (strlen($this->gwc_variables['net']) === 0) {
-				$this->gwc_variables['net'] = 'gnutella';
+				$this->gwc_variables['net'] = settings::DEFAULT_NET;
 				$this->spec = 2;
 			}
 			else {
