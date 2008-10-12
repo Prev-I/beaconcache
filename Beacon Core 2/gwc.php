@@ -253,13 +253,13 @@ class client_check {
 	private function bans() {
 		if (isset($this->runtime->settings->BANNED)) {
 			foreach ($this->runtime->settings->BANNED as $bad_ip) {
-				if ($bad_ip == substr($this->runtime->env_variables['client_ip'], 0, strlen($bad_ip)))	{	$this->warn[] = 'Banned IP Address';	}
+				if ($bad_ip == substr($this->runtime->env_variables['client_ip'], 0, strlen($bad_ip)))	{	$this->warn[] = 'Banned IP Address';	break;	}
 			}
 		}
 		if (isset($this->runtime->settings->VENDOR_CODE_BAN) && $this->runtime->gwc_variables['client'] !== false) {
 			($this->runtime->gwc_variables['version'] !== false) ? $client_modified = $this->runtime->gwc_variables['client'].$this->runtime->gwc_variables['version'] : $client_modified = $this->runtime->gwc_variables['client'];
 			foreach ($this->runtime->settings->VENDOR_CODE_BAN as $bad_vendor) {
-				if ($bad_vendor == substr($client_modified, 0, strlen($bad_vendor)))	{	$this->warn[] = 'Banned Vendor Code';	}
+				if ($bad_vendor == substr($client_modified, 0, strlen($bad_vendor)))	{	$this->warn[] = 'Banned Vendor Code';	break;	}
 			}
 		}
 		if ($this->runtime->gwc_variables['ip'] && $this->runtime->gwc_variables['client'] == 'TEST') {
@@ -268,7 +268,7 @@ class client_check {
 		if ($this->runtime->env_variables['user_agent']) {
 			if (isset($this->runtime->settings->USER_AGENT_BAN)) {
 				foreach ($this->runtime->settings->USER_AGENT_BAN as $bad_user_agent) {
-					if ($bad_user_agent == substr($this->runtime->env_variables['user_agent'], 0, strlen($bad_user_agent))) {	$this->warn[] = 'Banned User Agent';	}
+					if ($bad_user_agent == substr($this->runtime->env_variables['user_agent'], 0, strlen($bad_user_agent))) {	$this->warn[] = 'Banned User Agent';	break;	}
 				}
 			}
 			if (isset($this->runtime->settings->BROWSER_DETECT) && $this->runtime->gwc_variables['ip']) {
@@ -914,18 +914,14 @@ class gwc {
 				$joined_vend .= $this->gwc_variables['version'];
 			}
 		}
-		else {
-			$joined_vend = false;
-		}
+		else {	$joined_vend = false;	}
 		foreach ($this->settings->NET_SPEC1 as $key=>$value) {
 			if ($joined_vend !== false) {
 				if ($joined_vend == $value) {
 					$this->gwc_variables['net'] = $key;
 				}
 			}
-			else {
-				break;
-			}
+			else {	break;	}
 		}
 		$handle_spec1 = new spec1($this);
 	}
@@ -954,7 +950,7 @@ class web_front {
 		return $hour.':'.$minute.':'.$second;
 	}
 	public function convert_name($client) {
-		$client2 = $client;
+		(strlen($client) > 20) ? $client = substr($client, 0, 20) : $client = $client;	$client2 = $client;
 		(stripos($client, ' ') != 4) ? $client = substr($client2, 0, 4).' '.$client = substr($client2, 4) : $client = $client2;
 		$client = str_ireplace('GNZL' , 'Gnoozle', $client);
 		$client = str_ireplace('PGII' , 'Pocket G2', $client);
