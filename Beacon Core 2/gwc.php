@@ -467,7 +467,7 @@ class update {
 								$this->info->pong = substr($this->info->pong, 0, $end_ping);
 							}
 							if (isset($this->info->pong)) {
-								$this->info->pong = strip_chars($this->info->pong);
+								$this->info->pong = $this->info->strip_chars($this->info->pong);
 							}
 						}
 					}
@@ -779,7 +779,7 @@ class gwc {
 		if (isset($_GET)) {
 			foreach ($_GET as $key=>$value) {
 				$key = strtolower($key);
-				(isset($value)) ? $this->externals[$key] = strip_chars($value) : $this->externals[$key] = false;
+				(isset($value)) ? $this->externals[$key] = $this->strip_chars($value) : $this->externals[$key] = false;
 			}
 		}
 	}
