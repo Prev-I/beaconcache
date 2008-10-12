@@ -865,6 +865,9 @@ class gwc {
 			}
 			elseif ($this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false) {
 				$this->spec = 2;
+				if ($this->gwc_variables['x_leaves'] !== false) {
+					(ctype_digit($this->gwc_variables['x_leaves'])) ? $this->gwc_variables['x_leaves'] = $this->gwc_variables['x_leaves'] : $this->warn[] = 'Bad leaf count';
+				}
 				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false) {
 					$this->warn[] = 'Improper Update';
 				}
@@ -999,9 +1002,9 @@ class web_front {
 		if (isset($grab->data->contents)) {
 			foreach ($grab->data->contents as $ip) {
 				$ip = trim($ip);
-				$client = '';	$host = '';	$timestamp = 0;
-				list($host, $timestamp, $client) = explode('|', $ip);
-				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				$client = '';	$host = '';	$timestamp = 0;	$leaves = '';
+				list($host, $timestamp, $client, , $leaves) = explode('|', $ip);
+				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="gnutella:host:'.$host.'" target="_blank">'.$host.((!empty($leaves) && $leaves !== '0') ? ' ('.$leaves.') ' : '').'</a></td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
