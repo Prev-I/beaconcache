@@ -1117,7 +1117,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 		foreach ($this->settings->NETWORKS as $network) {
 ?>
-		<a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>?display=<?php echo($network); ?>"><?php echo($network); ?></a>
+			<a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>?display=<?php echo($network); ?>"><?php echo($network); ?></a>
 <?
 		}
 ?>
