@@ -603,6 +603,7 @@ class spec1 {
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
+		if ($this->runtime->gwc_variables['get']) {	$this->hosts(); $this->urls();	}
 		if ($this->runtime->gwc_variables['hostfile']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile']) {	$this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
@@ -688,9 +689,9 @@ class spec2 {
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
 				$ip = trim($ip);
-				list($host, $time) = explode('|', $ip);
+				list($host, $time, , $cluster) = explode('|', $ip);
 				$time_ = time() - $time;
-				echo('H|'.$host.'|'.$time_."\r\n");
+				echo('H|'.$host.'|'.$time_.((!empty($cluster)) ? '|'.$cluster : '')."\r\n");
 			}
 		}
 		else {	echo("H|0.0.0.0:0\r\n");	}
@@ -800,6 +801,7 @@ class gwc {
 			(isset($this->externals['net'])) ? $this->gwc_variables['net'] = $this->externals['net'] : $this->gwc_variables['net'] = false;
 			(isset($this->externals['cluster'])) ? $this->gwc_variables['cluster'] = $this->externals['cluster'] : $this->gwc_variables['cluster'] = false;
 			(isset($this->externals['x_leaves'])) ? $this->gwc_variables['x_leaves'] = $this->externals['x_leaves'] : $this->gwc_variables['x_leaves'] = false;
+			(isset($this->externals['spec'])) ? $this->gwc_variables['spec'] = $this->externals['spec'] : $this->gwc_variables['spec'] = false;
 			(isset($this->externals['get'])) ? $this->gwc_variables['get'] = true : $this->gwc_variables['get'] = false;
 			(isset($this->externals['hostfile'])) ? $this->gwc_variables['hostfile'] = true : $this->gwc_variables['hostfile'] = false;
 			(isset($this->externals['urlfile'])) ? $this->gwc_variables['urlfile'] = true : $this->gwc_variables['urlfile'] = false;
@@ -813,7 +815,7 @@ class gwc {
 			(isset($this->externals['cache'])) ? $this->gwc_variables['cache'] = true : $this->gwc_variables['cache'] = false;
 			(isset($this->externals['update'])) ? $this->gwc_variables['update'] = true : $this->gwc_variables['update'] = false;
 			($this->gwc_variables['url'] !== false || $this->gwc_variables['ip'] !== false || $this->gwc_variables['client'] !== false || $this->gwc_variables['version'] !== false ||
-			$this->gwc_variables['net'] !== false || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['get'] ||
+			$this->gwc_variables['net'] !== false || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['get'] || $this->gwc_variables['spec'] !== false ||
 			$this->gwc_variables['hostfile'] || $this->gwc_variables['urlfile'] || $this->gwc_variables['bfile'] || $this->gwc_variables['statfile'] ||
 			$this->gwc_variables['gwcs'] || $this->gwc_variables['ping'] || $this->gwc_variables['info'] || $this->gwc_variables['support'] ||
 			$this->gwc_variables['multi'] || $this->gwc_variables['cache'] || $this->gwc_variables['update']) ? $this->gwc_variables = $this->gwc_variables : $this->gwc_variables = false;
@@ -866,13 +868,7 @@ class gwc {
 			elseif ($this->gwc_variables['multi']) {
 				$this->spec = 2;
 			}
-			if ($this->gwc_variables['update']) {
-				$this->spec = 2;
-				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false) {
-					$this->warn[] = 'Improper Update';
-				}
-			}
-			elseif ($this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false) {
+			if ($this->gwc_variables['update'] || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false) {
 				$this->spec = 2;
 				if ($this->gwc_variables['x_leaves'] !== false) {
 					(ctype_digit($this->gwc_variables['x_leaves'])) ? $this->gwc_variables['x_leaves'] = $this->gwc_variables['x_leaves'] : $this->warn[] = 'Bad leaf count';
@@ -880,6 +876,9 @@ class gwc {
 				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false) {
 					$this->warn[] = 'Improper Update';
 				}
+			}
+			if ($this->gwc_variables['spec']) {
+				($this->gwc_variables['spec'] == 1 || $this->gwc_variables['spec'] == 2) ? $this->spec = $this->gwc_variables['spec'] : $this->spec = $this->spec;
 			}
 			if ($this->gwc_variables['client'] !== false) {
 				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false && $this->gwc_variables['hostfile'] == false &&
