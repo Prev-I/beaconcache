@@ -889,6 +889,7 @@ class gwc {
 				if ($this->env_variables['user_agent']) {
 					if ($this->gwc_variables['client'] == 'RAZA' && stripos($this->env_variables['user_agent'], 'shareaza') === false) {
 						$this->gwc_variables['client'] = $this->strip_chars($this->env_variables['user_agent']);
+						$this->gwc_variables['version'] = false;
 					}
 				}
 			}
@@ -1046,10 +1047,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
 		<title><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION) ?> Core II</title>
 		<style type="text/css">
-			#background	{
+			#background {
 				background-color: #FFFFFF;
 			}
-			#title	{
+			#title {
 				width: 95%;
 				background-color: #DEDEFF;
 				border-color: #FFCCCC;
@@ -1140,11 +1141,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<center>
 			<table class="data_table">
 				<tr>
-					<td class="table_net_cell">
-<?php
-				echo($network);
-?>
-					</td>
+					<td class="table_net_cell"><?php	echo($network);	?></td>
 				</tr>
 				<tr>
 					<td class="table_top_cell">
