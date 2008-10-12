@@ -857,6 +857,9 @@ class gwc {
 			elseif ($this->gwc_variables['support']) {
 				$this->spec = 2;
 			}
+			elseif ($this->gwc_variables['multi']) {
+				$this->spec = 2;
+			}
 			if ($this->gwc_variables['update']) {
 				$this->spec = 2;
 				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false) {
