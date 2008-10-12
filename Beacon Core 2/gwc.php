@@ -466,6 +466,9 @@ class update {
 							if ($end_ping !== false) {
 								$this->info->pong = substr($this->info->pong, 0, $end_ping);
 							}
+							if (isset($this->info->pong)) {
+								$this->info->pong = strip_chars($this->info->pong);
+							}
 						}
 					}
 					fclose($socket);
@@ -748,6 +751,17 @@ class gwc {
 		gwc::process_variables();
 		gwc::specification();
 	}
+	public function strip_chars($string) {
+		$string = str_ireplace("\r", '', $string);
+		$string = str_ireplace("\n", '', $string);
+		$string = str_ireplace("\0", '', $string);
+		$string = str_ireplace("\v", '', $string);
+		$string = str_ireplace("\f", '', $string);
+		$string = str_ireplace("\t", '', $string);
+		$string = str_ireplace('<', '', $string);
+		$string = str_ireplace('|', '', $string);
+		return $string;
+	}
 	public function server_variables() {
 		if (isset($_SERVER)) {
 			(isset($_SERVER['REMOTE_ADDR'])) ? $this->env_variables['client_ip'] = $_SERVER['REMOTE_ADDR'] : die('ERROR: Remote IP not detected!');
@@ -765,7 +779,7 @@ class gwc {
 		if (isset($_GET)) {
 			foreach ($_GET as $key=>$value) {
 				$key = strtolower($key);
-				(isset($value)) ? $this->externals[$key] = $value : $this->externals[$key] = false;
+				(isset($value)) ? $this->externals[$key] = strip_chars($value) : $this->externals[$key] = false;
 			}
 		}
 	}
