@@ -259,6 +259,9 @@ class client_check {
 				if ($bad_vendor == substr($this->runtime->gwc_variables['client'], 0, strlen($bad_vendor)))	{	$this->warn[] = 'Banned Vendor Code';	}
 			}
 		}
+		if ($this->runtime->gwc_variables['ip'] && $this->runtime->gwc_variables['client'] == 'TEST') {
+			$this->warn[] = 'Vendor code TEST not allowed to update an IP address';
+		}
 		if ($this->runtime->env_variables['user_agent']) {
 			if (isset($this->runtime->settings->USER_AGENT_BAN)) {
 				foreach ($this->runtime->settings->USER_AGENT_BAN as $bad_user_agent) {
@@ -881,6 +884,11 @@ class gwc {
 				$this->gwc_variables['get'] == false && $this->gwc_variables['info'] == false && $this->gwc_variables['support'] == false) {
 					$this->warn[] = 'Incomplete Request';
 				}
+				if ($this->env_variables['user_agent']) {
+					if ($this->gwc_variables['client'] == 'RAZA' && stripos($this->env_variables['user_agent'], 'shareaza') === false) {
+						$this->gwc_variables['client'] = $this->strip_chars($this->env_variables['user_agent']);
+					}
+				}
 			}
 			$this->headers();
 			$this->settings = new settings();
@@ -888,9 +896,7 @@ class gwc {
 			if (isset($this->bans->warn)) {	(isset($this->warn)) ? $this->warn = array_merge($this->warn, $this->bans->warn) : $this->warn = $this->bans->warn;	}
 			($this->spec == 1) ? $this->proto_1() : $this->proto_2();
 		}
-		else {
-			(settings::WEB_FRONT) ? $this->web_front() : die('This is '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.'/Core II');
-		}
+		else {	(settings::WEB_FRONT) ? $this->web_front() : die('This is '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.'/Core II');	}
 	}
 	public function headers() {
 		header('Content-Type: text/plain');
