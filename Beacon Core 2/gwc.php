@@ -784,7 +784,7 @@ class gwc {
 		}	
 	}
 	public function check_address() {
-		if (!empty(settings::CACHE_ADDRESS)) {
+		if (settings::CACHE_ADDRESS) {
 			if ('http://'.$this->env_variables['url'] != settings::CACHE_ADDRESS) {
 				header('HTTP/1.1 301 Moved Permanently');
 				die(header('Location: '.settings::CACHE_ADDRESS));
