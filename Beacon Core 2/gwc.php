@@ -603,9 +603,8 @@ class spec1 {
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
-		if ($this->runtime->gwc_variables['get']) {	$this->hosts(); $this->urls();	}
-		if ($this->runtime->gwc_variables['hostfile']) {	$this->hosts();	}
-		if ($this->runtime->gwc_variables['urlfile']) {	$this->urls();	}
+		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
+		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 	}
 	public function ping() {
