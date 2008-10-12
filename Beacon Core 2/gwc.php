@@ -6,6 +6,7 @@ class settings {
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
 	const FOLDER = 'data';				//Folder or table name for the GWC data.
+	const CACHE_ADDRESS = '';			//If included,  this address will be enforced.
 	const HOSTS_IN = 25;				//How many hosts to store
 	const HOSTS_OUT = 25;				//How many hosts to output
 	const URLS_IN = 25;					//How many URLs to store
@@ -753,6 +754,7 @@ class gwc {
 	private $bans;
 	function __construct() {
 		gwc::server_variables();
+		gwc::check_address();
 		gwc::get_vars();
 		gwc::process_variables();
 		gwc::specification();
@@ -780,6 +782,14 @@ class gwc {
 		else {
 			die('ERROR: Environment variables missing!');
 		}	
+	}
+	public function check_address() {
+		if (!empty(settings::CACHE_ADDRESS)) {
+			if ('http://'.$this->env_variables['url'] != settings::CACHE_ADDRESS) {
+				header('HTTP/1.1 301 Moved Permanently');
+				die(header('Location: '.settings::CACHE_ADDRESS));
+			}
+		}
 	}
 	public function get_vars() {
 		if (isset($_GET)) {
@@ -1016,7 +1026,7 @@ class web_front {
 				$ip = trim($ip);
 				$client = '';	$host = '';	$timestamp = 0;	$leaves = '';
 				list($host, $timestamp, $client, , $leaves) = explode('|', $ip);
-				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a>'.((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.') ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a>'.((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
