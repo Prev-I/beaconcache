@@ -36,7 +36,8 @@ class settings {
 	);
 	public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here,
 		'FOXY',
-		'MESH'
+		'MESH',
+		'RAZA1'
 	);
 	public $USER_AGENT_BAN = array(		//User agent bans configured here,
 		'etomi',
@@ -254,9 +255,10 @@ class client_check {
 				if ($bad_ip == substr($this->runtime->env_variables['client_ip'], 0, strlen($bad_ip)))	{	$this->warn[] = 'Banned IP Address';	}
 			}
 		}
-		if (isset($this->runtime->settings->VENDOR_CODE_BAN) && isset($this->runtime->gwc_variables['client'])) {
+		if (isset($this->runtime->settings->VENDOR_CODE_BAN) && $this->runtime->gwc_variables['client'] !== false) {
+			($this->runtime->gwc_variables['version'] !== false) ? $client_modified = $this->runtime->gwc_variables['client'].$this->runtime->gwc_variables['version'] : $client_modified = $this->runtime->gwc_variables['client'];
 			foreach ($this->runtime->settings->VENDOR_CODE_BAN as $bad_vendor) {
-				if ($bad_vendor == substr($this->runtime->gwc_variables['client'], 0, strlen($bad_vendor)))	{	$this->warn[] = 'Banned Vendor Code';	}
+				if ($bad_vendor == substr($client_modified, 0, strlen($bad_vendor)))	{	$this->warn[] = 'Banned Vendor Code';	}
 			}
 		}
 		if ($this->runtime->gwc_variables['ip'] && $this->runtime->gwc_variables['client'] == 'TEST') {
