@@ -406,7 +406,7 @@ class update {
 					$this->warnings[0] = 'Port number contains illegal characters';
 				}
 				elseif ($port == 80) {
-					 $this->info->env_variables['url'] = str_replace(':80/', '/', $this->info->env_variables['url']);
+					 $this->info->gwc_variables['url'] = str_replace(':80/', '/', $this->info->gwc_variables['url']);
 				}
 				if ($port != 80 && !settings::NON_HTTP && settings::FSOCKOPEN) {
 					$this->warnings[0] = 'Port of URL is out of reach for this cache';
@@ -660,6 +660,7 @@ class spec1 {
 }
 class spec2 {
 	public $runtime;
+	public $execute;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		spec2::network();
@@ -679,6 +680,7 @@ class spec2 {
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 		if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
 		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
+		echo('I|access|period|3300'."\r\n");
 	}
 	public function ping() {
 		echo('I|pong|'.settings::CACHE_NAME.' '.settings::CACHE_VERSION.'|'.implode('-', $this->runtime->settings->NETWORKS)."\r\n");
@@ -711,11 +713,12 @@ class spec2 {
 	public function cache_host($ip) {
 		$update_host = new update($this->runtime, 'ip');
 		echo('I|update|OK'.(($update_host->success) ? '|HOST|GOOD' : '|HOST|WARNING|BAD|'.$update_host->warnings[0])."\r\n");
-		
+		echo('I|update|period|'.(settings::EXPIRE_HOSTS * 3600)."\r\n");	$this->execute['update'] = true;
 	}
 	public function cache_url($url) {
 		$update_url = new update($this->runtime, 'url');
 		echo('I|update|OK'.(($update_url->success) ? '|URL|GOOD' : '|URL|WARNING|BAD|'.$update_url->warnings[0])."\r\n");
+		if ($this->execute['update'] == false) {	echo('I|update|period|'.(settings::EXPIRE_HOSTS * 3600)."\r\n");	}
 	}
 	public function stats() {
 	}
