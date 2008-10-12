@@ -180,7 +180,11 @@ class files {
 		if ($do_add) {
 			$file = fopen($this->file, 'a');
 			flock($file, LOCK_EX);
-			fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.time().'|'.$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '')."\r\n");
+			fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
+			time().'|'.
+			$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
+			(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
+			(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'."\r\n");
 			flock($file, LOCK_UN);
 			fclose($file);
 		}
@@ -995,8 +999,9 @@ class web_front {
 			foreach ($grab->data->contents as $url) {
 				$url = trim($url);
 				$client = '';	$host = '';	$timestamp = 0;
-				list($host, $timestamp, $client) = explode('|', $url);
-				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				list($host, $timestamp, $client, $pong) = explode('|', $url);
+				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 20) ? $pong = substr($pong, 0, 20) : $pong = $pong;
+				echo('<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Cache: '.$pong.'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -1040,6 +1045,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				border-color: #000000;
 				border-width: medium;
 				border-style: solid;
+				max-width: 70%;
+				min-width: 60%;
 			}
 			.table_net_cell	{
 				background-color: #BABABA;
@@ -1069,6 +1076,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			.cell3 {
 				padding-left: 5px;
 				padding-right: 5px;
+			}
+			.sub_table {
+				width: 100%;
 			}
 		</style>
 	</head>
@@ -1102,26 +1112,38 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<center>
 			<table class="data_table">
 				<tr>
-					<td class="table_net_cell" colspan="3">
+					<td class="table_net_cell">
 						<?php echo($network); ?>
 					</td>
 				</tr>
 				<tr>
-					<td class="table_top_cell" colspan="3">
+					<td class="table_top_cell">
 						Hosts:
 					</td>
 				</tr>
+				<tr>
+					<td>
+						<table class="sub_table">
 <?php
 				$this->grab_hosts($network, $color_track);
 ?>
+						</table>
+					</td>
+				</tr>
 				<tr>
-					<td class="table_top_cell" colspan="3">
+					<td class="table_top_cell">
 						URLs:
 					</td>
 				</tr>
+				<tr>
+					<td>
+						<table class="sub_table">
 <?php
 				$this->grab_urls($network, $color_track);
 ?>
+						</table>
+					</td>
+				</tr>
 			</table>
 		</center>
 		<br />
