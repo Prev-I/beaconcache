@@ -872,8 +872,13 @@ class gwc {
 				if ($this->gwc_variables['x_leaves'] !== false) {
 					(ctype_digit($this->gwc_variables['x_leaves'])) ? $this->gwc_variables['x_leaves'] = $this->gwc_variables['x_leaves'] : $this->warn[] = 'Bad leaf count';
 				}
-				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false) {
-					$this->warn[] = 'Improper Update';
+				if ($this->gwc_variables['ip'] === false) {
+					if ($this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false) {
+						$this->warn[] = 'Improper IP Update';
+					}
+					elseif ($this->gwc_variables['update'] && $this->gwc_variables['url'] === false) {
+						$this->warn[] = 'Improper Update';
+					}
 				}
 			}
 			if ($this->gwc_variables['spec']) {
