@@ -1085,6 +1085,13 @@ class web_front {
 			}
 		}
 	}
+	public function shorten_url($url) {
+		 if (strlen($url) > 8) {
+			$url = substr($url, 7);
+			if (strpos($url, '/')) {	$url = substr($url, 0, strpos($url, '/'));	}
+		 }
+		return $url;
+	}
 	public function grab_urls($network, &$track) {
 		$this->gwc_variables['net'] = $network;
 		$grab = new data_manage($this, 'down', 'url');
@@ -1094,7 +1101,7 @@ class web_front {
 				$client = '';	$host = '';	$timestamp = 0;
 				list($host, $timestamp, $client, $pong) = explode('|', $url);
 				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 24) ? $pong = substr($pong, 0, 24) : $pong = $pong;
-				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$host.'" target="_blank">'.$host.'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$host.'" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -1160,7 +1167,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			}
 			.cell1 {
 				padding-left: 5px;
-				padding-right: 25px;
+				padding-right: 15px;
 			}
 			.cell2 {
 				padding-left: 10px;
@@ -1180,7 +1187,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			<table id="title">
 				<tr>
 					<td>
-						<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank"><?php echo(settings::CACHE_NAME) ?></a>
+						<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank"><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION) ?></a>
 					</td>
 				</tr>
 			</table>
