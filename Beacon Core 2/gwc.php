@@ -1044,7 +1044,7 @@ class web_front {
 				$client = str_ireplace('SWAP', '<a href="http://www.revolutionarystuff.com/swapper/" target="_blank">Swapper</a> ', $client);
 			}
 			elseif ($client[0] == 'T') {
-				elseif (substr($client, 0, 4) == 'TEST') {
+				if (substr($client, 0, 4) == 'TEST') {
 					$client = str_ireplace('TESTBazooka', '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka GWC</a> ', $client);
 					$client = str_ireplace('TESTBCON', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a> ', $client);
 					$client = str_ireplace('TESTCachechu', '<a href="http://code.google.com/p/cachechu/">Cachechu</a> ', $client);
