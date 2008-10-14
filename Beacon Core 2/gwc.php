@@ -359,13 +359,18 @@ class update {
 					if ($first_dot !== false && $first_slash !== false) {
 						if ($first_slash > 3) {
 							if ($first_dot < $first_slash) {
-								$last_slash = strrpos($url_without_http, '/');
-								$last_q_mark = strrpos($url_without_http, '?');
-								if ($last_q_mark === false || $last_slash > $last_q_mark) {
-									$this->test_gwc($url_without_http, $this->info->gwc_variables['net']);
+								if (strpos($url_without_http, './') === false && strpos($url_without_http, '//') === false && strpos($url_without_http, '/.') === false) {
+									$last_slash = strrpos($url_without_http, '/');
+									$last_q_mark = strrpos($url_without_http, '?');
+									if ($last_q_mark === false || $last_slash > $last_q_mark) {
+										$this->test_gwc($url_without_http, $this->info->gwc_variables['net']);
+									}
+									else {
+										$this->warnings[0] = 'No query string in the URL allowed';
+									}
 								}
 								else {
-									$this->warnings[0] = 'No query string in the URL allowed';
+									$this->warnings[0] = 'Illegal format';
 								}
 							}
 							else {
