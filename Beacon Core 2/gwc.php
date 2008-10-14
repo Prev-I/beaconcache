@@ -1081,7 +1081,7 @@ class web_front {
 	public function grab_hosts($network, &$track) {
 		$this->gwc_variables['net'] = $network;
 		$grab = new data_manage($this, 'down', 'ip');
-		if (isset($grab->data->contents)) {
+		if (!empty($grab->data->contents)) {
 			foreach ($grab->data->contents as $ip) {
 				$ip = trim($ip);
 				$client = '';	$host = '';	$timestamp = 0;	$leaves = '';
@@ -1090,6 +1090,7 @@ class web_front {
 				(!$track) ? $track = true : $track = false;
 			}
 		}
+		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$network.' hosts stored.</td></tr>'."\r\n");	}
 	}
 	public function shorten_url($url) {
 		 if (strlen($url) > 8) {
@@ -1101,7 +1102,7 @@ class web_front {
 	public function grab_urls($network, &$track) {
 		$this->gwc_variables['net'] = $network;
 		$grab = new data_manage($this, 'down', 'url');
-		if (isset($grab->data->contents)) {
+		if (!empty($grab->data->contents)) {
 			foreach ($grab->data->contents as $url) {
 				$url = trim($url);
 				$client = '';	$host = '';	$timestamp = 0;
@@ -1111,6 +1112,7 @@ class web_front {
 				(!$track) ? $track = true : $track = false;
 			}
 		}
+		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$network.' URLs stored.</td></tr>'."\r\n");	}
 	}
 	public function display() {
 		$this->settings = new settings();
@@ -1185,6 +1187,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			}
 			.sub_table {
 				width: 100%;
+			}
+			.no_list {
+				background-color: #FFFFFF;
+				text-align: center;
 			}
 		</style>
 	</head>
