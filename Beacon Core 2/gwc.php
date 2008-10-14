@@ -1047,7 +1047,7 @@ class web_front {
 				if (substr($client, 0, 4) == 'TEST') {
 					$client = str_ireplace('TESTBazooka', '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka GWC</a> ', $client);
 					$client = str_ireplace('TESTBCON', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a> ', $client);
-					$client = str_ireplace('TESTCachechu', '<a href="http://code.google.com/p/cachechu/">Cachechu</a> ', $client);
+					$client = str_ireplace('TESTCachechu', '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a> ', $client);
 					$client = str_ireplace('TESTPGDBScan', '<a href="http://gcachescan.jonatkins.com/" target="_blank">Jon Atkins GWC Scan</a> ', $client);
 					$client = str_ireplace('TESTSKLL', '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a> ', $client);
 					$client = str_ireplace('TEST' , 'GWC Ping ', $client);
@@ -1063,13 +1063,13 @@ class web_front {
 		return $client;
 	}
 	public function convert_pong($pong) {
-		$pong = str_ireplace('Cachechu' , '<a href="http://code.google.com/p/cachechu/">Cachechu</a>', $pong);
-		$pong = str_ireplace('GWebCache' , '<a href="http://www.gnucleus.com/gwebcache/">GWebCache</a>', $pong);
-		$pong = str_ireplace('jumswebcache' , '<a href="http://www1.mager.org/GWebCache/">jumswebcache</a>', $pong);
-		$pong = str_ireplace('PHPGnuCacheII' , '<a href="http://gwcii.sourceforge.net/">PHPGnuCacheII</a>', $pong);
-		$pong = str_ireplace('Beacon Cache' , '<a href="http://sourceforge.net/projects/beaconcache">Beacon Cache</a>', $pong);
-		$pong = str_ireplace('Bazooka' , '<a href="http://www.bazookanetworks.com">Bazooka</a>', $pong);
-		$pong = str_ireplace('Skulls' , '<a href="http://sourceforge.net/projects/skulls/">Skulls</a>', $pong);
+		$pong = str_ireplace('Cachechu' , '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a>', $pong);
+		$pong = str_ireplace('GWebCache' , '<a href="http://www.gnucleus.com/gwebcache/" target="_blank">GWebCache</a>', $pong);
+		$pong = str_ireplace('jumswebcache' , '<a href="http://www1.mager.org/GWebCache/" target="_blank">jumswebcache</a>', $pong);
+		$pong = str_ireplace('PHPGnuCacheII' , '<a href="http://gwcii.sourceforge.net/" target="_blank">PHPGnuCacheII</a>', $pong);
+		$pong = str_ireplace('Beacon Cache' , '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a>', $pong);
+		$pong = str_ireplace('Bazooka' , '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka</a>', $pong);
+		$pong = str_ireplace('Skulls' , '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a>', $pong);
 		return $pong;
 	}
 	public function grab_hosts($network, &$track) {
