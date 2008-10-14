@@ -6,7 +6,7 @@ class settings {
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
 	const FOLDER = 'data';				//Folder or table name for the GWC data.
-	const CACHE_ADDRESS = '';			//If included,  this address will be enforced.
+	const CACHE_ADDRESS = 'http://grantgalitz.com/Beacon/gwc.php';			//If included,  this address will be enforced.
 	const HOSTS_IN = 25;				//How many hosts to store.
 	const HOSTS_OUT = 25;				//How many hosts to output.
 	const URLS_IN = 25;					//How many URLs to store.
@@ -937,7 +937,7 @@ class gwc {
 		else {	$joined_vend = false;	}
 		foreach ($this->settings->NET_SPEC1 as $key=>$value) {
 			if ($joined_vend !== false) {
-				if ($joined_vend == substr($key, 0, strlen($joined_vend))) {
+				if (substr($joined_vend, 0, strlen($key)) == $key) {
 					$this->gwc_variables['net'] = $value;
 				}
 			}
