@@ -20,6 +20,7 @@ class settings {
 	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
 	const TIMEOUT = 30;					//Timeout for the sockets.
 	const WEB_FRONT = true;				//Shall a web front be displayed?
+	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
@@ -282,7 +283,7 @@ class client_check {
 				}
 			}
 		}
-		elseif ($this->runtime->gwc_variables['ip']) {
+		elseif ($this->runtime->gwc_variables['ip'] && settings::BLOCK_NO_USER_AGENT) {
 			$this->warn[] = 'Clients with no user-agent banned from updating IP addresses';
 		}
 		(isset($this->warn)) ? header('HTTP/1.1 404 Not Found') : $this->runtime = $this->runtime;
