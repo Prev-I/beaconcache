@@ -58,7 +58,7 @@ class settings {
 		'mozilla'
 	);
 	public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage.
-		'mute'=>'MUTE0.5.1'
+		'MUTE0.5'=>'mute'
 	);
 }
 /////////////////////////////////////////////END Settings
@@ -937,8 +937,8 @@ class gwc {
 		else {	$joined_vend = false;	}
 		foreach ($this->settings->NET_SPEC1 as $key=>$value) {
 			if ($joined_vend !== false) {
-				if ($joined_vend == $value) {
-					$this->gwc_variables['net'] = $key;
+				if ($joined_vend == substr($key, 0, strlen($joined_vend))) {
+					$this->gwc_variables['net'] = $value;
 				}
 			}
 			else {	break;	}
