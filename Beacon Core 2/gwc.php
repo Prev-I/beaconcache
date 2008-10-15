@@ -930,20 +930,22 @@ class gwc {
 		header('X-GWC-URL: http://'.$this->env_variables['url']);
 	}
 	public function proto_1() {
-		if ($this->gwc_variables['client'] !== false) {
-			$joined_vend = $this->gwc_variables['client'];
-			if ($this->gwc_variables['version']) {
-				$joined_vend .= $this->gwc_variables['version'];
-			}
-		}
-		else {	$joined_vend = false;	}
-		foreach ($this->settings->NET_SPEC1 as $key=>$value) {
-			if ($joined_vend !== false) {
-				if (substr($joined_vend, 0, strlen($key)) == $key) {
-					$this->gwc_variables['net'] = $value;
+		if (!empty($this->settings->NET_SPEC1)) {
+			if ($this->gwc_variables['client'] !== false) {
+				$joined_vend = $this->gwc_variables['client'];
+				if ($this->gwc_variables['version']) {
+					$joined_vend .= $this->gwc_variables['version'];
 				}
 			}
-			else {	break;	}
+			else {	$joined_vend = false;	}
+			foreach ($this->settings->NET_SPEC1 as $key=>$value) {
+				if ($joined_vend !== false) {
+					if (substr($joined_vend, 0, strlen($key)) == $key) {
+						$this->gwc_variables['net'] = $value;
+					}
+				}
+				else {	break;	}
+			}
 		}
 		$handle_spec1 = new spec1($this);
 	}

@@ -59,6 +59,12 @@ List Of The Settings:
 	WEB_FRONT
 		- Shall a web front be displayed?
 		- format: true / false
+	BLOCK_NO_USER_AGENT
+		- Shall the cache block clients with no user agent header from updating an IP?
+		- format: true / false
+	WEBFRONT_URL_ADDS
+		- Shall the cache accept URL adds through the web front?
+		- format: true / false
 	NETWORKS
 		- List of allowed networks.
 		- format: array (comma separated)
