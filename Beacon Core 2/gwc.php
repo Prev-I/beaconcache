@@ -21,6 +21,7 @@ class settings {
 	const TIMEOUT = 30;					//Timeout for the sockets.
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
+	const WEBFRONT_URL_ADDS = true;		//Shall the cache accept URL adds through the web front?
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
@@ -1116,6 +1117,14 @@ class web_front {
 	}
 	public function display() {
 		$this->settings = new settings();
+		if (isset($_POST)) {
+			foreach ($_POST as $network__=>$url_adding) {
+				if (in_array($network__, $this->settings->NETWORKS)) {
+					header('HTTP/1.1 301 Moved Permanently');
+					die(header('Location: http://'.$this->runtime->env_variables['url'].'?client=TEST&version=URL-ADD&update=1&net='.$network__.'&url='.$url_adding));
+				}
+			}
+		}
 ?>
 <!DOCTYPE html
 PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
@@ -1254,6 +1263,29 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 						</table>
 					</td>
 				</tr>
+<?php
+				if (settings::WEBFRONT_URL_ADDS) {
+?>
+				<tr>
+					<td>
+						<table class="sub_table">
+							<tr>
+								<td class="cell1">
+									Add a <?php echo($network); ?> URL:
+								</td>
+								<td class="cell2">
+									<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">
+										<input name="<?php echo($network); ?>" type="text" />
+										<input type="submit" value="Add" />
+									</form>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+<?php
+				}
+?>
 			</table>
 		</center>
 		<br />
