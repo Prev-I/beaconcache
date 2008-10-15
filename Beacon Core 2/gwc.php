@@ -59,8 +59,8 @@ class settings {
 		'infopath',
 		'mozilla'
 	);
-	public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage.
-		'MUTE0.5'=>'mute'
+	public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>Network)
+		'MUTE'=>'mute'
 	);
 }
 /////////////////////////////////////////////END Settings
@@ -914,6 +914,9 @@ class gwc {
 						$this->gwc_variables['client'] = $this->strip_chars($this->env_variables['user_agent']);
 						$this->gwc_variables['version'] = false;
 					}
+					if ($this->gwc_variables['client'] == 'MUTE' && stripos($this->env_variables['user_agent'], 'Mutella') !== false) {
+						$this->gwc_variables['client'] = 'MTLL';
+					}
 				}
 			}
 			$this->headers();
@@ -1028,7 +1031,7 @@ class web_front {
 				$client = str_ireplace('MNAP', '<a href="http://mynapster.sourceforge.net/" target="_blank">MyNapster</a> ', $client);
 				$client = str_ireplace('MRPH', '<a href="http://www.morpheus.com/" target="_blank">Morpheus</a> ', $client);
 				$client = str_ireplace('MTLL', '<a href="http://mutella.sourceforge.net/" target="_blank">Mutella</a> ', $client);
-				$client = str_ireplace('MUTE', '<a href="http://mutella.sourceforge.net/" target="_blank">Mutella</a> ', $client);
+				$client = str_ireplace('MUTE', '<a href="http://mute-net.sourceforge.net/" target="_blank">Mute-Net</a> ', $client);
 			}
 			elseif ($client[0] == 'N') {
 				$client = str_ireplace('NOVA', '<a href="http://novap2p.sourceforge.net/" target="_blank">Nova P2P</a> ', $client);
