@@ -790,7 +790,9 @@ class gwc {
 		}
 		else {
 			die('ERROR: Environment variables missing!');
-		}	
+		}
+		$this->settings = new settings();
+		if (empty($this->settings->NETWORKS))	{	die('ERROR: Offline');	}		
 	}
 	public function check_address() {
 		if (settings::CACHE_ADDRESS) {
@@ -920,7 +922,6 @@ class gwc {
 				}
 			}
 			$this->headers();
-			$this->settings = new settings();
 			$this->bans = new client_check($this);
 			if (isset($this->bans->warn)) {	(isset($this->warn)) ? $this->warn = array_merge($this->warn, $this->bans->warn) : $this->warn = $this->bans->warn;	}
 			($this->spec == 1) ? $this->proto_1() : $this->proto_2();
