@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.0';
+	const CACHE_VERSION = '0.1.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -22,6 +22,7 @@ class settings {
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
 	const WEBFRONT_URL_ADDS = true;		//Shall the cache accept URL adds through the web front?
+	const ENABLE_STATS = true;			//Shall the cache keep track of statistics?
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
@@ -76,19 +77,19 @@ class files {
 			mkdir(settings::FOLDER);
 		}
 		$this->check_exists($this->file);
-		switch ($this->runtime->flow) {
-			case 'up':
-				files::update();
-				break;
-			case 'down':
-				files::request();
-		}
 		switch ($this->runtime->ID) {
 			case 'ip':
 				$this->bad_check(settings::EXPIRE_HOSTS, settings::HOSTS_IN);
 				break;
 			case 'url':
 				$this->bad_check(settings::EXPIRE_URLS, settings::URLS_IN);
+		}
+		switch ($this->runtime->flow) {
+			case 'up':
+				files::update();
+				break;
+			case 'down':
+				files::request();
 		}
 	}
 	private function update() {
@@ -98,6 +99,9 @@ class files {
 				break;
 			case 'url':
 				$this->url_update();
+				break;
+			default:
+				$this->update_stats();
 		}
 	}
 	private function request() {
@@ -107,6 +111,9 @@ class files {
 				break;
 			case 'url':
 				$this->url_request();
+				break;
+			default:
+				$this->contents = $this->grab();
 		}
 	}
 	private function check_exists($name) {
@@ -114,6 +121,27 @@ class files {
 			$file = fopen($name, 'w');
 			fclose($file);
 		}
+	}
+	private function update_stats() {
+		$file = fopen($this->file, 'r+');
+		flock($file, LOCK_EX);
+		if ($this->runtime->ID == 'stats_total') {
+			$data = file($this->file);
+			ftruncate($file, 0);
+			fwrite($file, (!empty($data) ? ($data[0] + 1) : '1'));
+		}
+		else {
+			$data = file($this->file);	$data2 = '';
+			foreach ($data as $time) {
+				if ((time() - $time) <= 3600) {
+					$data2 .= $time;
+				}
+			}
+			ftruncate($file, 0);
+			fwrite($file, ((!empty($data2)) ? $data2 : '').time()."\r\n");
+		}
+		flock($file, LOCK_UN);
+		fclose($file);
 	}
 	private function grab() {
 		$file = fopen($this->file, 'r');
@@ -153,14 +181,8 @@ class files {
 		}
 		$contents_ = '';
 		if (is_array($contents)) {
-			$counted = count($contents);
-			while ($counted > $max_lines) {
-				array_shift($contents);
-				$counted = count($contents);
-			}
-			foreach ($contents as $per_line__) {
-				$contents_ .= $per_line__;
-			}
+			while (count($contents) > $max_lines) {	array_shift($contents);	}
+			foreach ($contents as $per_line__) {	$contents_ .= $per_line__;	}
 		}
 		$file = fopen($this->file, 'r+');
 		flock($file, LOCK_EX);
@@ -197,10 +219,12 @@ class files {
 		$contents = $this->grab();
 		$contents = array_reverse($contents);
 		$this->contents = $contents;
-		($shuffle) ? shuffle($contents) : $contents = $contents;
-		if (is_array($contents)) {
+		if (!empty($contents)) {
+			($shuffle) ? shuffle($contents) : $contents = $contents;
 			if (count($contents) > $number_out) {
-				$contents = array_slice($contents, 0, $number_out);
+				while(count($contents) > $number_out) {
+					array_shift($contents);
+				}
 			}
 		}
 		$this->output = $contents;
@@ -242,6 +266,38 @@ class data_manage {
 				break;
 			case 'mysql':
 				$this->data = new mysql($this);
+		}
+	}
+}
+class statistics {
+	public $runtime;
+	public $type;
+	function __construct($runtime, $type) {
+		$this->runtime = $runtime;
+		$this->type = $type;
+	}
+	public function output() {
+		if (settings::ENABLE_STATS) {
+			$stats_get = new data_manage($this->runtime, 'down', 'stats_total');
+			(!empty($stats_get->data->contents)) ? $stats[] = $stats_get->data->contents[0] : $stats[] = '0';
+			$stats_get = new data_manage($this->runtime, 'down', 'stats_requests');
+			(!empty($stats_get->data->contents)) ? $stats[] = count($stats_get->data->contents) : $stats[] = '0';
+			$stats_get = new data_manage($this->runtime, 'down', 'stats_updates');
+			(!empty($stats_get->data->contents)) ? $stats[] = count($stats_get->data->contents) : $stats[] = '0';
+			$stat = implode("\r\n", $stats);
+			return $stat."\r\n";
+		}
+		else {
+			return '0'."\r\n".'0'."\r\n".'0'."\r\n";
+		}
+	}
+	public function update() {
+		if ($this->type == 'request') {
+			$stats_up = new data_manage($this->runtime, 'up', 'stats_total');
+			$stats_up = new data_manage($this->runtime, 'up', 'stats_requests');
+		}
+		elseif ($this->type == 'update') {
+			$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
 		}
 	}
 }
@@ -556,27 +612,29 @@ class update {
 									$pong_found = true;
 								}
 							}
-							if (stripos($content, 'h|') === false && stripos($content, 'u|') === false && stripos($content, 'i|') === false) {
-								if ($network != 'gnutella') {
-									$this->warnings[0] = 'No GWC-type(v2) output detected';
-								}
-								elseif ($http_pos !== false) {
-									$this->warnings[0] = 'Invalid GWC-type(v1) output detected';
-								}
-								elseif ($flat_ip == false && $http_pos === false) {
-									$this->warnings[0] = 'No GWC-type(v1) output detected';
-								}
-							}
-							elseif (stripos($content, 'h||') !== false || stripos($content, 'u||') !== false) {
-								$this->warnings[0] = 'Invalid GWC-type(v2) output detected';
-							}
-							elseif ($flat_ip2 == false && stripos($content, 'h|') !== false) {
-								$this->warnings[0] = 'Invalid GWC-type(v2) IP output detected';
-							}
-							($pong_found) ? $this->warnings[0] = 'PONG found on no ping' : $pong_found = false;
 							if (!isset($this->warnings[0])) {
-								$this->save('url');
-								$this->success = true;
+								if (stripos($content, 'h|') === false && stripos($content, 'u|') === false && stripos($content, 'i|') === false) {
+									if ($network != 'gnutella') {
+										$this->warnings[0] = 'No GWC-type(v2) output detected';
+									}
+									elseif ($http_pos !== false) {
+										$this->warnings[0] = 'Invalid GWC-type(v1) output detected';
+									}
+									elseif ($flat_ip == false && $http_pos === false) {
+										$this->warnings[0] = 'No GWC-type(v1) output detected';
+									}
+								}
+								elseif (stripos($content, 'h||') !== false || stripos($content, 'u||') !== false) {
+									$this->warnings[0] = 'Invalid GWC-type(v2) output detected';
+								}
+								elseif ($flat_ip2 == false && stripos($content, 'h|') !== false) {
+									$this->warnings[0] = 'Invalid GWC-type(v2) IP output detected';
+								}
+								($pong_found) ? $this->warnings[0] = 'PONG found on no ping' : $pong_found = false;
+								if (!isset($this->warnings[0])) {
+									$this->save('url');
+									$this->success = true;
+								}
 							}
 						}
 						else {
@@ -604,6 +662,8 @@ class spec1 {
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		(is_array($this->runtime->settings->NETWORKS)) ? (in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) ? spec1::decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
+		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
+		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
@@ -640,6 +700,8 @@ class spec1 {
 		else {	echo('http://'.$this->runtime->env_variables['url']."\r\n");	}
 	}
 	public function stats() {
+		$this->stats = new statistics($this->runtime, 'request');
+		echo($this->stats->output());
 	}
 	public function cache_host() {
 		$update_host = new update($this->runtime, 'ip');
@@ -674,6 +736,8 @@ class spec2 {
 	public function network() {
 		($this->runtime->gwc_variables['net'] === false || $this->runtime->gwc_variables['net'] == 'gnutella1') ? $this->runtime->gwc_variables['net'] = 'gnutella' : $this->runtime->gwc_variables['net'] = $this->runtime->gwc_variables['net'];
 		(is_array($this->runtime->settings->NETWORKS)) ? (in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) ? $this->decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
+		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
+		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
@@ -727,6 +791,8 @@ class spec2 {
 		if ($this->execute['update'] == false) {	echo('I|update|period|'.(settings::EXPIRE_HOSTS * 3600)."\r\n");	}
 	}
 	public function stats() {
+		$this->stats = new statistics($this->runtime, 'request');
+		echo($this->stats->output());
 	}
 	public function extra($type) {
 		switch ($type) {
@@ -1063,6 +1129,7 @@ class web_front {
 					$client = str_ireplace('TESTCachechu', '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a> ', $client);
 					$client = str_ireplace('TESTPGDBScan', '<a href="http://gcachescan.jonatkins.com/" target="_blank">Jon Atkins GWC Scan</a> ', $client);
 					$client = str_ireplace('TESTSKLL', '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a> ', $client);
+					$client = str_ireplace('TESTURL-ADD' , 'URL-ADD ', $client);
 					$client = str_ireplace('TEST' , 'GWC Ping ', $client);
 				}
 				else {
