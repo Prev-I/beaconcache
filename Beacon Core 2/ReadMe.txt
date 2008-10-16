@@ -68,6 +68,9 @@ List Of The Settings:
 	ENABLE_STATS
 		- Shall the cache keep track of statistics?
 		- format: true / false
+	SETTINGS_THROTTLE
+		- How many clients shall be kept track of at any one time in the stats (per network)?
+		- format: integer (number)
 	NETWORKS
 		- List of allowed networks.
 		- format: array (comma separated)

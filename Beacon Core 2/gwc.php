@@ -23,7 +23,7 @@ class settings {
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
 	const WEBFRONT_URL_ADDS = true;		//Shall the cache accept URL adds through the web front?
 	const ENABLE_STATS = true;			//Shall the cache keep track of statistics?
-	const SETTINGS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats?
+	const SETTINGS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats (per network)?
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
