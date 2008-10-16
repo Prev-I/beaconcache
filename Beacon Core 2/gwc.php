@@ -1087,11 +1087,11 @@ class web_front {
 				$client = str_ireplace('FOXY', '<a href="http://tw.gofoxy.net/" target="_blank">Foxy P2P</a> ', $client);
 			}
 			elseif ($client[0] == 'G') {
-				$client = str_ireplace('GCII', '<a href="http://gwcii.sourceforge.net/" target="_blank">PHPGnuCacheII</a> ', $client);
 				$client = str_ireplace('GDNA', '<a href="http://www.gnucleus.com/GnucDNA/" target="_blank">GnucDNA</a> ', $client);
 				$client = str_ireplace('GIFT', '<a href="http://gift.sourceforge.net/" target="_blank">giFT</a> ', $client);
 				$client = str_ireplace('GNZL', 'Gnoozle ', $client);
 				$client = str_ireplace('GNUC', '<a href="http://www.gnucleus.com/Gnucleus/" target="_blank">Gnucleus</a> ', $client);
+				$client = str_ireplace('GCII', '<a href="http://gwcii.sourceforge.net/" target="_blank">PHPGnuCacheII</a> ', $client);
 				$client = str_ireplace('GNUT', '<a href="http://www.mrob.com/gnut/" target="_blank">Gnut</a> ', $client);
 				$client = str_ireplace('GOLD', '<a href="http://www.aresgold.com/" target="_blank">Ares Gold</a> ', $client);
 				$client = str_ireplace('GTKG', '<a href="http://gtk-gnutella.sourceforge.net/en/?page=news" target="_blank">GTK Gnutella</a> ', $client);
@@ -1458,11 +1458,13 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					</td>
 				</tr>
 <?php
+					$count_grand_total = 0;
 					foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
 						$stats_cli = new data_manage($this, 'down', 'stats_client');
 						if (!empty($stats_cli->data->contents)) {
 							foreach ($stats_cli->data->contents as $client_vend) {
 								$client_count[$client_vend] += 1;
+								$count_grand_total++;
 							}
 						}
 					}
@@ -1470,7 +1472,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 ?>
 				<tr>
 					<td class="table_top_cell">
-						Client Hits:
+						Client Hits<?php if ($count_grand_total !== 0)	{	echo(' (Out of '.$count_grand_total.')');	} ?>:
 					</td>
 				</tr>
 				<tr>
