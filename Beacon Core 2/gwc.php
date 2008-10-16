@@ -1423,6 +1423,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		else {
 ?>
 		<center>This web cache supports: <?php echo(implode(', ', $this->settings->NETWORKS)); ?></center>
+		<br />
 <?php
 			if (settings::ENABLE_STATS) {
 				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;
@@ -1465,7 +1466,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 							}
 						}
 					}
-					if (!empty($stats_cli->data->contents)) {
+					if (!empty($client_count)) {
 ?>
 				<tr>
 					<td class="table_top_cell">
@@ -1479,7 +1480,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					foreach ($client_count as $client=>$count) {
 ?>
 							<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
-								<td class="cell1"><?php echo($client); ?></td>
+								<td class="cell1"><?php echo($this->convert_name($client)); ?></td>
 								<td class="cell2"><?php echo($count); ?></td>
 							</tr>
 <?php
