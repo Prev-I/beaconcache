@@ -194,7 +194,7 @@ class files {
 	private function add() {
 		$contents_ = $this->grab();
 		$do_add = true;
-		if (is_array($contents_)) {
+		if (!empty($contents_)) {
 			list($host) = explode('|', $this->runtime->runtime->gwc_variables[$this->runtime->ID]);
 			foreach ($contents_ as $line) {
 				list($contents[]) = explode('|', $line);
