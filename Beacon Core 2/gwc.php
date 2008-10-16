@@ -1425,8 +1425,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<center>This web cache supports: <?php echo(implode(', ', $this->settings->NETWORKS)); ?></center>
 <?php
 			if (settings::ENABLE_STATS) {
+				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;
 				foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
-					$stat1 = 0;	$stat2 = 0;	$stat3 = 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_requests');
