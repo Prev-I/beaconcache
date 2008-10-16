@@ -23,6 +23,7 @@ class settings {
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
 	const WEBFRONT_URL_ADDS = true;		//Shall the cache accept URL adds through the web front?
 	const ENABLE_STATS = true;			//Shall the cache keep track of statistics?
+	const SETTINGS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats?
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
@@ -129,6 +130,16 @@ class files {
 			$data = file($this->file);
 			ftruncate($file, 0);
 			fwrite($file, (!empty($data) ? ($data[0] + 1) : '1'));
+		}
+		elseif ($this->runtime->ID == 'stats_client') {
+			$data = file($this->file);	$data2 = '';
+			ftruncate($file, 0);
+			while (count($data) > settings::SETTINGS_THROTTLE) {
+				array_shift($data);
+			}
+			foreach ($data as $data_) {	$data2 .= $data_;	}
+			fwrite($file, ((!empty($data2)) ? $data2 : '').$this->runtime->runtime->gwc_variables['client'].
+			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '')."\r\n");
 		}
 		else {
 			$data = file($this->file);	$data2 = '';
@@ -299,6 +310,9 @@ class statistics {
 			}
 			elseif ($this->type == 'update') {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
+			}
+			elseif ($this->type == 'client') {
+				$stats_up = new data_manage($this->runtime, 'up', 'stats_client');
 			}
 		}
 	}
@@ -669,6 +683,7 @@ class spec1 {
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
+		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
@@ -743,6 +758,7 @@ class spec2 {
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
+		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
@@ -1408,6 +1424,77 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 ?>
 		<center>This web cache supports: <?php echo(implode(', ', $this->settings->NETWORKS)); ?></center>
 <?php
+			if (settings::ENABLE_STATS) {
+				foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
+					$stat1 = 0;	$stat2 = 0;	$stat3 = 0;
+					$stats_get = new data_manage($this, 'down', 'stats_total');
+					(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
+					$stats_get = new data_manage($this, 'down', 'stats_requests');
+					(!empty($stats_get->data->contents)) ? $stat2 += count($stats_get->data->contents) : $stat2 += 0;
+					$stats_get = new data_manage($this, 'down', 'stats_updates');
+					(!empty($stats_get->data->contents)) ? $stat3 += count($stats_get->data->contents) : $stat3 += 0;
+				}
+?>
+		<center>
+			<table class="data_table">
+				<tr>
+					<td class="table_top_cell">
+						Full Statistics:
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<table class="sub_table">
+							<tr class="bottom_rows">
+								<td class="cell1">
+									Stats:
+								</td>
+								<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
+								<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
+								<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+<?php
+					foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
+						$stats_cli = new data_manage($this, 'down', 'stats_client');
+						if (!empty($stats_cli->data->contents)) {
+							foreach ($stats_cli->data->contents as $client_vend) {
+								$client_count[$client_vend] += 1;
+							}
+						}
+					}
+					if (!empty($stats_cli->data->contents)) {
+?>
+				<tr>
+					<td class="table_top_cell">
+						Client Hits:
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<table class="sub_table">
+<?php 
+					foreach ($client_count as $client=>$count) {
+?>
+							<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
+								<td class="cell1"><?php echo($client); ?></td>
+								<td class="cell2"><?php echo($count); ?></td>
+							</tr>
+<?php
+						}
+?>
+						</table>
+					</td>
+				</tr>
+<?php
+					}
+?>
+			</table>
+		</center>
+<?php
+			}
 		}
 ?>
 	</body>
