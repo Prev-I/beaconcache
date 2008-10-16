@@ -134,7 +134,7 @@ class files {
 		elseif ($this->runtime->ID == 'stats_client') {
 			$data = file($this->file);	$data2 = '';
 			ftruncate($file, 0);
-			while (count($data) > settings::SETTINGS_THROTTLE) {
+			while (count($data) >= settings::SETTINGS_THROTTLE) {
 				array_shift($data);
 			}
 			foreach ($data as $data_) {	$data2 .= $data_;	}
