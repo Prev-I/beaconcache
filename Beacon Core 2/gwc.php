@@ -1099,8 +1099,8 @@ class web_front {
 				$client = str_ireplace('MMMM', '<a href="http://www.morpheus.com/" target="_blank">Morpheus</a> ', $client);
 				$client = str_ireplace('MNAP', '<a href="http://mynapster.sourceforge.net/" target="_blank">MyNapster</a> ', $client);
 				$client = str_ireplace('MRPH', '<a href="http://www.morpheus.com/" target="_blank">Morpheus</a> ', $client);
-				$client = str_ireplace('MTLL', '<a href="http://mutella.sourceforge.net/" target="_blank">Mutella</a> ', $client);
 				$client = str_ireplace('MUTE', '<a href="http://mute-net.sourceforge.net/" target="_blank">Mute-Net</a> ', $client);
+				$client = str_ireplace('MTLL', '<a href="http://mutella.sourceforge.net/" target="_blank">Mutella</a> ', $client);
 			}
 			elseif ($client[0] == 'N') {
 				$client = str_ireplace('NOVA', '<a href="http://novap2p.sourceforge.net/" target="_blank">Nova P2P</a> ', $client);
