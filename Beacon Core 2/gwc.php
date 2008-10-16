@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.1';
+	const CACHE_VERSION = '0.1.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -1477,6 +1477,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					<td>
 						<table class="sub_table">
 <?php 
+					
+					$client_count = array_flip($client_count);
+					natcasesort($client_count);
+					$client_count = array_flip($client_count);
 					foreach ($client_count as $client=>$count) {
 ?>
 							<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
