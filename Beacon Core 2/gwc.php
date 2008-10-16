@@ -292,12 +292,14 @@ class statistics {
 		}
 	}
 	public function update() {
-		if ($this->type == 'request') {
-			$stats_up = new data_manage($this->runtime, 'up', 'stats_total');
-			$stats_up = new data_manage($this->runtime, 'up', 'stats_requests');
-		}
-		elseif ($this->type == 'update') {
-			$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
+		if (settings::ENABLE_STATS) {
+			if ($this->type == 'request') {
+				$stats_up = new data_manage($this->runtime, 'up', 'stats_total');
+				$stats_up = new data_manage($this->runtime, 'up', 'stats_requests');
+			}
+			elseif ($this->type == 'update') {
+				$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
+			}
 		}
 	}
 }

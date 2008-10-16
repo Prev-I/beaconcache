@@ -65,6 +65,9 @@ List Of The Settings:
 	WEBFRONT_URL_ADDS
 		- Shall the cache accept URL adds through the web front?
 		- format: true / false
+	ENABLE_STATS
+		- Shall the cache keep track of statistics?
+		- format: true / false
 	NETWORKS
 		- List of allowed networks.
 		- format: array (comma separated)
