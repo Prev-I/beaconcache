@@ -1272,6 +1272,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			.sub_table {
 				width: 100%;
 			}
+			.bottom_rows {
+				background-color: #F1F1F1;
+			}
 			.no_list {
 				background-color: #FFFFFF;
 				text-align: center;
@@ -1339,12 +1342,37 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					</td>
 				</tr>
 <?php
+				if (settings::ENABLE_STATS) {
+					$this->gwc_variables['net'] = $network;
+					$stats_get = new data_manage($this, 'down', 'stats_total');
+					(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = '0';
+					$stats_get = new data_manage($this, 'down', 'stats_requests');
+					(!empty($stats_get->data->contents)) ? $stat2 = count($stats_get->data->contents) : $stat2 = '0';
+					$stats_get = new data_manage($this, 'down', 'stats_updates');
+					(!empty($stats_get->data->contents)) ? $stat3 = count($stats_get->data->contents) : $stat3 = '0';
+?>
+				<tr>
+					<td>
+						<table class="sub_table">
+							<tr class="bottom_rows">
+								<td class="cell1">
+								Stats:
+								</td>
+								<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
+								<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
+								<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+<?php
+				}
 				if (settings::WEBFRONT_URL_ADDS) {
 ?>
 				<tr>
 					<td>
 						<table class="sub_table">
-							<tr>
+							<tr class="bottom_rows">
 								<td class="cell1">
 									Add a <?php echo($network); ?> URL:
 								</td>
