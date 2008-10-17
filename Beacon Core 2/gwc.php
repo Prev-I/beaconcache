@@ -286,7 +286,7 @@ class statistics {
 	function __construct($runtime, $type) {
 		$this->runtime = $runtime;
 		$this->type = $type;
-		(isset($this->runtime->gwc_variables)) ? $this->runtime->no_net = false : $this->runtime->no_net = true;
+		(isset($this->runtime->gwc_variables['net'])) ? $this->runtime = $this->runtime : $this->runtime->no_net = true;
 	}
 	public function output() {
 		if (settings::ENABLE_STATS) {
@@ -1369,7 +1369,6 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</tr>
 <?php
 				if (settings::ENABLE_STATS) {
-					$this->gwc_variables['net'] = $network;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = '0';
 					$stats_get = new data_manage($this, 'down', 'stats_requests');
