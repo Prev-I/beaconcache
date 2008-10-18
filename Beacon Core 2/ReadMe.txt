@@ -71,6 +71,9 @@ List Of The Settings:
 	SETTINGS_THROTTLE
 		- How many clients shall be kept track of at any one time in the stats (per network)?
 		- format: integer (number)
+	ADD_URL_TO_SHAREAZA
+		- This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
+		- format: true / false
 	NETWORKS
 		- List of allowed networks.
 		- format: array (comma separated)
