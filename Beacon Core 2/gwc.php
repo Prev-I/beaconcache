@@ -221,8 +221,10 @@ class files {
 			foreach ($contents_ as $line) {
 				list($contents[]) = explode('|', $line);
 			}
-			if (in_array($host, $contents)) {
-				$do_add = false;
+			foreach ($contents as $already_check_) {
+				if (strtolower($host) == strtolower($already_check_)) {
+					$do_add = false;
+				}
 			}
 		}
 		if ($do_add) {
@@ -437,7 +439,7 @@ class update {
 	public function url_validate() {
 		if (strlen($this->info->gwc_variables['url']) > 10) {
 			if (strpos($this->info->gwc_variables['url'], 'http://') === 0) {
-				if (strpos($this->info->gwc_variables['url'], 'nyud.net') === false) {
+				if (stripos($this->info->gwc_variables['url'], 'nyud.net') === false && stripos($this->info->gwc_variables['url'], 'nyucd.net') === false) {
 					$url_without_http = substr($this->info->gwc_variables['url'], 7);
 					$first_dot = strpos($url_without_http, '.');
 					$first_slash = strpos($url_without_http, '/');
