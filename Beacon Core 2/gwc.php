@@ -24,6 +24,7 @@ class settings {
 	const WEBFRONT_URL_ADDS = true;		//Shall the cache accept URL adds through the web front?
 	const ENABLE_STATS = true;			//Shall the cache keep track of statistics?
 	const SETTINGS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats (per network)?
+	const ADD_URL_TO_SHAREAZA = true;	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
@@ -1188,7 +1189,7 @@ class web_front {
 				$ip = trim($ip);
 				$client = '';	$host = '';	$timestamp = 0;	$leaves = '';
 				list($host, $timestamp, $client, , $leaves) = explode('|', $ip);
-				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="gnutella:host:'.$host.'" target="_blank">'.$host.'</a>'.((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$network.':host:'.$host.'" target="_blank">'.$host.'</a>'.((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -1210,7 +1211,7 @@ class web_front {
 				$client = '';	$host = '';	$timestamp = 0;
 				list($host, $timestamp, $client, $pong) = explode('|', $url);
 				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 24) ? $pong = substr($pong, 0, 24) : $pong = $pong;
-				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$host.'" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$host.'" target="_blank">'.$this->shorten_url($host).'</a>'.((settings::ADD_URL_TO_SHAREAZA) ? ' <a href="shareaza:gwc:'.$host.'" target="_blank">[*]</a>]' : '').'</td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -1496,7 +1497,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					foreach ($client_count as $client=>$count) {
 ?>
 							<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
-								<td class="cell1"><?php echo($this->convert_name($client)); ?></td>
+								<td class="cell1"><?php echo(trim($this->convert_name($client))); ?></td>
 								<td class="cell2"><?php echo($count); ?></td>
 							</tr>
 <?php
