@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.3.2';
+	const CACHE_VERSION = '0.1.3.3';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -18,7 +18,7 @@ class settings {
 	const DEFAULT_NET = 'gnutella';		//The defaulting network of this cache.
 	const FSOCKOPEN = true;				//Can this cache use sockets?
 	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
-	const RETRY_URLS = true;			//Can the cache retry expired URLs?
+	const RETRY_URLS = true;			//NOT IMPLEMENTED! - Can the cache retry expired URLs?
 	const TIMEOUT = 30;					//Timeout for the sockets.
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
@@ -218,11 +218,13 @@ class files {
 		$do_add = true;
 		if (!empty($contents_)) {
 			list($host) = explode('|', $this->runtime->runtime->gwc_variables[$this->runtime->ID]);
+			$host = substr($host, 7);
 			foreach ($contents_ as $line) {
 				list($contents[]) = explode('|', $line);
 			}
 			foreach ($contents as $already_check_) {
-				if (strtolower($host) == strtolower($already_check_)) {
+				$already_check_ = substr($already_check_, 7);
+				if (stripos($already_check_, $host) === 0 || stripos($host, $already_check_) === 0) {
 					$do_add = false;
 				}
 			}
@@ -509,7 +511,8 @@ class update {
 				if (is_array($grab->data->contents)) {
 					foreach ($grab->data->contents as $listing) {
 						list($bracketless_url) = explode('|', $listing);
-						if (strtolower($this->info->gwc_variables['url']) == strtolower($bracketless_url)) {
+						$bracketless_url = substr($bracketless_url, 7);
+						if (stripos($url, $bracketless_url) === 0 || stripos($bracketless_url, $url) === 0) {
 							$do_add = false;
 							$this->success = true;
 							break;
