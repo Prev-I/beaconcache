@@ -54,6 +54,7 @@ List Of The Settings:
 		- Can this cache connect on ports other than port 80 for sockets?
 		- format: true / false
 	RETRY_URLS
+		- Not implemented yet!!!
 		- Can the cache retry expired URLs?
 		- format: true / false
 	TIMEOUT
