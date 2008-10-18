@@ -189,6 +189,7 @@ class files {
 						if ($this->runtime->ID == 'url' && settings::RETRY_URLS) {
 							$this->runtime->retry->gwc_variables['client'] = 'TESTBCII/Self';
 							$this->runtime->retry->gwc_variables['net'] = $this->runtime->runtime->gwc_variables['net'];
+							$this->runtime->retry->gwc_variables['url'] = $host;
 							$update_url = new update($this->runtime->retry, 'url');
 						}
 						continue;
