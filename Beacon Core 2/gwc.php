@@ -224,8 +224,8 @@ class files {
 			}
 			foreach ($contents as $already_check_) {
 				$already_check_ = substr($already_check_, 7);
-				if (stripos($already_check_, $host) === 0 || stripos($host, $already_check_) === 0) {
-					$do_add = false;
+				if (stripos($already_check_, $host) !== false || stripos($host, $already_check_) !== false) {
+					$do_add = false;	break;
 				}
 			}
 		}
@@ -512,7 +512,7 @@ class update {
 					foreach ($grab->data->contents as $listing) {
 						list($bracketless_url) = explode('|', $listing);
 						$bracketless_url = substr($bracketless_url, 7);
-						if (stripos($url, $bracketless_url) === 0 || stripos($bracketless_url, $url) === 0) {
+						if (stripos($url, $bracketless_url) !== false || stripos($bracketless_url, $url) !== false) {
 							$do_add = false;
 							$this->success = true;
 							break;
