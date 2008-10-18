@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.3';
+	const CACHE_VERSION = '0.1.3.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -693,11 +693,11 @@ class spec1 {
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		(is_array($this->runtime->settings->NETWORKS)) ? (in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) ? spec1::decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
-		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
-		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
+		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
+		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
 		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
@@ -768,11 +768,11 @@ class spec2 {
 	public function network() {
 		($this->runtime->gwc_variables['net'] === false || $this->runtime->gwc_variables['net'] == 'gnutella1') ? $this->runtime->gwc_variables['net'] = 'gnutella' : $this->runtime->gwc_variables['net'] = $this->runtime->gwc_variables['net'];
 		(is_array($this->runtime->settings->NETWORKS)) ? (in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) ? $this->decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
-		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
-		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
+		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
+		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
 		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
