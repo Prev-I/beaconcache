@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.3.1';
+	const CACHE_VERSION = '0.1.3.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -509,7 +509,7 @@ class update {
 				if (is_array($grab->data->contents)) {
 					foreach ($grab->data->contents as $listing) {
 						list($bracketless_url) = explode('|', $listing);
-						if ($this->info->gwc_variables['url'] == $bracketless_url) {
+						if (strtolower($this->info->gwc_variables['url']) == strtolower($bracketless_url)) {
 							$do_add = false;
 							$this->success = true;
 							break;
