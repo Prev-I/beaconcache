@@ -1075,8 +1075,6 @@ class web_front {
 					$client = str_replace('AGIO', '<a href="http://sourceforge.net/projects/agio" target="_blank">Adagio</a> ', $client);	break;
 				case 'BAZK': 
 					$client = str_replace('BAZK', '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka</a> ', $client);	break;
-				case 'BCII': 
-					$client = str_replace('BCII', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache 2</a> ', $client);	break;
 				case 'BCON': 
 					$client = str_replace('BCON', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a> ', $client);	break;
 				case 'BEAR': 
@@ -1159,6 +1157,7 @@ class web_front {
 					$client = str_replace('SWAP', '<a href="http://www.revolutionarystuff.com/swapper/" target="_blank">Swapper</a> ', $client);	break;
 				case 'TEST': 
 					$client = str_replace('TESTBazooka', '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka GWC</a> ', $client);
+					$client = str_replace('TESTBCII', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache 2</a> ', $client);	break;
 					$client = str_replace('TESTBCON', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a> ', $client);
 					$client = str_replace('TESTCachechu', '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a> ', $client);
 					$client = str_replace('TESTPGDBScan', '<a href="http://gcachescan.jonatkins.com/" target="_blank">Jon Atkins GWC Scan</a> ', $client);
