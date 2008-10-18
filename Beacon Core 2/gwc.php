@@ -1011,7 +1011,7 @@ class gwc {
 					$this->warn[] = 'Incomplete Request';
 				}
 				if ($this->env_variables['user_agent']) {
-					if ($this->gwc_variables['client'] == 'RAZA' && stripos($this->env_variables['user_agent'], 'shareaza') === false) {
+					if ('RAZA' == substr($this->gwc_variables['client'], 0, 4) && stripos($this->env_variables['user_agent'], 'shareaza') === false) {
 						$this->gwc_variables['client'] = $this->strip_chars($this->env_variables['user_agent']);
 						$this->gwc_variables['version'] = false;
 					}
