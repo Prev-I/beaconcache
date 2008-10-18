@@ -1174,7 +1174,7 @@ class web_front {
 					$client = str_replace('TESTBCII', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache 2</a> ', $client);
 					$client = str_replace('TESTBCON', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a> ', $client);
 					$client = str_replace('TESTCachechu', '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a> ', $client);
-					$client = str_replace('TESTCrab-', '<a href="http://wiki.limewire.org/index.php?title=GhostWhiteCrab" target="_blank">GhostWhiteCrab</a> ', $client);	break;
+					$client = str_replace('TESTCrab-', '<a href="http://wiki.limewire.org/index.php?title=GhostWhiteCrab" target="_blank">GhostWhiteCrab</a> ', $client);
 					$client = str_replace('TESTPGDBScan', '<a href="http://gcachescan.jonatkins.com/" target="_blank">Jon Atkins GWC Scan</a> ', $client);
 					$client = str_replace('TESTSKLL', '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a> ', $client);
 					$client = str_replace('TESTURL-ADD' , 'URL-ADD ', $client);
