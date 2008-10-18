@@ -47,11 +47,16 @@ class settings {
 		'RAZA1'
 	);
 	public $USER_AGENT_BAN = array(		//User agent bans configured here,
-		'etomi',
+		'Etomi',
 		'360Share',
 		'Shareaza PRO',
-		'WinMX',
-		'MP3Rocket'
+		'Morpheus Music',
+		'WinMx Mp3',
+		'MP3Rocket',
+		'P2P Rocket',
+		'BearShare MP3',
+		'BearShare Music',
+		'K-Lite Pro'
 	);
 	public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here,
 		'opera',
@@ -1157,7 +1162,7 @@ class web_front {
 					$client = str_replace('SWAP', '<a href="http://www.revolutionarystuff.com/swapper/" target="_blank">Swapper</a> ', $client);	break;
 				case 'TEST': 
 					$client = str_replace('TESTBazooka', '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka GWC</a> ', $client);
-					$client = str_replace('TESTBCII', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache 2</a> ', $client);	break;
+					$client = str_replace('TESTBCII', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache 2</a> ', $client);
 					$client = str_replace('TESTBCON', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a> ', $client);
 					$client = str_replace('TESTCachechu', '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a> ', $client);
 					$client = str_replace('TESTPGDBScan', '<a href="http://gcachescan.jonatkins.com/" target="_blank">Jon Atkins GWC Scan</a> ', $client);
