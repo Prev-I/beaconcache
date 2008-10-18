@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.3';
+	const CACHE_VERSION = '0.1.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -73,7 +73,7 @@ class files {
 	private $file;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
-		$this->file = settings::FOLDER.'/'.$this->runtime->ID.((isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : '').'.dat';
+		$this->file = settings::FOLDER.'/'.$this->runtime->ID.'_'.$this->runtime->runtime->gwc_variables['net'].'.dat';
 		if (!file_exists(settings::FOLDER)) {
 			mkdir(settings::FOLDER);
 		}
@@ -286,7 +286,6 @@ class statistics {
 	function __construct($runtime, $type) {
 		$this->runtime = $runtime;
 		$this->type = $type;
-		(isset($this->runtime->gwc_variables['net'])) ? $this->runtime = $this->runtime : $this->runtime->no_net = true;
 	}
 	public function output() {
 		if (settings::ENABLE_STATS) {
@@ -1030,6 +1029,7 @@ class gwc {
 			foreach ($this->settings->NET_SPEC1 as $key=>$value) {
 				if ($joined_vend !== false) {
 					if (substr($joined_vend, 0, strlen($key)) == $key) {
+
 						$this->gwc_variables['net'] = $value;
 					}
 				}
@@ -1369,6 +1369,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</tr>
 <?php
 				if (settings::ENABLE_STATS) {
+					$this->gwc_variables['net'] = $network;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = '0';
 					$stats_get = new data_manage($this, 'down', 'stats_requests');
@@ -1436,12 +1437,14 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 			if (settings::ENABLE_STATS) {
 				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;
-				$stats_get = new data_manage($this, 'down', 'stats_total');
-				(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
-				$stats_get = new data_manage($this, 'down', 'stats_requests');
-				(!empty($stats_get->data->contents)) ? $stat2 += count($stats_get->data->contents) : $stat2 += 0;
-				$stats_get = new data_manage($this, 'down', 'stats_updates');
-				(!empty($stats_get->data->contents)) ? $stat3 += count($stats_get->data->contents) : $stat3 += 0;
+				foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
+					$stats_get = new data_manage($this, 'down', 'stats_total');
+					(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
+					$stats_get = new data_manage($this, 'down', 'stats_requests');
+					(!empty($stats_get->data->contents)) ? $stat2 += count($stats_get->data->contents) : $stat2 += 0;
+					$stats_get = new data_manage($this, 'down', 'stats_updates');
+					(!empty($stats_get->data->contents)) ? $stat3 += count($stats_get->data->contents) : $stat3 += 0;
+				}
 ?>
 		<center>
 			<table class="data_table">
@@ -1466,11 +1469,13 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</tr>
 <?php
 					$count_grand_total = 0;
-					$stats_cli = new data_manage($this, 'down', 'stats_client');
-					if (!empty($stats_cli->data->contents)) {
-						foreach ($stats_cli->data->contents as $client_vend) {
-							$client_count[$client_vend] += 1;
-							$count_grand_total++;
+					foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
+						$stats_cli = new data_manage($this, 'down', 'stats_client');
+						if (!empty($stats_cli->data->contents)) {
+							foreach ($stats_cli->data->contents as $client_vend) {
+								$client_count[$client_vend] += 1;
+								$count_grand_total++;
+							}
 						}
 					}
 					if (!empty($client_count)) {
