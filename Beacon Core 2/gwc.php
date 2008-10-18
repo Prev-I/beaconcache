@@ -1099,8 +1099,6 @@ class web_front {
 					$client = str_replace('CHTC', 'CheaterCache ', $client);	break;
 				case 'COCO': 
 					$client = str_replace('COCO', '<a href="http://www.alpha-programming.co.uk/software/cocognut/" target="_blank">CocoGnut</a> ', $client);	break;
-				case 'Crab': 
-					$client = str_replace('Crab', '<a href="http://wiki.limewire.org/index.php?title=GhostWhiteCrab" target="_blank">GhostWhiteCrab</a> ', $client);	break;
 				case 'dian': 
 					$client = str_replace('dianlei', '<a href="http://www.dianlei.com/" target="_blank">Dianlei</a> ', $client);	break;
 				case 'FLOX': 
@@ -1176,6 +1174,7 @@ class web_front {
 					$client = str_replace('TESTBCII', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache 2</a> ', $client);
 					$client = str_replace('TESTBCON', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a> ', $client);
 					$client = str_replace('TESTCachechu', '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a> ', $client);
+					$client = str_replace('TESTCrab', '<a href="http://wiki.limewire.org/index.php?title=GhostWhiteCrab" target="_blank">GhostWhiteCrab</a> ', $client);	break;
 					$client = str_replace('TESTPGDBScan', '<a href="http://gcachescan.jonatkins.com/" target="_blank">Jon Atkins GWC Scan</a> ', $client);
 					$client = str_replace('TESTSKLL', '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a> ', $client);
 					$client = str_replace('TESTURL-ADD' , 'URL-ADD ', $client);
