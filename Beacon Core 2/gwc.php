@@ -218,13 +218,11 @@ class files {
 		$do_add = true;
 		if (!empty($contents_)) {
 			list($host) = explode('|', $this->runtime->runtime->gwc_variables[$this->runtime->ID]);
-			$host = substr($host, 7);
 			foreach ($contents_ as $line) {
 				list($contents[]) = explode('|', $line);
 			}
 			foreach ($contents as $already_check_) {
-				$already_check_ = substr($already_check_, 7);
-				if (stripos($already_check_, $host) !== false || stripos($host, $already_check_) !== false) {
+				if (strtolower($already_check_) == strtolower($host)) {
 					$do_add = false;	break;
 				}
 			}
