@@ -52,13 +52,14 @@ class settings {
 		'360Share',
 		'Shareaza PRO',
 		'Morpheus Music',
-		'WinMx Mp3',
+		'WinMX Mp3',
 		'MP3Rocket',
 		'CruX',
 		'P2P Rocket',
-		'BearShare MP3',
-		'BearShare Music',
-		'K-Lite Pro'
+		'Bearshare MP3',
+		'Bearshare Music',
+		'K-Lite Pro',
+		'Fastload.TV'
 	);
 	public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here,
 		'opera',
@@ -346,7 +347,7 @@ class client_check {
 		if (!empty($this->runtime->settings->VENDOR_CODE_BAN) && $this->runtime->gwc_variables['client'] !== false) {
 			($this->runtime->gwc_variables['version'] !== false) ? $client_modified = $this->runtime->gwc_variables['client'].$this->runtime->gwc_variables['version'] : $client_modified = $this->runtime->gwc_variables['client'];
 			foreach ($this->runtime->settings->VENDOR_CODE_BAN as $bad_vendor) {
-				if ($bad_vendor == substr($client_modified, 0, strlen($bad_vendor)))	{	$this->warn[] = 'Banned Vendor Code';	break;	}
+				if (stripos($client_modified, $bad_vendor) === 0)	{	$this->warn[] = 'Banned Vendor Code';	break;	}
 			}
 		}
 		if ($this->runtime->gwc_variables['ip'] && $this->runtime->gwc_variables['client'] == 'TEST') {
@@ -355,7 +356,7 @@ class client_check {
 		if ($this->runtime->env_variables['user_agent']) {
 			if (!empty($this->runtime->settings->USER_AGENT_BAN)) {
 				foreach ($this->runtime->settings->USER_AGENT_BAN as $bad_user_agent) {
-					if ($bad_user_agent == substr($this->runtime->env_variables['user_agent'], 0, strlen($bad_user_agent))) {	$this->warn[] = 'Banned User Agent';	break;	}
+					if (stripos($this->runtime->env_variables['user_agent'], $bad_user_agent) !== false) {	$this->warn[] = 'Banned User Agent';	break;	}
 				}
 			}
 			if (!empty($this->runtime->settings->BROWSER_DETECT) && $this->runtime->gwc_variables['ip']) {
