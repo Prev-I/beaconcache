@@ -1090,6 +1090,8 @@ class web_front {
 					$client = str_replace('CHTC', 'CheaterCache ', $client);	break;
 				case 'COCO': 
 					$client = str_replace('COCO', '<a href="http://www.alpha-programming.co.uk/software/cocognut/" target="_blank">CocoGnut</a> ', $client);	break;
+				case 'Crab': 
+					$client = str_replace('Crab', '<a href="http://wiki.limewire.org/index.php?title=GhostWhiteCrab" target="_blank">GhostWhiteCrab</a> ', $client);	break;
 				case 'dian': 
 					$client = str_replace('dianlei', '<a href="http://www.dianlei.com/" target="_blank">Dianlei</a> ', $client);	break;
 				case 'FLOX': 
