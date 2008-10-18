@@ -18,7 +18,7 @@ class settings {
 	const DEFAULT_NET = 'gnutella';		//The defaulting network of this cache.
 	const FSOCKOPEN = true;				//Can this cache use sockets?
 	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
-	const RETRY URLS = true;			//Can the cache retry expired URLs?
+	const RETRY_URLS = true;			//Can the cache retry expired URLs?
 	const TIMEOUT = 30;					//Timeout for the sockets.
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
@@ -186,7 +186,7 @@ class files {
 					$time_time = $expire_horizon;
 					$time_time *= 3600;
 					if ($time_diff > $time_time) {
-						if ($this->runtime->ID == 'url' && settings::RETRY URLS) {
+						if ($this->runtime->ID == 'url' && settings::RETRY_URLS) {
 							$this->runtime->retry->gwc_variables['client'] = 'TESTBCII/Self';
 							$this->runtime->retry->gwc_variables['net'] = $this->runtime->runtime->gwc_variables['net'];
 							$update_url = new update($this->runtime->retry, 'url');
