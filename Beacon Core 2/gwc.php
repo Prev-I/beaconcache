@@ -53,6 +53,7 @@ class settings {
 		'Morpheus Music',
 		'WinMx Mp3',
 		'MP3Rocket',
+		'CruX',
 		'P2P Rocket',
 		'BearShare MP3',
 		'BearShare Music',
