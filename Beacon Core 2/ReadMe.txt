@@ -53,6 +53,9 @@ List Of The Settings:
 	NON_HTTP
 		- Can this cache connect on ports other than port 80 for sockets?
 		- format: true / false
+	RETRY URLS
+		- Can the cache retry expired URLs?
+		- format: true / false
 	TIMEOUT
 		- Timeout for the sockets.
 		- format: integer (number)
