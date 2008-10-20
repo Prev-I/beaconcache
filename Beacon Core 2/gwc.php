@@ -82,7 +82,7 @@ class files {
 	private $file;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
-		$this->file = settings::FOLDER.'/'.$this->runtime->ID.'_'.$this->runtime->runtime->gwc_variables['net'].'.dat';
+		$this->file = settings::FOLDER.'/'.$this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : '').'.dat';
 		if (!file_exists(settings::FOLDER)) {
 			mkdir(settings::FOLDER);
 		}
@@ -698,13 +698,13 @@ class spec1 {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
-		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
 		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
+		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 	}
 	public function ping() {
 		echo('PONG '.settings::CACHE_NAME.' '.settings::CACHE_VERSION."\r\n");
@@ -773,7 +773,6 @@ class spec2 {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
-		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
@@ -783,6 +782,7 @@ class spec2 {
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 		if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
 		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
+		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		echo('I|access|period|3300'."\r\n");
 	}
 	public function ping() {
@@ -1099,6 +1099,7 @@ class web_front {
 					$client = str_replace('CHTC', 'CheaterCache ', $client);	break;
 				case 'COCO': 
 					$client = str_replace('COCO', '<a href="http://www.alpha-programming.co.uk/software/cocognut/" target="_blank">CocoGnut</a> ', $client);	break;
+				case 'Dian': 
 				case 'dian': 
 					$client = str_replace('dianlei', '<a href="http://www.dianlei.com/" target="_blank">Dianlei</a> ', $client);	break;
 				case 'FLOX': 
@@ -1484,14 +1485,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					</td>
 				</tr>
 <?php
-					$count_grand_total = 0;
-					foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
-						$stats_cli = new data_manage($this, 'down', 'stats_client');
-						if (!empty($stats_cli->data->contents)) {
-							foreach ($stats_cli->data->contents as $client_vend) {
-								$client_count[$client_vend] += 1;
-								$count_grand_total++;
-							}
+					$count_grand_total = 0;	$this->no_net = true;
+					$stats_cli = new data_manage($this, 'down', 'stats_client');
+					if (!empty($stats_cli->data->contents)) {
+						foreach ($stats_cli->data->contents as $client_vend) {
+							(!isset($client_count[$client_vend])) ? $client_count[$client_vend] = 1 : $client_count[$client_vend]++;
+							$count_grand_total++;
 						}
 					}
 					if (!empty($client_count)) {
@@ -1507,7 +1506,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php 
 					
 					$client_count = array_flip($client_count);
-					natcasesort($client_count);
+					natsort($client_count);
 					$client_count = array_flip($client_count);
 					foreach ($client_count as $client=>$count) {
 ?>
