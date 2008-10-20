@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.3.4';
+	const CACHE_VERSION = '0.1.3.5';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -713,7 +713,6 @@ class spec1 {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
-				$ip = trim($ip);
 				list($host) = explode('|', $ip);
 				echo($host."\r\n");
 			}
@@ -724,7 +723,6 @@ class spec1 {
 		$grab = new data_manage($this->runtime, 'down', 'url');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
-				$url = trim($url);
 				list($host) = explode('|', $url);
 				echo($host."\r\n");
 			}
@@ -793,25 +791,23 @@ class spec2 {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
-				$ip = trim($ip);
 				list($host, $time, , $cluster) = explode('|', $ip);
 				$time_ = time() - $time;
 				echo('H|'.$host.'|'.$time_.((!empty($cluster)) ? '|'.$cluster : '')."\r\n");
 			}
 		}
-		else {	echo("H|0.0.0.0:0\r\n");	}
+		else {	echo('I|NO-HOSTS'."\r\n".'H|0.0.0.0:0'."\r\n");	}
 	}
 	public function urls() {
 		$grab = new data_manage($this->runtime, 'down', 'url');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
-				$url = trim($url);
 				list($host, $time) = explode('|', $url);
 				$time_ = time() - $time;
 				echo('U|'.$host.'|'.$time_."\r\n");
 			}
 		}
-		else {	echo('U|http://'.$this->runtime->env_variables['url']."\r\n");	}
+		else {	echo('I|NO-URL'."\r\n".'U|http://'.$this->runtime->env_variables['url']."\r\n");	}
 	}
 	public function cache_host($ip) {
 		$update_host = new update($this->runtime, 'ip');
