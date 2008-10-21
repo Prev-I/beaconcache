@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.4.0';
+	const CACHE_VERSION = '0.1.5.0';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -11,10 +11,12 @@ class settings {
 	const HOSTS_OUT = 25;				//How many hosts to output.
 	const URLS_IN = 25;					//How many URLs to store.
 	const URLS_OUT = 25;				//How many URLs to output.
+	const BANNED_URLS_IN = 25;			//How many temp. banned URLs to keep track of per network.
 	const SHUFFLE_HOSTS = true;			//Shall the cache shuffle hosts on output?
 	const SHUFFLE_URLS = true;			//Shall the cache shuffle URLs on output?
-	const EXPIRE_HOSTS = 10;			//At how many hours shall a host expire?
-	const EXPIRE_URLS = 10;				//At how many hours shall a URL expire?
+	const EXPIRE_HOSTS = 24;			//At how many hours shall a host expire?
+	const EXPIRE_URLS = 12;				//At how many hours shall a URL expire?
+	const EXPIRE_BANNED_URLS = 24;		//At how many hours shall a temp. banned URL expire?
 	const DEFAULT_NET = 'gnutella';		//The defaulting network of this cache.
 	const FSOCKOPEN = true;				//Can this cache use sockets?
 	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
@@ -92,6 +94,9 @@ class files {
 			case 'ip':
 				$this->bad_check(settings::EXPIRE_HOSTS, settings::HOSTS_IN);
 				break;
+			case 'bad_url':
+				$this->bad_check(settings::EXPIRE_BANNED_URLS, settings::BANNED_URLS_IN);
+				break;
 			case 'url':
 				$this->bad_check(settings::EXPIRE_URLS, settings::URLS_IN);
 		}
@@ -108,6 +113,7 @@ class files {
 			case 'ip':
 				$this->ip_update();
 				break;
+			case 'bad_url':
 			case 'url':
 				$this->url_update();
 				break;
@@ -120,6 +126,7 @@ class files {
 			case 'ip':
 				$this->ip_request();
 				break;
+			case 'bad_url':
 			case 'url':
 				$this->url_request();
 				break;
@@ -385,6 +392,7 @@ class update {
 			case 'ip':
 				$this->ip_upline = new data_manage($this->info, 'up', $type);
 				break;
+			case 'bad_url':
 			case 'url':
 				$this->url_upline = new data_manage($this->info, 'up', $type);
 		}
@@ -506,16 +514,32 @@ class update {
 				}
 			}
 			$do_add = true;
-			$grab = new data_manage($this->info, 'down', 'url');
-			if (isset($grab->data->contents)) {
-				if (!empty($grab->data->contents)) {
-					foreach ($grab->data->contents as $listing) {
-						list($bracketless_url) = explode('|', $listing);
-						$bracketless_url = substr($bracketless_url, 7);
-						if (stripos($url, $bracketless_url) !== false || stripos($bracketless_url, $url) !== false) {
-							$do_add = false;
-							$this->success = true;
-							break;
+			if (!isset($this->warnings[0])) {
+				$grab = new data_manage($this->info, 'down', 'url');
+				if (isset($grab->data->contents)) {
+					if (!empty($grab->data->contents)) {
+						foreach ($grab->data->contents as $listing) {
+							list($bracketless_url) = explode('|', $listing);
+							$bracketless_url = substr($bracketless_url, 7);
+							if (stripos($url, $bracketless_url) !== false || stripos($bracketless_url, $url) !== false) {
+								$do_add = false;
+								$this->success = true;
+								break;
+							}
+						}
+					}
+				}
+				$grab = new data_manage($this->info, 'down', 'bad_url');
+				if (isset($grab->data->contents)) {
+					if (!empty($grab->data->contents)) {
+						foreach ($grab->data->contents as $listing) {
+							list($bracketless_url) = explode('|', $listing);
+							$bracketless_url = substr($bracketless_url, 7);
+							if (stripos($url, $bracketless_url) !== false || stripos($bracketless_url, $url) !== false) {
+								$this->warnings[0] = 'Temporarily banned URL';
+								$this->success = false;
+								break;
+							}
 						}
 					}
 				}
@@ -680,6 +704,10 @@ class update {
 				}
 				else {
 					$this->warnings[0] = 'Failed to connect';
+				}
+				if (isset($this->warnings[0])) {
+					$this->info->gwc_variables['bad_url'] = $this->info->gwc_variables['url'];
+					$this->save('bad_url');
 				}
 			}
 			elseif (!isset($this->warnings[0]) && !settings::FSOCKOPEN) {
