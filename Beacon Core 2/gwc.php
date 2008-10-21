@@ -1505,9 +1505,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 						<table class="sub_table">
 <?php 
 					
-					$client_count = array_flip($client_count);
-					natsort($client_count);
-					$client_count = array_flip($client_count);
+					natcasesort($client_count);
+					$client_count = array_reverse($client_count);
 					foreach ($client_count as $client=>$count) {
 ?>
 							<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
@@ -1515,7 +1514,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 								<td class="cell2"><?php echo($count); ?></td>
 							</tr>
 <?php
-						}
+					}
 ?>
 						</table>
 					</td>
