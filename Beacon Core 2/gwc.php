@@ -535,7 +535,7 @@ class update {
 						foreach ($grab->data->contents as $listing) {
 							list($bracketless_url) = explode('|', $listing);
 							$bracketless_url = substr($bracketless_url, 7);
-							if (stripos($url, $bracketless_url) !== false || stripos($bracketless_url, $url) !== false) {
+							if ($url == $bracketless_url) {
 								$this->warnings[0] = 'Temporarily banned URL';
 								$this->success = false;
 								break;
