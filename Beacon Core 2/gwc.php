@@ -427,8 +427,8 @@ class update {
 				if (!empty($grab->data->contents)) {
 					foreach ($grab->data->contents as $listing) {
 						list($ip_selected) = explode('|', $listing);
-						list($ip_selected) = explode(':', $ip_selected);
-						if ($ipv4_no_port = $ip_selected) {
+						list($ip_selected_no_port) = explode(':', $ip_selected);
+						if ($ipv4_no_port == $ip_selected_no_port) {
 							$this->success = false;
 							break;
 						}
