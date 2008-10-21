@@ -1122,6 +1122,8 @@ class web_front {
 					$client = str_replace('GOLD', '<a href="http://www.aresgold.com/" target="_blank">Ares Gold</a> ', $client);	break;
 				case 'GTKG': 
 					$client = str_replace('GTKG', '<a href="http://gtk-gnutella.sourceforge.net/en/?page=news" target="_blank">GTK Gnutella</a> ', $client);	break;
+				case 'GWCC': 
+					$client = str_replace('GWCC', 'Cheater Cache ', $client);	break;
 				case 'iswi': 
 					$client = str_replace('iswip', '<a href="http://www.hillmanminx.net/iswipe/" target="_blank">iSwipe</a> ', $client);	break;
 				case 'JGWC': 
