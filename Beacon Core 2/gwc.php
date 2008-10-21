@@ -59,7 +59,8 @@ class settings {
 		'Bearshare MP3',
 		'Bearshare Music',
 		'K-Lite Pro',
-		'Fastload.TV'
+		'Fastload.TV',
+		'Gnutella Turbo'
 	);
 	public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here,
 		'opera',
