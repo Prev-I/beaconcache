@@ -29,6 +29,9 @@ List Of The Settings:
 	URLS_OUT
 		- How many URLs to output.
 		- format: integer (number)
+	BANNED_URLS_IN
+		- How many temp. banned URLs to keep track of per network.
+		- format: integer (number)
 	SHUFFLE_HOSTS
 		- Shall the cache shuffle hosts on output?
 		- format: true / false
@@ -41,6 +44,9 @@ List Of The Settings:
 		- format: integer (number)
 	EXPIRE_URLS
 		- At how many hours shall a URL expire?
+		- format: integer (number)
+	EXPIRE_BANNED_URLS
+		- At how many hours shall a temp. banned URL expire?
 		- format: integer (number)
 	DEFAULT_NET
 		- The defaulting network of this cache.
