@@ -524,7 +524,7 @@ class update {
 				$query_net = '&net='.$network;
 				$query_ping = '&ping=1';
 				$query_get = '&get=1&hostfile=1';
-				$pong_found = false;
+				$pong_found = false;	$mute_cache = false;
 				$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 				if ($socket) {
 					$writing = 'GET '.$folder.$query_base.$query_net.$query_ping." HTTP/1.0\r\n";
@@ -555,7 +555,7 @@ class update {
 								if ($network != 'mute') {
 									$this->warnings[0] = 'Bugged Mute-Net cache detected';
 									break;
-								}
+								}	else {	$mute_cache = true;	}
 							}
 							$pong_found = true;
 							$this->info->pong = substr($line, 5);
@@ -646,8 +646,11 @@ class update {
 							}
 							if (!isset($this->warnings[0])) {
 								if (stripos($content, 'h|') === false && stripos($content, 'u|') === false && stripos($content, 'i|') === false) {
-									if ($network != 'gnutella') {
+									if ($network != 'gnutella' && $network != 'mute') {
 										$this->warnings[0] = 'No GWC-type(v2) output detected';
+									}
+									elseif ($network == 'mute' && !$mute_cache) {
+										$this->warnings[0] = 'URL is not a MUTE cache';
 									}
 									elseif ($http_pos !== false) {
 										$this->warnings[0] = 'Invalid GWC-type(v1) output detected';
