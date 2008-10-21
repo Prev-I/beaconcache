@@ -216,30 +216,15 @@ class files {
 		fclose($file);
 	}
 	private function add() {
-		$contents_ = $this->grab();
-		$do_add = true;
-		if (!empty($contents_)) {
-			list($host) = explode('|', $this->runtime->runtime->gwc_variables[$this->runtime->ID]);
-			foreach ($contents_ as $line) {
-				list($contents[]) = explode('|', $line);
-			}
-			foreach ($contents as $already_check_) {
-				if (strtolower($already_check_) == strtolower($host)) {
-					$do_add = false;	break;
-				}
-			}
-		}
-		if ($do_add) {
-			$file = fopen($this->file, 'a');
-			flock($file, LOCK_EX);
-			fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
-			time().'|'.
-			$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
-			(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
-			(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'."\r\n");
-			flock($file, LOCK_UN);
-			fclose($file);
-		}
+		$file = fopen($this->file, 'a');
+		flock($file, LOCK_EX);
+		fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
+		time().'|'.
+		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'."\r\n");
+		flock($file, LOCK_UN);
+		fclose($file);
 	}
 	private function all_requests($shuffle, $number_out) {
 		$contents = $this->grab();
@@ -436,7 +421,22 @@ class update {
 		else {
 			$this->warnings[0] = 'IP too short';
 		}
-		($this->success) ? $this->save('ip') : $this->success = false;
+		if ($this->success) {
+			$grab = new data_manage($this->info, 'down', 'ip');
+			if (isset($grab->data->contents)) {
+				if (!empty($grab->data->contents)) {
+					foreach ($grab->data->contents as $listing) {
+						list($ip_selected) = explode('|', $listing);
+						list($ip_selected) = explode(':', $ip_selected);
+						if ($ipv4_no_port = $ip_selected) {
+							$this->success = false;
+							break;
+						}
+					}
+				}
+			}
+			($this->success) ? $this->save('ip') : $this->success = true;
+		}
 	}
 	public function url_validate() {
 		if (strlen($this->info->gwc_variables['url']) > 10) {
@@ -508,7 +508,7 @@ class update {
 			$do_add = true;
 			$grab = new data_manage($this->info, 'down', 'url');
 			if (isset($grab->data->contents)) {
-				if (is_array($grab->data->contents)) {
+				if (!empty($grab->data->contents)) {
 					foreach ($grab->data->contents as $listing) {
 						list($bracketless_url) = explode('|', $listing);
 						$bracketless_url = substr($bracketless_url, 7);
