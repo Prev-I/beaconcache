@@ -28,6 +28,7 @@ class settings {
 	const ENABLE_STATS = true;			//Shall the cache keep track of statistics?
 	const SETTINGS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats (per network)?
 	const ADD_URL_TO_SHAREAZA = true;	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
+	const UPDATE_SELF_TO_REMOTE = true;	//Shall the cache update self-url to other GWCs?
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
@@ -549,6 +550,7 @@ class update {
 				$query_net = '&net='.$network;
 				$query_ping = '&ping=1';
 				$query_get = '&get=1&hostfile=1';
+				$query_update_url = '&update=1&url='.((!empty(settings::CACHE_ADDRESS)) ? settings::CACHE_ADDRESS : $this->info->env_variables['url']);
 				$pong_found = false;	$mute_cache = false;
 				$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 				if ($socket) {
@@ -692,6 +694,17 @@ class update {
 								}
 								($pong_found) ? $this->warnings[0] = 'PONG found on no ping' : $pong_found = false;
 								if (!isset($this->warnings[0])) {
+									if (settings::UPDATE_SELF_TO_REMOTE) {
+										$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
+										if ($socket) {
+											$writing = 'GET '.$folder.$query_base.$query_net.$query_update_url." HTTP/1.0\r\n";
+											$writing .= 'Host: '.$domain."\r\n";
+											$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
+											$writing .= 'Connection: Close'."\r\n\r\n";
+											fwrite($socket, $writing);
+											fclose($socket);
+										}
+									}
 									$this->save('url');
 									$this->success = true;
 								}
@@ -923,7 +936,7 @@ class gwc {
 		if (empty($this->settings->NETWORKS))	{	die('ERROR: Offline');	}		
 	}
 	public function check_address() {
-		if (settings::CACHE_ADDRESS) {
+		if (!empty(settings::CACHE_ADDRESS)) {
 			if ('http://'.$this->env_variables['url'] != settings::CACHE_ADDRESS) {
 				header('HTTP/1.1 301 Moved Permanently');
 				die(header('Location: '.settings::CACHE_ADDRESS));
