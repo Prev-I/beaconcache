@@ -550,7 +550,7 @@ class update {
 				$query_net = '&net='.$network;
 				$query_ping = '&ping=1';
 				$query_get = '&get=1&hostfile=1';
-				$query_update_url = '&update=1&url='.((!empty(settings::CACHE_ADDRESS)) ? settings::CACHE_ADDRESS : $this->info->env_variables['url']);
+				$query_update_url = '&update=1&url='.((settings::CACHE_ADDRESS) ? settings::CACHE_ADDRESS : $this->info->env_variables['url']);
 				$pong_found = false;	$mute_cache = false;
 				$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 				if ($socket) {
@@ -936,7 +936,7 @@ class gwc {
 		if (empty($this->settings->NETWORKS))	{	die('ERROR: Offline');	}		
 	}
 	public function check_address() {
-		if (!empty(settings::CACHE_ADDRESS)) {
+		if (settings::CACHE_ADDRESS) {
 			if ('http://'.$this->env_variables['url'] != settings::CACHE_ADDRESS) {
 				header('HTTP/1.1 301 Moved Permanently');
 				die(header('Location: '.settings::CACHE_ADDRESS));
