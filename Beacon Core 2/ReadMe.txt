@@ -84,6 +84,9 @@ List Of The Settings:
 	ADD_URL_TO_SHAREAZA
 		- This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
 		- format: true / false
+	UPDATE_SELF_TO_REMOTE
+		- Shall the cache update self-url to other GWCs?
+		- format: true / false
 	NETWORKS
 		- List of allowed networks.
 		- format: array (comma separated)
