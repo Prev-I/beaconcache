@@ -428,7 +428,7 @@ class update {
 		}
 	}
 	public function url_retry() {
-		if (!isset($this->warnings[0])) {
+		if (!isset($this->warnings[0]) && settings::RETRY_URLS) {
 			$grab = new data_manage($this->info, 'down', 'retry');
 			if (isset($grab->data->contents)) {
 				if (!empty($grab->data->contents)) {
