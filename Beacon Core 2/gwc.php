@@ -445,6 +445,7 @@ class update {
 	public function ip_validate() {
 		if (strlen($this->info->gwc_variables['ip']) > 8) {
 			list($ipv4_no_port, $port) = explode(':', $this->info->gwc_variables['ip']);
+			if ($this->info->gwc_variables['net'] == 'mute') {	$this->info->gwc_variables['ip'] = $this->info->env_variables['client_ip'].':'.$port; $ipv4_no_port = $this->info->env_variables['client_ip'];	}
 			$ipv4 = explode('.', $ipv4_no_port);
 			if (count($ipv4) == 4) {
 				foreach ($ipv4 as $ipv4_segment) {
