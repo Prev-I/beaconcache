@@ -149,7 +149,7 @@ class files {
 	private function update_stats() {
 		$file = fopen($this->file, 'r+');
 		flock($file, LOCK_EX);
-		if ($this->runtime->ID == 'stats_total' || $this->runtime->ID == 'stats_full_total') {
+		if ($this->runtime->ID == 'stats_total' || $this->runtime->ID == 'stats_total_updates' || $this->runtime->ID == 'stats_full_total') {
 			$data = file($this->file);
 			ftruncate($file, 0);
 			fwrite($file, (!empty($data) ? ($data[0] + 1) : '1'));
@@ -343,6 +343,7 @@ class statistics {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_requests');
 			}
 			elseif ($this->type == 'update') {
+				$stats_up = new data_manage($this->runtime, 'up', 'stats_total_updates');
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
 			}
 			elseif ($this->type == 'both') {
@@ -1493,9 +1494,11 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					$stats_get = new data_manage($this, 'down', 'stats_full_total');
 					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = '0';
 					$stats_get = new data_manage($this, 'down', 'stats_both');
-					(!empty($stats_get->data->contents)) ? $stat5 += count($stats_get->data->contents[0]) : $stat5 = '0';
+					(!empty($stats_get->data->contents)) ? $stat5 += count($stats_get->data->contents) : $stat5 = '0';
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = '0';
+					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+					(!empty($stats_get->data->contents)) ? $stat6 = $stats_get->data->contents[0] : $stat6 = '0';
 					$stats_get = new data_manage($this, 'down', 'stats_requests');
 					(!empty($stats_get->data->contents)) ? $stat2 = count($stats_get->data->contents) : $stat2 = '0';
 					$stats_get = new data_manage($this, 'down', 'stats_updates');
@@ -1511,6 +1514,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 								<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
 								<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
 								<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
+								<td class="cell2">Total Updates: <?php echo($stat6); ?></td>
 								<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
 								<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
 							</tr>
@@ -1568,9 +1572,11 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					$stats_get = new data_manage($this, 'down', 'stats_full_total');
 					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_both');
-					(!empty($stats_get->data->contents)) ? $stat5 += count($stats_get->data->contents[0]) : $stat5 += 0;
+					(!empty($stats_get->data->contents)) ? $stat5 += count($stats_get->data->contents) : $stat5 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
+					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+					(!empty($stats_get->data->contents)) ? $stat6 += $stats_get->data->contents[0] : $stat6 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_requests');
 					(!empty($stats_get->data->contents)) ? $stat2 += count($stats_get->data->contents) : $stat2 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_updates');
@@ -1594,6 +1600,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 								<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
 								<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
 								<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
+								<td class="cell2">Total Updates: <?php echo($stat6); ?></td>
 								<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
 								<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
 							</tr>
