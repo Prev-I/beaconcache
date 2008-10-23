@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.6.1';
+	const CACHE_VERSION = '0.1.7.0';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -20,7 +20,7 @@ class settings {
 	const DEFAULT_NET = 'gnutella';		//The defaulting network of this cache.
 	const FSOCKOPEN = true;				//Can this cache use sockets?
 	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
-	const RETRY_URLS = true;			//NOT IMPLEMENTED! - Can the cache retry expired URLs?
+	const RETRY_URLS = true;			//Can the cache retry expired URLs?
 	const TIMEOUT = 20;					//Timeout for the sockets.
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
@@ -84,6 +84,7 @@ class files {
 	public $contents;
 	public $output;
 	private $file;
+	private $retry;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		$this->file = settings::FOLDER.'/'.$this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : '').'.dat';
@@ -98,6 +99,7 @@ class files {
 			case 'bad_url':
 				$this->bad_check(settings::EXPIRE_BANNED_URLS, settings::BANNED_URLS_IN);
 				break;
+			case 'retry':
 			case 'url':
 				$this->bad_check(settings::EXPIRE_URLS, settings::URLS_IN);
 		}
@@ -126,6 +128,9 @@ class files {
 		switch ($this->runtime->ID) {
 			case 'ip':
 				$this->ip_request();
+				break;
+			case 'retry':
+				$this->url_retry();
 				break;
 			case 'bad_url':
 			case 'url':
@@ -197,7 +202,11 @@ class files {
 					$time_time *= 3600;
 					if ($time_diff > $time_time) {
 						if ($this->runtime->ID == 'url' && settings::RETRY_URLS) {
-							//Removed
+							$file = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'a');
+							flock($file, LOCK_EX);
+							fwrite($file, $host.'|'.time().'|'.'Self-Add'.'|'."\r\n");
+							flock($file, LOCK_UN);
+							fclose($file);
 						}
 						continue;
 					}
@@ -256,6 +265,23 @@ class files {
 	}
 	private function url_request() {
 		$this->all_requests(settings::SHUFFLE_URLS, settings::URLS_OUT);
+	}
+	private function url_retry() {
+		$contents = $this->grab();
+		$this->contents = $contents;
+		$contents_ = '';
+		if (!empty($contents)) {
+			if (count($contents) > 1) {	
+				array_shift($contents);
+				foreach ($contents as $per_line__) {	$contents_ .= $per_line__;	}
+			}
+		}
+		$file = fopen($this->file, 'r+');
+		flock($file, LOCK_EX);
+		ftruncate($file, 0);
+		fwrite($file, $contents_);
+		flock($file, LOCK_UN);
+		fclose($file);
 	}
 	private function url_update() {
 		$this->add();
@@ -386,6 +412,9 @@ class update {
 				break;
 			case 'url':
 				$this->url_validate();
+				break;
+			case 'retry':
+				$this->url_retry();
 		}
 	}
 	public function save($type) {
@@ -396,6 +425,21 @@ class update {
 			case 'bad_url':
 			case 'url':
 				$this->url_upline = new data_manage($this->info, 'up', $type);
+		}
+	}
+	public function url_retry() {
+		if (!isset($this->warnings[0])) {
+			$grab = new data_manage($this->info, 'down', 'retry');
+			if (isset($grab->data->contents)) {
+				if (!empty($grab->data->contents)) {
+					if (strlen($grab->data->contents[0]) > 10) {
+						$this->info->gwc_variables['version'] = '';
+						list($url_,,$this->info->gwc_variables['client']) = explode('|', $grab->data->contents[0]);
+						$this->info->gwc_variables['url'] = $url_;
+						$this->url_validate();
+					}
+				}
+			}
 		}
 	}
 	public function ip_validate() {
@@ -750,6 +794,7 @@ class spec1 {
 		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
+		$update_retry = new update($this->runtime, 'retry');
 		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 	}
 	public function ping() {
@@ -826,6 +871,7 @@ class spec2 {
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 		if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
 		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
+		$update_retry = new update($this->runtime, 'retry');
 		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		echo('I|access|period|3300'."\r\n");
 	}
