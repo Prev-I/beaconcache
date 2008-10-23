@@ -343,7 +343,6 @@ class statistics {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_requests');
 			}
 			elseif ($this->type == 'update') {
-				$stats_up = new data_manage($this->runtime, 'up', 'stats_total_updates');
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
 			}
 			elseif ($this->type == 'both') {
@@ -1492,17 +1491,16 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				if (settings::ENABLE_STATS) {
 					$this->gwc_variables['net'] = $network;
 					$stats_get = new data_manage($this, 'down', 'stats_full_total');
-					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = '0';
-					$stats_get = new data_manage($this, 'down', 'stats_both');
-					(!empty($stats_get->data->contents)) ? $stat5 += count($stats_get->data->contents) : $stat5 = '0';
+					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
-					(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = '0';
+					(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-					(!empty($stats_get->data->contents)) ? $stat6 = $stats_get->data->contents[0] : $stat6 = '0';
+					(!empty($stats_get->data->contents)) ? $stat6 = $stats_get->data->contents[0] : $stat6 = 0;
 					$stats_get = new data_manage($this, 'down', 'stats_requests');
-					(!empty($stats_get->data->contents)) ? $stat2 = count($stats_get->data->contents) : $stat2 = '0';
+					(!empty($stats_get->data->contents)) ? $stat2 = count($stats_get->data->contents) : $stat2 = 0;
 					$stats_get = new data_manage($this, 'down', 'stats_updates');
-					(!empty($stats_get->data->contents)) ? $stat3 = count($stats_get->data->contents) : $stat3 = '0';
+					(!empty($stats_get->data->contents)) ? $stat3 = count($stats_get->data->contents) : $stat3 = 0;
+					$stat5 = $stat2 + $stat3;
 ?>
 				<tr>
 					<td>
@@ -1564,12 +1562,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<br />
 <?php
 			if (settings::ENABLE_STATS) {
-				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;
+				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;	$stat4 = 0;	$stat5 = 0;	$stat6 = 0;
 				foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
 					$stats_get = new data_manage($this, 'down', 'stats_full_total');
 					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 += 0;
-					$stats_get = new data_manage($this, 'down', 'stats_both');
-					(!empty($stats_get->data->contents)) ? $stat5 += count($stats_get->data->contents) : $stat5 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
@@ -1579,6 +1575,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					$stats_get = new data_manage($this, 'down', 'stats_updates');
 					(!empty($stats_get->data->contents)) ? $stat3 += count($stats_get->data->contents) : $stat3 += 0;
 				}
+				$stat5 += $stat2 + $stat3;
 ?>
 		<center>
 			<table class="data_table">
