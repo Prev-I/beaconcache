@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.6.0';
+	const CACHE_VERSION = '0.1.6.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -874,6 +874,7 @@ class spec2 {
 			case 'info':
 				echo('I|name|'.settings::CACHE_NAME."\r\n");
 				echo('I|ver|'.settings::CACHE_VERSION."\r\n");
+				echo('I|vendor|'.settings::CACHE_VENDOR."\r\n");
 				echo('I|gwc-site|http://sourceforge.net/projects/beaconcache/'."\r\n");
 				echo('I|open-source|1'."\r\n");
 				break;
@@ -883,7 +884,7 @@ class spec2 {
 						echo('I|support|'.$network."\r\n");
 					}
 				}
-				echo('I|url|'.((settings::FSOCKOPEN) ? '1' : '0')."\r\n");
+				echo('I|fsockopen|'.((settings::FSOCKOPEN) ? '1' : '0')."\r\n");
 				break;
 		}
 	}
