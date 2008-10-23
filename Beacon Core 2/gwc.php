@@ -1384,8 +1384,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				border-color: #000000;
 				border-width: medium;
 				border-style: solid;
-				max-width: 70%;
-				min-width: 60%;
+				max-width: 90%;
+				min-width: 80%;
 			}
 			.table_net_cell	{
 				background-color: #BABABA;
@@ -1508,9 +1508,6 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					<td>
 						<table class="sub_table">
 							<tr class="bottom_rows">
-								<td class="cell1">
-									Stats:
-								</td>
 								<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
 								<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
 								<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
@@ -1594,9 +1591,6 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					<td>
 						<table class="sub_table">
 							<tr class="bottom_rows">
-								<td class="cell1">
-									Stats:
-								</td>
 								<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
 								<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
 								<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
