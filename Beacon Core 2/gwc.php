@@ -1290,8 +1290,7 @@ class web_front {
 		$pong = str_replace('Skulls' , '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a>', $pong);
 		return $pong;
 	}
-	public function grab_hosts($network, &$track) {
-		$this->gwc_variables['net'] = $network;
+	public function grab_hosts(&$track) {
 		$grab = new data_manage($this, 'down', 'ip');
 		if (!empty($grab->data->contents)) {
 			foreach ($grab->data->contents as $ip) {
@@ -1311,8 +1310,7 @@ class web_front {
 		 }
 		return $url;
 	}
-	public function grab_urls($network, &$track) {
-		$this->gwc_variables['net'] = $network;
+	public function grab_urls(&$track) {
 		$grab = new data_manage($this, 'down', 'url');
 		if (!empty($grab->data->contents)) {
 			foreach ($grab->data->contents as $url) {
@@ -1441,7 +1439,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 		if (isset($this->runtime->externals['display'])) {
 			if (in_array($this->runtime->externals['display'], $this->settings->NETWORKS)) {
-				$network = $this->runtime->externals['display'];
+				$this->gwc_variables['net'] = $network = $this->runtime->externals['display'];
 				$color_track = false;
 ?>
 		<center>
@@ -1458,7 +1456,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					<td>
 						<table class="sub_table">
 <?php
-				$this->grab_hosts($network, $color_track);
+				$this->grab_hosts($color_track);
 ?>
 						</table>
 					</td>
@@ -1472,7 +1470,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					<td>
 						<table class="sub_table">
 <?php
-				$this->grab_urls($network, $color_track);
+				$this->grab_urls($color_track);
 ?>
 						</table>
 					</td>
@@ -1531,6 +1529,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<br />
 		<center>[ <a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">Main</a> ]</center>
 <?php
+				$update_retry = new update($this, 'retry');
 			}
 			else {
 ?>
