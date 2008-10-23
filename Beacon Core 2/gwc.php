@@ -794,7 +794,6 @@ class spec1 {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
-		$this->stats = new statistics($this->runtime, 'both');	$this->stats->update();
 		$this->stats = new statistics($this->runtime, 'total');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
@@ -870,7 +869,6 @@ class spec2 {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
-		$this->stats = new statistics($this->runtime, 'both');	$this->stats->update();
 		$this->stats = new statistics($this->runtime, 'total');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
