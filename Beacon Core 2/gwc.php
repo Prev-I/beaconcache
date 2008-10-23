@@ -1192,6 +1192,8 @@ class web_front {
 					$client = str_replace('MUTE', '<a href="http://mute-net.sourceforge.net/" target="_blank">Mute-Net</a> ', $client);	break;
 				case 'NOVA': 
 					$client = str_replace('NOVA', '<a href="http://novap2p.sourceforge.net/" target="_blank">Nova P2P</a> ', $client);	break;
+				case 'PEER': 
+					$client = str_replace('PEER', '<a href="http://sourceforge.net/projects/peerproject/" target="_blank">Peer Project</a> ', $client);	break;
 				case 'PGII': 
 					$client = str_replace('PGII', 'Pocket G2 ', $client);	break;
 				case 'PHEX': 
