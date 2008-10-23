@@ -433,10 +433,11 @@ class update {
 			if (isset($grab->data->contents)) {
 				if (!empty($grab->data->contents)) {
 					if (strlen($grab->data->contents[0]) > 10) {
-						$this->info->gwc_variables['version'] = '';
+						$this->info->gwc_variables['client_'] = $this->info->gwc_variables['client'].((strlen($this->info->gwc_variables['version']) >= 1) ? $this->info->gwc_variables['version'] : '');	$this->info->gwc_variables['version'] = '';
 						list($url_,,$this->info->gwc_variables['client']) = explode('|', $grab->data->contents[0]);
 						$this->info->gwc_variables['url'] = $url_;
 						$this->url_validate();
+						$this->info->gwc_variables['client'] = $this->info->gwc_variables['client_'];
 					}
 				}
 			}
