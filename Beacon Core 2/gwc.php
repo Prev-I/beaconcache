@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.7.2';
+	const CACHE_VERSION = '0.1.8.0';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -149,7 +149,7 @@ class files {
 	private function update_stats() {
 		$file = fopen($this->file, 'r+');
 		flock($file, LOCK_EX);
-		if ($this->runtime->ID == 'stats_total') {
+		if ($this->runtime->ID == 'stats_total' || $this->runtime->ID == 'stats_full_total') {
 			$data = file($this->file);
 			ftruncate($file, 0);
 			fwrite($file, (!empty($data) ? ($data[0] + 1) : '1'));
@@ -344,6 +344,12 @@ class statistics {
 			}
 			elseif ($this->type == 'update') {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
+			}
+			elseif ($this->type == 'both') {
+				$stats_up = new data_manage($this->runtime, 'up', 'stats_both');
+			}
+			elseif ($this->type == 'total') {
+				$stats_up = new data_manage($this->runtime, 'up', 'stats_full_total');
 			}
 			elseif ($this->type == 'client') {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_client');
@@ -789,7 +795,9 @@ class spec1 {
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
-		$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();
+		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
+		$this->stats = new statistics($this->runtime, 'both');	$this->stats->update();
+		$this->stats = new statistics($this->runtime, 'total');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
@@ -863,7 +871,9 @@ class spec2 {
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
-		$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();
+		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
+		$this->stats = new statistics($this->runtime, 'both');	$this->stats->update();
+		$this->stats = new statistics($this->runtime, 'total');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
@@ -1480,6 +1490,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 				if (settings::ENABLE_STATS) {
 					$this->gwc_variables['net'] = $network;
+					$stats_get = new data_manage($this, 'down', 'stats_full_total');
+					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = '0';
+					$stats_get = new data_manage($this, 'down', 'stats_both');
+					(!empty($stats_get->data->contents)) ? $stat5 += count($stats_get->data->contents[0]) : $stat5 = '0';
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = '0';
 					$stats_get = new data_manage($this, 'down', 'stats_requests');
@@ -1492,8 +1506,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 						<table class="sub_table">
 							<tr class="bottom_rows">
 								<td class="cell1">
-								Stats:
+									Stats:
 								</td>
+								<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
+								<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
 								<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
 								<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
 								<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
@@ -1549,6 +1565,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			if (settings::ENABLE_STATS) {
 				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;
 				foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
+					$stats_get = new data_manage($this, 'down', 'stats_full_total');
+					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 += 0;
+					$stats_get = new data_manage($this, 'down', 'stats_both');
+					(!empty($stats_get->data->contents)) ? $stat5 += count($stats_get->data->contents[0]) : $stat5 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_requests');
@@ -1571,6 +1591,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 								<td class="cell1">
 									Stats:
 								</td>
+								<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
+								<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
 								<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
 								<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
 								<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
