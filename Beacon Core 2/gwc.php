@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.7.0';
+	const CACHE_VERSION = '0.1.7.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -1439,7 +1439,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 		if (isset($this->runtime->externals['display'])) {
 			if (in_array($this->runtime->externals['display'], $this->settings->NETWORKS)) {
-				$this->gwc_variables['net'] = $network = $this->runtime->externals['display'];
+				$this->runtime->gwc_variables['net'] = $this->gwc_variables['net'] = $network = $this->runtime->externals['display'];
 				$color_track = false;
 ?>
 		<center>
@@ -1529,7 +1529,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<br />
 		<center>[ <a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">Main</a> ]</center>
 <?php
-				$update_retry = new update($this, 'retry');
+				$update_retry = new update($this->runtime, 'retry');
 			}
 			else {
 ?>
