@@ -343,10 +343,8 @@ class statistics {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_requests');
 			}
 			elseif ($this->type == 'update') {
+				$stats_up = new data_manage($this->runtime, 'up', 'stats_total_updates');
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
-			}
-			elseif ($this->type == 'both') {
-				$stats_up = new data_manage($this->runtime, 'up', 'stats_both');
 			}
 			elseif ($this->type == 'total') {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_full_total');
