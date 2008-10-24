@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.9.0';
+	const CACHE_VERSION = '0.1.10';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -29,7 +29,7 @@ class settings {
 	const SETTINGS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats (per network)?
 	const ADD_URL_TO_SHAREAZA = true;	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
 	const UPDATE_SELF_TO_REMOTE = true;	//Shall the cache update self-url to other GWCs?
-	const LOG_UPDATE_WARNINGS = true;	//Shall the cache log update warnings generated in the update class?
+	const LOG_UPDATE_WARNINGS = false;	//Shall the cache log update warnings generated in the update class?
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
