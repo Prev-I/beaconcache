@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.8.0';
+	const CACHE_VERSION = '0.1.9.0';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -29,6 +29,7 @@ class settings {
 	const SETTINGS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats (per network)?
 	const ADD_URL_TO_SHAREAZA = true;	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
 	const UPDATE_SELF_TO_REMOTE = true;	//Shall the cache update self-url to other GWCs?
+	const LOG_UPDATE_WARNINGS = true;	//Shall the cache log update warnings generated in the update class?
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
@@ -87,7 +88,7 @@ class files {
 	private $retry;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
-		$this->file = settings::FOLDER.'/'.$this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : '').'.dat';
+		$this->file = settings::FOLDER.'/'.$this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : (($this->runtime->runtime->no_net) ? '' : '_'.$this->runtime->runtime->gwc_variables['net'])).'.dat';
 		if (!file_exists(settings::FOLDER)) {
 			mkdir(settings::FOLDER);
 		}
@@ -120,9 +121,29 @@ class files {
 			case 'url':
 				$this->url_update();
 				break;
+			case 'log':
+				$this->log_update();
+				break;
 			default:
 				$this->update_stats();
 		}
+	}
+	private function log_update() {
+		$file = fopen(settings::FOLDER.'/log.dat', 'a');
+		flock($file, LOCK_EX);
+		fwrite($file, '--'.gmdate('Y/m/d H:i')."--\r\n");
+		foreach ($this->runtime->runtime->env_variables as $key=>$value) {
+			if ($key !== false && $value !== false) {
+				fwrite($file, '['.$key.']'.'('.$value.")\r\n");
+			}
+		}
+		foreach ($this->runtime->runtime->gwc_variables as $key=>$value) {
+			if ($key !== false && $value !== false) {
+				fwrite($file, '['.$key.']'.'('.$value.")\r\n");
+			}
+		}
+		flock($file, LOCK_UN);
+		fclose($file);
 	}
 	private function request() {
 		switch ($this->runtime->ID) {
@@ -420,6 +441,9 @@ class update {
 			case 'retry':
 				$this->url_retry();
 		}
+		if (isset($this->warnings[0])) {
+			update::logging();
+		}
 	}
 	public function save($type) {
 		switch ($type) {
@@ -429,6 +453,13 @@ class update {
 			case 'bad_url':
 			case 'url':
 				$this->url_upline = new data_manage($this->info, 'up', $type);
+		}
+	}
+	public function logging() {
+		if (settings::LOG_UPDATE_WARNINGS) {
+			$this->info->no_net = true;
+			$this->info->gwc_variables['WARNING'] = $this->warnings[0];
+			$this->log = new data_manage($this->info, 'up', 'log');
 		}
 	}
 	public function url_retry() {

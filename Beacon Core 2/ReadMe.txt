@@ -86,6 +86,9 @@ List Of The Settings:
 	UPDATE_SELF_TO_REMOTE
 		- Shall the cache update self-url to other GWCs?
 		- format: true / false
+	LOG_UPDATE_WARNINGS
+		- Shall the cache log update warnings generated in the update class?
+		- format: true / false
 	NETWORKS
 		- List of allowed networks.
 		- format: array (comma separated)
