@@ -819,7 +819,7 @@ class update {
 					$this->save('bad_url');
 				}
 			}
-			elseif (!isset($this->warnings[0]) && !settings::FSOCKOPEN) {
+			elseif (!isset($this->warnings[0]) && !settings::FSOCKOPEN && $do_add) {
 				$this->save('url');
 				$this->success = true;
 			}
