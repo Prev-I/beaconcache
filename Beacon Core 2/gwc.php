@@ -7,9 +7,9 @@ class settings {
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
 	const FOLDER = 'data';				//Folder or table name for the GWC data.
 	const CACHE_ADDRESS = '';			//If included,  this address will be enforced.
-	const HOSTS_IN = 25;				//How many hosts to store.
+	const HOSTS_IN = 30;				//How many hosts to store.
 	const HOSTS_OUT = 25;				//How many hosts to output.
-	const URLS_IN = 25;					//How many URLs to store.
+	const URLS_IN = 50;					//How many URLs to store.
 	const URLS_OUT = 25;				//How many URLs to output.
 	const BANNED_URLS_IN = 100;			//How many temp. banned URLs to keep track of per network.
 	const SHUFFLE_HOSTS = true;			//Shall the cache shuffle hosts on output?
@@ -209,8 +209,8 @@ class files {
 	private function bad_check($expire_horizon, $max_lines) {
 		$data = $this->grab();
 		foreach ($data as $per_line) {
-			$host = false;
-			$time = false;
+			if (strpos($per_line, '|') === false) {	continue;	}
+			$time = $host = false;
 			$per_line = trim($per_line);
 			list($host, $time) = explode('|', $per_line);
 			if ($host) {
@@ -232,14 +232,18 @@ class files {
 						continue;
 					}
 				}
-				else {
-					continue;
+				else {	continue;	}
+			}
+			else {	continue;	}
+			if (isset($host_hold)) {
+				if (!in_array($host, $host_hold)) {
+					$contents[] = $per_line."\r\n";
 				}
 			}
 			else {
-				continue;
+				$contents[] = $per_line."\r\n";
 			}
-			$contents[$host] = $per_line."\r\n";
+			$host_hold[] = $host;
 		}
 		$contents_ = '';
 		if (is_array($contents)) {
