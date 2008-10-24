@@ -86,6 +86,7 @@ class files {
 	public $output;
 	private $file;
 	private $retry;
+	private $refresh;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		$this->file = settings::FOLDER.'/'.$this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : (($this->runtime->runtime->no_net) ? '' : '_'.$this->runtime->runtime->gwc_variables['net'])).'.dat';
@@ -93,6 +94,7 @@ class files {
 			mkdir(settings::FOLDER);
 		}
 		$this->check_exists($this->file);
+		$this->refresh = false;
 		switch ($this->runtime->ID) {
 			case 'ip':
 				$this->bad_check(settings::EXPIRE_HOSTS, settings::HOSTS_IN);
@@ -157,7 +159,16 @@ class files {
 			case 'url':
 				$this->url_request();
 				break;
+			case 'stats_total':
+			case 'stats_total_updates':
+			case 'stats_full_total':
+			case 'stats_client':
+				$this->contents = $this->grab();
+				break;
 			default:
+				$this->refresh = true;
+				$this->update_stats();
+				$this->refresh = false;
 				$this->contents = $this->grab();
 		}
 	}
@@ -193,7 +204,7 @@ class files {
 				}
 			}
 			ftruncate($file, 0);
-			fwrite($file, ((!empty($data2)) ? $data2 : '').time()."\r\n");
+			fwrite($file, ((!empty($data2)) ? $data2 : '').(($this->refresh) ? '' : time()."\r\n"));
 		}
 		flock($file, LOCK_UN);
 		fclose($file);
