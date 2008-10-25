@@ -697,7 +697,7 @@ class update {
 							}
 						}
 						fclose($socket);
-						($pong_found) ? $pong_found = false : $this->warnings[0] = 'No PONG found';
+						($pong_found || isset($this->warnings[0])) ? $pong_found = false : $this->warnings[0] = 'No PONG found';
 						if (!isset($this->warnings[0])) {
 							$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 							if ($socket) {
