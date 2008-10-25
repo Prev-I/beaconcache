@@ -1353,11 +1353,11 @@ class web_front {
 				$ip = trim($ip);
 				$client = '';	$host = '';	$timestamp = 0;	$leaves = '';
 				list($host, $timestamp, $client, , $leaves) = explode('|', $ip);
-				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$network.':host:'.$host.'" target="_blank">'.$host.'</a>'.((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" target="_blank">'.$host.'</a>'.((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
-		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$network.' hosts stored.</td></tr>'."\r\n");	}
+		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$this->gwc_variables['net'].' hosts stored.</td></tr>'."\r\n");	}
 	}
 	public function shorten_url($url) {
 		 if (strlen($url) > 8) {
@@ -1378,7 +1378,7 @@ class web_front {
 				(!$track) ? $track = true : $track = false;
 			}
 		}
-		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$network.' URLs stored.</td></tr>'."\r\n");	}
+		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$this->gwc_variables['net'].' URLs stored.</td></tr>'."\r\n");	}
 	}
 	public function display() {
 		$this->settings = new settings();
