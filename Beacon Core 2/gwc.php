@@ -747,8 +747,13 @@ class update {
 								}
 								fclose($socket);
 								$http_pos = stripos($content, 'http://');
-								if ($http_pos !== false && !isset($this->warnings[0])) {
-									$new_content = substr($content, 0, $http_pos);
+								if (!isset($this->warnings[0])) {
+									if ($http_pos === false) {
+										$new_content = $content;
+									}
+									else {
+										$new_content = substr($content, 0, $http_pos);
+									}
 									if (stripos($new_content, '<') !== false) {
 										$this->warnings[0] = 'HTML-like format detected ';
 									}
