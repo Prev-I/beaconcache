@@ -359,7 +359,7 @@ class statistics {
 	}
 	public function output() {
 		if (settings::ENABLE_STATS) {
-			$stats_get = new data_manage($this->runtime, 'down', 'stats_total');
+			$stats_get = new data_manage($this->runtime, 'down', 'stats_full_total');
 			(!empty($stats_get->data->contents)) ? $stats[] = $stats_get->data->contents[0] : $stats[] = '0';
 			$stats_get = new data_manage($this->runtime, 'down', 'stats_requests');
 			(!empty($stats_get->data->contents)) ? $stats[] = count($stats_get->data->contents) : $stats[] = '0';
