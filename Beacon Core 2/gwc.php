@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.10.1';
+	const CACHE_VERSION = '0.1.10.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -748,12 +748,7 @@ class update {
 								fclose($socket);
 								$http_pos = stripos($content, 'http://');
 								if (!isset($this->warnings[0])) {
-									if ($http_pos === false) {
-										$new_content = $content;
-									}
-									else {
-										$new_content = substr($content, 0, $http_pos);
-									}
+									($http_pos === false) ? $new_content = $content : $new_content = substr($content, 0, $http_pos);
 									if (stripos($new_content, '<') !== false) {
 										$this->warnings[0] = 'HTML-like format detected ';
 									}
