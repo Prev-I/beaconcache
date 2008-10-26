@@ -428,6 +428,12 @@ class client_check {
 						}
 					}
 				}
+				else {
+					if (strpos($this->runtime->gwc_variables['client'], 'LIME') !== false) {
+						$this->warn[] = 'Fake LimeWire banned from updating an IP address';
+						break;
+					}
+				}
 			}
 		}
 		elseif ($this->runtime->gwc_variables['ip'] && settings::BLOCK_NO_USER_AGENT) {
