@@ -108,3 +108,6 @@ List Of The Settings:
 	NET_SPEC1
 		- Used to isolate certain specification 1 clients to prevent network leakage.
 		- format: array (comma separated)
+	BAN_GDNA_CLONES
+		- To block specific vendor codes that use the GDNA specific user-agent.
+		- format: array (comma separated)
