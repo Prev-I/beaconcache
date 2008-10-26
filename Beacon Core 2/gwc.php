@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.10.2';
+	const CACHE_VERSION = '0.1.10.3';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -1330,7 +1330,9 @@ class web_front {
 					$client = str_replace('TESTURL-ADD' , 'URL-ADD ', $client);
 					$client = str_replace('TEST' , 'GWC Ping ', $client);	break;
 				case 'TFLS': 
-					$client = str_replace('TFLS', '<a href="http://www.trustyfiles.com/" target="_blank">TrustyFiles</a> ', $client);
+					$client = str_replace('TFLS', '<a href="http://www.trustyfiles.com/" target="_blank">TrustyFiles</a> ', $client);	break;
+				case 'WURM': 
+					$client = str_replace('WURM', '<a href="http://kevogod.trillinux.org/" target="_blank">Wurm GWC Scanner</a> ', $client);
 			}
 		}
 		return $client;
