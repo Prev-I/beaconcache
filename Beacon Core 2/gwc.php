@@ -30,6 +30,7 @@ class settings {
 	const ADD_URL_TO_SHAREAZA = true;	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
 	const UPDATE_SELF_TO_REMOTE = true;	//Shall the cache update self-url to other GWCs?
 	const LOG_UPDATE_WARNINGS = false;	//Shall the cache log update warnings generated in the update class?
+	const LOG_BAN_WARNINGS = false;		//Shall the cache log ban warnings generated in the client check class?
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
 		'gnutella',
 		'gnutella2'
@@ -448,6 +449,15 @@ class client_check {
 			$this->warn[] = 'Clients with no user-agent banned from updating IP addresses';
 		}
 		(isset($this->warn)) ? header('HTTP/1.1 404 Not Found') : $this->runtime = $this->runtime;
+		if ($this->warn && settings::LOG_BAN_WARNINGS) {
+			$this->runtime->no_net = true;
+			$this->runtime->warn = $this->warn;
+			foreach ($this->runtime->warn as $warned__) {
+				$this->runtime->gwc_variables['WARNING'] = $warned__;
+				$this->log = new data_manage($this->runtime, 'up', 'log');
+			}
+			$this->runtime->no_net = false;
+		}
 	}
 }
 class update {
