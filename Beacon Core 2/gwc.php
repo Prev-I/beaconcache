@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.10.3';
+	const CACHE_VERSION = '0.1.11';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -77,6 +77,12 @@ class settings {
 	);
 	public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>Network)
 		'MUTE'=>'mute'					//In order for mute support to be enabled, mute needs to be added to the $NETWORKS array and BLOCK_NO_USER_AGENT edited to false (to allow updates).
+	);
+	public $BAN_GDNA_CLONES = array(	//Which vendor codes to block on GDNA clone-catch...
+		'LIME',
+		'RAZA',
+		'RAZB',
+		'RZCB'
 	);
 }
 /////////////////////////////////////////////END Settings
@@ -428,10 +434,12 @@ class client_check {
 						}
 					}
 				}
-				else {
-					if (strpos($this->runtime->gwc_variables['client'], 'LIME') !== false) {
-						$this->warn[] = 'Fake LimeWire banned from updating an IP address';
-						break;
+				elseif ($this->runtime->gwc_variables['client'] !== false) {
+					foreach ($this->runtime->settings->BAN_GDNA_CLONES as $banned_gdna_clone) {
+						if (stripos($this->runtime->gwc_variables['client'], $banned_gdna_clone) === 0) {
+							$this->warn[] = 'GnucDNA clone banned from updating an IP address';
+							break;
+						}
 					}
 				}
 			}
