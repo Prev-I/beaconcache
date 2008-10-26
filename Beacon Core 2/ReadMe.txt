@@ -89,6 +89,9 @@ List Of The Settings:
 	LOG_UPDATE_WARNINGS
 		- Shall the cache log update warnings generated in the update class?
 		- format: true / false
+	LOG_BAN_WARNINGS
+		- Shall the cache log ban warnings generated in the client check class?
+		- format: true / false
 	NETWORKS
 		- List of allowed networks.
 		- format: array (comma separated)
