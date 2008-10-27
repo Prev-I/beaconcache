@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.11';
+	const CACHE_VERSION = '0.1.12';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -17,7 +17,7 @@ class settings {
 	const EXPIRE_HOSTS = 16;			//At how many hours shall a host expire?
 	const EXPIRE_URLS = 24;				//At how many hours shall a URL expire?
 	const EXPIRE_BANNED_URLS = 24;		//At how many hours shall a temp. banned URL expire?
-	const DEFAULT_NET = 'gnutella';		//The defaulting network of this cache.
+	const DEFAULT_NET = 'gnutella';		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).
 	const FSOCKOPEN = true;				//Can this cache use sockets?
 	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
 	const RETRY_URLS = true;			//Can the cache retry expired URLs?
@@ -225,9 +225,9 @@ class files {
 		return $contents;
 	}
 	private function bad_check($expire_horizon, $max_lines) {
-		$data = $this->grab();
+		$data = $this->grab();	$refresh = false;
 		foreach ($data as $per_line) {
-			if (strpos($per_line, '|') === false) {	continue;	}
+			if (strpos($per_line, '|') === false) {	$refresh = true; continue;	}
 			$time = $host = false;
 			$per_line = trim($per_line);
 			list($host, $time) = explode('|', $per_line);
@@ -247,33 +247,28 @@ class files {
 							flock($file, LOCK_UN);
 							fclose($file);
 						}
-						continue;
+						$refresh = true; continue;
 					}
 				}
-				else {	continue;	}
+				else {	$refresh = true; continue;	}
 			}
-			else {	continue;	}
-			if (isset($host_hold)) {
-				if (!in_array($host, $host_hold)) {
-					$contents[] = $per_line."\r\n";
-				}
-			}
-			else {
-				$contents[] = $per_line."\r\n";
-			}
+			else {	$refresh = true; continue;	}
+			(isset($host_hold)) ? ((!in_array($host, $host_hold)) ? $contents[] = $per_line."\r\n" : $refresh = true) : $contents[] = $per_line."\r\n";
 			$host_hold[] = $host;
 		}
 		$contents_ = '';
 		if (is_array($contents)) {
-			while (count($contents) > $max_lines) {	array_shift($contents);	}
+			while (count($contents) > $max_lines) {	$refresh = true; array_shift($contents);	}
 			foreach ($contents as $per_line__) {	$contents_ .= $per_line__;	}
 		}
-		$file = fopen($this->file, 'r+');
-		flock($file, LOCK_EX);
-		ftruncate($file, 0);
-		fwrite($file, $contents_);
-		flock($file, LOCK_UN);
-		fclose($file);
+		if ($refresh) {
+			$file = fopen($this->file, 'r+');
+			flock($file, LOCK_EX);
+			ftruncate($file, 0);
+			fwrite($file, $contents_);
+			flock($file, LOCK_UN);
+			fclose($file);
+		}
 	}
 	private function add() {
 		$file = fopen($this->file, 'a');
@@ -435,7 +430,7 @@ class client_check {
 						}
 					}
 				}
-				elseif ($this->runtime->gwc_variables['client'] !== false) {
+				elseif ($this->runtime->gwc_variables['client'] !== false && !empty($this->runtime->settings->BAN_GDNA_CLONES)) {
 					foreach ($this->runtime->settings->BAN_GDNA_CLONES as $banned_gdna_clone) {
 						if (stripos($this->runtime->gwc_variables['client'], $banned_gdna_clone) === 0) {
 							$this->warn[] = 'GnucDNA clone banned from updating an IP address';
