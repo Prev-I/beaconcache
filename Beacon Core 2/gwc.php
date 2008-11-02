@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.12';
+	const CACHE_VERSION = '0.1.13';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -31,6 +31,7 @@ class settings {
 	const UPDATE_SELF_TO_REMOTE = true;	//Shall the cache update self-url to other GWCs?
 	const LOG_UPDATE_WARNINGS = false;	//Shall the cache log update warnings generated in the update class?
 	const LOG_BAN_WARNINGS = false;		//Shall the cache log ban warnings generated in the client check class?
+	const LOG_SPLIT_SIZE = 256000;		//The size of a log file in bytes at which a new one is generated.
 	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache. (**Must be lower-case!**)
 		'gnutella',
 		'gnutella2'
@@ -171,14 +172,18 @@ class files {
 		}
 	}
 	private function log_update() {
-		$file = fopen(settings::FOLDER.'/log.dat', 'a');
+		$log_marker = 0;
+		while (settings::LOG_SPLIT_SIZE <= filesize(settings::FOLDER.'/log_'.$log_marker.'.dat')) {	$log_marker++;	}
+		$file = fopen(settings::FOLDER.'/log_'.$log_marker.'.dat', 'a');
 		flock($file, LOCK_EX);
 		fwrite($file, '--'.gmdate('Y/m/d H:i')."--\r\n");
+		fwrite($file, '*[ENVIRONMENT VARIABLES]*'."\r\n");
 		foreach ($this->runtime->runtime->env_variables as $key=>$value) {
 			if ($key !== false && $value !== false) {
 				fwrite($file, '['.$key.']'.'('.$value.")\r\n");
 			}
 		}
+		fwrite($file, '*[GWC VARIABLES]*'."\r\n");
 		foreach ($this->runtime->runtime->gwc_variables as $key=>$value) {
 			if ($key !== false && $value !== false) {
 				fwrite($file, '['.$key.']'.'('.$value.")\r\n");

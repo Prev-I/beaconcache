@@ -92,6 +92,10 @@ List Of The Settings:
 	LOG_BAN_WARNINGS
 		- Shall the cache log ban warnings generated in the client check class?
 		- format: true / false
+	LOG_SPLIT_SIZE
+		- The size of a log file in bytes at which a new one is generated.
+		- format: integer (number)
+		- size in bytes
 	NETWORKS
 		- List of allowed networks.
 		- format: array (comma separated)
