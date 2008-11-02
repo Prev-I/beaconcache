@@ -532,6 +532,7 @@ class update {
 			$this->info->no_net = true;
 			$this->info->gwc_variables['WARNING'] = $this->warnings[0];
 			$this->log = new data_manage($this->info, 'up', 'log');
+			$this->info->no_net = false;
 		}
 	}
 	public function url_retry() {
