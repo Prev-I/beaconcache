@@ -274,7 +274,11 @@ class files {
 			list($host, $time) = explode('|', $per_line);
 			if ($host) {
 				if ($this->runtime->ID == 'ip') {
-					list($host) = explode(':', $host);
+					list($host2) = explode(':', $host);
+				}
+				elseif ($this->runtime->ID == 'url') {
+					$host2 = substr($host, 7);
+					list($host2) = explode('/', $host2);
 				}
 				if ($time) {
 					$time_diff = time() - $time;
@@ -294,8 +298,8 @@ class files {
 				else {	$refresh = true; continue;	}
 			}
 			else {	$refresh = true; continue;	}
-			(isset($host_hold)) ? ((!in_array($host, $host_hold)) ? $contents[] = $per_line."\r\n" : $refresh = true) : $contents[] = $per_line."\r\n";
-			$host_hold[] = $host;
+			(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[] = $per_line."\r\n" : $refresh = true) : $contents[] = $per_line."\r\n";
+			$host_hold[] = $host2;
 		}
 		$contents_ = '';
 		if (is_array($contents)) {
