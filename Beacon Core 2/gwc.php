@@ -25,17 +25,17 @@ class settings {
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
 	const WEBFRONT_URL_ADDS = true;		//Shall the cache accept URL adds through the web front?
-	const ENABLE_STATS = true;			//Shall the cache keep track of statistics?
+	const ENABLE_STATS = true;			//Shall the cache keep track of statistics? (*Disabling it reduces the load by a lot!*)
 	const SETTINGS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats (per network)?
 	const ADD_URL_TO_SHAREAZA = true;	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
 	const UPDATE_SELF_TO_REMOTE = true;	//Shall the cache update self-url to other GWCs?
 	const LOG_UPDATE_WARNINGS = false;	//Shall the cache log update warnings generated in the update class?
 	const LOG_BAN_WARNINGS = false;		//Shall the cache log ban warnings generated in the client check class?
-	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache.
+	public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache. (**Must be lower-case!**)
 		'gnutella',
 		'gnutella2'
 	);
-	public $BANNED = array(			//Banned IPs configured here.
+	public $BANNED = array(				//Banned IPs configured here.
 		'38.107.160',
 		'38.107.161',
 		'38.107.162',
@@ -48,9 +48,42 @@ class settings {
 		'129.47.128'
 	);
 	public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here,
-		'FOXY',
+		'FOXY',		//Remove 'FOXY', when adding 'foxy' as a network...
 		'MESH',
 		'RAZA1'
+	);
+	public $BANNED_URLS = array(		//Used to ban bad URLs on a permanent basis...
+		'http://gwc.nickstallman.net/beta.php',
+		'http://websamba.com/doscache/',
+		'http://borednow.net/gwebcache/gcache.asp',
+		'http://www.engle-enterprises.com/gcache/gcache.php',
+		'http://www.pietroam.net/script/gnutella/phpgnucacheII/gwcii.php',
+		'http://web-1.bidz.com/3minute.html',
+		'http://gwc.the4400.tv/skulls/skulls.php',
+		'http://home.zk3d.com/gwebcache/gcache.php',
+		'http://www.thebobclan.com/gnetcache/gnetcache.php',
+		'http://server925.gisol.com/~enhance/search/files/cache/gcache.php',
+		'http://www.inet-one.com/gwebcache-0.7.5/gcache.php',
+		'http://60gp.ovh.net/erreur.html',
+		'http://gwc.snack-donation.com/skulls.php',
+		'http://invalidsubdomain.toddenrentieren.net/gcache.php',
+		'http://home.no.net/dforsb/gnet/index.php',
+		'http://e.sears.com/a/tA-lvD$AM$zVoAOVOWAAMHVT7Lx/sear63',
+		'http://t.az.is.teh.r0x0r.gtkg.de/',
+		'http://overbeer.ghostwhitecrab.de/',
+		'http://gwc1.nouiz.org/servlet/GWebCache/req',
+		'http://www.andi-benni-mexz-carly-pfunds-tobadill.dr.ag/',
+		'http://www.melissazone.com/gwebcache/gcache.php',
+		'http://www.ryannet.net/gwebcache/gcache.php',
+		'http://geocities.com/prae2rian/GNUTELLA.net',
+		'http://www.markus-wolf-home.de/GWebCache/gcache.php',
+		'http://dr-ag-dr-ag-dr-op.dr.ag/skulls.php',
+		'http://torrent.delvedown.com/cgi-bin/perlgcache.cgi',
+		'http://gwc2.mycroft.at/bazooka.php',
+		'http://www.gamerspage.com/lynn.asp',
+		'http://www.la-forza.com/gnucache/gcache.php',
+		'http://www.zadox.com/gwebcache',
+		'http://www.iwolfnet.com/gcache/gcache.asp'
 	);
 	public $USER_AGENT_BAN = array(		//User agent bans configured here,
 		'Etomi',
@@ -631,20 +664,13 @@ class update {
 			}
 			$do_add = true;
 			if (!isset($this->warnings[0])) {
-				$grab = new data_manage($this->info, 'down', 'url');
-				if (isset($grab->data->contents)) {
-					if (!empty($grab->data->contents)) {
-						foreach ($grab->data->contents as $listing) {
-							list($bracketless_url) = explode('|', $listing);
-							$bracketless_url = substr($bracketless_url, 7);
-							if (stripos($url, $bracketless_url) !== false || stripos($bracketless_url, $url) !== false) {
-								$do_add = false;
-								$this->success = true;
-								break;
-							}
-						}
+				if (!empty($this->info->settings->BANNED_URLS)) {
+					if (in_array($this->info->gwc_variables['url'], $this->info->settings->BANNED_URLS)) {
+						$this->warnings[0] = 'Permanently banned URL';
 					}
 				}
+			}
+			if (!isset($this->warnings[0])) {
 				$grab = new data_manage($this->info, 'down', 'bad_url');
 				if (isset($grab->data->contents)) {
 					if (!empty($grab->data->contents)) {
@@ -654,6 +680,22 @@ class update {
 							if ($url == $bracketless_url) {
 								$this->warnings[0] = 'Temporarily banned URL';
 								$this->success = false;
+								break;
+							}
+						}
+					}
+				}
+			}
+			if (!isset($this->warnings[0])) {
+				$grab = new data_manage($this->info, 'down', 'url');
+				if (isset($grab->data->contents)) {
+					if (!empty($grab->data->contents)) {
+						foreach ($grab->data->contents as $listing) {
+							list($bracketless_url) = explode('|', $listing);
+							$bracketless_url = substr($bracketless_url, 7);
+							if (stripos($url, $bracketless_url) !== false || stripos($bracketless_url, $url) !== false) {
+								$do_add = false;
+								$this->success = true;
 								break;
 							}
 						}

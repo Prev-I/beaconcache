@@ -101,6 +101,9 @@ List Of The Settings:
 	VENDOR_CODE_BAN
 		- Banned vendor codes.
 		- format: array (comma separated)
+	BANNED_URLS
+		- Used to ban bad URLs on a permanent basis...
+		- format: array (comma separated)
 	USER_AGENT_BAN
 		- Banned user-agent headers.
 		- format: array (comma separated)
