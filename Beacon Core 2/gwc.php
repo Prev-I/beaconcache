@@ -21,6 +21,7 @@ class settings {
 	const FSOCKOPEN = true;				//Can this cache use sockets?
 	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
 	const RETRY_URLS = true;			//Can the cache retry expired URLs?
+	const RETRY_BAD_URLS = true;		//Can the cache retry expired bad URLs?
 	const TIMEOUT = 20;					//Timeout for the sockets.
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
@@ -285,7 +286,7 @@ class files {
 					$time_time = $expire_horizon;
 					$time_time *= 3600;
 					if ($time_diff > $time_time) {
-						if ($this->runtime->ID == 'url' && settings::RETRY_URLS) {
+						if (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS)) {
 							$file2 = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'a');
 							flock($file2, LOCK_EX);
 							fwrite($file2, $host.'|'.time().'|'.'Self-Add'.'|'."\r\n");
@@ -331,7 +332,7 @@ class files {
 		if (!empty($contents)) {
 			($shuffle) ? shuffle($contents) : $contents = $contents;
 			if (count($contents) > $number_out) {
-				while(count($contents) > $number_out) {
+				while (count($contents) > $number_out) {
 					array_shift($contents);
 				}
 			}
