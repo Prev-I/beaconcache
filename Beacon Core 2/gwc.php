@@ -281,6 +281,9 @@ class files {
 					$host2 = substr($host, 7);
 					list($host2) = explode('/', $host2);
 				}
+				else {
+					$host2 = $host;
+				}
 				if ($time) {
 					$time_diff = time() - $time;
 					$time_time = $expire_horizon;
