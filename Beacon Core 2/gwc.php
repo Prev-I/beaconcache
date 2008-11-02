@@ -27,7 +27,7 @@ class settings {
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
 	const WEBFRONT_URL_ADDS = true;		//Shall the cache accept URL adds through the web front?
 	const ENABLE_STATS = true;			//Shall the cache keep track of statistics? (*Disabling it reduces the load by a lot!*)
-	const SETTINGS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats (per network)?
+	const STATS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats?
 	const ADD_URL_TO_SHAREAZA = true;	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
 	const UPDATE_SELF_TO_REMOTE = true;	//Shall the cache update self-url to other GWCs?
 	const LOG_UPDATE_WARNINGS = false;	//Shall the cache log update warnings generated in the update class?
@@ -236,7 +236,7 @@ class files {
 		elseif ($this->runtime->ID == 'stats_client') {
 			$data = file($this->file);	$data2 = '';
 			ftruncate($file, 0);
-			while (count($data) >= settings::SETTINGS_THROTTLE) {
+			while (count($data) >= settings::STATS_THROTTLE) {
 				array_shift($data);
 			}
 			foreach ($data as $data_) {	$data2 .= $data_;	}

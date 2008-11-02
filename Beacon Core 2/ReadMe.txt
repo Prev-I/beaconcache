@@ -62,6 +62,9 @@ List Of The Settings:
 	RETRY_URLS
 		- Can the cache retry expired URLs?
 		- format: true / false
+	RETRY_BAD_URLS
+		- Can the cache retry expired bad URLs?
+		- format: true / false
 	TIMEOUT
 		- Timeout for the sockets.
 		- format: integer (number)
@@ -77,8 +80,8 @@ List Of The Settings:
 	ENABLE_STATS
 		- Shall the cache keep track of statistics?
 		- format: true / false
-	SETTINGS_THROTTLE
-		- How many clients shall be kept track of at any one time in the stats (per network)?
+	STATS_THROTTLE
+		- How many clients shall be kept track of at any one time in the stats?
 		- format: integer (number)
 	ADD_URL_TO_SHAREAZA
 		- This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
