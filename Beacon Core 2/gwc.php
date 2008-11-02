@@ -134,7 +134,7 @@ class files {
 		if (!file_exists(settings::FOLDER)) {
 			mkdir(settings::FOLDER);
 		}
-		$this->check_exists($this->file);
+		if ($this->runtime->ID != 'log') {	$this->check_exists($this->file);	}
 		$this->refresh = false;
 		switch ($this->runtime->ID) {
 			case 'ip':
@@ -173,7 +173,8 @@ class files {
 	}
 	private function log_update() {
 		$log_marker = 0;
-		while (settings::LOG_SPLIT_SIZE <= filesize(settings::FOLDER.'/log_'.$log_marker.'.dat')) {	$log_marker++;	}
+		check_exists(settings::FOLDER.'/log_'.$log_marker.'.dat');
+		while (settings::LOG_SPLIT_SIZE <= filesize(settings::FOLDER.'/log_'.$log_marker.'.dat')) {	$log_marker++;	check_exists(settings::FOLDER.'/log_'.$log_marker.'.dat');	}
 		$file = fopen(settings::FOLDER.'/log_'.$log_marker.'.dat', 'a');
 		flock($file, LOCK_EX);
 		fwrite($file, '--'.gmdate('Y/m/d H:i')."--\r\n");
