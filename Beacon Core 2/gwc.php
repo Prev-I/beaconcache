@@ -264,7 +264,9 @@ class files {
 		return $contents;
 	}
 	private function bad_check($expire_horizon, $max_lines) {
-		$data = $this->grab();	$refresh = false;
+		$file = fopen($this->file, 'r+');
+		flock($file, LOCK_EX);
+		$data = file($this->file);	$refresh = false;
 		foreach ($data as $per_line) {
 			if (strpos($per_line, '|') === false) {	$refresh = true; continue;	}
 			$time = $host = false;
@@ -280,11 +282,11 @@ class files {
 					$time_time *= 3600;
 					if ($time_diff > $time_time) {
 						if ($this->runtime->ID == 'url' && settings::RETRY_URLS) {
-							$file = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'a');
-							flock($file, LOCK_EX);
-							fwrite($file, $host.'|'.time().'|'.'Self-Add'.'|'."\r\n");
-							flock($file, LOCK_UN);
-							fclose($file);
+							$file2 = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'a');
+							flock($file2, LOCK_EX);
+							fwrite($file2, $host.'|'.time().'|'.'Self-Add'.'|'."\r\n");
+							flock($file2, LOCK_UN);
+							fclose($file2);
 						}
 						$refresh = true; continue;
 					}
@@ -301,13 +303,11 @@ class files {
 			foreach ($contents as $per_line__) {	$contents_ .= $per_line__;	}
 		}
 		if ($refresh) {
-			$file = fopen($this->file, 'r+');
-			flock($file, LOCK_EX);
 			ftruncate($file, 0);
 			fwrite($file, $contents_);
-			flock($file, LOCK_UN);
-			fclose($file);
 		}
+		flock($file, LOCK_UN);
+		fclose($file);
 	}
 	private function add() {
 		$file = fopen($this->file, 'a');
@@ -344,19 +344,18 @@ class files {
 		$this->all_requests(settings::SHUFFLE_URLS, settings::URLS_OUT);
 	}
 	private function url_retry() {
-		$contents = $this->grab();
-		$this->contents = $contents;
-		$contents_ = '';
-		if (!empty($contents)) {
-			if (count($contents) > 1) {	
-				array_shift($contents);
-				foreach ($contents as $per_line__) {	$contents_ .= $per_line__;	}
-			}
-		}
 		$file = fopen($this->file, 'r+');
 		flock($file, LOCK_EX);
-		ftruncate($file, 0);
-		fwrite($file, $contents_);
+		$this->contents = file($this->file);
+		if (!empty($this->contents)) {
+			$contents_ = '';
+			if (count($this->contents) > 1) {	
+				array_shift($this->contents);
+				foreach ($this->contents as $per_line__) {	$contents_ .= $per_line__;	}
+			}
+			ftruncate($file, 0);
+			fwrite($file, $contents_);
+		}
 		flock($file, LOCK_UN);
 		fclose($file);
 	}
