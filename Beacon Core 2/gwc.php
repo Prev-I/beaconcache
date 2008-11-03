@@ -271,9 +271,8 @@ class files {
 		foreach ($data as $per_line) {
 			if (strpos($per_line, '|') === false) {	$refresh = true; continue;	}
 			$time = $host = false;
-			$die_count = false;
 			$per_line = trim($per_line);
-			list($host, $time,,$die_count) = explode('|', $per_line);
+			list($host, $time) = explode('|', $per_line);
 			if ($host) {
 				if ($this->runtime->ID == 'ip') {
 					list($host2) = explode(':', $host);
@@ -283,7 +282,6 @@ class files {
 					list($host2) = explode('/', $host2);
 				}
 				elseif ($this->runtime->ID == 'bad_url') {
-					(!$die_count) ? $die_count = 1 : $die_count++;
 					$host2 = $host;
 				}
 				else {
@@ -293,12 +291,11 @@ class files {
 					$time_diff = time() - $time;
 					$time_time = $expire_horizon;
 					$time_time *= 3600;
-					if ($die_count) {	$time_time *= $die_count;	}
 					if ($time_diff > $time_time) {
 						if (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS)) {
 							$file2 = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'a');
 							flock($file2, LOCK_EX);
-							fwrite($file2, $host.'|'.time().'|'.'Self-Add'.'|'.(($die_count) ? $die_count.'|' : '')."\r\n");
+							fwrite($file2, $host.'|'.time().'|'.'Self-Add'.'|'."\r\n");
 							flock($file2, LOCK_UN);
 							fclose($file2);
 						}
