@@ -389,13 +389,13 @@ class data_manage {
 		data_manage::decide();
 	}
 	public function decide() {
-		switch (settings::STORAGE) {
-			case 'flat':
+		/*switch (settings::STORAGE) {
+			case 'flat':*/
 				$this->data = new files($this);
-				break;
+				/*break;
 			case 'mysql':
 				$this->data = new mysql($this);
-		}
+		}*/
 	}
 }
 class statistics {
