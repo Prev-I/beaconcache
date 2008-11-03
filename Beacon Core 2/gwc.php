@@ -21,7 +21,7 @@ class settings {
 	const FSOCKOPEN = true;				//Can this cache use sockets?
 	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
 	const RETRY_URLS = true;			//Can the cache retry expired URLs?
-	const RETRY_BAD_URLS = true;		//Can the cache retry expired bad URLs?
+	const RETRY_BAD_URLS = false;		//Can the cache retry expired bad URLs?
 	const TIMEOUT = 20;					//Timeout for the sockets.
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
