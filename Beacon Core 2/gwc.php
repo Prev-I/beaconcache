@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.14';
+	const CACHE_VERSION = '0.1.14.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -1421,6 +1421,7 @@ class web_front {
 		$pong = str_replace('jumswebcache' , '<a href="http://www1.mager.org/GWebCache/" target="_blank">jumswebcache</a>', $pong);
 		$pong = str_replace('GhostWhiteCrab/' , '<a href="http://wiki.limewire.org/index.php?title=GhostWhiteCrab" target="_blank">GhostWhiteCrab</a> ', $pong);
 		$pong = str_replace('PHPGnuCacheII' , '<a href="http://gwcii.sourceforge.net/" target="_blank">PHPGnuCacheII</a>', $pong);
+		$pong = str_replace('Beacon Cache II' , '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache II</a>', $pong);
 		$pong = str_replace('Beacon Cache' , '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a>', $pong);
 		$pong = str_replace('Bazooka' , '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka</a>', $pong);
 		$pong = str_replace('Skulls' , '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a>', $pong);
@@ -1723,15 +1724,15 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					</td>
 				</tr>
 <?php
-					$count_grand_total = 0;	$this->no_net = true;
-					$stats_cli = new data_manage($this, 'down', 'stats_client');
-					if (!empty($stats_cli->data->contents)) {
-						foreach ($stats_cli->data->contents as $client_vend) {
-							(!isset($client_count[$client_vend])) ? $client_count[$client_vend] = 1 : $client_count[$client_vend]++;
-							$count_grand_total++;
-						}
+				$count_grand_total = 0;	$this->no_net = true;
+				$stats_cli = new data_manage($this, 'down', 'stats_client');
+				if (!empty($stats_cli->data->contents)) {
+					foreach ($stats_cli->data->contents as $client_vend) {
+						(!isset($client_count[$client_vend])) ? $client_count[$client_vend] = 1 : $client_count[$client_vend]++;
+						$count_grand_total++;
 					}
-					if (!empty($client_count)) {
+				}
+				if (!empty($client_count)) {
 ?>
 				<tr>
 					<td class="table_top_cell">
@@ -1758,7 +1759,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					</td>
 				</tr>
 <?php
-					}
+				}
 ?>
 			</table>
 		</center>
