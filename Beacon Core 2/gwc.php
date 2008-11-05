@@ -281,9 +281,6 @@ class files {
 					$host2 = substr($host, 7);
 					list($host2) = explode('/', $host2);
 				}
-				elseif ($this->runtime->ID == 'bad_url') {
-					$host2 = $host;
-				}
 				else {
 					$host2 = $host;
 				}
@@ -392,13 +389,14 @@ class data_manage {
 		data_manage::decide();
 	}
 	public function decide() {
-		/*switch (settings::STORAGE) {
-			case 'flat':*/
-				$this->data = new files($this);
-				/*break;
+		switch (settings::STORAGE) {
 			case 'mysql':
 				$this->data = new mysql($this);
-		}*/
+				break;
+			case 'flat':
+			default:
+				$this->data = new files($this);
+		}
 	}
 }
 class statistics {
