@@ -12,6 +12,8 @@ class settings {
 	const URLS_IN = 50;					//How many URLs to store.
 	const URLS_OUT = 25;				//How many URLs to output.
 	const BANNED_URLS_IN = 100;			//How many temp. banned URLs to keep track of per network.
+	const ENABLE_V1 = true;				//Shall the cache accept GWC specification 1 requests?
+	const ENABLE_V2 = true;				//Shall the cache accept GWC specification 2 requests?
 	const SHUFFLE_HOSTS = true;			//Shall the cache shuffle hosts on output?
 	const SHUFFLE_URLS = true;			//Shall the cache shuffle URLs on output?
 	const EXPIRE_HOSTS = 16;			//At how many hours shall a host expire?
@@ -912,6 +914,7 @@ class spec1 {
 	public $execute;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
+		if (!settings::ENABLE_V1) {	die('ERROR: Specification 1 disabled');	}
 		(is_array($this->runtime->settings->NETWORKS)) ? (in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) ? spec1::decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
 	}
 	public function decide() {
@@ -986,6 +989,7 @@ class spec2 {
 		spec2::network();
 	}
 	public function network() {
+		if (!settings::ENABLE_V2) {	die('ERROR: Specification 2 disabled');	}
 		($this->runtime->gwc_variables['net'] === false || $this->runtime->gwc_variables['net'] == 'gnutella1') ? $this->runtime->gwc_variables['net'] = 'gnutella' : $this->runtime->gwc_variables['net'] = $this->runtime->gwc_variables['net'];
 		(is_array($this->runtime->settings->NETWORKS)) ? (in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) ? $this->decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
 	}
