@@ -1099,6 +1099,7 @@ class gwc {
 		$string = str_ireplace("\v", '', $string);
 		$string = str_ireplace("\f", '', $string);
 		$string = str_ireplace("\t", '', $string);
+		$string = str_ireplace("\\", '', $string);
 		$string = str_ireplace('<', '', $string);
 		$string = str_ireplace('|', '', $string);
 		return $string;
