@@ -48,6 +48,12 @@ List Of The Settings:
 	EXPIRE_BANNED_URLS
 		- At how many hours shall a temp. banned URL expire?
 		- format: integer (number)
+	ENABLE_V1
+		- Shall the cache accept GWC specification 1 requests?
+		- format: true / false
+	ENABLE_V2
+		- Shall the cache accept GWC specification 2 requests?
+		- format: true / false
 	DEFAULT_NET
 		- The defaulting network of this cache.
 			- The network of specification 1.
