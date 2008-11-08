@@ -1,12 +1,12 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.14.1';
+	const CACHE_VERSION = '0.1.15';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
 	const FOLDER = 'data';				//Folder or table name for the GWC data.
-	const CACHE_ADDRESS = '';			//If included,  this address will be enforced.
+	const CACHE_ADDRESS = '';			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
 	const HOSTS_IN = 30;				//How many hosts to store.
 	const HOSTS_OUT = 25;				//How many hosts to output.
 	const URLS_IN = 50;					//How many URLs to store.
