@@ -1414,15 +1414,24 @@ class web_front {
 		return $client;
 	}
 	public function convert_pong($pong) {
-		$pong = str_replace('Cachechu' , '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a>', $pong);
-		$pong = str_replace('GWebCache' , '<a href="http://www.gnucleus.com/gwebcache/" target="_blank">GWebCache</a>', $pong);
-		$pong = str_replace('jumswebcache' , '<a href="http://www1.mager.org/GWebCache/" target="_blank">jumswebcache</a>', $pong);
-		$pong = str_replace('GhostWhiteCrab/' , '<a href="http://wiki.limewire.org/index.php?title=GhostWhiteCrab" target="_blank">GhostWhiteCrab</a> ', $pong);
-		$pong = str_replace('PHPGnuCacheII' , '<a href="http://gwcii.sourceforge.net/" target="_blank">PHPGnuCacheII</a>', $pong);
-		$pong = str_replace('Beacon Cache II' , '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache II</a>', $pong);
-		$pong = str_replace('Beacon Cache' , '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a>', $pong);
-		$pong = str_replace('Bazooka' , '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka</a>', $pong);
-		$pong = str_replace('Skulls' , '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a>', $pong);
+		switch (substr($pong, 0, 6)) {
+			case 'Cachec':
+				$pong = str_replace('Cachechu' , '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a>', $pong);	break;
+			case 'GWebCa':
+				$pong = str_replace('GWebCache' , '<a href="http://www.gnucleus.com/gwebcache/" target="_blank">GWebCache</a>', $pong);	break;
+			case 'jumswe':
+				$pong = str_replace('jumswebcache' , '<a href="http://www1.mager.org/GWebCache/" target="_blank">jumswebcache</a>', $pong);	break;
+			case 'GhostW':
+				$pong = str_replace('GhostWhiteCrab/' , '<a href="http://wiki.limewire.org/index.php?title=GhostWhiteCrab" target="_blank">GhostWhiteCrab</a> ', $pong);	break;
+			case 'PHPGnu':
+				$pong = str_replace('PHPGnuCacheII' , '<a href="http://gwcii.sourceforge.net/" target="_blank">PHPGnuCacheII</a>', $pong);	break;
+			case 'Bazook':
+				$pong = str_replace('Bazooka' , '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka</a>', $pong);	break;
+			case 'Skulls':
+				$pong = str_replace('Skulls' , '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a>', $pong);	break;
+			case 'Beacon':
+				(strpos($pong, 'II')) ? $pong = str_replace('Beacon Cache II' , '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache II</a>', $pong) : $pong = str_replace('Beacon Cache' , '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a>', $pong);	break;
+		}
 		return $pong;
 	}
 	public function grab_hosts(&$track) {
