@@ -329,6 +329,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 	'public $BAN_GDNA_CLONES = array(	//Which vendor codes to block on GDNA clone-catch...'."\r\n\t".
 		((!empty($_POST['BAN_GDNA_CLONES'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BAN_GDNA_CLONES']))."'" : '').
 	');';
+?>
+			</table>
+		</center>
+<?php
 		if (file_exists('part.txt')) {
 			$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.1.15';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 			$data .= $final_data;
@@ -339,22 +343,18 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			fclose($file);
 			unlink('part.txt');
 ?>
-				<script type="text/javascript">
-					alert("Please delete this file, thank you.");
-				</script>
+		<script type="text/javascript">
+			alert("Please delete this file, thank you.");
+		</script>
 <?php
 		}
 		else {
 ?>
-				<script type="text/javascript">
-					alert("The installer has already been run!");
-				</script>
+		<script type="text/javascript">
+			alert("The installer has already been run!");
+		</script>
 <?php
 		}
-?>
-			</table>
-		</center>
-<?php
 	}
 ?>
 	</body>
