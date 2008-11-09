@@ -80,6 +80,11 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				color: #00FF00;
 			}
 		</style>
+		<script type="text/javascript">
+			function pop_to_main() {
+				location.href="gwc.php";
+			}
+		</script>
 	</head>
 	<body id="background">
 <?php
@@ -333,6 +338,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 ?>
 			</table>
 		</center>
+		<script type="text/javascript">
 <?php
 		if (file_exists('part.txt')) {
 			$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.1.15';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
@@ -344,20 +350,18 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			fclose($file);
 			unlink('part.txt');
 ?>
-		<script type="text/javascript">
 			alert("Please delete this file, thank you.");
-			location.href="gwc.php";
-		</script>
 <?php
 		}
 		else {
 ?>
-		<script type="text/javascript">
 			alert("The installer has already been run!");
-			location.href="gwc.php";
-		</script>
 <?php
 		}
+?>
+			var t=setTimeout("pop_to_main()", 5000);
+		</script>
+<?php
 	}
 ?>
 	</body>
