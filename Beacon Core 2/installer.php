@@ -346,17 +346,19 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 ?>
 		<script type="text/javascript">
 			alert("Please delete this file, thank you.");
+			location.href="gwc.php";
+		</script>
 <?php
 		}
 		else {
 ?>
 		<script type="text/javascript">
 			alert("The installer has already been run!");
+			location.href="gwc.php";
+		</script>
 <?php
 		}
 	}
 ?>
-			location.href="gwc.php";
-		</script>
 	</body>
 </html>
