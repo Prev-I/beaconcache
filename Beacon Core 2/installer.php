@@ -229,7 +229,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 									if (count($value) > 1 && $tt_try) {
 										echo(',');
 									}
-									echo($key_.'=>'.$value_);
+									echo($key_."'=>'".$value_);
 									$tt_try = true;
 								}
 							}
