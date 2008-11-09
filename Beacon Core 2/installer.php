@@ -87,6 +87,16 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		</script>
 	</head>
 	<body id="background">
+		<center>
+			<table id="title">
+				<tr>
+					<td>
+						<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank">Beacon Cache II Installer</a>
+					</td>
+				</tr>
+			</table>
+		</center>
+		<br />
 <?php
 	$color_track = false;
 	$settings = array(
