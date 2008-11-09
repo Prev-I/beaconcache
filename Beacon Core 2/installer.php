@@ -324,7 +324,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		((!empty($_POST['BROWSER_DETECT'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BROWSER_DETECT']))."'" : '').
 	');'."\r\n\t".
 	'public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>Network)'."\r\n\t".
-		((!empty($_POST['NET_SPEC1'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', implode("'", explode('=>', $_POST['NET_SPEC1']))))."'" : '').
+		((!empty($_POST['NET_SPEC1'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', implode("'=>'", explode('=>', $_POST['NET_SPEC1']))))."'" : '').
 	');'."\r\n\t".
 	'public $BAN_GDNA_CLONES = array(	//Which vendor codes to block on GDNA clone-catch...'."\r\n\t".
 		((!empty($_POST['BAN_GDNA_CLONES'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BAN_GDNA_CLONES']))."'" : '').
