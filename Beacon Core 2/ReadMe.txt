@@ -1,9 +1,20 @@
 --------------------------------------
 Beacon Cache (Core 2)
 --------------------------------------
-How To Configure:
+How to Install / Configure automatically
+	- Open installer.php in your web browser
+		- Make sure you have part.txt for the intial install!
+		- gwc.php will be created and will be the web application's file.
+		- Delete installer.php when you're done, as it's not needed anymore after the install.
+--------------------------------------
+How To Configure manually (after install):
 	- You must configure the settings within the gwc.php file
 		- within the settings class
+--------------------------------------
+Important!
+Seeding your cache to other caches available!
+	- Seed your cache and other caches with your cache's URL by using the URL submits.
+		- Submit by opening Beacon Cache, clicking on a network name, then submitting another cache's URL by the URL submission on the bottom.
 --------------------------------------
 List Of The Settings:
 	STORAGE
