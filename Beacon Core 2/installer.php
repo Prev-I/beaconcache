@@ -306,28 +306,28 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 	'const LOG_BAN_WARNINGS = '."'".$_POST['LOG_BAN_WARNINGS']."'".';		//Shall the cache log ban warnings generated in the client check class?'."\r\n\t".
 	'const LOG_SPLIT_SIZE = '."'".$_POST['LOG_SPLIT_SIZE']."'".';		//The size of a log file in bytes at which a new one is generated.'."\r\n\t".
 	'public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache. (**Must be lower-case!**)'."\r\n\t".
-		"\t'".implode("',\r\n\t\t'", explode( ',', $_POST['NETWORKS']))."'".
+		((!empty($_POST['NETWORKS'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['NETWORKS']))."'" : '').
 	');'."\r\n\t".
 	'public $BANNED = array(				//Banned IPs configured here.'."\r\n\t".
-		"\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BANNED']))."'".
+		((!empty($_POST['BANNED'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BANNED']))."'" : '').
 	');'."\r\n\t".
 	'public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here,'."\r\n\t".
-		"\t'".implode("',\r\n\t\t'", explode( ',', $_POST['VENDOR_CODE_BAN']))."'".
+		((!empty($_POST['VENDOR_CODE_BAN'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['VENDOR_CODE_BAN']))."'" : '').
 	');'."\r\n\t".
 	'public $BANNED_URLS = array(		//Used to ban bad URLs on a permanent basis...'."\r\n\t".
-		"\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BANNED_URLS']))."'".
+		((!empty($_POST['BANNED_URLS'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BANNED_URLS']))."'" : '').
 	');'."\r\n\t".
 	'public $USER_AGENT_BAN = array(		//User agent bans configured here,'."\r\n\t".
-		"\t'".implode("',\r\n\t\t'", explode( ',', $_POST['USER_AGENT_BAN']))."'".
+		((!empty($_POST['USER_AGENT_BAN'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['USER_AGENT_BAN']))."'" : '').
 	');'."\r\n\t".
 	'public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here,'."\r\n\t".
-		"\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BROWSER_DETECT']))."'".
+		((!empty($_POST['BROWSER_DETECT'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BROWSER_DETECT']))."'" : '').
 	');'."\r\n\t".
 	'public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>Network)'."\r\n\t".
-		"\t'".implode("',\r\n\t\t'", explode( ',', $_POST['NET_SPEC1']))."'".
+		((!empty($_POST['NET_SPEC1'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['NET_SPEC1']))."'" : '').
 	');'."\r\n\t".
 	'public $BAN_GDNA_CLONES = array(	//Which vendor codes to block on GDNA clone-catch...'."\r\n\t".
-		"\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BAN_GDNA_CLONES']))."'".
+		((!empty($_POST['BAN_GDNA_CLONES'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BAN_GDNA_CLONES']))."'" : '').
 	');';
 		if (file_exists('part.txt')) {
 			$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.1.15';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
