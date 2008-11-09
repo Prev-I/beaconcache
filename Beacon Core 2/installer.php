@@ -243,6 +243,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 ?>
 				</table>
 			</center>
+			<br />
 			<center><input type="submit" value="Save Settings" /></center>
 		</form>
 <?php
@@ -345,17 +346,17 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 ?>
 		<script type="text/javascript">
 			alert("Please delete this file, thank you.");
-		</script>
 <?php
 		}
 		else {
 ?>
 		<script type="text/javascript">
 			alert("The installer has already been run!");
-		</script>
 <?php
 		}
 	}
 ?>
+			location.href="gwc.php";
+		</script>
 	</body>
 </html>
