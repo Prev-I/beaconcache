@@ -21,6 +21,7 @@ class settings {
 	const EXPIRE_BANNED_URLS = 24;		//At how many hours shall a temp. banned URL expire?
 	const DEFAULT_NET = 'gnutella';		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).
 	const FSOCKOPEN = true;				//Can this cache use sockets?
+	const IP_ALT_CACHES = false;		//Shall this cache accept IP addresses as URLs?
 	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
 	const RETRY_URLS = true;			//Can the cache retry expired URLs?
 	const RETRY_BAD_URLS = false;		//Can the cache retry expired bad URLs?
@@ -686,6 +687,9 @@ class update {
 						$this->warnings[0] = 'Permanently banned URL';
 					}
 				}
+			}
+			if (ip2long($domain) === true && !settings::IP_ALT_CACHES) {
+				$this->warnings[0] = 'IP addresses not accepted';
 			}
 			if (!isset($this->warnings[0])) {
 				$grab = new data_manage($this->info, 'down', 'bad_url');
