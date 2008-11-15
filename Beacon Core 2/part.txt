@@ -563,7 +563,7 @@ class update {
 					}
 				}
 			}
-			if (ip2long($domain) === true && !settings::IP_ALT_CACHES) {
+			if (ip2long($domain) && !settings::IP_ALT_CACHES) {
 				$this->warnings[0] = 'IP addresses not accepted';
 			}
 			if (!isset($this->warnings[0])) {
