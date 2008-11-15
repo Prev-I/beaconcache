@@ -117,6 +117,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'EXPIRE_BANNED_URLS' => 24,		//At how many hours shall a temp. banned URL expire?
 		'DEFAULT_NET' => 'gnutella',		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).
 		'FSOCKOPEN' => true,				//Can this cache use sockets?
+		'IP_ALT_CACHES' => false,		//Shall this cache accept IP addresses as URLs?
 		'NON_HTTP' => true,				//Can this cache connect on ports other than port 80 for sockets?
 		'RETRY_URLS' => true,			//Can the cache retry expired URLs?
 		'RETRY_BAD_URLS' => false,		//Can the cache retry expired bad URLs?
@@ -307,6 +308,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 	'const EXPIRE_BANNED_URLS = '."'".$_POST['EXPIRE_BANNED_URLS']."'".';		//At how many hours shall a temp. banned URL expire?'."\r\n\t".
 	'const DEFAULT_NET = '."'".$_POST['DEFAULT_NET']."'".';		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).'."\r\n\t".
 	'const FSOCKOPEN = '."'".$_POST['FSOCKOPEN']."'".';				//Can this cache use sockets?'."\r\n\t".
+	'const IP_ALT_CACHES = '."'".$_POST['IP_ALT_CACHES']."'".';				//Shall this cache accept IP addresses as URLs?'."\r\n\t".
 	'const NON_HTTP = '."'".$_POST['NON_HTTP']."'".';				//Can this cache connect on ports other than port 80 for sockets?'."\r\n\t".
 	'const RETRY_URLS = '."'".$_POST['RETRY_URLS']."'".';			//Can the cache retry expired URLs?'."\r\n\t".
 	'const RETRY_BAD_URLS = '."'".$_POST['RETRY_BAD_URLS']."'".';		//Can the cache retry expired bad URLs?'."\r\n\t".

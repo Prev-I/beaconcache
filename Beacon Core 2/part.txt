@@ -563,6 +563,9 @@ class update {
 					}
 				}
 			}
+			if (ip2long($domain) === true && !settings::IP_ALT_CACHES) {
+				$this->warnings[0] = 'IP addresses not accepted';
+			}
 			if (!isset($this->warnings[0])) {
 				$grab = new data_manage($this->info, 'down', 'bad_url');
 				if (isset($grab->data->contents)) {

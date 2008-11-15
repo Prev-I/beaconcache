@@ -73,6 +73,9 @@ List Of The Settings:
 	FSOCKOPEN
 		- Can this cache use sockets?
 		- format: true / false
+	IP_ALT_CACHES
+		- Shall this cache accept IP addresses as URLs?
+		- format: true / false
 	NON_HTTP
 		- Can this cache connect on ports other than port 80 for sockets?
 		- format: true / false
