@@ -394,8 +394,8 @@ class data_manage {
 	public function decide() {
 		switch (settings::STORAGE) {
 			case 'mysql':
-				$this->data = new mysql($this);
-				break;
+				//$this->data = new mysql($this);
+				//break;
 			case 'flat':
 			default:
 				$this->data = new files($this);
