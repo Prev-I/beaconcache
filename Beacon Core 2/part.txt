@@ -547,23 +547,30 @@ class update {
 			$domain_length = strpos($url, '/');
 			$domain = substr($url, 0, $domain_length);
 			$folder = substr($url, $domain_length);
-			$url_encode_array = array(
-				//'%'=>'%25',	//Not yet...
-				' '=>'%20',
-				'~'=>'%7E',
-				'^'=>'%5E',
-				"\\"=>'%5C',
-				'|'=>'%7C',
-				'}'=>'%7D',
-				'{'=>'%7B',
-				'['=>'%5B',
-				']'=>'%5D',
-				'<'=>'%3C',
-				'>'=>'%3E',
-				'`'=>'%60'
+			$folder = urlencode($folder);	//To encode out-of-set chars...
+			$url_decode_array = array(
+				'%21'=>'!',
+				'%2A'=>'*',
+				'%27'=>"'",
+				'%28'=>'(',
+				'%29'=>')',
+				'%3B'=>';',
+				'%3A'=>':',
+				'%40'=>'@',
+				'%26'=>'&',
+				'%3D'=>'=',
+				'%2B'=>'+',
+				'%24'=>'$',
+				'%2C'=>',',
+				'%2F'=>'/',
+				'%3F'=>'?',
+				'%25'=>'%',
+				'%23'=>'#',
+				'%5B'=>'[',
+				'%5D'=>']'
 			);
-			foreach ($url_encode_array, $key=>$value) {
-				$folder = str_replace($key, $value, $folder);	//To comply with standards...
+			foreach ($url_decode_array, $key=>$value) {
+				$folder = str_replace($key, $value, $folder);	//To de-encode reserved filepath chars....
 			}
 			if ($port_begin = strpos($domain, ':')) {
 				$port_begin++;
