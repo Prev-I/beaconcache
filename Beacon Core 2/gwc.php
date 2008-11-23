@@ -698,7 +698,7 @@ class update {
 				'%5B'=>'[',
 				'%5D'=>']'
 			);
-			foreach ($url_decode_array, $key=>$value) {
+			foreach ($url_decode_array as $key=>$value) {
 				$folder = str_replace($key, $value, $folder);	//To de-encode reserved filepath chars....
 			}
 			if ($port_begin = strpos($domain, ':')) {
