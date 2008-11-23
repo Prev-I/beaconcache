@@ -696,7 +696,8 @@ class update {
 				'%25'=>'%',
 				'%23'=>'#',
 				'%5B'=>'[',
-				'%5D'=>']'
+				'%5D'=>']',
+				'+'=>'%20'
 			);
 			foreach ($url_decode_array as $key=>$value) {
 				$folder = str_replace($key, $value, $folder);	//To de-encode reserved filepath chars....
