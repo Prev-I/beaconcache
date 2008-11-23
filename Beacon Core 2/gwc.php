@@ -1516,7 +1516,7 @@ class web_front {
 			foreach ($_POST as $network__=>$url_adding) {
 				if (in_array($network__, $this->settings->NETWORKS)) {
 					header('HTTP/1.1 301 Moved Permanently');
-					die(header('Location: http://'.$this->runtime->env_variables['url'].'?client=TEST&version=URL-ADD&update=1&net='.$network__.'&url='.$url_adding));
+					die(header('Location: http://'.$this->runtime->env_variables['url'].'?client=TEST&version=URL-ADD&update=1&net='.$network__.'&url='.urlencode($url_adding)));
 				}
 			}
 		}
