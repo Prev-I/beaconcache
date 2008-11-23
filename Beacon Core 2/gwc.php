@@ -743,7 +743,7 @@ class update {
 					$pong_found = false;	$mute_cache = false;
 					$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 					if ($socket) {
-						$writing = 'GET '.$folder.$query_base.$query_net.$query_ping." HTTP/1.0\r\n";
+						$writing = 'GET '.str_replace(' ', '%20', $folder).$query_base.$query_net.$query_ping." HTTP/1.0\r\n";
 						$writing .= 'Host: '.$domain."\r\n";
 						$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
 						$writing .= 'Connection: Close'."\r\n\r\n";
@@ -796,7 +796,7 @@ class update {
 								$flat_ip = false;
 								$flat_ip2 = false;
 								$content = '';
-								$writing = 'GET '.$folder.$query_base.$query_net.$query_get." HTTP/1.0\r\n";
+								$writing = 'GET '.str_replace(' ', '%20', $folder).$query_base.$query_net.$query_get." HTTP/1.0\r\n";
 								$writing .= 'Host: '.$domain."\r\n";
 								$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
 								$writing .= 'Connection: Close'."\r\n\r\n";
@@ -886,7 +886,7 @@ class update {
 										if (settings::UPDATE_SELF_TO_REMOTE) {
 											$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 											if ($socket) {
-												$writing = 'GET '.$folder.$query_base.$query_net.$query_update_url." HTTP/1.0\r\n";
+												$writing = 'GET '.str_replace(' ', '%20', $folder).$query_base.$query_net.$query_update_url." HTTP/1.0\r\n";
 												$writing .= 'Host: '.$domain."\r\n";
 												$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
 												$writing .= 'Connection: Close'."\r\n\r\n";
