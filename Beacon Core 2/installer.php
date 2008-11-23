@@ -218,6 +218,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'RAZA',
 			'RAZB',
 			'RZCB'
+		),
+		'IP_EXCEPTION' => array(
+			'mute'
 		)
 	);
 	if (empty($_POST)) {
@@ -346,6 +349,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 	');'."\r\n\t".
 	'public $BAN_GDNA_CLONES = array(	//Which vendor codes to block on GDNA clone-catch...'."\r\n\t".
 		((!empty($_POST['BAN_GDNA_CLONES'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BAN_GDNA_CLONES']))."'" : '').
+	');'."\r\n\t".
+	'public $IP_EXCEPTION = array(			//Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?'."\r\n\t".
+		((!empty($_POST['IP_EXCEPTION'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['IP_EXCEPTION']))."'" : '').
 	');';
 ?>
 			</table>

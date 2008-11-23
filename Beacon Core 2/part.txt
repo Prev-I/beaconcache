@@ -441,7 +441,11 @@ class update {
 	public function ip_validate() {
 		if (strlen($this->info->gwc_variables['ip']) > 8) {
 			list($ipv4_no_port, $port) = explode(':', $this->info->gwc_variables['ip']);
-			if ($this->info->gwc_variables['net'] == 'mute') {	$this->info->gwc_variables['ip'] = $this->info->env_variables['client_ip'].':'.$port; $ipv4_no_port = $this->info->env_variables['client_ip'];	}
+			if (!empty($this->info->settings->IP_EXCEPTION)) {
+				if (in_array($this->info->gwc_variables['net'], $this->info->settings->IP_EXCEPTION)) {
+					$this->info->gwc_variables['ip'] = $this->info->env_variables['client_ip'].':'.$port; $ipv4_no_port = $this->info->env_variables['client_ip'];
+				}
+			}
 			$ipv4 = explode('.', $ipv4_no_port);
 			if (count($ipv4) == 4) {
 				foreach ($ipv4 as $ipv4_segment) {
@@ -480,6 +484,7 @@ class update {
 						list($ip_selected_no_port) = explode(':', $ip_selected);
 						if ($ipv4_no_port == $ip_selected_no_port) {
 							$this->success = false;
+							$this->warnings[0] = 'Already Submitted';
 							break;
 						}
 					}
@@ -591,6 +596,7 @@ class update {
 							$bracketless_url = substr($bracketless_url, 7);
 							if (stripos($url, $bracketless_url) !== false || stripos($bracketless_url, $url) !== false) {
 								$do_add = false;
+								$this->warnings[0] = 'Already Submitted';
 								$this->success = true;
 								break;
 							}
@@ -841,7 +847,7 @@ class spec1 {
 		$update_host = new update($this->runtime, 'ip');
 		echo("OK\r\n");
 		$this->execute['ok'] = true;
-		if ($update_host->success == false) {
+		if (isset($update_host->warnings[0])) {
 			$this->warn($update_host->warnings);
 		}
 	}
@@ -850,7 +856,7 @@ class spec1 {
 		if (isset($this->execute['ok']) == false) {
 			echo("OK\r\n");
 		}
-		if ($update_url->success == false) {
+		if (isset($update_url->warnings[0])) {
 			$this->warn($update_url->warnings);
 		}
 	}
@@ -918,12 +924,12 @@ class spec2 {
 	}
 	public function cache_host($ip) {
 		$update_host = new update($this->runtime, 'ip');
-		echo('I|update|OK'.(($update_host->success) ? '|HOST|GOOD' : '|HOST|WARNING|BAD|'.$update_host->warnings[0])."\r\n");
+		echo('I|update|OK'.(($update_host->success) ? ((isset($update_host->warnings[0])) ? '|HOST|WARNING|'.$update_host->warnings[0] : '|HOST|GOOD') : '|HOST|WARNING|BAD|'.$update_host->warnings[0])."\r\n");
 		echo('I|update|period|'.(settings::EXPIRE_HOSTS * 3600)."\r\n");	$this->execute['update'] = true;
 	}
 	public function cache_url($url) {
 		$update_url = new update($this->runtime, 'url');
-		echo('I|update|OK'.(($update_url->success) ? '|URL|GOOD' : '|URL|WARNING|BAD|'.$update_url->warnings[0])."\r\n");
+		echo('I|update|OK'.(($update_url->success) ? ((isset($update_url->warnings[0])) ? '|URL|WARNING|'.$update_url->warnings[0] : '|URL|GOOD') : '|URL|WARNING|BAD|'.$update_url->warnings[0])."\r\n");
 		if ($this->execute['update'] == false) {	echo('I|update|period|'.(settings::EXPIRE_HOSTS * 3600)."\r\n");	}
 	}
 	public function stats() {
@@ -938,6 +944,8 @@ class spec2 {
 				echo('I|vendor|'.settings::CACHE_VENDOR."\r\n");
 				echo('I|gwc-site|http://sourceforge.net/projects/beaconcache/'."\r\n");
 				echo('I|open-source|1'."\r\n");
+				$this->stats = new statistics($this->runtime, 'request');
+				echo('I|'.implode('|', explode("\r\n", $this->stats->output()))."\r\n");
 				break;
 			case 'support':
 				if (is_array($this->runtime->settings->NETWORKS)) {
@@ -945,6 +953,27 @@ class spec2 {
 						echo('I|support|'.$network."\r\n");
 					}
 				}
+				echo('I|hosts-in|'.settings::HOSTS_IN."\r\n");
+				echo('I|hosts-out|'.settings::HOSTS_OUT."\r\n");
+				echo('I|urls-in|'.settings::URLS_IN."\r\n");
+				echo('I|hosts-out|'.settings::URLS_OUT."\r\n");
+				echo('I|banned-urls-in|'.settings::BANNED_URLS_IN."\r\n");
+				echo('I|shuffle-hosts|'.settings::SHUFFLE_HOSTS."\r\n");
+				echo('I|shuffle-urls|'.settings::SHUFFLE_URLS."\r\n");
+				echo('I|expire-hosts|'.settings::EXPIRE_HOSTS."\r\n");
+				echo('I|expire-urls|'.settings::EXPIRE_URLS."\r\n");
+				echo('I|expire-banned-urls|'.settings::EXPIRE_BANNED_URLS."\r\n");
+				echo('I|default-net|'.settings::DEFAULT_NET."\r\n");
+				echo('I|socket-timeout|'.settings::TIMEOUT."\r\n");
+				echo('I|ip-as-url|'.((settings::IP_ALT_CACHES) ? '1' : '0')."\r\n");
+				echo('I|socket-non-80|'.((settings::NON_HTTP) ? '1' : '0')."\r\n");
+				echo('I|retry-urls|'.((settings::RETRY_URLS) ? '1' : '0')."\r\n");
+				echo('I|retry-bad-urls|'.((settings::RETRY_BAD_URLS) ? '1' : '0')."\r\n");
+				echo('I|web-front|'.((settings::WEB_FRONT) ? '1' : '0')."\r\n");
+				echo('I|blocks-no-useragent|'.((settings::BLOCK_NO_USER_AGENT) ? '1' : '0')."\r\n");
+				echo('I|url-adds|'.((settings::WEBFRONT_URL_ADDS) ? '1' : '0')."\r\n");
+				echo('I|stats-enabled|'.((settings::ENABLE_STATS) ? '1' : '0')."\r\n");
+				echo('I|gwc-advertise|'.((settings::UPDATE_SELF_TO_REMOTE) ? '1' : '0')."\r\n");
 				echo('I|fsockopen|'.((settings::FSOCKOPEN) ? '1' : '0')."\r\n");
 				break;
 		}
@@ -1116,7 +1145,7 @@ class gwc {
 					$this->warn[] = 'Incomplete Request';
 				}
 				if ($this->env_variables['user_agent']) {
-					if ('RAZA' == substr($this->gwc_variables['client'], 0, 4) && stripos($this->env_variables['user_agent'], 'shareaza') === false) {
+					if ('RAZA' == substr($this->gwc_variables['client'], 0, 4) && strpos($this->env_variables['user_agent'], 'Shareaza') !== 0 && stripos($this->env_variables['user_agent'], 'pro') !== false && stripos($this->env_variables['user_agent'], 'lite') !== false) {
 						$this->gwc_variables['client'] = $this->strip_chars($this->env_variables['user_agent']);
 						$this->gwc_variables['version'] = false;
 					}

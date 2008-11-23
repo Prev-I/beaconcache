@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.16';
+	const CACHE_VERSION = '0.1.17';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -124,7 +124,7 @@ class settings {
 		'RAZB',
 		'RZCB'
 	);
-	public $IP_EXCEPTION = array(
+	public $IP_EXCEPTION = array(		//Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?
 		'mute'
 	);
 }
