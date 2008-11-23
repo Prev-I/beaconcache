@@ -613,6 +613,7 @@ class update {
 						list($ip_selected_no_port) = explode(':', $ip_selected);
 						if ($ipv4_no_port == $ip_selected_no_port) {
 							$this->success = false;
+							$this->warnings[0] = 'Already Submitted';
 							break;
 						}
 					}
@@ -724,6 +725,7 @@ class update {
 							$bracketless_url = substr($bracketless_url, 7);
 							if (stripos($url, $bracketless_url) !== false || stripos($bracketless_url, $url) !== false) {
 								$do_add = false;
+								$this->warnings[0] = 'Already Submitted';
 								$this->success = true;
 								break;
 							}
@@ -974,7 +976,7 @@ class spec1 {
 		$update_host = new update($this->runtime, 'ip');
 		echo("OK\r\n");
 		$this->execute['ok'] = true;
-		if ($update_host->success == false) {
+		if (isset($update_host->warnings[0])) {
 			$this->warn($update_host->warnings);
 		}
 	}
@@ -983,7 +985,7 @@ class spec1 {
 		if (isset($this->execute['ok']) == false) {
 			echo("OK\r\n");
 		}
-		if ($update_url->success == false) {
+		if (isset($update_url->warnings[0])) {
 			$this->warn($update_url->warnings);
 		}
 	}
@@ -1051,12 +1053,12 @@ class spec2 {
 	}
 	public function cache_host($ip) {
 		$update_host = new update($this->runtime, 'ip');
-		echo('I|update|OK'.(($update_host->success) ? '|HOST|GOOD' : '|HOST|WARNING|BAD|'.$update_host->warnings[0])."\r\n");
+		echo('I|update|OK'.(($update_host->success) ? ((isset($update_host->warnings[0])) ? '|HOST|WARNING|'.$update_host->warnings[0] : '|HOST|GOOD') : '|HOST|WARNING|BAD|'.$update_host->warnings[0])."\r\n");
 		echo('I|update|period|'.(settings::EXPIRE_HOSTS * 3600)."\r\n");	$this->execute['update'] = true;
 	}
 	public function cache_url($url) {
 		$update_url = new update($this->runtime, 'url');
-		echo('I|update|OK'.(($update_url->success) ? '|URL|GOOD' : '|URL|WARNING|BAD|'.$update_url->warnings[0])."\r\n");
+		echo('I|update|OK'.(($update_url->success) ? ((isset($update_url->warnings[0])) ? '|URL|WARNING|'.$update_url->warnings[0] : '|URL|GOOD') : '|URL|WARNING|BAD|'.$update_url->warnings[0])."\r\n");
 		if ($this->execute['update'] == false) {	echo('I|update|period|'.(settings::EXPIRE_HOSTS * 3600)."\r\n");	}
 	}
 	public function stats() {
