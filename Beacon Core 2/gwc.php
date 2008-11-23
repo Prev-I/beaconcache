@@ -118,10 +118,14 @@ class settings {
 		'MUTE'=>'mute'					//In order for mute support to be enabled, mute needs to be added to the $NETWORKS array and BLOCK_NO_USER_AGENT edited to false (to allow updates).
 	);
 	public $BAN_GDNA_CLONES = array(	//Which vendor codes to block on GDNA clone-catch...
+		'BEAR',
 		'LIME',
 		'RAZA',
 		'RAZB',
 		'RZCB'
+	);
+	public $IP_EXCEPTION = array(
+		'mute'
 	);
 }
 /////////////////////////////////////////////END Settings
@@ -566,7 +570,11 @@ class update {
 	public function ip_validate() {
 		if (strlen($this->info->gwc_variables['ip']) > 8) {
 			list($ipv4_no_port, $port) = explode(':', $this->info->gwc_variables['ip']);
-			if ($this->info->gwc_variables['net'] == 'mute') {	$this->info->gwc_variables['ip'] = $this->info->env_variables['client_ip'].':'.$port; $ipv4_no_port = $this->info->env_variables['client_ip'];	}
+			if (!empty($this->info->settings->IP_EXCEPTION)) {
+				if (in_array($this->info->gwc_variables['net'], $this->info->settings->IP_EXCEPTION)) {
+					$this->info->gwc_variables['ip'] = $this->info->env_variables['client_ip'].':'.$port; $ipv4_no_port = $this->info->env_variables['client_ip'];
+				}
+			}
 			$ipv4 = explode('.', $ipv4_no_port);
 			if (count($ipv4) == 4) {
 				foreach ($ipv4 as $ipv4_segment) {
@@ -1241,7 +1249,7 @@ class gwc {
 					$this->warn[] = 'Incomplete Request';
 				}
 				if ($this->env_variables['user_agent']) {
-					if ('RAZA' == substr($this->gwc_variables['client'], 0, 4) && stripos($this->env_variables['user_agent'], 'shareaza') === false) {
+					if ('RAZA' == substr($this->gwc_variables['client'], 0, 4) && strpos($this->env_variables['user_agent'], 'Shareaza') !== 0 && stripos($this->env_variables['user_agent'], 'pro') !== false && stripos($this->env_variables['user_agent'], 'lite') !== false) {
 						$this->gwc_variables['client'] = $this->strip_chars($this->env_variables['user_agent']);
 						$this->gwc_variables['version'] = false;
 					}
