@@ -547,6 +547,7 @@ class update {
 			$domain_length = strpos($url, '/');
 			$domain = substr($url, 0, $domain_length);
 			$folder = substr($url, $domain_length);
+			$folder = str_replace(' ', '%20', $folder);
 			if ($port_begin = strpos($domain, ':')) {
 				$port_begin++;
 				$port = substr($domain, $port_begin);
@@ -610,7 +611,7 @@ class update {
 					$query_net = '&net='.$network;
 					$query_ping = '&ping=1';
 					$query_get = '&get=1&hostfile=1';
-					$query_update_url = '&update=1&url='.((settings::CACHE_ADDRESS) ? settings::CACHE_ADDRESS : 'http://'.$this->info->env_variables['url']);
+					$query_update_url = '&update=1&url='.urlencode(((settings::CACHE_ADDRESS) ? settings::CACHE_ADDRESS : 'http://'.$this->info->env_variables['url']));
 					$pong_found = false;	$mute_cache = false;
 					$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 					if ($socket) {
@@ -1387,7 +1388,7 @@ class web_front {
 			foreach ($_POST as $network__=>$url_adding) {
 				if (in_array($network__, $this->settings->NETWORKS)) {
 					header('HTTP/1.1 301 Moved Permanently');
-					die(header('Location: http://'.$this->runtime->env_variables['url'].'?client=TEST&version=URL-ADD&update=1&net='.$network__.'&url='.$url_adding));
+					die(header('Location: http://'.$this->runtime->env_variables['url'].'?client=TEST&version=URL-ADD&update=1&net='.$network__.'&url='.urlencode($url_adding)));
 				}
 			}
 		}

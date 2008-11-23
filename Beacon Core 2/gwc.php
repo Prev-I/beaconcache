@@ -676,6 +676,7 @@ class update {
 			$domain_length = strpos($url, '/');
 			$domain = substr($url, 0, $domain_length);
 			$folder = substr($url, $domain_length);
+			$folder = str_replace(' ', '%20', $folder);
 			if ($port_begin = strpos($domain, ':')) {
 				$port_begin++;
 				$port = substr($domain, $port_begin);
@@ -739,11 +740,11 @@ class update {
 					$query_net = '&net='.$network;
 					$query_ping = '&ping=1';
 					$query_get = '&get=1&hostfile=1';
-					$query_update_url = '&update=1&url='.((settings::CACHE_ADDRESS) ? settings::CACHE_ADDRESS : 'http://'.$this->info->env_variables['url']);
+					$query_update_url = '&update=1&url='.urlencode(((settings::CACHE_ADDRESS) ? settings::CACHE_ADDRESS : 'http://'.$this->info->env_variables['url']));
 					$pong_found = false;	$mute_cache = false;
 					$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 					if ($socket) {
-						$writing = 'GET '.str_replace(' ', '%20', $folder).$query_base.$query_net.$query_ping." HTTP/1.0\r\n";
+						$writing = 'GET '.$folder.$query_base.$query_net.$query_ping." HTTP/1.0\r\n";
 						$writing .= 'Host: '.$domain."\r\n";
 						$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
 						$writing .= 'Connection: Close'."\r\n\r\n";
@@ -796,7 +797,7 @@ class update {
 								$flat_ip = false;
 								$flat_ip2 = false;
 								$content = '';
-								$writing = 'GET '.str_replace(' ', '%20', $folder).$query_base.$query_net.$query_get." HTTP/1.0\r\n";
+								$writing = 'GET '.$folder.$query_base.$query_net.$query_get." HTTP/1.0\r\n";
 								$writing .= 'Host: '.$domain."\r\n";
 								$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
 								$writing .= 'Connection: Close'."\r\n\r\n";
@@ -886,7 +887,7 @@ class update {
 										if (settings::UPDATE_SELF_TO_REMOTE) {
 											$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 											if ($socket) {
-												$writing = 'GET '.str_replace(' ', '%20', $folder).$query_base.$query_net.$query_update_url." HTTP/1.0\r\n";
+												$writing = 'GET '.$folder.$query_base.$query_net.$query_update_url." HTTP/1.0\r\n";
 												$writing .= 'Host: '.$domain."\r\n";
 												$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
 												$writing .= 'Connection: Close'."\r\n\r\n";
