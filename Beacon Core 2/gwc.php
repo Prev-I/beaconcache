@@ -1073,6 +1073,8 @@ class spec2 {
 				echo('I|vendor|'.settings::CACHE_VENDOR."\r\n");
 				echo('I|gwc-site|http://sourceforge.net/projects/beaconcache/'."\r\n");
 				echo('I|open-source|1'."\r\n");
+				$this->stats = new statistics($this->runtime, 'request');
+				echo('I|'.implode('|', explode("\r\n", $this->stats->output()))."\r\n");
 				break;
 			case 'support':
 				if (is_array($this->runtime->settings->NETWORKS)) {
@@ -1080,6 +1082,27 @@ class spec2 {
 						echo('I|support|'.$network."\r\n");
 					}
 				}
+				echo('I|hosts-in|'.settings::HOSTS_IN."\r\n");
+				echo('I|hosts-out|'.settings::HOSTS_OUT."\r\n");
+				echo('I|urls-in|'.settings::URLS_IN."\r\n");
+				echo('I|hosts-out|'.settings::URLS_OUT."\r\n");
+				echo('I|banned-urls-in|'.settings::BANNED_URLS_IN."\r\n");
+				echo('I|shuffle-hosts|'.settings::SHUFFLE_HOSTS."\r\n");
+				echo('I|shuffle-urls|'.settings::SHUFFLE_URLS."\r\n");
+				echo('I|expire-hosts|'.settings::EXPIRE_HOSTS."\r\n");
+				echo('I|expire-urls|'.settings::EXPIRE_URLS."\r\n");
+				echo('I|expire-banned-urls|'.settings::EXPIRE_BANNED_URLS."\r\n");
+				echo('I|default-net|'.settings::DEFAULT_NET."\r\n");
+				echo('I|socket-timeout|'.settings::TIMEOUT."\r\n");
+				echo('I|ip-as-url|'.((settings::IP_ALT_CACHES) ? '1' : '0')."\r\n");
+				echo('I|socket-non-80|'.((settings::NON_HTTP) ? '1' : '0')."\r\n");
+				echo('I|retry-urls|'.((settings::RETRY_URLS) ? '1' : '0')."\r\n");
+				echo('I|retry-bad-urls|'.((settings::RETRY_BAD_URLS) ? '1' : '0')."\r\n");
+				echo('I|web-front|'.((settings::WEB_FRONT) ? '1' : '0')."\r\n");
+				echo('I|blocks-no-useragent|'.((settings::BLOCK_NO_USER_AGENT) ? '1' : '0')."\r\n");
+				echo('I|url-adds|'.((settings::WEBFRONT_URL_ADDS) ? '1' : '0')."\r\n");
+				echo('I|stats-enabled|'.((settings::ENABLE_STATS) ? '1' : '0')."\r\n");
+				echo('I|gwc-advertise|'.((settings::UPDATE_SELF_TO_REMOTE) ? '1' : '0')."\r\n");
 				echo('I|fsockopen|'.((settings::FSOCKOPEN) ? '1' : '0')."\r\n");
 				break;
 		}
