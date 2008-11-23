@@ -547,7 +547,24 @@ class update {
 			$domain_length = strpos($url, '/');
 			$domain = substr($url, 0, $domain_length);
 			$folder = substr($url, $domain_length);
-			$folder = str_replace(' ', '%20', $folder);
+			$url_encode_array = array(
+				//'%'=>'%25',	//Not yet...
+				' '=>'%20',
+				'~'=>'%7E',
+				'^'=>'%5E',
+				"\\"=>'%5C',
+				'|'=>'%7C',
+				'}'=>'%7D',
+				'{'=>'%7B',
+				'['=>'%5B',
+				']'=>'%5D',
+				'<'=>'%3C',
+				'>'=>'%3E',
+				'`'=>'%60'
+			);
+			foreach ($url_encode_array, $key=>$value) {
+				$folder = str_replace($key, $value, $folder);	//To comply with standards...
+			}
 			if ($port_begin = strpos($domain, ':')) {
 				$port_begin++;
 				$port = substr($domain, $port_begin);
