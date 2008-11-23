@@ -803,7 +803,7 @@ class update {
 					else {
 						$this->warnings[0] = 'Failed to connect';
 					}
-					if (isset($this->warnings[0])) {
+					if (isset($this->warnings[0]) && !$this->success) {
 						$this->info->gwc_variables['bad_url'] = $this->info->gwc_variables['url'];
 						$this->save('bad_url');
 					}
