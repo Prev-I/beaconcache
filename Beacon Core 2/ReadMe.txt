@@ -144,3 +144,6 @@ List Of The Settings:
 	BAN_GDNA_CLONES
 		- To block specific vendor codes that use the GDNA specific user-agent.
 		- format: array (comma separated)
+	IP_EXCEPTION
+		- Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?
+		- format: array (comma separated)
