@@ -1100,7 +1100,7 @@ class spec2 {
 				echo('I|gwc-site|http://sourceforge.net/projects/beaconcache/'."\r\n");
 				echo('I|open-source|1'."\r\n");
 				$this->stats = new statistics($this->runtime, 'request');
-				echo('I|'.implode('|', explode("\r\n", $this->stats->output()))."\r\n");
+				echo('I|stats|'.implode('|', explode("\r\n", $this->stats->output()))."\r\n");
 				break;
 			case 'support':
 				if (is_array($this->runtime->settings->NETWORKS)) {
