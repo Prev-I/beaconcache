@@ -184,7 +184,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'http://www.gamerspage.com/lynn.asp',
 			'http://www.la-forza.com/gnucache/gcache.php',
 			'http://www.zadox.com/gwebcache',
-			'http://www.iwolfnet.com/gcache/gcache.asp'
+			'http://www.iwolfnet.com/gcache/gcache.asp',
+			'http://gwc.nickstallman.net/',
+			'http://gwc1.nickstallman.net/',
+			'http://gwc2.nickstallman.net/'
 		),
 		'USER_AGENT_BAN' => array(		//User agent bans configured here,
 			'Etomi',
@@ -359,7 +362,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<script type="text/javascript">
 <?php
 		if (file_exists('part.txt')) {
-			$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.1.17';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
+			$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.1.18';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 			$data .= $final_data;
 			$grab = file('part.txt');
 			foreach ($grab as $get_it) {	$data .= $get_it;	}

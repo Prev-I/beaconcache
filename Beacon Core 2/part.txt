@@ -86,7 +86,6 @@ class files {
 				break;
 			case 'stats_total':
 			case 'stats_total_updates':
-			case 'stats_full_total':
 			case 'stats_client':
 				$this->contents = $this->grab();
 				break;
@@ -106,7 +105,7 @@ class files {
 	private function update_stats() {
 		$file = fopen($this->file, 'r+');
 		flock($file, LOCK_EX);
-		if ($this->runtime->ID == 'stats_total' || $this->runtime->ID == 'stats_total_updates' || $this->runtime->ID == 'stats_full_total') {
+		if ($this->runtime->ID == 'stats_total' || $this->runtime->ID == 'stats_total_updates') {
 			$data = file($this->file);
 			ftruncate($file, 0);
 			fwrite($file, (!empty($data) ? ($data[0] + 1) : '1'));
@@ -286,12 +285,14 @@ class statistics {
 	}
 	public function output() {
 		if (settings::ENABLE_STATS) {
-			$stats_get = new data_manage($this->runtime, 'down', 'stats_full_total');
-			(!empty($stats_get->data->contents)) ? $stats[] = $stats_get->data->contents[0] : $stats[] = '0';
+			$stats_get = new data_manage($this->runtime, 'down', 'stats_total');
+			(!empty($stats_get->data->contents)) ? $stats[0] = $stats_get->data->contents[0] : $stats[0] = 0;
+			$stats_get = new data_manage($this->runtime, 'down', 'stats_total_updates');
+			(!empty($stats_get->data->contents)) ? $stats[0] += $stats_get->data->contents[0] : $stats[0] = $stats[0];
 			$stats_get = new data_manage($this->runtime, 'down', 'stats_requests');
-			(!empty($stats_get->data->contents)) ? $stats[] = count($stats_get->data->contents) : $stats[] = '0';
+			(!empty($stats_get->data->contents)) ? $stats[1] = count($stats_get->data->contents) : $stats[1] = '0';
 			$stats_get = new data_manage($this->runtime, 'down', 'stats_updates');
-			(!empty($stats_get->data->contents)) ? $stats[] = count($stats_get->data->contents) : $stats[] = '0';
+			(!empty($stats_get->data->contents)) ? $stats[2] = count($stats_get->data->contents) : $stats[2] = '0';
 			$stat = implode("\r\n", $stats);
 			return $stat."\r\n";
 		}
@@ -308,9 +309,6 @@ class statistics {
 			elseif ($this->type == 'update') {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_total_updates');
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
-			}
-			elseif ($this->type == 'total') {
-				$stats_up = new data_manage($this->runtime, 'up', 'stats_full_total');
 			}
 			elseif ($this->type == 'client') {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_client');
@@ -547,32 +545,7 @@ class update {
 			$domain_length = strpos($url, '/');
 			$domain = substr($url, 0, $domain_length);
 			$folder = substr($url, $domain_length);
-			$folder = urlencode($folder);	//To encode out-of-set chars...
-			$url_decode_array = array(
-				'%21'=>'!',
-				'%2A'=>'*',
-				'%27'=>"'",
-				'%28'=>'(',
-				'%29'=>')',
-				'%3B'=>';',
-				'%3A'=>':',
-				'%40'=>'@',
-				'%26'=>'&',
-				'%3D'=>'=',
-				'%2B'=>'+',
-				'%24'=>'$',
-				'%2C'=>',',
-				'%2F'=>'/',
-				'%3F'=>'?',
-				'%25'=>'%',
-				'%23'=>'#',
-				'%5B'=>'[',
-				'%5D'=>']',
-				'+'=>'%20'
-			);
-			foreach ($url_decode_array as $key=>$value) {
-				$folder = str_replace($key, $value, $folder);	//To de-encode reserved filepath chars....
-			}
+			$folder = $this->info->convert_out_of_set_chars($folder);	//To encode out-of-set chars...
 			if ($port_begin = strpos($domain, ':')) {
 				$port_begin++;
 				$port = substr($domain, $port_begin);
@@ -668,7 +641,14 @@ class update {
 									if ($network != 'mute') {
 										$this->warnings[0] = 'Bugged Mute-Net cache detected';
 										break;
-									}	else {	$mute_cache = true;	}
+									}
+									elseif (strpos($line, 'PONG MWebCache 0.1.1') {
+										$this->warnings[0] = 'Bugged Mute-Net cache(vs. 0.1.1) detected';
+										break;
+									}
+									else {
+										$mute_cache = true;
+									}
 								}
 								$pong_found = true;
 								$this->info->pong = substr($line, 5);
@@ -832,7 +812,6 @@ class spec1 {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
-		$this->stats = new statistics($this->runtime, 'total');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
@@ -908,7 +887,6 @@ class spec2 {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
-		$this->stats = new statistics($this->runtime, 'total');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
@@ -971,7 +949,7 @@ class spec2 {
 				echo('I|gwc-site|http://sourceforge.net/projects/beaconcache/'."\r\n");
 				echo('I|open-source|1'."\r\n");
 				$this->stats = new statistics($this->runtime, 'request');
-				echo('I|'.implode('|', explode("\r\n", $this->stats->output()))."\r\n");
+				echo('I|stats|'.implode('|', explode("\r\n", $this->stats->output()))."\r\n");
 				break;
 			case 'support':
 				if (is_array($this->runtime->settings->NETWORKS)) {
@@ -1053,11 +1031,42 @@ class gwc {
 		$this->settings = new settings();
 		if (empty($this->settings->NETWORKS))	{	die('ERROR: Offline');	}		
 	}
+	public function convert_out_of_set_chars($url) {
+		if (strlen($url) >= 1) {
+			$url = urlencode($url);	//To encode out-of-set chars...
+			$url_decode_array = array(
+				'%21'=>'!',
+				'%2A'=>'*',
+				'%27'=>"'",
+				'%28'=>'(',
+				'%29'=>')',
+				'%3B'=>';',
+				'%3A'=>':',
+				'%40'=>'@',
+				'%26'=>'&',
+				'%3D'=>'=',
+				'%2B'=>'+',
+				'%24'=>'$',
+				'%2C'=>',',
+				'%2F'=>'/',
+				'%3F'=>'?',
+				'%25'=>'%',
+				'%23'=>'#',
+				'%5B'=>'[',
+				'%5D'=>']',
+				'+'=>'%20'
+			);
+			foreach ($url_decode_array as $key=>$value) {
+				$url = str_replace($key, $value, $url);	//To de-encode reserved filepath chars....
+			}
+		}
+		return $url;
+	}
 	public function check_address() {
 		if (settings::CACHE_ADDRESS) {
 			if ('http://'.$this->env_variables['url'] != settings::CACHE_ADDRESS) {
 				header('HTTP/1.1 301 Moved Permanently');
-				die(header('Location: '.settings::CACHE_ADDRESS));
+				die(header('Location: '.$this->convert_out_of_set_chars(settings::CACHE_ADDRESS)));
 			}
 		}
 	}
@@ -1171,7 +1180,7 @@ class gwc {
 					$this->warn[] = 'Incomplete Request';
 				}
 				if ($this->env_variables['user_agent']) {
-					if ('RAZA' == substr($this->gwc_variables['client'], 0, 4) && strpos($this->env_variables['user_agent'], 'Shareaza') !== 0 && stripos($this->env_variables['user_agent'], 'pro') !== false && stripos($this->env_variables['user_agent'], 'lite') !== false) {
+					if ('RAZA' == substr($this->gwc_variables['client'], 0, 4) and (strpos($this->env_variables['user_agent'], 'Shareaza') !== 0 || stripos($this->env_variables['user_agent'], 'pro') !== false || stripos($this->env_variables['user_agent'], 'lite') !== false)) {
 						$this->gwc_variables['client'] = $this->strip_chars($this->env_variables['user_agent']);
 						$this->gwc_variables['version'] = false;
 					}
@@ -1561,8 +1570,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 				if (settings::ENABLE_STATS) {
 					$this->gwc_variables['net'] = $network;
-					$stats_get = new data_manage($this, 'down', 'stats_full_total');
-					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = 0;
+					$stats_get = new data_manage($this, 'down', 'stats_total');
+					(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
+					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
@@ -1635,8 +1646,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			if (settings::ENABLE_STATS) {
 				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;	$stat4 = 0;	$stat5 = 0;	$stat6 = 0;
 				foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
-					$stats_get = new data_manage($this, 'down', 'stats_full_total');
-					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 += 0;
+					$stats_get = new data_manage($this, 'down', 'stats_total');
+					(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
+					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
