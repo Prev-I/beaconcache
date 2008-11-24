@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.17.1';
+	const CACHE_VERSION = '0.1.18';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -676,32 +676,7 @@ class update {
 			$domain_length = strpos($url, '/');
 			$domain = substr($url, 0, $domain_length);
 			$folder = substr($url, $domain_length);
-			$folder = urlencode($folder);	//To encode out-of-set chars...
-			$url_decode_array = array(
-				'%21'=>'!',
-				'%2A'=>'*',
-				'%27'=>"'",
-				'%28'=>'(',
-				'%29'=>')',
-				'%3B'=>';',
-				'%3A'=>':',
-				'%40'=>'@',
-				'%26'=>'&',
-				'%3D'=>'=',
-				'%2B'=>'+',
-				'%24'=>'$',
-				'%2C'=>',',
-				'%2F'=>'/',
-				'%3F'=>'?',
-				'%25'=>'%',
-				'%23'=>'#',
-				'%5B'=>'[',
-				'%5D'=>']',
-				'+'=>'%20'
-			);
-			foreach ($url_decode_array as $key=>$value) {
-				$folder = str_replace($key, $value, $folder);	//To de-encode reserved filepath chars....
-			}
+			$folder = $this->info->convert_out_of_set_chars($folder);	//To encode out-of-set chars...
 			if ($port_begin = strpos($domain, ':')) {
 				$port_begin++;
 				$port = substr($domain, $port_begin);
@@ -1182,11 +1157,42 @@ class gwc {
 		$this->settings = new settings();
 		if (empty($this->settings->NETWORKS))	{	die('ERROR: Offline');	}		
 	}
+	public function convert_out_of_set_chars($url) {
+		if (strlen($url) >= 1) {
+			$url = urlencode($url);	//To encode out-of-set chars...
+			$url_decode_array = array(
+				'%21'=>'!',
+				'%2A'=>'*',
+				'%27'=>"'",
+				'%28'=>'(',
+				'%29'=>')',
+				'%3B'=>';',
+				'%3A'=>':',
+				'%40'=>'@',
+				'%26'=>'&',
+				'%3D'=>'=',
+				'%2B'=>'+',
+				'%24'=>'$',
+				'%2C'=>',',
+				'%2F'=>'/',
+				'%3F'=>'?',
+				'%25'=>'%',
+				'%23'=>'#',
+				'%5B'=>'[',
+				'%5D'=>']',
+				'+'=>'%20'
+			);
+			foreach ($url_decode_array as $key=>$value) {
+				$url = str_replace($key, $value, $url);	//To de-encode reserved filepath chars....
+			}
+		}
+		return $url;
+	}
 	public function check_address() {
 		if (settings::CACHE_ADDRESS) {
 			if ('http://'.$this->env_variables['url'] != settings::CACHE_ADDRESS) {
 				header('HTTP/1.1 301 Moved Permanently');
-				die(header('Location: '.settings::CACHE_ADDRESS));
+				die(header('Location: '.convert_out_of_set_chars(settings::CACHE_ADDRESS)));
 			}
 		}
 	}
