@@ -215,7 +215,6 @@ class files {
 				break;
 			case 'stats_total':
 			case 'stats_total_updates':
-			case 'stats_full_total':
 			case 'stats_client':
 				$this->contents = $this->grab();
 				break;
@@ -235,7 +234,7 @@ class files {
 	private function update_stats() {
 		$file = fopen($this->file, 'r+');
 		flock($file, LOCK_EX);
-		if ($this->runtime->ID == 'stats_total' || $this->runtime->ID == 'stats_total_updates' || $this->runtime->ID == 'stats_full_total') {
+		if ($this->runtime->ID == 'stats_total' || $this->runtime->ID == 'stats_total_updates') {
 			$data = file($this->file);
 			ftruncate($file, 0);
 			fwrite($file, (!empty($data) ? ($data[0] + 1) : '1'));
@@ -415,12 +414,14 @@ class statistics {
 	}
 	public function output() {
 		if (settings::ENABLE_STATS) {
-			$stats_get = new data_manage($this->runtime, 'down', 'stats_full_total');
-			(!empty($stats_get->data->contents)) ? $stats[] = $stats_get->data->contents[0] : $stats[] = '0';
+			$stats_get = new data_manage($this->runtime, 'down', 'stats_total');
+			(!empty($stats_get->data->contents)) ? $stats[0] = $stats_get->data->contents[0] : $stats[0] = 0;
+			$stats_get = new data_manage($this->runtime, 'down', 'stats_total_updates');
+			(!empty($stats_get->data->contents)) ? $stats[0] += $stats_get->data->contents[0] : $stats[0] = $stats[0];
 			$stats_get = new data_manage($this->runtime, 'down', 'stats_requests');
-			(!empty($stats_get->data->contents)) ? $stats[] = count($stats_get->data->contents) : $stats[] = '0';
+			(!empty($stats_get->data->contents)) ? $stats[1] = count($stats_get->data->contents) : $stats[1] = '0';
 			$stats_get = new data_manage($this->runtime, 'down', 'stats_updates');
-			(!empty($stats_get->data->contents)) ? $stats[] = count($stats_get->data->contents) : $stats[] = '0';
+			(!empty($stats_get->data->contents)) ? $stats[2] = count($stats_get->data->contents) : $stats[2] = '0';
 			$stat = implode("\r\n", $stats);
 			return $stat."\r\n";
 		}
@@ -437,9 +438,6 @@ class statistics {
 			elseif ($this->type == 'update') {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_total_updates');
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
-			}
-			elseif ($this->type == 'total') {
-				$stats_up = new data_manage($this->runtime, 'up', 'stats_full_total');
 			}
 			elseif ($this->type == 'client') {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_client');
@@ -936,7 +934,6 @@ class spec1 {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
-		$this->stats = new statistics($this->runtime, 'total');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
@@ -1012,7 +1009,6 @@ class spec2 {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
-		$this->stats = new statistics($this->runtime, 'total');	$this->stats->update();
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
@@ -1696,8 +1692,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 				if (settings::ENABLE_STATS) {
 					$this->gwc_variables['net'] = $network;
-					$stats_get = new data_manage($this, 'down', 'stats_full_total');
-					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = 0;
+					$stats_get = new data_manage($this, 'down', 'stats_total');
+					(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
+					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
@@ -1770,8 +1768,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			if (settings::ENABLE_STATS) {
 				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;	$stat4 = 0;	$stat5 = 0;	$stat6 = 0;
 				foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
-					$stats_get = new data_manage($this, 'down', 'stats_full_total');
-					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 += 0;
+					$stats_get = new data_manage($this, 'down', 'stats_total');
+					(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
+					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
 					(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
