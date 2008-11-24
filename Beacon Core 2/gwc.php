@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.17';
+	const CACHE_VERSION = '0.1.17.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -1300,7 +1300,7 @@ class gwc {
 					$this->warn[] = 'Incomplete Request';
 				}
 				if ($this->env_variables['user_agent']) {
-					if ('RAZA' == substr($this->gwc_variables['client'], 0, 4) && strpos($this->env_variables['user_agent'], 'Shareaza') !== 0 && stripos($this->env_variables['user_agent'], 'pro') !== false && stripos($this->env_variables['user_agent'], 'lite') !== false) {
+					if ('RAZA' == substr($this->gwc_variables['client'], 0, 4) and (strpos($this->env_variables['user_agent'], 'Shareaza') !== 0 || stripos($this->env_variables['user_agent'], 'pro') !== false || stripos($this->env_variables['user_agent'], 'lite') !== false)) {
 						$this->gwc_variables['client'] = $this->strip_chars($this->env_variables['user_agent']);
 						$this->gwc_variables['version'] = false;
 					}
