@@ -774,7 +774,7 @@ class update {
 										$this->warnings[0] = 'Bugged Mute-Net cache detected';
 										break;
 									}
-									elseif (strpos($line, 'PONG MWebCache 0.1.1') {
+									elseif (strpos($line, 'PONG MWebCache 0.1.1') !== false) {
 										$this->warnings[0] = 'Bugged Mute-Net cache(vs. 0.1.1) detected';
 										break;
 									}
