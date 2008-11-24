@@ -1192,7 +1192,7 @@ class gwc {
 		if (settings::CACHE_ADDRESS) {
 			if ('http://'.$this->env_variables['url'] != settings::CACHE_ADDRESS) {
 				header('HTTP/1.1 301 Moved Permanently');
-				die(header('Location: '.convert_out_of_set_chars(settings::CACHE_ADDRESS)));
+				die(header('Location: '.$this->convert_out_of_set_chars(settings::CACHE_ADDRESS)));
 			}
 		}
 	}
