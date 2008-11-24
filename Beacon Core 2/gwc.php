@@ -88,7 +88,10 @@ class settings {
 		'http://www.gamerspage.com/lynn.asp',
 		'http://www.la-forza.com/gnucache/gcache.php',
 		'http://www.zadox.com/gwebcache',
-		'http://www.iwolfnet.com/gcache/gcache.asp'
+		'http://www.iwolfnet.com/gcache/gcache.asp',
+		'http://gwc.nickstallman.net/',
+		'http://gwc1.nickstallman.net/',
+		'http://gwc2.nickstallman.net/'
 	);
 	public $USER_AGENT_BAN = array(		//User agent bans configured here,
 		'Etomi',
@@ -770,7 +773,14 @@ class update {
 									if ($network != 'mute') {
 										$this->warnings[0] = 'Bugged Mute-Net cache detected';
 										break;
-									}	else {	$mute_cache = true;	}
+									}
+									elseif (strpos($line, 'PONG MWebCache 0.1.1') {
+										$this->warnings[0] = 'Bugged Mute-Net cache(vs. 0.1.1) detected';
+										break;
+									}
+									else {
+										$mute_cache = true;
+									}
 								}
 								$pong_found = true;
 								$this->info->pong = substr($line, 5);
