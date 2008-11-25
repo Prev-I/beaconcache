@@ -1779,7 +1779,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;	$stat4 = 0;	$stat5 = 0;	$stat6 = 0;
 				foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
 					$stats_get = new data_manage($this, 'down', 'stats_total');
-					(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
+					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 += 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
 					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
 					$stats_get = new data_manage($this, 'down', 'stats_total');
