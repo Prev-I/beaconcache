@@ -3,7 +3,7 @@ Beacon Cache (Core 2)
 --------------------------------------
 How to Install / Configure automatically
 	- Open installer.php in your web browser
-		- Make sure you have part.txt for the intial install!
+		- Make sure you have part.txt for the initial install!
 		- gwc.php will be created and will be the web application's file.
 		- Delete installer.php when you're done, as it's not needed anymore after the install.
 --------------------------------------
@@ -143,6 +143,8 @@ List Of The Settings:
 	NET_SPEC1
 		- Used to isolate certain specification 1 clients to prevent network leakage.
 		- format: array (comma separated)
+			- Use this format: Client+Version=>Network
+				- ex: 'MUTE'=>'mute','CRAP3.3'=>'crapnet'
 	BAN_GDNA_CLONES
 		- To block specific vendor codes that use the GDNA specific user-agent.
 		- format: array (comma separated)
