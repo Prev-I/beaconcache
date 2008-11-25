@@ -7,12 +7,14 @@ How to Install / Configure automatically
 		- gwc.php will be created and will be the web application's file.
 		- Delete installer.php when you're done, as it's not needed anymore after the install.
 --------------------------------------
-How To Configure manually (after install):
+How To Configure manually at install / after install:
 	- You must configure the settings within the gwc.php file
 		- within the settings class
 --------------------------------------
-Important!
-Seeding your cache to other caches available!
+WARNING: Make sure the part.txt file has been deleted after configuring / installing!
+--------------------------------------
+---Important!---
+You need to seed your cache to other caches available for it to be known!
 	- Seed your cache and other caches with your cache's URL by using the URL submits.
 		- Submit by opening Beacon Cache, clicking on a network name, then submitting another cache's URL by the URL submission on the bottom.
 --------------------------------------
