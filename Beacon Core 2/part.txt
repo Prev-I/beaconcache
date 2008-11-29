@@ -960,7 +960,7 @@ class spec2 {
 				echo('I|hosts-in|'.settings::HOSTS_IN."\r\n");
 				echo('I|hosts-out|'.settings::HOSTS_OUT."\r\n");
 				echo('I|urls-in|'.settings::URLS_IN."\r\n");
-				echo('I|hosts-out|'.settings::URLS_OUT."\r\n");
+				echo('I|urls-out|'.settings::URLS_OUT."\r\n");
 				echo('I|banned-urls-in|'.settings::BANNED_URLS_IN."\r\n");
 				echo('I|shuffle-hosts|'.settings::SHUFFLE_HOSTS."\r\n");
 				echo('I|shuffle-urls|'.settings::SHUFFLE_URLS."\r\n");

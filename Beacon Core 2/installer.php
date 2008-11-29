@@ -105,7 +105,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'CACHE_ADDRESS' => '',			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
 		'HOSTS_IN' => 30,				//How many hosts to store.
 		'HOSTS_OUT' => 25,				//How many hosts to output.
-		'URLS_IN' => 50,					//How many URLs to store.
+		'URLS_IN' => 100,					//How many URLs to store.
 		'URLS_OUT' => 25,				//How many URLs to output.
 		'BANNED_URLS_IN' => 100,			//How many temp. banned URLs to keep track of per network.
 		'ENABLE_V1' => true,				//Shall the cache accept GWC specification 1 requests?

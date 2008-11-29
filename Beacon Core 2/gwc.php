@@ -9,7 +9,7 @@ class settings {
 	const CACHE_ADDRESS = '';			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
 	const HOSTS_IN = 30;				//How many hosts to store.
 	const HOSTS_OUT = 25;				//How many hosts to output.
-	const URLS_IN = 50;					//How many URLs to store.
+	const URLS_IN = 100;					//How many URLs to store.
 	const URLS_OUT = 25;				//How many URLs to output.
 	const BANNED_URLS_IN = 100;			//How many temp. banned URLs to keep track of per network.
 	const ENABLE_V1 = true;				//Shall the cache accept GWC specification 1 requests?
@@ -1092,7 +1092,7 @@ class spec2 {
 				echo('I|hosts-in|'.settings::HOSTS_IN."\r\n");
 				echo('I|hosts-out|'.settings::HOSTS_OUT."\r\n");
 				echo('I|urls-in|'.settings::URLS_IN."\r\n");
-				echo('I|hosts-out|'.settings::URLS_OUT."\r\n");
+				echo('I|urls-out|'.settings::URLS_OUT."\r\n");
 				echo('I|banned-urls-in|'.settings::BANNED_URLS_IN."\r\n");
 				echo('I|shuffle-hosts|'.settings::SHUFFLE_HOSTS."\r\n");
 				echo('I|shuffle-urls|'.settings::SHUFFLE_URLS."\r\n");
