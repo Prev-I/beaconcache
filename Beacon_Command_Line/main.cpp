@@ -5,8 +5,7 @@ int main(int argc, char *argv[])
     bool exit = false;
     welcome();
     while (!exit) {
-          captured = capture(captured);
-          exit = check_phrase(captured);
+          exit = check_phrase(capture(captured));
     }
     system("PAUSE");
     return 0;
