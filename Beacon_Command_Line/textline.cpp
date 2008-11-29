@@ -21,15 +21,19 @@ void wrap(string line)
 }
 bool lookup_command(string input, bool condition)
 {
-     if (input == "credits") {
+     if (stricmp(input.c_str(), "credits") == 0) {
         wrap("Copyright 2008 - Beacon Cache UHC + GWC");
         wrap("By: Grant Galitz");
      }
-     else if (input == "exit" || input == "quit") 
+     else if (stricmp(input.c_str(), "setup") == 0)
      {
-        condition = true;
+          run_setup();
      }
-     else if (input == "help") 
+     else if (stricmp(input.c_str(), "run") == 0)
+     {
+          run_prestart();
+     }
+     else if (stricmp(input.c_str(), "help") == 0) 
      {
          wrap("All available commands:");
          wrap("\tsetup");
@@ -37,9 +41,14 @@ bool lookup_command(string input, bool condition)
          wrap("\tcredits");
          wrap("\texit / quit");
      }
+     else if (stricmp(input.c_str(), "exit") == 0 || stricmp(input.c_str(), "quit") == 0) 
+     {
+        condition = true;
+     }
      else
      {
        wrap("ERROR: Undefined command entered");
      }
+     cout << "\r\n";
      return condition;
 }
