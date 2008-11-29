@@ -47,7 +47,7 @@ bool lookup_command(string input, bool condition)
      }
      else
      {
-       wrap("ERROR: Undefined command entered");
+       wrap("ERROR: Undefined command \"" + input + "\" entered");
      }
      cout << "\r\n";
      return condition;
