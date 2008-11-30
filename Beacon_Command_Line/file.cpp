@@ -7,3 +7,7 @@ void run_prestart()
 {
      wrap("Not implemented yet...");
 }
+void check_setup()
+{
+     //
+}

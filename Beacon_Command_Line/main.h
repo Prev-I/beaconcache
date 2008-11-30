@@ -9,10 +9,10 @@
 
 using namespace std;
 
+string capture();
 void welcome();
-string capture(string capture);
-bool check_phrase(string capture);
 void wrap(string line);
-bool lookup_command(string line, bool condition);
+void lookup_command();
 void run_setup();
 void run_prestart();
+void check_setup();
