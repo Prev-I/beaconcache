@@ -6,7 +6,6 @@ void run_setup()
      string setup_line;
      FILE *pFile;
      wrap("Running setup:");
-     //wrap_exact(NOT_READY, 2, 2);
      ////GWC Setup:
      pFile = fopen("gwc.dat", "w");
      if (pFile!=NULL)
@@ -54,6 +53,7 @@ void run_setup()
      {
          wrap_exact(FILE_ERR, 2, 2);
      }
+     wrap_exact("Setup completed.", 1, 3);
      setup = true;
 }
 void run_prestart()
