@@ -14,6 +14,20 @@ void wrap(string line)
 {
        cout << "\t" + line + "\r\n";
 }
+void wrap_exact(string line, int tabs, int newline)
+{
+     string tab_it;
+     string new_it;
+     for (int start = 0; start < tabs; start++)
+     {
+         tab_it += "\t";
+     }
+     for (int start2 = 0; start2 < newline; start2++)
+     {
+         new_it += "\r\n";
+     }
+     cout << tab_it + line + new_it;
+}
 void lookup_command()
 {
      string input = capture();
@@ -32,10 +46,10 @@ void lookup_command()
      else if (stricmp(input.c_str(), "help") == 0) 
      {
          wrap("All available commands:");
-         wrap("\tsetup");
-         wrap("\trun");
-         wrap("\tcredits");
-         wrap("\texit / quit");
+         wrap_exact("setup", 2, 1);
+         wrap_exact("run", 2, 1);
+         wrap_exact("credits", 2, 1);
+         wrap_exact("exit / quit", 2, 1);
      }
      else if (stricmp(input.c_str(), "exit") == 0 || stricmp(input.c_str(), "quit") == 0) 
      {
