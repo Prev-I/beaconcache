@@ -6,6 +6,9 @@
 #include <string.h>
 #include <cctype>
 #define VERSION "0.0.1"
-#define INVALID_MENU "ERROR: Beacon has generated an error."
+#define INVALID_MENU "ERROR: Beacon has generated an error (Unexpected menu field)."
+#define INC_SECTION "NOTICE: Not implemented yet."
+#define REVERT_MENU "...Reverting to main menu"
+#define RETRY_INPUT "Retry input please: "
 
 using namespace std;
