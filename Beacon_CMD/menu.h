@@ -19,6 +19,8 @@ class Menu {
              void ErrorQuit(Menu *sub);
              void InputLine(Menu *sub);
              void HangTime(int WaitTime);
+            // int ConvertNumber(string Input);
+            // int NumberLine();
       private:
               string LastCommand;
 };

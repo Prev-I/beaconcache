@@ -6,6 +6,8 @@
 #include <string.h>
 #include <cctype>
 #include <time.h>
+#include <conio.h>
+#include <sstream>
 #define VERSION "0.0.1"
 #define INVALID_MENU "ERROR: Beacon has generated an error (Unexpected menu field)."
 #define INC_SECTION "NOTICE: Not implemented yet."
