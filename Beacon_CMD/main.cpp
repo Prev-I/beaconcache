@@ -3,17 +3,9 @@
 int main(int argc, char *argv[])
 {
     //Create Menu instance:
-    Menu *box = new Menu;
-    
-    //Some initial variables:
-    box->level = home;
-    box->SetupCompleted = false;
-    
-    //Begin Menu:
-    box->Welcome(box);
-    
+    Menu *box = new Menu(home);
     //Ending Beacon Cache:
     delete box;
-    system("PAUSE");
+    //system("PAUSE");
     return EXIT_SUCCESS;
 }

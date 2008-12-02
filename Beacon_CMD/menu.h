@@ -7,15 +7,18 @@ enum MenuLevel {
 class Menu {
       public:
              MenuLevel level;
+             Menu(MenuLevel StartCat);
+             ~Menu();
              bool SetupCompleted;
              void Welcome(Menu *sub);
-             void wrap_exact(string line, int tabs, int newline);
+             void text(string line, int tabs, int newline);
              void MainSwitchPanel(Menu *sub);
              void MainMenuPanel(Menu *sub);
              void MainSetupPanel(Menu *sub);
              void MainExecPanel(Menu *sub);
              void ErrorQuit(Menu *sub);
              void InputLine(Menu *sub);
+             void HangTime(int WaitTime);
       private:
               string LastCommand;
 };

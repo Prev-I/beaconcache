@@ -1,19 +1,39 @@
 #include "menu.h"
 
+Menu::Menu(MenuLevel StartCat)
+{ 
+    SetupCompleted = false;
+    level = StartCat;
+    Welcome(this);
+}
+Menu::~Menu()
+{ 
+    //Cleanup stuff will go here...
+    text("\r\nQuitting Beacon Cache...", 0, 0);
+    HangTime(3);
+}
+void Menu::HangTime(int WaitTime)
+{
+     int CurrTime = time(NULL);
+     while((time(NULL) - CurrTime) < WaitTime)
+     {
+                      //Hangtime to display a message.
+     } 
+}
 void Menu::Welcome(Menu *sub)
 {
-     wrap_exact("Welcome to Beacon Cache "VERSION"!", 0, 2);
-     //wrap_exact("Type help for command-line information.", 0, 3);
+     text("Welcome to Beacon Cache "VERSION"!", 0, 2);
+     HangTime(2);
      if (sub->level != home)
      {
-          ErrorQuit(sub);
+          ErrorQuit(this);
      }
      else
      {
-         MainSwitchPanel(sub);
+         MainSwitchPanel(this);
      }
 }
-void Menu::wrap_exact(string line, int tabs, int newline)
+void Menu::text(string line, int tabs, int newline)
 {
      string tab_it, new_it;
      for (int start = 0; start < tabs; start++)
@@ -30,22 +50,22 @@ void Menu::MainSwitchPanel(Menu *sub)
 {
      if (sub->level == home)
      {
-          wrap_exact("Main Menu:", 1, 1);
-          MainMenuPanel(sub);
+          text("Main Menu:", 1, 1);
+          MainMenuPanel(this);
      }
      else if (sub->level == setup)
      {
-          wrap_exact("Setup Menu:", 1, 1);
-          MainSetupPanel(sub);
+          text("Setup Menu:", 1, 1);
+          MainSetupPanel(this);
      }
      else if (sub->level == exec)
      {
-          wrap_exact("Run Menu:", 1, 1);
-          MainExecPanel(sub);
+          text("Run Menu:", 1, 1);
+          MainExecPanel(this);
      }
      else
      {
-          ErrorQuit(sub);
+          ErrorQuit(this);
           
      }
 }
@@ -54,13 +74,13 @@ void Menu::MainMenuPanel(Menu *sub)
      //Prompt possible entries:
      if (sub->SetupCompleted)
      {
-         wrap_exact("Run", 2, 1);
+         text("Run", 2, 1);
      }
-     wrap_exact("Setup", 2, 1);
-     wrap_exact("Quit", 2, 1);
-     wrap_exact("Command: ", 0, 0);
+     text("Setup", 2, 1);
+     text("Quit", 2, 1);
+     text("Command: ", 0, 0);
      while(true) {
-         InputLine(sub);   //Grab input:
+         InputLine(this);   //Grab input:
          if (stricmp(sub->LastCommand.c_str(), "Quit") == 0)
          {
               break;
@@ -68,80 +88,80 @@ void Menu::MainMenuPanel(Menu *sub)
          else if (stricmp(sub->LastCommand.c_str(), "Setup") == 0)
          {
               sub->level = setup;
-              MainSwitchPanel(sub);
+              MainSwitchPanel(this);
               break;
          }
          else if (stricmp(sub->LastCommand.c_str(), "Run") == 0 && sub->SetupCompleted)
          {
               sub->level = exec;
-              MainSwitchPanel(sub);
+              MainSwitchPanel(this);
               break;
          }
          else
          {
-               wrap_exact(RETRY_INPUT, 1, 0); 
+               text(RETRY_INPUT, 1, 0); 
          }
      }
 }
 void Menu::MainSetupPanel(Menu *sub)
 {
      sub->SetupCompleted = true;
-     wrap_exact("GWC", 2, 1);
-     wrap_exact("UHC", 2, 1);
-     wrap_exact("UKHL", 2, 1);
-     wrap_exact("Back", 2, 1);
-     wrap_exact("Command: ", 0, 0);
+     text("GWC", 2, 1);
+     text("UHC", 2, 1);
+     text("UKHL", 2, 1);
+     text("Back", 2, 1);
+     text("Command: ", 0, 0);
      while(true) {
-         InputLine(sub);       //Grab input:
+         InputLine(this);       //Grab input:
          if (stricmp(sub->LastCommand.c_str(), "Back") == 0)
          {
-              wrap_exact(REVERT_MENU, 1, 2); 
+              text(REVERT_MENU, 1, 2); 
               sub->level = home;
-              MainSwitchPanel(sub);
+              MainSwitchPanel(this);
               break;
          }
          else if (stricmp(sub->LastCommand.c_str(), "GWC") == 0)
          {
-              wrap_exact(INC_SECTION, 1, 1);
-              wrap_exact(REVERT_MENU, 1, 2); 
+              text(INC_SECTION, 1, 1);
+              text(REVERT_MENU, 1, 2); 
               sub->level = home;
-              MainSwitchPanel(sub);
+              MainSwitchPanel(this);
               break;
          }
          else if (stricmp(sub->LastCommand.c_str(), "UHC") == 0)
          {
-              wrap_exact(INC_SECTION, 1, 1);
-              wrap_exact(REVERT_MENU, 1, 2); 
+              text(INC_SECTION, 1, 1);
+              text(REVERT_MENU, 1, 2); 
               sub->level = home;
-              MainSwitchPanel(sub);
+              MainSwitchPanel(this);
               break;
          }
          else if (stricmp(sub->LastCommand.c_str(), "UKHL") == 0)
          {
-              wrap_exact(INC_SECTION, 1, 1);
-              wrap_exact(REVERT_MENU, 1, 2); 
+              text(INC_SECTION, 1, 1);
+              text(REVERT_MENU, 1, 2); 
               sub->level = home;
-              MainSwitchPanel(sub);
+              MainSwitchPanel(this);
               break;
          }
          else
          {
-               wrap_exact(RETRY_INPUT, 1, 0); 
+               text(RETRY_INPUT, 1, 0); 
          }
      }
 }
 void Menu::MainExecPanel(Menu *sub)
 {
-     wrap_exact(INC_SECTION, 2, 1);
+     text(INC_SECTION, 2, 1);
      sub->level = home;
-     MainSwitchPanel(sub);
+     MainSwitchPanel(this);
 }
 void Menu::ErrorQuit(Menu *sub)
 {
-     wrap_exact(INVALID_MENU, 0, 1);
-     wrap_exact("Abort Beacon? ", 1, 0);
+     text(INVALID_MENU, 0, 1);
+     text("Abort Beacon? ", 1, 0);
      while(true) {
-         InputLine(sub);       //Grab input:
+         InputLine(this);       //Grab input:
          if (stricmp(sub->LastCommand.c_str(), "yes") == 0)
          {
               abort();
@@ -150,13 +170,13 @@ void Menu::ErrorQuit(Menu *sub)
          else if (stricmp(sub->LastCommand.c_str(), "no") == 0)
          {
               sub->level = home;
-              wrap_exact(REVERT_MENU, 0, 2); 
-              MainSwitchPanel(sub);
+              text(REVERT_MENU, 0, 2); 
+              MainSwitchPanel(this);
               break;
          }
          else
          {
-               wrap_exact(RETRY_INPUT, 1, 0); 
+               text(RETRY_INPUT, 1, 0); 
          }
      }
 }
