@@ -7,6 +7,7 @@ enum MenuLevel {
 class Menu {
       public:
              MenuLevel level;
+             bool SetupCompleted;
              void Welcome(Menu *sub);
              void wrap_exact(string line, int tabs, int newline);
              void MainSwitchPanel(Menu *sub);

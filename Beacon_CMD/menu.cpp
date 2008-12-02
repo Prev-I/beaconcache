@@ -51,13 +51,42 @@ void Menu::MainSwitchPanel(Menu *sub)
 }
 void Menu::MainMenuPanel(Menu *sub)
 {
-     //wrap_exact("", 2, 1);
-     //wrap_exact("", 2, 1);
-     //wrap_exact("", 2, 1);
+     //Prompt possible entries:
+     if (sub->SetupCompleted)
+     {
+         wrap_exact("Run", 2, 1);
+     }
+     wrap_exact("Setup", 2, 1);
+     wrap_exact("Quit", 2, 1);
+     while(true) {
+         InputLine(sub);   //Grab input:
+         if (stricmp(sub->LastCommand.c_str(), "Quit") == 0)
+         {
+              break;
+         }
+         else if (stricmp(sub->LastCommand.c_str(), "Setup") == 0)
+         {
+              sub->level = setup;
+              MainSwitchPanel(sub);
+              break;
+         }
+         else if (stricmp(sub->LastCommand.c_str(), "Run") == 0 && sub->SetupCompleted)
+         {
+              sub->level = exec;
+              MainSwitchPanel(sub);
+              break;
+         }
+         else
+         {
+               wrap_exact("Retry input please: ", 1, 0); 
+         }
+     }
 }
 void Menu::MainSetupPanel(Menu *sub)
 {
-     
+     sub->SetupCompleted = true;
+     sub->level = home;
+     MainSwitchPanel(sub);
 }
 void Menu::MainExecPanel(Menu *sub)
 {
@@ -68,7 +97,7 @@ void Menu::ErrorQuit(Menu *sub)
      wrap_exact(INVALID_MENU, 0, 1);
      wrap_exact("Abort Beacon? ", 1, 0);
      while(true) {
-         InputLine(sub);
+         InputLine(sub);       //Grab input:
          if (stricmp(sub->LastCommand.c_str(), "yes") == 0)
          {
               abort();
