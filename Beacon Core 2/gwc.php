@@ -741,7 +741,7 @@ class update {
 					$query_net = '&net='.$network;
 					$query_ping = '&ping=1';
 					$query_get = '&get=1&hostfile=1';
-					$query_update_url = '&update=1&url='.urlencode(((settings::CACHE_ADDRESS) ? settings::CACHE_ADDRESS : 'http://'.$this->info->env_variables['url']));
+					$query_update_url = '&update=1&url='.urlencode('http://'.$this->info->env_variables['url']);
 					$pong_found = false;	$mute_cache = false;
 					$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 					if ($socket) {
