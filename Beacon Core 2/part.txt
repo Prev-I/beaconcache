@@ -604,12 +604,12 @@ class update {
 				}
 			}
 			if (!isset($this->warnings[0]) && $do_add) {
-				if (settings::FSOCKOPEN) {
+				if (settings::FSOCKOPEN && function_exists('fsockopen')) {
 					$query_base = '?client=TEST&version='.settings::CACHE_VENDOR.'%20'.settings::CACHE_VERSION;
 					$query_net = '&net='.$network;
 					$query_ping = '&ping=1';
 					$query_get = '&get=1&hostfile=1';
-					$query_update_url = '&update=1&url='.urlencode(((settings::CACHE_ADDRESS) ? settings::CACHE_ADDRESS : 'http://'.$this->info->env_variables['url']));
+					$query_update_url = '&update=1&url='.urlencode('http://'.$this->info->env_variables['url']);
 					$pong_found = false;	$mute_cache = false;
 					$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
 					if ($socket) {
@@ -748,14 +748,14 @@ class update {
 										elseif ($http_pos !== false) {
 											$this->warnings[0] = 'Invalid GWC-type(v1) output detected';
 										}
-										elseif ($flat_ip == false && $http_pos === false) {
+										elseif (!$flat_ip && $http_pos === false) {
 											$this->warnings[0] = 'No GWC-type(v1) output detected';
 										}
 									}
 									elseif (stripos($content, 'h||') !== false || stripos($content, 'u||') !== false) {
 										$this->warnings[0] = 'Invalid GWC-type(v2) output detected';
 									}
-									elseif ($flat_ip2 == false && stripos($content, 'h|') !== false) {
+									elseif (!$flat_ip2 && stripos($content, 'h|') !== false) {
 										$this->warnings[0] = 'Invalid GWC-type(v2) IP output detected';
 									}
 									($pong_found) ? $this->warnings[0] = 'PONG found on no ping' : $pong_found = false;
