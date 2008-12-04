@@ -1548,6 +1548,7 @@ class web_front {
 				$client = '';	$host = '';	$timestamp = 0;
 				list($host, $timestamp, $client, $pong) = explode('|', $url);
 				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 24) ? $pong = substr($pong, 0, 24) : $pong = $pong;
+				$host = $this->runtime->convert_out_of_set_chars($host);
 				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" target="_blank">+</a> ' : '').'<a href="'.$host.'" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
