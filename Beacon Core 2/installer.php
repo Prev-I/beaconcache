@@ -116,7 +116,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'EXPIRE_URLS' => 24,				//At how many hours shall a URL expire?
 		'EXPIRE_BANNED_URLS' => 24,		//At how many hours shall a temp. banned URL expire?
 		'DEFAULT_NET' => 'gnutella',		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).
-		'FSOCKOPEN' => true,				//Can this cache use sockets?
+		'FSOCKOPEN' => ((function_exists('fsockopen')) ? true : false),				//Can this cache use sockets?
 		'IP_ALT_CACHES' => false,		//Shall this cache accept IP addresses as URLs?
 		'NON_HTTP' => true,				//Can this cache connect on ports other than port 80 for sockets?
 		'RETRY_URLS' => true,			//Can the cache retry expired URLs?
