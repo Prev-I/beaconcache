@@ -271,6 +271,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 	}
 	else {
+		$_POST = array_map('trim', $_POST);
 ?>
 		<center>
 			<table class="data_table">
