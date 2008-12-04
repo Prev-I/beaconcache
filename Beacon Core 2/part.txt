@@ -839,10 +839,10 @@ class spec1 {
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
 				list($host) = explode('|', $url);
-				echo($host."\r\n");
+				echo($this->runtime->convert_out_of_set_chars($host)."\r\n");
 			}
 		}
-		else {	echo('http://'.$this->runtime->env_variables['url']."\r\n");	}
+		else {	echo('http://'.$this->runtime->convert_out_of_set_chars($this->runtime->env_variables['url'])."\r\n");	}
 	}
 	public function stats() {
 		$this->stats = new statistics($this->runtime, 'request');
@@ -921,10 +921,10 @@ class spec2 {
 			foreach ($grab->data->output as $url) {
 				list($host, $time) = explode('|', $url);
 				$time_ = time() - $time;
-				echo('U|'.$host.'|'.$time_."\r\n");
+				echo('U|'.$this->runtime->convert_out_of_set_chars($host).'|'.$time_."\r\n");
 			}
 		}
-		else {	echo('I|NO-URL'."\r\n".'U|http://'.$this->runtime->env_variables['url']."\r\n");	}
+		else {	echo('I|NO-URL'."\r\n".'U|http://'.$this->runtime->convert_out_of_set_chars($this->runtime->env_variables['url'])."\r\n");	}
 	}
 	public function cache_host($ip) {
 		$update_host = new update($this->runtime, 'ip');
@@ -948,8 +948,15 @@ class spec2 {
 				echo('I|vendor|'.settings::CACHE_VENDOR."\r\n");
 				echo('I|gwc-site|http://sourceforge.net/projects/beaconcache/'."\r\n");
 				echo('I|open-source|1'."\r\n");
-				$this->stats = new statistics($this->runtime, 'request');
-				echo('I|stats|'.implode('|', explode("\r\n", $this->stats->output()))."\r\n");
+				$temp_net_store = $this->gwc_variables['net'];
+				foreach ($this->runtime->settings->NETWORKS as $this->runtime->gwc_variables['net']) {
+					$this->stats = new statistics($this->runtime, 'request');
+					$stats_out_dump = $this->stats->output();
+					echo('I|stats|'.$this->runtime->gwc_variables['net'].'|'.implode('|', explode("\r\n", $stats_out_dump))."\r\n");
+					list($stats1[], $stats2[], $stats3[]) = explode("\r\n", $stats_out_dump);
+				}
+				$this->gwc_variables['net'] = $temp_net_store;
+				echo('I|combined-stats|'.array_sum($stats1).'|'.array_sum($stats2).'|'.array_sum($stats3)."|\r\n");
 				break;
 			case 'support':
 				if (is_array($this->runtime->settings->NETWORKS)) {
