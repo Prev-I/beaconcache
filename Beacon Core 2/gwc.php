@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.18.2';
+	const CACHE_VERSION = '0.1.19';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -186,7 +186,7 @@ class files {
 		$log_marker = 0;
 		$this->check_exists(settings::FOLDER.'/log_'.$log_marker.'.dat');
 		while (settings::LOG_SPLIT_SIZE <= filesize(settings::FOLDER.'/log_'.$log_marker.'.dat')) {	$log_marker++;	$this->check_exists(settings::FOLDER.'/log_'.$log_marker.'.dat');	}
-		$file = fopen(settings::FOLDER.'/log_'.$log_marker.'.dat', 'a');
+		$file = fopen(settings::FOLDER.'/log_'.$log_marker.'.dat', 'ab');
 		flock($file, LOCK_EX);
 		fwrite($file, '--'.gmdate('Y/m/d H:i')."--\r\n");
 		fwrite($file, '*[ENVIRONMENT VARIABLES]*'."\r\n");
@@ -230,12 +230,12 @@ class files {
 	}
 	private function check_exists($name) {
 		if (!file_exists($name)) {
-			$file = fopen($name, 'w');
+			$file = fopen($name, 'wb');
 			fclose($file);
 		}
 	}
 	private function update_stats() {
-		$file = fopen($this->file, 'r+');
+		$file = fopen($this->file, 'r+b');
 		flock($file, LOCK_EX);
 		if ($this->runtime->ID == 'stats_total' || $this->runtime->ID == 'stats_total_updates') {
 			$data = file($this->file);
@@ -248,7 +248,7 @@ class files {
 			while (count($data) >= settings::STATS_THROTTLE) {
 				array_shift($data);
 			}
-			foreach ($data as $data_) {	$data2 .= $data_;	}
+			foreach ($data as $data_) {	$data2 .= trim($data_)."\r\n";	}
 			fwrite($file, ((!empty($data2)) ? $data2 : '').$this->runtime->runtime->gwc_variables['client'].
 			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '')."\r\n");
 		}
@@ -256,7 +256,7 @@ class files {
 			$data = file($this->file);	$data2 = '';
 			foreach ($data as $time) {
 				if ((time() - $time) <= 3600) {
-					$data2 .= $time;
+					$data2 .= trim($time)."\r\n";
 				}
 			}
 			ftruncate($file, 0);
@@ -266,15 +266,15 @@ class files {
 		fclose($file);
 	}
 	private function grab() {
-		$file = fopen($this->file, 'r');
+		$file = fopen($this->file, 'rb');
 		flock($file, LOCK_EX);
 		$contents = file($this->file);
 		flock($file, LOCK_UN);
 		fclose($file);
-		return $contents;
+		return array_map('trim', $contents);
 	}
 	private function bad_check($expire_horizon, $max_lines) {
-		$file = fopen($this->file, 'r+');
+		$file = fopen($this->file, 'r+b');
 		flock($file, LOCK_EX);
 		$data = file($this->file);	$refresh = false;
 		foreach ($data as $per_line) {
@@ -299,7 +299,7 @@ class files {
 					$time_time *= 3600;
 					if ($time_diff > $time_time) {
 						if (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS)) {
-							$file2 = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'a');
+							$file2 = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'ab');
 							flock($file2, LOCK_EX);
 							fwrite($file2, $host.'|'.time().'|'.'Self-Add'.'|'."\r\n");
 							flock($file2, LOCK_UN);
@@ -327,7 +327,7 @@ class files {
 		fclose($file);
 	}
 	private function add() {
-		$file = fopen($this->file, 'a');
+		$file = fopen($this->file, 'ab');
 		flock($file, LOCK_EX);
 		fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
 		time().'|'.
@@ -361,14 +361,14 @@ class files {
 		$this->all_requests(settings::SHUFFLE_URLS, settings::URLS_OUT);
 	}
 	private function url_retry() {
-		$file = fopen($this->file, 'r+');
+		$file = fopen($this->file, 'r+b');
 		flock($file, LOCK_EX);
 		$this->contents = file($this->file);
 		if (!empty($this->contents)) {
 			$contents_ = '';
 			if (count($this->contents) > 1) {	
 				array_shift($this->contents);
-				foreach ($this->contents as $per_line__) {	$contents_ .= $per_line__;	}
+				foreach ($this->contents as $per_line__) {	$contents_ .= trim($per_line__)."\r\n";	}
 			}
 			ftruncate($file, 0);
 			fwrite($file, $contents_);
@@ -1352,7 +1352,6 @@ class gwc {
 			foreach ($this->settings->NET_SPEC1 as $key=>$value) {
 				if ($joined_vend !== false) {
 					if (substr($joined_vend, 0, strlen($key)) == $key) {
-
 						$this->gwc_variables['net'] = $value;
 					}
 				}
