@@ -971,7 +971,7 @@ class spec1 {
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
 				list($host) = explode('|', $url);
-				echo($host."\r\n");
+				echo($this->runtime->convert_out_of_set_chars($host)."\r\n");
 			}
 		}
 		else {	echo('http://'.$this->runtime->env_variables['url']."\r\n");	}
@@ -1053,7 +1053,7 @@ class spec2 {
 			foreach ($grab->data->output as $url) {
 				list($host, $time) = explode('|', $url);
 				$time_ = time() - $time;
-				echo('U|'.$host.'|'.$time_."\r\n");
+				echo('U|'.$this->runtime->convert_out_of_set_chars($host).'|'.$time_."\r\n");
 			}
 		}
 		else {	echo('I|NO-URL'."\r\n".'U|http://'.$this->runtime->env_variables['url']."\r\n");	}
