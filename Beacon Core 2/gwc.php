@@ -1081,14 +1081,14 @@ class spec2 {
 				echo('I|gwc-site|http://sourceforge.net/projects/beaconcache/'."\r\n");
 				echo('I|open-source|1'."\r\n");
 				$temp_net_store = $this->gwc_variables['net'];
-				foreach ($this->runtime->settings->NETWORKS as $this->gwc_variables['net']) {
+				foreach ($this->runtime->settings->NETWORKS as $this->runtime->gwc_variables['net']) {
 					$this->stats = new statistics($this->runtime, 'request');
 					$stats_out_dump = $this->stats->output();
-					echo('I|stats|'.$this->gwc_variables['net'].'|'.implode('|', explode("\r\n", $stats_out_dump))."\r\n");
-					list(stats1[], stats2[], stats3[]) = explode("\r\n", $stats_out_dump);
+					echo('I|stats|'.$this->runtime->gwc_variables['net'].'|'.implode('|', explode("\r\n", $stats_out_dump))."\r\n");
+					list($stats1[], $stats2[], $stats3[]) = explode("\r\n", $stats_out_dump);
 				}
 				$this->gwc_variables['net'] = $temp_net_store;
-				echo('I|combined-stats|'.array_sum($stats1).'|'.array_sum($stats2).'|'.array_sum($stats3)."\r\n");
+				echo('I|combined-stats|'.array_sum($stats1).'|'.array_sum($stats2).'|'.array_sum($stats3)."|\r\n");
 				break;
 			case 'support':
 				if (is_array($this->runtime->settings->NETWORKS)) {
