@@ -974,7 +974,7 @@ class spec1 {
 				echo($this->runtime->convert_out_of_set_chars($host)."\r\n");
 			}
 		}
-		else {	echo('http://'.$this->runtime->env_variables['url']."\r\n");	}
+		else {	echo('http://'.$this->runtime->convert_out_of_set_chars($this->runtime->env_variables['url'])."\r\n");	}
 	}
 	public function stats() {
 		$this->stats = new statistics($this->runtime, 'request');
@@ -1056,7 +1056,7 @@ class spec2 {
 				echo('U|'.$this->runtime->convert_out_of_set_chars($host).'|'.$time_."\r\n");
 			}
 		}
-		else {	echo('I|NO-URL'."\r\n".'U|http://'.$this->runtime->env_variables['url']."\r\n");	}
+		else {	echo('I|NO-URL'."\r\n".'U|http://'.$this->runtime->convert_out_of_set_chars($this->runtime->env_variables['url'])."\r\n");	}
 	}
 	public function cache_host($ip) {
 		$update_host = new update($this->runtime, 'ip');
