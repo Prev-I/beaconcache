@@ -553,16 +553,16 @@ class update {
 		}
 	}
 	public function url_retry() {
-		if (!isset($this->warnings[0]) && settings::RETRY_URLS) {
+		if (settings::RETRY_URLS) {
 			$grab = new data_manage($this->info, 'down', 'retry');
 			if (isset($grab->data->contents)) {
 				if (!empty($grab->data->contents)) {
 					if (strlen($grab->data->contents[0]) > 10) {
-						$this->info->gwc_variables['client_'] = $this->info->gwc_variables['client'].((strlen($this->info->gwc_variables['version']) >= 1) ? $this->info->gwc_variables['version'] : '');	$this->info->gwc_variables['version'] = '';
-						list($url_,,$this->info->gwc_variables['client']) = explode('|', $grab->data->contents[0]);
-						$this->info->gwc_variables['url'] = $url_;
+						$client_temp = $this->info->gwc_variables['client'];
+						list($this->info->gwc_variables['url'],,$this->info->gwc_variables['client']) = explode('|', $grab->data->contents[0]);
+						if (isset($this->warnings[0])) {	unset($this->warnings[0]);	}
 						$this->url_validate();
-						$this->info->gwc_variables['client'] = $this->info->gwc_variables['client_'];
+						$this->info->gwc_variables['client'] = $client_temp;
 					}
 				}
 			}
