@@ -426,7 +426,7 @@ class update {
 			if (isset($grab->data->contents)) {
 				if (!empty($grab->data->contents)) {
 					if (strlen($grab->data->contents[0]) > 10) {
-						$client_temp = $this->info->gwc_variables['client'];
+						$client_temp = $this->info->gwc_variables['client'].((strlen($this->info->gwc_variables['version']) >= 1) ? $this->info->gwc_variables['version'] : '');	$this->info->gwc_variables['version'] = '';
 						list($this->info->gwc_variables['url'],,$this->info->gwc_variables['client']) = explode('|', $grab->data->contents[0]);
 						if (isset($this->warnings[0])) {	unset($this->warnings[0]);	}
 						$this->url_validate();
