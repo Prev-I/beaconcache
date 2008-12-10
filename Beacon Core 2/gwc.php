@@ -1150,8 +1150,6 @@ class gwc {
 		$string = str_ireplace("\v", '', $string);
 		$string = str_ireplace("\f", '', $string);
 		$string = str_ireplace("\t", '', $string);
-		$string = str_ireplace("\\", '', $string);
-		$string = str_ireplace('<', '', $string);
 		$string = str_ireplace('|', '', $string);
 		return $string;
 	}
@@ -1385,8 +1383,9 @@ class web_front {
 		return $hour.':'.$minute.':'.$second;
 	}
 	public function convert_name($client) {
-		(strlen($client) > 20) ? $client = substr($client, 0, 20) : $client = $client;	$client2 = $client;
+		$client = (strlen($client) > 20) ? substr($client, 0, 20) : $client;
 		if (strlen($client) >= 1) {
+			$client = htmlentities($client);
 			switch (substr($client, 0, 4)) {
 				case 'ACQL': 
 					$client = str_replace('ACQL', '<a href="http://acqlite.sourceforge.net/" target="_blank">Acqlite</a> ', $client);	break;
@@ -1500,6 +1499,7 @@ class web_front {
 		return $client;
 	}
 	public function convert_pong($pong) {
+		$pong = htmlentities($pong);
 		switch (substr($pong, 0, 6)) {
 			case 'Cachec':
 				$pong = str_replace('Cachechu' , '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a>', $pong);	break;
@@ -1537,6 +1537,7 @@ class web_front {
 		 if (strlen($url) > 8) {
 			$url = substr($url, 7);
 			if (strpos($url, '/')) {	$url = substr($url, 0, strpos($url, '/'));	}
+			$url = htmlentities($url);
 		 }
 		return $url;
 	}
