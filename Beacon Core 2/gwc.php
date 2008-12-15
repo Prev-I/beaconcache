@@ -740,7 +740,7 @@ class update {
 			}
 			if (!isset($this->warnings[0]) && $do_add) {
 				if (settings::FSOCKOPEN && function_exists('fsockopen')) {
-					$query_base = '?client=TEST&version='.settings::CACHE_VENDOR.'%20'.settings::CACHE_VERSION;
+					$query_base = '?client=TEST&version='.$this->info->convert_out_of_set_chars(settings::CACHE_VENDOR.' '.settings::CACHE_VERSION);
 					$query_net = '&net='.$network;
 					$query_ping = '&ping=1';
 					$query_get = '&get=1&hostfile=1';
