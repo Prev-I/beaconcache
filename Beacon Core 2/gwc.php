@@ -9,7 +9,7 @@ class settings {
 	const CACHE_ADDRESS = '';			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
 	const HOSTS_IN = 30;				//How many hosts to store.
 	const HOSTS_OUT = 25;				//How many hosts to output.
-	const URLS_IN = 100;					//How many URLs to store.
+	const URLS_IN = 100;				//How many URLs to store.
 	const URLS_OUT = 25;				//How many URLs to output.
 	const BANNED_URLS_IN = 100;			//How many temp. banned URLs to keep track of per network.
 	const ENABLE_V1 = true;				//Shall the cache accept GWC specification 1 requests?
@@ -137,7 +137,6 @@ class files {
 	public $contents;
 	public $output;
 	private $file;
-	private $retry;
 	private $refresh;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
