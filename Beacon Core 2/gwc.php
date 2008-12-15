@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.1.19.1';
+	const CACHE_VERSION = '0.2.0 Alpha';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//types - mysql, flat, postgre
@@ -132,12 +132,12 @@ class settings {
 	);
 }
 /////////////////////////////////////////////END Settings
-class files {
-	private $runtime;
+class data_system {
+	protected $runtime;
 	public $contents;
 	public $output;
-	private $file;
-	private $refresh;
+	protected $file;
+	protected $refresh;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		$this->file = settings::FOLDER.'/'.$this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : (($this->runtime->runtime->no_net) ? '' : '_'.$this->runtime->runtime->gwc_variables['net'])).'.dat';
@@ -165,7 +165,7 @@ class files {
 				files::request();
 		}
 	}
-	private function update() {
+	protected function update() {
 		switch ($this->runtime->ID) {
 			case 'ip':
 				$this->ip_update();
@@ -181,7 +181,15 @@ class files {
 				$this->update_stats();
 		}
 	}
-	private function log_update() {
+	protected function grab() {
+		$file = fopen($this->file, 'rb');
+		flock($file, LOCK_EX);
+		$contents = file($this->file);
+		flock($file, LOCK_UN);
+		fclose($file);
+		return array_map('trim', $contents);
+	}
+	protected function log_update() {
 		$log_marker = 0;
 		$this->check_exists(settings::FOLDER.'/log_'.$log_marker.'.dat');
 		while (settings::LOG_SPLIT_SIZE <= filesize(settings::FOLDER.'/log_'.$log_marker.'.dat')) {	$log_marker++;	$this->check_exists(settings::FOLDER.'/log_'.$log_marker.'.dat');	}
@@ -203,7 +211,7 @@ class files {
 		flock($file, LOCK_UN);
 		fclose($file);
 	}
-	private function request() {
+	protected function request() {
 		switch ($this->runtime->ID) {
 			case 'ip':
 				$this->ip_request();
@@ -227,13 +235,30 @@ class files {
 				$this->contents = $this->grab();
 		}
 	}
-	private function check_exists($name) {
+	protected function check_exists($name) {
 		if (!file_exists($name)) {
 			$file = fopen($name, 'wb');
 			fclose($file);
 		}
 	}
-	private function update_stats() {
+	protected function ip_request() {
+		$this->all_requests(settings::SHUFFLE_HOSTS, settings::HOSTS_OUT);
+	}
+	protected function ip_update() {
+		$this->add();
+	}
+	protected function url_request() {
+		$this->all_requests(settings::SHUFFLE_URLS, settings::URLS_OUT);
+	}
+	protected function url_update() {
+		$this->add();
+	}
+}
+class files extends data_system {
+	function __construct($runtime) {
+		parent::__construct($runtime);
+	}
+	protected function update_stats() {
 		$file = fopen($this->file, 'r+b');
 		flock($file, LOCK_EX);
 		if ($this->runtime->ID == 'stats_total' || $this->runtime->ID == 'stats_total_updates') {
@@ -264,15 +289,7 @@ class files {
 		flock($file, LOCK_UN);
 		fclose($file);
 	}
-	private function grab() {
-		$file = fopen($this->file, 'rb');
-		flock($file, LOCK_EX);
-		$contents = file($this->file);
-		flock($file, LOCK_UN);
-		fclose($file);
-		return array_map('trim', $contents);
-	}
-	private function bad_check($expire_horizon, $max_lines) {
+	protected function bad_check($expire_horizon, $max_lines) {
 		$file = fopen($this->file, 'r+b');
 		flock($file, LOCK_EX);
 		$data = file($this->file);	$refresh = false;
@@ -325,7 +342,7 @@ class files {
 		flock($file, LOCK_UN);
 		fclose($file);
 	}
-	private function add() {
+	protected function add() {
 		$file = fopen($this->file, 'ab');
 		flock($file, LOCK_EX);
 		fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
@@ -336,7 +353,7 @@ class files {
 		flock($file, LOCK_UN);
 		fclose($file);
 	}
-	private function all_requests($shuffle, $number_out) {
+	protected function all_requests($shuffle, $number_out) {
 		$contents = $this->grab();
 		$contents = array_reverse($contents);
 		$this->contents = $contents;
@@ -350,16 +367,7 @@ class files {
 		}
 		$this->output = $contents;
 	}
-	private function ip_request() {
-		$this->all_requests(settings::SHUFFLE_HOSTS, settings::HOSTS_OUT);
-	}
-	private function ip_update() {
-		$this->add();
-	}
-	private function url_request() {
-		$this->all_requests(settings::SHUFFLE_URLS, settings::URLS_OUT);
-	}
-	private function url_retry() {
+	protected function url_retry() {
 		$file = fopen($this->file, 'r+b');
 		flock($file, LOCK_EX);
 		$this->contents = file($this->file);
@@ -375,14 +383,10 @@ class files {
 		flock($file, LOCK_UN);
 		fclose($file);
 	}
-	private function url_update() {
-		$this->add();
-	}
 }
-class mysql {
-	private $runtime;
+class mysql extends data_system {
 	function __construct($runtime) {
-		$this->runtime = $runtime;
+		parent::__construct($runtime);
 	}
 }
 class data_manage {
