@@ -133,40 +133,64 @@ class settings {
 }
 /////////////////////////////////////////////END Settings
 class data_system {
-	protected $runtime;
-	public $contents;
-	public $output;
-	protected $file;
-	protected $refresh;
+	public $contents;	//Raw unedited output.
+	public $output;		//Edited and 'prepped' output.
+	protected $runtime;	//Container for passed variables.
+	protected $file;	//The unique physical name that carries the requested data.
+	protected $refresh;	//Used by the stats to prevent a stat-write for read only.
 	function __construct($runtime) {
-		$this->runtime = $runtime;
+		$this->runtime = $runtime;		//Container for passed variables
 		$this->file = settings::FOLDER.'/'.$this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : (($this->runtime->runtime->no_net) ? '' : '_'.$this->runtime->runtime->gwc_variables['net'])).'.dat';
 		if (!file_exists(settings::FOLDER)) {
-			mkdir(settings::FOLDER);
+			mkdir(settings::FOLDER);	//Create the folder
 		}
 		if ($this->runtime->ID != 'log') {	$this->check_exists($this->file);	}
 		$this->refresh = false;
-		switch ($this->runtime->ID) {
-			case 'ip':
+		switch ($this->runtime->ID) {	////Run consistency checks
+			case 'ip':					//IP consistency check
 				$this->bad_check(settings::EXPIRE_HOSTS, settings::HOSTS_IN);
 				break;
-			case 'bad_url':
+			case 'bad_url':				//banned-URL consistency check
 				$this->bad_check(settings::EXPIRE_BANNED_URLS, settings::BANNED_URLS_IN);
 				break;
-			case 'retry':
-			case 'url':
+			case 'retry':				//Retry-URL consistency check
+			case 'url':					//URL consistency check
 				$this->bad_check(settings::EXPIRE_URLS, settings::URLS_IN);
 		}
 		switch ($this->runtime->flow) {
-			case 'up':
+			case 'up':					//An update
 				files::update();
 				break;
-			case 'down':
+			case 'down':				//Data retrieval
 				files::request();
 		}
 	}
+	protected function request() {
+		switch ($this->runtime->ID) {	//Decide what data to retrieve.
+			case 'ip':
+				$this->ip_request();
+				break;
+			case 'retry':
+				$this->url_retry();
+				break;
+			case 'bad_url':
+			case 'url':
+				$this->url_request();
+				break;
+			case 'stats_total':
+			case 'stats_total_updates':
+			case 'stats_client':
+				$this->contents = $this->grab();
+				break;
+			default:
+				$this->refresh = true;
+				$this->update_stats();
+				$this->refresh = false;
+				$this->contents = $this->grab();
+		}
+	}
 	protected function update() {
-		switch ($this->runtime->ID) {
+		switch ($this->runtime->ID) {	//Decide what data to update.
 			case 'ip':
 				$this->ip_update();
 				break;
@@ -181,13 +205,23 @@ class data_system {
 				$this->update_stats();
 		}
 	}
-	protected function grab() {
-		$file = fopen($this->file, 'rb');
-		flock($file, LOCK_EX);
-		$contents = file($this->file);
-		flock($file, LOCK_UN);
-		fclose($file);
-		return array_map('trim', $contents);
+	protected function ip_request() {
+		$this->all_requests(settings::SHUFFLE_HOSTS, settings::HOSTS_OUT);
+	}
+	protected function ip_update() {
+		$this->add();
+	}
+	protected function url_request() {
+		$this->all_requests(settings::SHUFFLE_URLS, settings::URLS_OUT);
+	}
+	protected function url_update() {
+		$this->add();
+	}
+	protected function check_exists($name) {
+		if (!file_exists($name)) {
+			$file = fopen($name, 'wb');
+			fclose($file);
+		}
 	}
 	protected function log_update() {
 		$log_marker = 0;
@@ -211,52 +245,18 @@ class data_system {
 		flock($file, LOCK_UN);
 		fclose($file);
 	}
-	protected function request() {
-		switch ($this->runtime->ID) {
-			case 'ip':
-				$this->ip_request();
-				break;
-			case 'retry':
-				$this->url_retry();
-				break;
-			case 'bad_url':
-			case 'url':
-				$this->url_request();
-				break;
-			case 'stats_total':
-			case 'stats_total_updates':
-			case 'stats_client':
-				$this->contents = $this->grab();
-				break;
-			default:
-				$this->refresh = true;
-				$this->update_stats();
-				$this->refresh = false;
-				$this->contents = $this->grab();
-		}
-	}
-	protected function check_exists($name) {
-		if (!file_exists($name)) {
-			$file = fopen($name, 'wb');
-			fclose($file);
-		}
-	}
-	protected function ip_request() {
-		$this->all_requests(settings::SHUFFLE_HOSTS, settings::HOSTS_OUT);
-	}
-	protected function ip_update() {
-		$this->add();
-	}
-	protected function url_request() {
-		$this->all_requests(settings::SHUFFLE_URLS, settings::URLS_OUT);
-	}
-	protected function url_update() {
-		$this->add();
-	}
 }
 class files extends data_system {
 	function __construct($runtime) {
 		parent::__construct($runtime);
+	}
+	protected function grab() {
+		$file = fopen($this->file, 'rb');
+		flock($file, LOCK_EX);
+		$contents = file($this->file);
+		flock($file, LOCK_UN);
+		fclose($file);
+		return array_map('trim', $contents);
 	}
 	protected function update_stats() {
 		$file = fopen($this->file, 'r+b');
