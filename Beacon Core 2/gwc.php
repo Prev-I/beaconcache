@@ -182,7 +182,8 @@ class data_system {
 			case 'stats_client':
 				$this->contents = $this->grab();
 				break;
-			default:
+			case 'stats_requests':
+			case 'stats_updates':
 				$this->refresh = true;
 				$this->update_stats();
 				$this->refresh = false;
@@ -201,7 +202,11 @@ class data_system {
 			case 'log':
 				$this->log_update();
 				break;
-			default:
+			case 'stats_total':
+			case 'stats_total_updates':
+			case 'stats_client':
+			case 'stats_requests':
+			case 'stats_updates':
 				$this->update_stats();
 		}
 	}
@@ -276,7 +281,7 @@ class files extends data_system {
 			fwrite($file, ((!empty($data2)) ? $data2 : '').$this->runtime->runtime->gwc_variables['client'].
 			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '')."\r\n");
 		}
-		else {
+		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$data = file($this->file);	$data2 = '';
 			foreach ($data as $time) {
 				if ((time() - $time) <= 3600) {
