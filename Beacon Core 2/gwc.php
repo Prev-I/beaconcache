@@ -791,7 +791,7 @@ class update {
 									}
 								}
 								$pong_found = true;
-								$this->info->pong = substr($line, 5);
+								$this->info->pong = $this->info->strip_chars(substr($line, 5));
 							}
 							elseif (stripos($line, 'i|pong|') !== false) {
 								$pong_found = true;
@@ -837,16 +837,12 @@ class update {
 										$this->warnings[0] = 'Network not supported';
 										break;
 									}
-									elseif (strpos($line, 'PONG') === 0) {
-										$pong_found = true;
-										break;
-									}
-									elseif (stripos($line, 'i|pong|') === 0) {
+									elseif (strpos($line, 'PONG') === 0 || stripos($line, 'i|pong|') === 0) {
 										$pong_found = true;
 										break;
 									}
 									if (substr_count($line, '.') == 3) {
-										if (strpos($line, ':') !== false) {
+										if (strpos($line, ':') !== false && stripos($line, 'http://') === false) {
 											$flat_ip = true;
 											if (stripos($line, 'h|') === 0) {
 												$flat_ip2 = true;
