@@ -474,13 +474,12 @@ class mysql extends data_system {
 			else {
 				$this->generate_table();
 			}
-			$data2 = '';
 			$link = mysql_query('DELETE FROM '.$this->clean($this->name).';', $this->connection);
 			if (is_array($data)) {	
 				while (count($data) >= settings::STATS_THROTTLE) {	array_shift($data);	}
-				foreach ($data as $data_) {	$data2 .= 'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$data_."'".' ) ';	}
+				foreach ($data as $data_) {	mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$data_."'".' );', $this->connection);	}
 			}
-			$link = mysql_query($data2.'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$this->clean($this->runtime->runtime->gwc_variables['client'].
+			$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$this->clean($this->runtime->runtime->gwc_variables['client'].
 			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : ''))."'".' );', $this->connection);
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
@@ -534,14 +533,14 @@ class mysql extends data_system {
 				$host_hold[] = $host2;
 			}
 		}
-		$contents_ = '';
 		if (is_array($contents)) {
 			while (count($contents) > $max_lines) {	$refresh = true; array_shift($contents);	}
-			foreach ($contents as $per_line__) {	$contents_ .= 'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$per_line__."'".' ); ';	}
 		}
 		if ($refresh) {
 			$link = mysql_query('DELETE FROM '.$this->clean($this->name).';', $this->connection);
-			$link = mysql_query($contents_, $this->connection);
+			if (is_array($contents)) {
+				foreach ($contents as $per_line__) {	$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$per_line__."'".' );', $this->connection);	}
+			}
 		}
 	}
 	protected function add() {
@@ -586,9 +585,10 @@ class mysql extends data_system {
 		}
 	}
 	function __destruct() {
-		if (!mysql_close($this->connection)) {
+		//Only would be needed if connection was not persistent!
+		/*if (!mysql_close($this->connection)) {
 			echo("ERROR: Failed to close the connection to the MySQL DBA\r\n");
-		}
+		}*/
 	}
 }
 class data_manage {
