@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.2.0 Alpha';
+	const CACHE_VERSION = '0.2.0 Beta';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql' or 'flat' (flat is just regular .dat files). 
@@ -1750,7 +1750,7 @@ class web_front {
 				$url = trim($url);
 				$client = '';	$host = '';	$timestamp = 0;
 				list($host, $timestamp, $client, $pong) = explode('|', $url);
-				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 24) ? $pong = substr($pong, 0, 24) : $pong = $pong;
+				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 40) ? $pong = substr($pong, 0, 40) : $pong = $pong;
 				$host = $this->runtime->convert_out_of_set_chars($host);
 				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" target="_blank">+</a> ' : '').'<a href="'.$host.'" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
