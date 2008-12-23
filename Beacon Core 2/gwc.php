@@ -1659,7 +1659,14 @@ class web_front {
 					}
 				}
 			}
-			if (!$matched) {	$client = str_replace($client, '<font color="#989898">Unknown( '.$client.' )</font>', $client);	}
+			if (!$matched) {
+				if (stripos($client, 'TEST') === 0) {
+					$client = str_replace($client, 'WebCache( '.substr($client, 4).' )', $client);
+				}
+				else {
+					$client = str_replace($client, '<font color="#989898">Unknown( '.$client.' )</font>', $client);
+				}
+			}
 		}
 		return $client;
 	}
