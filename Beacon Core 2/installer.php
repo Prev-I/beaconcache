@@ -103,10 +103,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'STORAGE' => 'flat',				//Storage system type - either 'mysql' or 'flat' (flat is just regular .dat files). 
 		'FOLDER' => 'data',				//Folder name for the GWC data.
 //////If you're using SQL instead of flat-file:
-		'DBA_ADDRESS' => '';				//SQL server address.
-		'DBA_USERNAME' => '';			//SQL server username.
-		'DBA_PASSWORD' => '';			//SQL server password.
-		'DBA_NAME' => '';				//SQL server database for Beacon.
+		'DBA_ADDRESS' => '',				//SQL server address.
+		'DBA_USERNAME' => '',			//SQL server username.
+		'DBA_PASSWORD' => '',			//SQL server password.
+		'DBA_NAME' => '',				//SQL server database for Beacon.
 //////END SQL Settings
 		'CACHE_ADDRESS' => '',			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
 		'HOSTS_IN' => 30,				//How many hosts to store.
