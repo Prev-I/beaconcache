@@ -24,7 +24,19 @@ List Of The Settings:
 		- only 'flat' is supported for now.
 		- format: text
 	FOLDER
-		- Folder or table name for the GWC data.
+		- Folder name for the GWC data.
+		- format: text
+	DBA_ADDRESS
+		- SQL server address.
+		- format: text
+	DBA_USERNAME
+		- SQL server username.
+		- format: text
+	DBA_PASSWORD
+		- SQL server password.
+		- format: text
+	DBA_NAME
+		- SQL server database for Beacon.
 		- format: text
 	CACHE_ADDRESS
 		- If included, this address will be enforced.

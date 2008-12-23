@@ -100,8 +100,14 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 	$color_track = false;
 	$settings = array(
-		'STORAGE' => 'flat',				//types - mysql, flat, postgre
-		'FOLDER' => 'data',				//Folder or table name for the GWC data.
+		'STORAGE' => 'flat',				//Storage system type - either 'mysql' or 'flat' (flat is just regular .dat files). 
+		'FOLDER' => 'data',				//Folder name for the GWC data.
+//////If you're using SQL instead of flat-file:
+		'DBA_ADDRESS' => '';				//SQL server address.
+		'DBA_USERNAME' => '';			//SQL server username.
+		'DBA_PASSWORD' => '';			//SQL server password.
+		'DBA_NAME' => '';				//SQL server database for Beacon.
+//////END SQL Settings
 		'CACHE_ADDRESS' => '',			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
 		'HOSTS_IN' => 30,				//How many hosts to store.
 		'HOSTS_OUT' => 25,				//How many hosts to output.
@@ -298,8 +304,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 		}
 		$final_data = 
-	'const STORAGE = '."'".$_POST['STORAGE']."'".';				//types - mysql, flat, postgre'."\r\n\t".
-	'const FOLDER = '."'".$_POST['FOLDER']."'".';				//Folder or table name for the GWC data.'."\r\n\t".
+	'const STORAGE = '."'".$_POST['STORAGE']."'".';				//Storage system type - either "mysql" or "flat" (flat is just regular .dat files). '."\r\n\t".
+	'const FOLDER = '."'".$_POST['FOLDER']."'".';				//Folder name for the GWC data.'."\r\n//////If you're using SQL instead of flat-file:\r\n\t".
+	'const DBA_ADDRESS = '."'".$_POST['DBA_ADDRESS']."'".';				//SQL server address.'."\r\n\t".
+	'const DBA_USERNAME = '."'".$_POST['DBA_USERNAME']."'".';			//SQL server username.'."\r\n\t".
+	'const DBA_PASSWORD = '."'".$_POST['DBA_PASSWORD']."'".';			//SQL server password.'."\r\n\t".
+	'const DBA_NAME = '."'".$_POST['DBA_NAME']."'".';				//SQL server database for Beacon.'."\r\n//////END SQL Settings\r\n\t".
 	'const CACHE_ADDRESS = '."'".$_POST['CACHE_ADDRESS']."'".';			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).'."\r\n\t".
 	'const HOSTS_IN = '."'".$_POST['HOSTS_IN']."'".';				//How many hosts to store.'."\r\n\t".
 	'const HOSTS_OUT = '."'".$_POST['HOSTS_OUT']."'".';				//How many hosts to output.'."\r\n\t".
