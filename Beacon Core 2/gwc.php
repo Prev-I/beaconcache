@@ -1588,137 +1588,101 @@ class web_front {
 		$client = (strlen($client) > 20) ? substr($client, 0, 20) : $client;
 		if (strlen($client) >= 1) {
 			$client = htmlentities($client);
-			switch (substr($client, 0, 4)) {
-				case 'ACQL': 
-					$client = str_replace('ACQL', '<a href="http://acqlite.sourceforge.net/" target="_blank">Acqlite</a> ', $client);	break;
-				case 'ACQX': 
-					$client = str_replace('ACQX', '<a href="http://www.acquisitionx.com/" target="_blank">Acquisition</a> ', $client);	break;
-				case 'AGIO': 
-					$client = str_replace('AGIO', '<a href="http://sourceforge.net/projects/agio" target="_blank">Adagio</a> ', $client);	break;
-				case 'BAZK': 
-					$client = str_replace('BAZK', '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka</a> ', $client);	break;
-				case 'BCON': 
-					$client = str_replace('BCON', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a> ', $client);	break;
-				case 'BEAR': 
-					$client = str_replace('BEAR', '<a href="http://en.wikipedia.org/wiki/BearShare" target="_blank">BearShare</a> ', $client);	break;
-				case 'CANN': 
-					$client = str_replace('CANN', 'Cannon ', $client);	break;
-				case 'CHTC': 
-					$client = str_replace('CHTC', 'CheaterCache ', $client);	break;
-				case 'COCO': 
-					$client = str_replace('COCO', '<a href="http://www.alpha-programming.co.uk/software/cocognut/" target="_blank">CocoGnut</a> ', $client);	break;
-				case 'Dian': 
-				case 'dian': 
-					$client = str_replace('dianlei', '<a href="http://www.dianlei.com/" target="_blank">Dianlei</a> ', $client);	break;
-				case 'FLOX': 
-					$client = str_replace('FLOX', '<a href="http://sourceforge.net/projects/flox/" target="_blank">Flox</a> ', $client);	break;
-				case 'FOXY': 
-					$client = str_replace('FOXY', '<a href="http://tw.gofoxy.net/" target="_blank">Foxy P2P</a> ', $client);	break;
-				case 'GCII': 
-					$client = str_replace('GCII', '<a href="http://gwcii.sourceforge.net/" target="_blank">PHPGnuCacheII</a> ', $client);	break;
-				case 'GDNA': 
-					$client = str_replace('GDNA', '<a href="http://www.gnucleus.com/GnucDNA/" target="_blank">GnucDNA</a> ', $client);	break;
-				case 'GIFT': 
-					$client = str_replace('GIFT', '<a href="http://gift.sourceforge.net/" target="_blank">giFT</a> ', $client);	break;
-				case 'GNZL': 
-					$client = str_replace('GNZL', 'Gnoozle ', $client);	break;
-				case 'GNUC': 
-					$client = str_replace('GNUC', '<a href="http://www.gnucleus.com/Gnucleus/" target="_blank">Gnucleus</a> ', $client);	break;
-				case 'GNUT': 
-					$client = str_replace('GNUT', '<a href="http://www.mrob.com/gnut/" target="_blank">Gnut</a> ', $client);	break;
-				case 'GOLD': 
-					$client = str_replace('GOLD', '<a href="http://www.aresgold.com/" target="_blank">Ares Gold</a> ', $client);	break;
-				case 'GTKG': 
-					$client = str_replace('GTKG', '<a href="http://gtk-gnutella.sourceforge.net/en/?page=news" target="_blank">GTK Gnutella</a> ', $client);	break;
-				case 'GWCC': 
-					$client = str_replace('GWCC', 'Cheater Cache ', $client);	break;
-				case 'iswi': 
-					$client = str_replace('iswip', '<a href="http://www.hillmanminx.net/iswipe/" target="_blank">iSwipe</a> ', $client);	break;
-				case 'JGWC': 
-					$client = str_replace('JGWC', '<a href="http://www1.mager.org/GWebCache/" target="_blank">Jums Web Cache</a> ', $client);	break;
-				case 'JTEL': 
-					$client = str_replace('JTEL', '<a href="http://jtella.sourceforge.net/" target="_blank">JTella</a> ', $client);	break;
-				case 'KIWI': 
-					$client = str_replace('KIWI', '<a href="http://www.kiwialpha.com/" target="_blank">Kiwi Alpha</a> ', $client);	break;
-				case 'LIME': 
-					$client = str_replace('LIME', '<a href="http://limewire.com/" target="_blank">LimeWire</a> ', $client);	break;
-				case 'MESH': 
-					$client = str_replace('MESH', '<a href="http://en.wikipedia.org/wiki/IMesh" target="_blank">iMesh</a> ', $client);	break;
-				case 'MLDK': 
-					$client = str_replace('MLDK', '<a href="http://mldonkey.sourceforge.net/Main_Page" target="_blank">MLDonkey</a> ', $client);	break;
-				case 'MMMM': 
-					$client = str_replace('MMMM', '<a href="http://www.morpheus.com/" target="_blank">Morpheus</a> ', $client);	break;
-				case 'MNAP': 
-					$client = str_replace('MNAP', '<a href="http://mynapster.sourceforge.net/" target="_blank">MyNapster</a> ', $client);	break;
-				case 'MRPH': 
-					$client = str_replace('MRPH', '<a href="http://www.morpheus.com/" target="_blank">Morpheus</a> ', $client);	break;
-				case 'MTLL': 
-					$client = str_replace('MTLL', '<a href="http://mutella.sourceforge.net/" target="_blank">Mutella</a> ', $client);	break;
-				case 'MUTE': 
-					$client = str_replace('MUTE', '<a href="http://mute-net.sourceforge.net/" target="_blank">Mute-Net</a> ', $client);	break;
-				case 'NOVA': 
-					$client = str_replace('NOVA', '<a href="http://novap2p.sourceforge.net/" target="_blank">Nova P2P</a> ', $client);	break;
-				case 'PEER': 
-					$client = str_replace('PEER', '<a href="http://sourceforge.net/projects/peerproject/" target="_blank">Peer Project</a> ', $client);	break;
-				case 'PGII': 
-					$client = str_replace('PGII', 'Pocket G2 ', $client);	break;
-				case 'PHEX': 
-					$client = str_replace('PHEX', '<a href="http://www.phex.org" target="_blank">Phex</a> ', $client);	break;
-				case 'PNTH': 
-					$client = str_replace('PNTH', '<a href="http://pantheraproject.sourceforge.net/" target="_blank">Panthera Project</a> ', $client);	break;
-				case 'QTEL': 
-					$client = str_replace('QTEL', '<a href="http://qtella.sourceforge.net/" target="_blank">Qtella</a> ', $client);	break;
-				case 'RAZA': 
-					$client = str_replace('RAZA', '<a href="http://shareaza.sourceforge.net" target="_blank">Shareaza</a> ', $client);	break;
-				case 'RAZB': 
-					$client = str_replace('RAZB', '<a href="http://shareaza.sourceforge.net" target="_blank">Shareaza Beta</a> ', $client);	break;
-				case 'RAZL': 
-					$client = str_replace('RAZL', 'ShareazaLite ', $client);	break;
-				case 'RZCB': 
-					$client = str_replace('RZCB', '<a href="http://shareazaplus.sourceforge.net/" target="_blank">ShareazaPlus</a> ', $client);	break;
-				case 'SKLL': 
-					$client = str_replace('SKLL', '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a> ', $client);	break;
-				case 'SNOW': 
-					$client = str_replace('SNOW', '<a href="http://www.frostwire.com/" target="_blank">Frostwire</a> ', $client);	break;
-				case 'SWAP': 
-					$client = str_replace('SWAP', '<a href="http://www.revolutionarystuff.com/swapper/" target="_blank">Swapper</a> ', $client);	break;
-				case 'TEST': 
-					$client = str_replace('TESTBazooka', '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka GWC</a> ', $client);
-					$client = str_replace('TESTBCII', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache II</a> ', $client);
-					$client = str_replace('TESTBCON', '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a> ', $client);
-					$client = str_replace('TESTCachechu', '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a> ', $client);
-					$client = str_replace('TESTCrab-', '<a href="http://wiki.limewire.org/index.php?title=GhostWhiteCrab" target="_blank">GhostWhiteCrab</a> ', $client);
-					$client = str_replace('TESTPGDBScan', '<a href="http://gcachescan.jonatkins.com/" target="_blank">Jon Atkins GWC Scan</a> ', $client);
-					$client = str_replace('TESTSKLL', '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a> ', $client);
-					$client = str_replace('TESTURL-ADD' , 'URL-ADD ', $client);
-					$client = str_replace('TEST' , 'GWC Ping ', $client);	break;
-				case 'TFLS': 
-					$client = str_replace('TFLS', '<a href="http://www.trustyfiles.com/" target="_blank">TrustyFiles</a> ', $client);	break;
-				case 'WURM': 
-					$client = str_replace('WURM', '<a href="http://kevogod.trillinux.org/" target="_blank">Wurm GWC Scanner</a> ', $client);
+			$known_clients = array(
+				'ACQL'=>array('Acqlite','http://acqlite.sourceforge.net/')	,
+				'ACQX'=>array('Acquisition','http://www.acquisitionx.com/')	,
+				'AGIO'=>array('Adagio','http://sourceforge.net/projects/agio')	,
+				'BAZK'=>array('Bazooka','http://www.bazookanetworks.com/')	,
+				'BCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache')	,
+				'BEAR'=>array('BearShare','http://en.wikipedia.org/wiki/BearShare')	,
+				'CANN'=>array('Cannon',false)	,
+				'CHTC'=>array('CheaterCache',false)	,
+				'COCO'=>array('CocoGnut','http://www.alpha-programming.co.uk/software/cocognut/')	,
+				'dianlei'=>array('Dianlei','http://www.dianlei.com/')	,
+				'FLOX'=>array('Flox','http://sourceforge.net/projects/flox/')	,
+				'FOXY'=>array('Foxy P2P','http://tw.gofoxy.net/')	,
+				'GCII'=>array('PHPGnuCacheII','http://gwcii.sourceforge.net/')	,
+				'GDNA'=>array('GnucDNA','http://www.gnucleus.com/GnucDNA/')	,
+				'GIFT'=>array('giFT','http://gift.sourceforge.net/')	,
+				'GNZL'=>array('Gnoozle',false)	,
+				'GNUC'=>array('Gnucleus','http://www.gnucleus.com/Gnucleus/')	,
+				'GNUT'=>array('Gnut','http://www.mrob.com/gnut/')	,
+				'GOLD'=>array('Ares Gold','http://www.aresgold.com/')	,
+				'GTKG'=>array('GTK Gnutella','http://gtk-gnutella.sourceforge.net/')	,
+				'GWCC'=>array('Cheater Cache',false)	,
+				'iswip'=>array('iSwipe','http://www.hillmanminx.net/iswipe/')	,
+				'JGWC'=>array('Jums Web Cache','http://www1.mager.org/GWebCache/')	,
+				'JTEL'=>array('JTella','http://jtella.sourceforge.net/')	,
+				'KIWI'=>array('Kiwi Alpha','http://www.kiwialpha.com/')	,
+				'LIME'=>array('LimeWire','http://limewire.com/')	,
+				'MESH'=>array('iMesh','http://en.wikipedia.org/wiki/IMesh')	,
+				'MLDK'=>array('MLDonkey','http://mldonkey.sourceforge.net/Main_Page')	,
+				'MMMM'=>array('Morpheus','http://www.morpheus.com/')	,
+				'MNAP'=>array('MyNapster','http://mynapster.sourceforge.net/')	,
+				'MRPH'=>array('Morpheus','http://www.morpheus.com/')	,
+				'MTLL'=>array('Mutella','http://mutella.sourceforge.net/')	,
+				'MUTE'=>array('Mute-Net','http://mute-net.sourceforge.net/')	,
+				'NOVA'=>array('Nova P2P','http://novap2p.sourceforge.net/')	,
+				'PEER'=>array('Peer Project','http://sourceforge.net/projects/peerproject/')	,
+				'PGII'=>array('Pocket G2',false)	,
+				'PHEX'=>array('Phex','http://www.phex.org/')	,
+				'PNTH'=>array('Panthera Project','http://pantheraproject.sourceforge.net/')	,
+				'QTEL'=>array('Qtella','http://qtella.sourceforge.net/')	, 
+				'RAZA'=>array('Shareaza','http://shareaza.sourceforge.net/')	,
+				'RAZB'=>array('Shareaza Beta','http://shareaza.sourceforge.net/')	,
+				'RAZL'=>array('ShareazaLite',false)	,
+				'RZCA'=>array('ShareazaPlus (Alpha)','http://shareazaplus.sourceforge.net/')	,
+				'RZCB'=>array('ShareazaPlus (Beta)','http://shareazaplus.sourceforge.net/')	,
+				'RZCC'=>array('ShareazaPlus','http://shareazaplus.sourceforge.net/')	,
+				'SKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/')	,
+				'SNOW'=>array('Frostwire','http://www.frostwire.com/')	,
+				'SWAP'=>array('Swapper','http://www.revolutionarystuff.com/swapper/')	,
+				'TESTBazooka'=>array('Bazooka GWC','http://www.bazookanetworks.com/'),
+				'TESTBCII'=>array('Beacon Cache II','http://sourceforge.net/projects/beaconcache'),
+				'TESTBCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache'),
+				'TESTCachechu'=>array('Cachechu','http://code.google.com/p/cachechu/'),
+				'TESTCrab-'=>array('GhostWhiteCrab','http://wiki.limewire.org/index.php?title=GhostWhiteCrab'),
+				'TESTPGDBScan'=>array('Jon Atkins GWC Scan','http://gcachescan.jonatkins.com/'),
+				'TESTSKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/'),
+				'TESTURL-ADD'=>array('URL-ADD',false),
+				'TEST'=>array('GWC Ping',false)	,
+				'TFLS'=>array('TrustyFiles','http://www.trustyfiles.com/')	,
+				'WURM'=>array('Wurm GWC Scanner','http://kevogod.trillinux.org/')
+			);
+			foreach ($known_clients as $known_client=>$details) {
+				if (strlen($client) >= strlen($known_client)) {
+					if ($known_client == substr($client , 0, strlen($known_client))) {
+						list($name, $url) = $details;
+						$client = str_replace($known_client, $name.' ', $client);
+						if ($url !== false) {	$client = '<a href="'.$url.'" target="_blank">'.$client.'</a>';	}
+						break;
+					}
+				}
 			}
 		}
 		return $client;
 	}
 	public function convert_pong($pong) {
 		$pong = htmlentities($pong);
-		switch (substr($pong, 0, 6)) {
-			case 'Cachec':
-				$pong = str_replace('Cachechu' , '<a href="http://code.google.com/p/cachechu/" target="_blank">Cachechu</a>', $pong);	break;
-			case 'GWebCa':
-				$pong = str_replace('GWebCache' , '<a href="http://www.gnucleus.com/gwebcache/" target="_blank">GWebCache</a>', $pong);	break;
-			case 'jumswe':
-				$pong = str_replace('jumswebcache' , '<a href="http://www1.mager.org/GWebCache/" target="_blank">jumswebcache</a>', $pong);	break;
-			case 'GhostW':
-				$pong = str_replace('GhostWhiteCrab/' , '<a href="http://wiki.limewire.org/index.php?title=GhostWhiteCrab" target="_blank">GhostWhiteCrab</a> ', $pong);	break;
-			case 'PHPGnu':
-				$pong = str_replace('PHPGnuCacheII' , '<a href="http://gwcii.sourceforge.net/" target="_blank">PHPGnuCacheII</a>', $pong);	break;
-			case 'Bazook':
-				$pong = str_replace('Bazooka' , '<a href="http://www.bazookanetworks.com" target="_blank">Bazooka</a>', $pong);	break;
-			case 'Skulls':
-				$pong = str_replace('Skulls' , '<a href="http://sourceforge.net/projects/skulls/" target="_blank">Skulls</a>', $pong);	break;
-			case 'Beacon':
-				(strpos($pong, 'II')) ? $pong = str_replace('Beacon Cache II' , '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache II</a>', $pong) : $pong = str_replace('Beacon Cache' , '<a href="http://sourceforge.net/projects/beaconcache" target="_blank">Beacon Cache</a>', $pong);	break;
+		if (strlen($pong) >= 1) {
+			$known_pongs = array(
+				'Cachechu'=>'http://code.google.com/p/cachechu/',
+				'GWebCache'=>'http://www.gnucleus.com/gwebcache/',
+				'jumswebcache'=>'http://www1.mager.org/GWebCache/',
+				'GhostWhiteCrab'=>'http://wiki.limewire.org/index.php?title=GhostWhiteCrab',
+				'PHPGnuCacheII'=>'http://gwcii.sourceforge.net/',
+				'Bazooka'=>'http://www.bazookanetworks.com/',
+				'Skulls'=>'http://sourceforge.net/projects/skulls/',
+				'Beacon Cache'=>'http://sourceforge.net/projects/beaconcache'
+			);
+			foreach ($known_pongs as $known_pong=>$url) {
+				if (strlen($pong) >= strlen($known_pong)) {
+					if ($known_pong == substr($pong , 0, strlen($known_pong))) {
+						$pong = '<a href="'.$url.'" target="_blank">'.$pong.'</a>';
+						break;
+					}
+				}
+			}
 		}
 		return $pong;
 	}
