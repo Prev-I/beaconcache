@@ -1585,7 +1585,7 @@ class web_front {
 		return $hour.':'.$minute.':'.$second;
 	}
 	public function convert_name($client) {
-		$client = (strlen($client) > 20) ? substr($client, 0, 20) : $client;
+		$client = (strlen($client) > 20) ? substr($client, 0, 20) : $client;	$matched = false;
 		if (strlen($client) >= 1) {
 			$client = htmlentities($client);
 			$known_clients = array(
@@ -1634,6 +1634,7 @@ class web_front {
 				'RZCA'=>array('ShareazaPlus (Alpha)','http://shareazaplus.sourceforge.net/')	,
 				'RZCB'=>array('ShareazaPlus (Beta)','http://shareazaplus.sourceforge.net/')	,
 				'RZCC'=>array('ShareazaPlus','http://shareazaplus.sourceforge.net/')	,
+				'Self-Add'=>array('Cache Retry System',false),
 				'SKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/')	,
 				'SNOW'=>array('Frostwire','http://www.frostwire.com/')	,
 				'SWAP'=>array('Swapper','http://www.revolutionarystuff.com/swapper/')	,
@@ -1645,7 +1646,6 @@ class web_front {
 				'TESTPGDBScan'=>array('Jon Atkins GWC Scan','http://gcachescan.jonatkins.com/'),
 				'TESTSKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/'),
 				'TESTURL-ADD'=>array('URL-ADD',false),
-				'TEST'=>array('GWC Ping',false)	,
 				'TFLS'=>array('TrustyFiles','http://www.trustyfiles.com/')	,
 				'WURM'=>array('Wurm GWC Scanner','http://kevogod.trillinux.org/')
 			);
@@ -1655,10 +1655,11 @@ class web_front {
 						list($name, $url) = $details;
 						$client = str_replace($known_client, $name.' ', $client);
 						if ($url !== false) {	$client = '<a href="'.$url.'" target="_blank">'.$client.'</a>';	}
-						break;
+						$matched = true; break;
 					}
 				}
 			}
+			if (!$matched) {	$client = str_replace($client, '<font color="#989898">Unknown( '.$client.' )</font>', $client);	}
 		}
 		return $client;
 	}
