@@ -747,7 +747,7 @@ class mysql_adv extends data_system {
 		}
 	}
 	function __destruct() {
-		//Only would be needed if connection was not persistent!
+		$this->connection->close();
 	}
 }
 class data_manage {
