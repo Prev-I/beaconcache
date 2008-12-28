@@ -10,7 +10,7 @@ class settings {
 	const DBA_ADDRESS = '';				//SQL server address.
 	const DBA_USERNAME = '';			//SQL server username.
 	const DBA_PASSWORD = '';			//SQL server password.
-	const DBA_NAME = '';				//SQL server database for Beacon.
+	const DBA_NAME = 'beacon';				//SQL server database for Beacon.
 //////END SQL Settings
 	const CACHE_ADDRESS = '';			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
 	const HOSTS_IN = 30;				//How many hosts to store.
@@ -401,11 +401,11 @@ class mysql extends data_system {
 	public $fallback;
 	private $connection;
 	function __construct($runtime) {
-		if (($this->connection = mysql_pconnect(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD)) === false) {
+		if (($this->connection = @mysql_pconnect(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD)) === false) {
 			$this->fallback = true;
 		}
 		else {
-			if (mysql_select_db(settings::DBA_NAME, $this->connection) !== false) {
+			if (@mysql_select_db(settings::DBA_NAME, $this->connection) !== false) {
 				parent::__construct($runtime);
 			}
 			else {
