@@ -594,7 +594,7 @@ class mysql_adv extends data_system {
 	private $connection;
 	function __construct($runtime) {
 		$this->connection = new mysqli(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD, settings::DBA_NAME);
-		($this->connection->error && $this->connection) ? $this->fallback = true : parent::__construct($runtime);
+		($this->connection->error || !$this->connection) ? $this->fallback = true : parent::__construct($runtime);
 	}
 	protected function clean($data) {
 		return $this->connection->real_escape_string($data);
@@ -615,7 +615,7 @@ class mysql_adv extends data_system {
 			$this->generate_table();
 		}
 		else {
-			while($row = $result->fetch_row) {
+			while($row = $result->fetch_row()) {
 				$contents[] = $row[0];
 			}
 		}
@@ -628,7 +628,7 @@ class mysql_adv extends data_system {
 				$this->generate_table();
 			}
 			else {
-				while($row = $result->fetch_row) {
+				while($row = $result->fetch_row()) {
 					$data[] = $row[0];
 				}
 			}
@@ -647,7 +647,7 @@ class mysql_adv extends data_system {
 				$this->generate_table();
 			}
 			else {
-				while($row = $result->fetch_row) {
+				while($row = $result->fetch_row()) {
 					$data[] = $row[0];
 				}
 			}
@@ -671,7 +671,7 @@ class mysql_adv extends data_system {
 			$this->generate_table();
 		}
 		else {
-			while($row = $result->fetch_row) {
+			while($row = $result->fetch_row()) {
 				$data[] = $row[0];
 			}
 		}
@@ -751,7 +751,7 @@ class mysql_adv extends data_system {
 			$this->generate_table();
 		}
 		else {
-			while($row = $result->fetch_row) {
+			while($row = $result->fetch_row()) {
 				$this->contents[] = $row[0];
 			}
 		}
