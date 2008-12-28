@@ -594,17 +594,11 @@ class mysql_adv extends data_system {
 	public $fallback;
 	private $connection;
 	function __construct($runtime) {
-		$this->connection = new mysqli(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_NAME, settings::DBA_PASSWORD);
-		if ($this->connection->connect_error) {
-			$this->fallback = true;
-		}
-		else {
-			parent::__construct($runtime);
-		}
+		$this->connection = new mysqli(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD, settings::DBA_NAME);
+		($this->connection->error) ? $this->fallback = true : parent::__construct($runtime);
 	}
 	protected function clean($data) {
-		$data = mysql_real_escape_string($data);
-		return $data;
+		return $this->connection->real_escape_string($data);
 	}
 	protected function generate_table() {
 		echo('ERROR: '.$this->connection->error."<br />\r\n");
