@@ -584,10 +584,9 @@ class mysql extends data_system {
 		}
 	}
 	function __destruct() {
-		//Only would be needed if connection was not persistent!
-		/*if (!mysql_close($this->connection)) {
+		if (!mysql_close($this->connection)) {
 			echo("ERROR: Failed to close the connection to the MySQL DBA\r\n");
-		}*/
+		}
 	}
 }
 class mysql_adv extends data_system {
@@ -595,7 +594,7 @@ class mysql_adv extends data_system {
 	private $connection;
 	function __construct($runtime) {
 		$this->connection = new mysqli(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD, settings::DBA_NAME);
-		($this->connection->error) ? $this->fallback = true : parent::__construct($runtime);
+		($this->connection->error && $this->connection) ? $this->fallback = true : parent::__construct($runtime);
 	}
 	protected function clean($data) {
 		return $this->connection->real_escape_string($data);
@@ -611,17 +610,27 @@ class mysql_adv extends data_system {
 		}
 	}
 	protected function grab() {
-		$contents = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+		$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
 		if ($this->connection->error) {
 			$this->generate_table();
+		}
+		else {
+			while($row = $result->fetch_row) {
+				$contents[] = $row[0];
+			}
 		}
 		return ((is_array($contents)) ? array_map('trim', $contents) : array());
 	}
 	protected function update_stats() {
 		if ($this->runtime->ID == 'stats_total_requests' || $this->runtime->ID == 'stats_total_updates') {
-			$data = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+			$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
 			if ($this->connection->error) {
 				$this->generate_table();
+			}
+			else {
+				while($row = $result->fetch_row) {
+					$data[] = $row[0];
+				}
 			}
 			if (empty($data)) {
 				$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".'1'."'".' )'.';');
@@ -633,9 +642,14 @@ class mysql_adv extends data_system {
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
 			$query = '';
-			$data = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+			$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
 			if ($this->connection->error) {
 				$this->generate_table();
+			}
+			else {
+				while($row = $result->fetch_row) {
+					$data[] = $row[0];
+				}
 			}
 			$this->connection->query('DELETE FROM '.$this->clean($this->name).';');
 			if (is_array($data)) {	
@@ -652,9 +666,14 @@ class mysql_adv extends data_system {
 	}
 	protected function bad_check($expire_horizon, $max_lines) {
 		$query = '';
-		$data = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+		$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
 		if ($this->connection->error) {
 			$this->generate_table();
+		}
+		else {
+			while($row = $result->fetch_row) {
+				$data[] = $row[0];
+			}
 		}
 		$refresh = false;
 		if (is_array($data)) {
@@ -727,9 +746,14 @@ class mysql_adv extends data_system {
 		$this->output = $contents;
 	}
 	protected function url_retry() {
-		$this->contents = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+		$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
 		if ($this->connection->error) {
 			$this->generate_table();
+		}
+		else {
+			while($row = $result->fetch_row) {
+				$this->contents[] = $row[0];
+			}
 		}
 		if (!empty($this->contents)) {
 			$contents_ = '';
