@@ -9,7 +9,7 @@ class env_detect {
 		if (isset($_SERVER)) {
 			(isset($_SERVER['SERVER_PORT'])) ? $this->env_variables['port'] = $_SERVER['SERVER_PORT'] : $this->env_variables['port'] = 80;
 			(isset($_SERVER['SERVER_NAME'])) ? $this->env_variables['server_name'] = $_SERVER['SERVER_NAME'] : ((isset($_SERVER['SERVER_HOST'])) ? $this->env_variables['server_name'] = $_SERVER['SERVER_HOST'] : die('ERROR: Server name not detected!'));
-			(isset($_SERVER['PHP_SELF'])) ? ($this->env_variables['url'] = $this->env_variables['server_name'].(($this->env_variables['port'] != 80) ? ':'.$this->env_variables['port'] : '').dirname($_SERVER['PHP_SELF'])) : die('ERROR: File directory reference not detected!');
+			(isset($_SERVER['PHP_SELF'])) ? ($this->env_variables['url'] = $this->env_variables['server_name'].(($this->env_variables['port'] != 80) ? ':'.$this->env_variables['port'] : '').dirname($_SERVER['PHP_SELF']).((dirname($_SERVER['PHP_SELF']) == '/') ? '' : '/')) : die('ERROR: File directory reference not detected!');
 		}
 		else {
 			die('ERROR: Environment variables missing!');
@@ -49,5 +49,5 @@ class env_detect {
 }
 $env_detection = new env_detect();
 header('HTTP/1.1 301 Moved Permanently');
-die(header('Location: http://'.$env_detection->convert_out_of_set_chars($env_detection->env_variables['url']).'/gwc.php'));
+die(header('Location: http://'.$env_detection->convert_out_of_set_chars($env_detection->env_variables['url']).'gwc.php'));
 ?>
