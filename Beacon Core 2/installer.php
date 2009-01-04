@@ -98,6 +98,11 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		</center>
 		<br />
 <?php
+//////Detecting GWC Address:
+	$port = (isset($_SERVER['SERVER_PORT'])) ? $_SERVER['SERVER_PORT'] : 80;
+	$server_name = (isset($_SERVER['SERVER_NAME'])) ? $_SERVER['SERVER_NAME'] : ((isset($_SERVER['SERVER_HOST'])) ?  $_SERVER['SERVER_HOST'] : '');
+	$url = (isset($_SERVER['PHP_SELF'])) ? 'http://'.($server_name.(($port != 80) ? ':'.$port : '').dirname($_SERVER['PHP_SELF']).((dirname($_SERVER['PHP_SELF']) == '/') ? '' : '/').'gwc.php') : '';
+////////////Settings:
 	$dba_ops = array(
 		'STORAGE' => 'flat',				//Storage system type - either 'mysql' or 'flat' (flat is just regular .dat files). 
 		'FOLDER' => 'beacon_data',				//Folder name for the GWC data.
@@ -109,7 +114,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 //////END SQL Settings
 	);
 	$reg_ops = array(
-		'CACHE_ADDRESS' => array('', "Your cache's address: "),			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
+		'CACHE_ADDRESS' => array($url, "Your cache's address: "),			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
 		'HOSTS_IN' => array(30, 'How many hosts to store: '),				//How many hosts to store.
 		'HOSTS_OUT' => array(25, 'How many hosts to output: '),				//How many hosts to output.
 		'URLS_IN' => array(100, 'How many URLs to store: '),					//How many URLs to store.
@@ -373,24 +378,40 @@ class installer {
 ?>
 					<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
 						<td class="cell1"><?php echo($name); ?></td>
-						<td class="cell3"><input type="text" name="<?php echo($key); ?>" value="<?php
-				if (!is_array($value)) {
-					echo($value);
-				}
-				elseif ($key == 'NET_SPEC1') {
-					$tt_try = false;
-					foreach ($value as $key_=>$value_) {
-						if (count($value) > 1 && $tt_try) {
-							echo(',');
-						}
-						echo($key_.'=>'.$value_);
-						$tt_try = true;
+						<td class="cell3">
+<?php
+				if (!is_bool($value)) {
+?>
+							<input type="text" name="<?php echo($key); ?>" value="<?php
+					if (!is_array($value)) {
+						echo($value);
 					}
+					elseif ($key == 'NET_SPEC1') {
+						$tt_try = false;
+						foreach ($value as $key_=>$value_) {
+							if (count($value) > 1 && $tt_try) {
+								echo(',');
+							}
+							echo($key_.'=>'.$value_);
+							$tt_try = true;
+						}
+					}
+					else {
+						echo(implode(',', $value));
+					}
+						?>">
+<?php
 				}
 				else {
-					echo(implode(',', $value));
+?>
+							<select name="<?php echo($key); ?>">
+								<option value="1"<?php if ($value) {	echo(' selected="selected"');	}?>>true</option>
+								<option value=""<?php if (!$value) {	echo(' selected="selected"');	}?>>false</option>
+							</select>
+<?php
 				}
-						?>"></td>
+?>
+						</td>
 					</tr>
 <?php
 			}
