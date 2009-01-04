@@ -163,7 +163,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'VENDOR_CODE_BAN' => array(array(	//Vendor code bans configured here,
 			'FOXY',		//Remove 'FOXY', when adding 'foxy' as a network...
 			'MESH',
-			'RAZA1'
+			'RAZA1',
+			'limewire'	//Fake client (A trojan trying to DDoS multiple caches) (Not the real limewire!!!)
 		), 'Vendor code bans: '),
 		'BANNED_URLS' => array(array(		//Used to ban bad URLs on a permanent basis...
 			'http://gwc.nickstallman.net/beta.php',
@@ -229,6 +230,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'MUTE'=>'mute'					//In order for mute support to be enabled, mute needs to be added to the $NETWORKS array and BLOCK_NO_USER_AGENT edited to false (to allow updates).
 		), 'Isolate certain spec1 clients to prevent network leakage: '),
 		'BAN_GDNA_CLONES' => array(array(	//Which vendor codes to block on GDNA clone-catch?
+			'BEAR',
 			'LIME',
 			'RAZA',
 			'RAZB',
