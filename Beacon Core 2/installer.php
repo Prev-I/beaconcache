@@ -98,51 +98,52 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		</center>
 		<br />
 <?php
-	$color_track = false;
-	$settings = array(
+	$dba_ops = array(
 		'STORAGE' => 'flat',				//Storage system type - either 'mysql' or 'flat' (flat is just regular .dat files). 
-		'FOLDER' => 'data',				//Folder name for the GWC data.
+		'FOLDER' => 'beacon_data',				//Folder name for the GWC data.
 //////If you're using SQL instead of flat-file:
 		'DBA_ADDRESS' => '',				//SQL server address.
 		'DBA_USERNAME' => '',			//SQL server username.
 		'DBA_PASSWORD' => '',			//SQL server password.
-		'DBA_NAME' => '',				//SQL server database for Beacon.
+		'DBA_NAME' => 'beacon',				//SQL server database for Beacon.
 //////END SQL Settings
-		'CACHE_ADDRESS' => '',			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
-		'HOSTS_IN' => 30,				//How many hosts to store.
-		'HOSTS_OUT' => 25,				//How many hosts to output.
-		'URLS_IN' => 100,					//How many URLs to store.
-		'URLS_OUT' => 25,				//How many URLs to output.
-		'BANNED_URLS_IN' => 100,			//How many temp. banned URLs to keep track of per network.
-		'ENABLE_V1' => true,				//Shall the cache accept GWC specification 1 requests?
-		'ENABLE_V2' => true,				//Shall the cache accept GWC specification 2 requests?
-		'SHUFFLE_HOSTS' => true,			//Shall the cache shuffle hosts on output?
-		'SHUFFLE_URLS' => true,			//Shall the cache shuffle URLs on output?
-		'EXPIRE_HOSTS' => 16,			//At how many hours shall a host expire?
-		'EXPIRE_URLS' => 24,				//At how many hours shall a URL expire?
-		'EXPIRE_BANNED_URLS' => 24,		//At how many hours shall a temp. banned URL expire?
-		'DEFAULT_NET' => 'gnutella',		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).
-		'FSOCKOPEN' => ((function_exists('fsockopen')) ? true : false),				//Can this cache use sockets?
-		'IP_ALT_CACHES' => false,		//Shall this cache accept IP addresses as URLs?
-		'NON_HTTP' => true,				//Can this cache connect on ports other than port 80 for sockets?
-		'RETRY_URLS' => true,			//Can the cache retry expired URLs?
-		'RETRY_BAD_URLS' => false,		//Can the cache retry expired bad URLs?
-		'TIMEOUT' => 20,					//Timeout for the sockets.
-		'WEB_FRONT' => true,				//Shall a web front be displayed?
-		'BLOCK_NO_USER_AGENT' => true,	//Shall the cache block clients with no user agent header from updating an IP?
-		'WEBFRONT_URL_ADDS' => true,		//Shall the cache accept URL adds through the web front?
-		'ENABLE_STATS' => true,			//Shall the cache keep track of statistics? (*Disabling it reduces the load by a lot!*)
-		'STATS_THROTTLE' => 1000,		//How many clients shall be kept track of at any one time in the stats?
-		'ADD_URL_TO_SHAREAZA' => true,	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
-		'UPDATE_SELF_TO_REMOTE' => true,	//Shall the cache update self-url to other GWCs?
-		'LOG_UPDATE_WARNINGS' => false,	//Shall the cache log update warnings generated in the update class?
-		'LOG_BAN_WARNINGS' => false,		//Shall the cache log ban warnings generated in the client check class?
-		'LOG_SPLIT_SIZE' => 256000,		//The size of a log file in bytes at which a new one is generated.
-		'NETWORKS' => array(			//Configure here to enable certain networks to bootstrap from this cache. (**Must be lower-case!**)
+	);
+	$reg_ops = array(
+		'CACHE_ADDRESS' => array('', "Your cache's address: "),			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
+		'HOSTS_IN' => array(30, 'How many hosts to store: '),				//How many hosts to store.
+		'HOSTS_OUT' => array(25, 'How many hosts to output: '),				//How many hosts to output.
+		'URLS_IN' => array(100, 'How many URLs to store: '),					//How many URLs to store.
+		'URLS_OUT' => array(25, 'How many URLs to output: '),				//How many URLs to output.
+		'BANNED_URLS_IN' => array(100, 'How many temp. banned URLs to keep track of per network: '),			//How many temp. banned URLs to keep track of per network.
+		'ENABLE_V1' => array(true, 'Shall the cache accept GWC specification 1 requests?: '),				//Shall the cache accept GWC specification 1 requests?
+		'ENABLE_V2' => array(true, 'Shall the cache accept GWC specification 2 requests?: '),				//Shall the cache accept GWC specification 2 requests?
+		'SHUFFLE_HOSTS' => array(true, 'Shall the cache shuffle hosts on output?: '),			//Shall the cache shuffle hosts on output?
+		'SHUFFLE_URLS' => array(true, 'Shall the cache shuffle URLs on output?: '),			//Shall the cache shuffle URLs on output?
+		'EXPIRE_HOSTS' => array(16, 'At how many hours shall a host expire?: '),			//At how many hours shall a host expire?
+		'EXPIRE_URLS' => array(24, 'At how many hours shall a URL expire?: ')				//At how many hours shall a URL expire?
+		'EXPIRE_BANNED_URLS' => array(24, 'At how many hours shall a temp. banned URL expire?: '),		//At how many hours shall a temp. banned URL expire?
+		'DEFAULT_NET' => array('gnutella', 'The defaulting network of this cache: '),		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).
+		'FSOCKOPEN' => array(((function_exists('fsockopen')) ? true : false), 'Can this cache use sockets?: '),				//Can this cache use sockets?
+		'IP_ALT_CACHES' => array(false, 'Shall this cache accept IP addresses as URLs?: '),		//Shall this cache accept IP addresses as URLs?
+		'NON_HTTP' => array(true, 'Can this cache connect on ports other than port 80 for sockets?: '),				//Can this cache connect on ports other than port 80 for sockets?
+		'RETRY_URLS' => array(true, 'Can the cache retry expired URLs?: '),			//Can the cache retry expired URLs?
+		'RETRY_BAD_URLS' => array(false, 'Can the cache retry expired bad URLs?: '),		//Can the cache retry expired bad URLs?
+		'TIMEOUT' => array(20, 'Timeout for the sockets: '),					//Timeout for the sockets.
+		'WEB_FRONT' => array(true, 'Shall a web front be displayed?: '),				//Shall a web front be displayed?
+		'BLOCK_NO_USER_AGENT' => array(true, '//Shall the cache block clients with no user agent header from updating an IP?: '),	//Shall the cache block clients with no user agent header from updating an IP?
+		'WEBFRONT_URL_ADDS' => array(true, 'Shall the cache accept URL adds through the web front?: '),		//Shall the cache accept URL adds through the web front?
+		'ENABLE_STATS' => array(true, 'Shall the cache keep track of statistics?: '),			//Shall the cache keep track of statistics? (*Disabling it reduces the load by a lot!*)
+		'STATS_THROTTLE' => array(1000, 'How many clients shall be kept track of at any one time in the stats?: '),		//How many clients shall be kept track of at any one time in the stats?
+		'ADD_URL_TO_SHAREAZA' => array(true, 'Add  side links to enter URLs in Shareaza automatically?: '),	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
+		'UPDATE_SELF_TO_REMOTE' => array(true, 'Shall the cache update self-url to other GWCs?: '),	//Shall the cache update self-url to other GWCs?
+		'LOG_UPDATE_WARNINGS' => array(false, 'Shall the cache log update warnings generated in the update class?: '),	//Shall the cache log update warnings generated in the update class?
+		'LOG_BAN_WARNINGS' => array(false, 'Shall the cache log ban warnings generated in the client check class?: '),		//Shall the cache log ban warnings generated in the client check class?
+		'LOG_SPLIT_SIZE' => array(256000, 'The size of a log file in bytes at which a new one is generated.: '),		//The size of a log file in bytes at which a new one is generated.
+		'NETWORKS' => array(array(			//Configure here to enable certain networks to bootstrap from this cache. (**Must be lower-case!**)
 			'gnutella',
 			'gnutella2'
-		),
-		'BANNED' => array(				//Banned IPs configured here.
+		), 'Networks to enable: '),
+		'BANNED' => array(array(				//Banned IPs configured here.
 			'38.107.160',
 			'38.107.161',
 			'38.107.162',
@@ -153,13 +154,13 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'72.172.90',
 			'72.172.91',
 			'129.47.128'
-		),
-		'VENDOR_CODE_BAN' => array(	//Vendor code bans configured here,
+		), 'Banned IP addresses: '),
+		'VENDOR_CODE_BAN' => array(array(	//Vendor code bans configured here,
 			'FOXY',		//Remove 'FOXY', when adding 'foxy' as a network...
 			'MESH',
 			'RAZA1'
-		),
-		'BANNED_URLS' => array(		//Used to ban bad URLs on a permanent basis...
+		), 'Vendor code bans: '),
+		'BANNED_URLS' => array(array(		//Used to ban bad URLs on a permanent basis...
 			'http://gwc.nickstallman.net/beta.php',
 			'http://websamba.com/doscache/',
 			'http://borednow.net/gwebcache/gcache.asp',
@@ -194,8 +195,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'http://gwc.nickstallman.net/',
 			'http://gwc1.nickstallman.net/',
 			'http://gwc2.nickstallman.net/'
-		),
-		'USER_AGENT_BAN' => array(		//User agent bans configured here,
+		), 'Ban which URL addresses permanently?: '),
+		'USER_AGENT_BAN' => array(array(		//User agent bans configured here,
 			'Etomi',
 			'360Share',
 			'Shareaza PRO',
@@ -209,8 +210,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'K-Lite Pro',
 			'Fastload.TV',
 			'Gnutella Turbo'
-		),
-		'BROWSER_DETECT' => array(		//Browser detection for IP banning configured here,
+		), 'User-Agent bans: '),
+		'BROWSER_DETECT' => array(array(		//Browser detection for IP banning configured here,
 			'opera',
 			'MSIE',
 			'gecko',
@@ -218,23 +219,143 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'firefox',
 			'infopath',
 			'mozilla'
-		),
-		'NET_SPEC1' => array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>>Network)
+		), 'Browser detection for IP banning: '),
+		'NET_SPEC1' => array(array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>>Network)
 			'MUTE'=>'mute'					//In order for mute support to be enabled, mute needs to be added to the $NETWORKS array and BLOCK_NO_USER_AGENT edited to false (to allow updates).
-		),
-		'BAN_GDNA_CLONES' => array(	//Which vendor codes to block on GDNA clone-catch...
+		), 'Isolate certain spec1 clients to prevent network leakage: '),
+		'BAN_GDNA_CLONES' => array(array(	//Which vendor codes to block on GDNA clone-catch?
 			'LIME',
 			'RAZA',
 			'RAZB',
 			'RZCB'
-		),
-		'IP_EXCEPTION' => array(
+		), 'Which vendor codes to block on GDNA clone-catch?: '),
+		'IP_EXCEPTION' => array(array(	//Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?
 			'mute'
-		)
+		), 'Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?: ')
 	);
-	if (empty($_POST)) {
+class installer {
+	private $dba_ops;
+	private $reg_ops;
+	private $color_track;
+	private $data;
+	function __construct($dba_ops, $reg_ops) {
+		$this->reg_ops = $reg_ops;
+		$this->dba_ops = $dba_ops;
+		$this->color_track = false;
+		$Setup_Page = (!isset($_POST['page'])) ? $_POST['page'] : false;
+		switch ($Setup_Page) {
+			case '1':
+				$this->dba_options();
+				break;
+			case '2':
+				$this->other_options();
+				break;
+			case '3':
+				$this->display_result();
+				break;
+			case false:
+			default:
+				$this->select_dba();
+				break;
+		}
+	}
+	private select_dba() {
 ?>
-		<form method="post" action="">
+	<form method="post" action="?page=1">
+		<center>
+			<table class="data_table">
+				<tr>
+					<td class="table_top_cell" colspan="2">
+						Welcome! Let's begin to install Beacon Cache II!
+					</td>
+				</tr>
+				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
+					<td class="cell1">
+						Select database type:
+					</td>
+					<td class="cell3">
+						<select name="STORAGE">
+							<option value="flat">flat-file (stable)</option>
+							<option value="mysql">mysql (beta)</option>
+							<option value="mysqli">mysqli (beta)</option>
+						</select>
+					</td>
+				</tr>
+			</table>
+		</center>
+		<center><input type="submit" value="Next" /></center>
+	</form>
+<?php
+	}
+	private dba_options() {
+		if (!isset($_POST['STORAGE'])) {
+			$this->select_dba();
+		}
+		else {
+?>
+	<form method="post" action="?page=2">
+		<center>
+			<table class="data_table">
+				<tr>
+					<td class="table_top_cell" colspan="2">
+						Welcome! Let's begin to install Beacon Cache II!
+					</td>
+				</tr>
+<?php
+			if ($_POST['STORAGE'] == 'flat') {
+?>
+				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
+					<td class="cell1">Folder for data storage:</td>
+					<td class="cell3">
+						<input type="text" value="<?php echo($this->dba_ops['FOLDER']); ?>" />
+						<input type="hidden" name="DBA_ADDRESS" value="<?php echo($this->dba_ops['DBA_ADDRESS']); ?>" />
+						<input type="hidden" name="DBA_USERNAME" value="<?php echo($this->dba_ops['DBA_USERNAME']); ?>" />
+						<input type="hidden" name="DBA_PASSWORD" value="<?php echo($this->dba_ops['DBA_PASSWORD']); ?>" />
+						<input type="hidden" name="DBA_NAME" value="<?php echo($this->dba_ops['DBA_NAME']); ?>" />
+					</td>
+				</tr>
+<?php
+			}
+			else {
+		
+?>
+				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
+					<td class="cell1">Database Address:</td>
+					<td class="cell3">
+						<input type="hidden" name="FOLDER" value="<?php echo($this->dba_ops['FOLDER']); ?>" />
+						<input type="text" name="DBA_ADDRESS" value="<?php echo($this->dba_ops['DBA_ADDRESS']); ?>" />
+					</td>
+				</tr>
+				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
+					<td class="cell1">Database Username:</td>
+					<td class="cell3"><input type="text" name="DBA_USERNAME" value="<?php echo($this->dba_ops['DBA_USERNAME']); ?>" /></td>
+				</tr>
+				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
+					<td class="cell1">Database Password:</td>
+					<td class="cell3"><input type="text" name="DBA_PASSWORD" value="<?php echo($this->dba_ops['DBA_PASSWORD']); ?>" /></td>
+				</tr>
+				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
+					<td class="cell1">Database Name:</td>
+					<td class="cell3"><input type="text" name="DBA_NAME" value="<?php echo($this->dba_ops['DBA_NAME']); ?>" /></td>
+				</tr>
+<?php
+			}
+?>
+			</table>
+		</center>
+		<center><input type="submit" value="Next" /></center>
+		<input type="hidden" name="STORAGE" value="<?php echo($_POST['STORAGE']); ?>" />
+	</form>
+<?php
+		}
+	}
+	private function other_options() {
+		if (!isset($_POST['STORAGE']) || !isset($_POST['FOLDER']) || !isset($_POST['DBA_ADDRESS']) || !isset($_POST['DBA_USERNAME']) || !isset($_POST['DBA_PASSWORD']) || !isset($_POST['DBA_NAME'])) {
+			$this->select_dba();
+		}
+		else {
+?>
+		<form method="post" action="?page=3">
 			<center>
 				<table class="data_table">
 					<tr>
@@ -243,31 +364,32 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 						</td>
 					</tr>
 <?php
-		foreach ($settings as $key=>$value) {
+			foreach ($this->reg_ops as $key=>$val) {
+				list($value, $name) = $val;
 ?>
-					<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
-						<td class="cell1"><?php echo($key); ?></td>
+					<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
+						<td class="cell1"><?php echo($name); ?></td>
 						<td class="cell3"><input type="text" name="<?php echo($key); ?>" value="<?php
-							if (!is_array($value)) {
-								echo($value);
-							}
-							elseif ($key == 'NET_SPEC1') {
-								$tt_try = false;
-								foreach ($value as $key_=>$value_) {
-									if (count($value) > 1 && $tt_try) {
-										echo(',');
-									}
-									echo($key_.'=>'.$value_);
-									$tt_try = true;
-								}
-							}
-							else {
-								echo(implode(',', $value));
-							}
+				if (!is_array($value)) {
+					echo($value);
+				}
+				elseif ($key == 'NET_SPEC1') {
+					$tt_try = false;
+					foreach ($value as $key_=>$value_) {
+						if (count($value) > 1 && $tt_try) {
+							echo(',');
+						}
+						echo($key_.'=>'.$value_);
+						$tt_try = true;
+					}
+				}
+				else {
+					echo(implode(',', $value));
+				}
 						?>"></td>
 					</tr>
 <?php
-		}
+			}
 ?>
 				</table>
 			</center>
@@ -275,9 +397,20 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			<center><input type="submit" value="Save Settings" /></center>
 		</form>
 <?php
+		}
 	}
-	else {
-		$_POST = array_map('trim', $_POST);
+	private function display_result() {
+		if (!isset($_POST['STORAGE']) || !isset($_POST['FOLDER']) || !isset($_POST['DBA_ADDRESS']) || !isset($_POST['DBA_USERNAME']) || !isset($_POST['DBA_PASSWORD']) || !isset($_POST['DBA_NAME'])
+		|| !isset($_POST['CACHE_ADDRESS']) || !isset($_POST['HOSTS_IN']) || !isset($_POST['HOSTS_OUT']) || !isset($_POST['URLS_IN']) || !isset($_POST['URLS_OUT']) || !isset($_POST['BANNED_URLS_IN']) || !isset($_POST['ENABLE_V1'])
+		|| !isset($_POST['ENABLE_V2']) || !isset($_POST['SHUFFLE_HOSTS']) || !isset($_POST['SHUFFLE_URLS']) || !isset($_POST['EXPIRE_HOSTS']) || !isset($_POST['EXPIRE_URLS']) || !isset($_POST['EXPIRE_BANNED_URLS']) || !isset($_POST['DEFAULT_NET']) || !isset($_POST['FSOCKOPEN'])
+		|| !isset($_POST['IP_ALT_CACHES']) || !isset($_POST['NON_HTTP']) || !isset($_POST['RETRY_URLS']) || !isset($_POST['RETRY_BAD_URLS']) || !isset($_POST['TIMEOUT']) || !isset($_POST['WEB_FRONT'])
+		|| !isset($_POST['BLOCK_NO_USER_AGENT']) || !isset($_POST['WEBFRONT_URL_ADDS']) || !isset($_POST['ENABLE_STATS']) || !isset($_POST['STATS_THROTTLE']) || !isset($_POST['ADD_URL_TO_SHAREAZA']) || !isset($_POST['UPDATE_SELF_TO_REMOTE'])
+		|| !isset($_POST['LOG_UPDATE_WARNINGS']) || !isset($_POST['LOG_BAN_WARNINGS']) || !isset($_POST['LOG_SPLIT_SIZE']) || !isset($_POST['NETWORKS']) || !isset($_POST['BANNED']) || !isset($_POST['VENDOR_CODE_BAN']) || !isset($_POST['BANNED_URLS'])
+		|| !isset($_POST['USER_AGENT_BAN']) || !isset($_POST['BROWSER_DETECT']) || !isset($_POST['NET_SPEC1']) || !isset($_POST['BAN_GDNA_CLONES']) || !isset($_POST['IP_EXCEPTION'])) {
+			$this->select_dba();
+		}
+		else {
+			$_POST = array_map('trim', $_POST);
 ?>
 		<center>
 			<table class="data_table">
@@ -287,18 +420,18 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					</td>
 				</tr>
 <?php
-		foreach ($_POST as $key=>$value) {
+			foreach ($_POST as $key=>$value) {
 ?>
-				<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
+				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
 					<td class="cell1"><?php echo($key); ?></td>
 					<td class="cell3 colorific"><?php
-							if (strpos($value, ',')) {	$value = explode(',', $value);	}
-							if (!is_array($value)) {
-								echo($value);
-							}
-							else {
-								echo(implode(', <br />', $value));
-							}
+				if (strpos($value, ',')) {	$value = explode(',', $value);	}
+					if (!is_array($value)) {
+						echo($value);
+					}
+					else {
+						echo(implode(', <br />', $value));
+					}
 						?></td>
 				</tr>
 <?php
@@ -372,28 +505,30 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		</center>
 		<script type="text/javascript">
 <?php
-		if (file_exists('part.txt')) {
-			$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.0 Beta';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
-			$data .= $final_data;
-			$data .= file_get_contents('part.txt');
-			$file = fopen('gwc.php', 'wb');
-			fwrite($file, $data);
-			fclose($file);
-			unlink('part.txt');
+			if (file_exists('part.txt')) {
+				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.1';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
+				$data .= $final_data;
+				$data .= file_get_contents('part.txt');
+				$file = fopen('gwc.php', 'wb');
+				fwrite($file, $data);
+				fclose($file);
+				unlink('part.txt');
 ?>
 			alert("Please delete this file, thank you.");
 <?php
-		}
-		else {
+			}
+			else {
 ?>
 			alert("The installer has already been run!");
 <?php
-		}
+			}
 ?>
 			var t=setTimeout("pop_to_main()", 5000);
 		</script>
 <?php
+		}
 	}
+}
 ?>
 	</body>
 </html>
