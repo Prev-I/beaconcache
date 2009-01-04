@@ -120,7 +120,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'SHUFFLE_HOSTS' => array(true, 'Shall the cache shuffle hosts on output?: '),			//Shall the cache shuffle hosts on output?
 		'SHUFFLE_URLS' => array(true, 'Shall the cache shuffle URLs on output?: '),			//Shall the cache shuffle URLs on output?
 		'EXPIRE_HOSTS' => array(16, 'At how many hours shall a host expire?: '),			//At how many hours shall a host expire?
-		'EXPIRE_URLS' => array(24, 'At how many hours shall a URL expire?: ')				//At how many hours shall a URL expire?
+		'EXPIRE_URLS' => array(24, 'At how many hours shall a URL expire?: '),				//At how many hours shall a URL expire?
 		'EXPIRE_BANNED_URLS' => array(24, 'At how many hours shall a temp. banned URL expire?: '),		//At how many hours shall a temp. banned URL expire?
 		'DEFAULT_NET' => array('gnutella', 'The defaulting network of this cache: '),		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).
 		'FSOCKOPEN' => array(((function_exists('fsockopen')) ? true : false), 'Can this cache use sockets?: '),				//Can this cache use sockets?
@@ -130,7 +130,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'RETRY_BAD_URLS' => array(false, 'Can the cache retry expired bad URLs?: '),		//Can the cache retry expired bad URLs?
 		'TIMEOUT' => array(20, 'Timeout for the sockets: '),					//Timeout for the sockets.
 		'WEB_FRONT' => array(true, 'Shall a web front be displayed?: '),				//Shall a web front be displayed?
-		'BLOCK_NO_USER_AGENT' => array(true, '//Shall the cache block clients with no user agent header from updating an IP?: '),	//Shall the cache block clients with no user agent header from updating an IP?
+		'BLOCK_NO_USER_AGENT' => array(true, 'Shall the cache block clients with no user agent header from updating an IP?: '),	//Shall the cache block clients with no user agent header from updating an IP?
 		'WEBFRONT_URL_ADDS' => array(true, 'Shall the cache accept URL adds through the web front?: '),		//Shall the cache accept URL adds through the web front?
 		'ENABLE_STATS' => array(true, 'Shall the cache keep track of statistics?: '),			//Shall the cache keep track of statistics? (*Disabling it reduces the load by a lot!*)
 		'STATS_THROTTLE' => array(1000, 'How many clients shall be kept track of at any one time in the stats?: '),		//How many clients shall be kept track of at any one time in the stats?
@@ -242,7 +242,7 @@ class installer {
 		$this->reg_ops = $reg_ops;
 		$this->dba_ops = $dba_ops;
 		$this->color_track = false;
-		$Setup_Page = (!isset($_POST['page'])) ? $_POST['page'] : false;
+		$Setup_Page = (isset($_GET['page'])) ? $_GET['page'] : false;
 		switch ($Setup_Page) {
 			case '1':
 				$this->dba_options();
@@ -253,13 +253,11 @@ class installer {
 			case '3':
 				$this->display_result();
 				break;
-			case false:
 			default:
 				$this->select_dba();
-				break;
 		}
 	}
-	private select_dba() {
+	private function select_dba() {
 ?>
 	<form method="post" action="?page=1">
 		<center>
@@ -287,7 +285,7 @@ class installer {
 	</form>
 <?php
 	}
-	private dba_options() {
+	private function dba_options() {
 		if (!isset($_POST['STORAGE'])) {
 			$this->select_dba();
 		}
@@ -307,7 +305,7 @@ class installer {
 				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
 					<td class="cell1">Folder for data storage:</td>
 					<td class="cell3">
-						<input type="text" value="<?php echo($this->dba_ops['FOLDER']); ?>" />
+						<input type="text" name="FOLDER" value="<?php echo($this->dba_ops['FOLDER']); ?>" />
 						<input type="hidden" name="DBA_ADDRESS" value="<?php echo($this->dba_ops['DBA_ADDRESS']); ?>" />
 						<input type="hidden" name="DBA_USERNAME" value="<?php echo($this->dba_ops['DBA_USERNAME']); ?>" />
 						<input type="hidden" name="DBA_PASSWORD" value="<?php echo($this->dba_ops['DBA_PASSWORD']); ?>" />
@@ -343,8 +341,8 @@ class installer {
 ?>
 			</table>
 		</center>
-		<center><input type="submit" value="Next" /></center>
 		<input type="hidden" name="STORAGE" value="<?php echo($_POST['STORAGE']); ?>" />
+		<center><input type="submit" value="Next" /></center>
 	</form>
 <?php
 		}
@@ -361,6 +359,12 @@ class installer {
 					<tr>
 						<td class="table_top_cell" colspan="2">
 							Welcome! Let's begin to install Beacon Cache II!
+							<input type="hidden" name="STORAGE" value="<?php echo($_POST['STORAGE']); ?>" />
+							<input type="hidden" name="FOLDER" value="<?php echo($_POST['FOLDER']); ?>" />
+							<input type="hidden" name="DBA_ADDRESS" value="<?php echo($_POST['DBA_ADDRESS']); ?>" />
+							<input type="hidden" name="DBA_USERNAME" value="<?php echo($_POST['DBA_USERNAME']); ?>" />
+							<input type="hidden" name="DBA_PASSWORD" value="<?php echo($_POST['DBA_PASSWORD']); ?>" />
+							<input type="hidden" name="DBA_NAME" value="<?php echo($_POST['DBA_NAME']); ?>" />
 						</td>
 					</tr>
 <?php
@@ -529,6 +533,7 @@ class installer {
 		}
 	}
 }
+$install = new installer($dba_ops, $reg_ops);
 ?>
 	</body>
 </html>
