@@ -21,7 +21,8 @@ You need to seed your cache to other caches available for it to be known!
 List Of The Settings:
 	STORAGE
 		- What storage method should be used?
-		- only 'flat' is supported for now.
+		- 'flat', 'mysql', or 'mysqli'
+		- 'flat' is recommended.
 		- format: text
 	FOLDER
 		- Folder name for the GWC data.
