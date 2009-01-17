@@ -61,7 +61,7 @@ class settings {
 	public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here,
 		'FOXY',		//Remove 'FOXY', when adding 'foxy' as a network...
 		'MESH',
-		'RAZA1',
+		'RAZA1.0',
 		'BEAR6',
 		'limewire'	//Fake client (A trojan trying to DDoS multiple caches) (Not the real limewire!!!)
 	);
