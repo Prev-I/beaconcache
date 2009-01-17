@@ -62,6 +62,7 @@ class settings {
 		'FOXY',		//Remove 'FOXY', when adding 'foxy' as a network...
 		'MESH',
 		'RAZA1',
+		'BEAR6',
 		'limewire'	//Fake client (A trojan trying to DDoS multiple caches) (Not the real limewire!!!)
 	);
 	public $BANNED_URLS = array(		//Used to ban bad URLs on a permanent basis...
@@ -113,7 +114,8 @@ class settings {
 		'Bearshare Music',
 		'K-Lite Pro',
 		'Fastload.TV',
-		'Gnutella Turbo'
+		'Gnutella Turbo',
+		'Trilix'
 	);
 	public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here,
 		'opera',

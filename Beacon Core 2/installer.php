@@ -164,6 +164,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'FOXY',		//Remove 'FOXY', when adding 'foxy' as a network...
 			'MESH',
 			'RAZA1',
+			'BEAR6',
 			'limewire'	//Fake client (A trojan trying to DDoS multiple caches) (Not the real limewire!!!)
 		), 'Vendor code bans: '),
 		'BANNED_URLS' => array(array(		//Used to ban bad URLs on a permanent basis...
@@ -215,7 +216,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'Bearshare Music',
 			'K-Lite Pro',
 			'Fastload.TV',
-			'Gnutella Turbo'
+			'Gnutella Turbo',
+			'Trilix'
 		), 'User-Agent bans: '),
 		'BROWSER_DETECT' => array(array(		//Browser detection for IP banning configured here,
 			'opera',
