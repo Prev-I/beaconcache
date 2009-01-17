@@ -286,11 +286,15 @@ class files extends data_system {
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
 			$data = file($this->file);	$data2 = '';
-			ftruncate($file, 0);
-			while (count($data) >= settings::STATS_THROTTLE) {
-				array_shift($data);
+			if (!empty($data)) {
+				if (count($data) >= (settings::STATS_THROTTLE * 100)) {
+					ftruncate($file, 0);
+					while (count($data) >= settings::STATS_THROTTLE) {
+						array_shift($data);
+					}
+					foreach ($data as $data_) {	$data2 .= trim($data_)."\r\n";	}
+				}
 			}
-			foreach ($data as $data_) {	$data2 .= trim($data_)."\r\n";	}
 			fwrite($file, ((!empty($data2)) ? $data2 : '').$this->runtime->runtime->gwc_variables['client'].
 			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '')."\r\n");
 		}
@@ -479,10 +483,20 @@ class mysql extends data_system {
 			else {
 				$this->generate_table();
 			}
-			$link = mysql_query('DELETE FROM '.$this->clean($this->name).';', $this->connection);
 			if (is_array($data)) {	
-				while (count($data) >= settings::STATS_THROTTLE) {	array_shift($data);	}
-				foreach ($data as $data_) {	mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$data_."'".' );', $this->connection);	}
+				$link = mysql_query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).';', $this->connection);
+				if ($link !== false) {
+					while($cont = mysql_fetch_row($link)) {
+						$count[] = $cont[0];
+					}
+					if (isset($count)) {
+						if ($count[0] > (settings::STATS_THROTTLE * 1000)) {
+							$link = mysql_query('DELETE FROM '.$this->clean($this->name).';', $this->connection);
+							while (count($data) >= settings::STATS_THROTTLE) {	array_shift($data);	}
+							foreach ($data as $data_) {	mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$data_."'".' );', $this->connection);	}
+						}
+					}
+				}
 			}
 			$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$this->clean($this->runtime->runtime->gwc_variables['client'].
 			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : ''))."'".' );', $this->connection);
@@ -656,10 +670,23 @@ class mysql_adv extends data_system {
 					$data[] = $row[0];
 				}
 			}
-			$this->connection->query('DELETE FROM '.$this->clean($this->name).';');
 			if (is_array($data)) {	
-				while (count($data) >= settings::STATS_THROTTLE) {	array_shift($data);	}
-				foreach ($data as $data_) {	$query .= 'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$data_."'".' ); ';	}
+				$result = $this->connection->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).';');
+				if ($this->connection->error) {
+					$this->generate_table();
+				}
+				else {
+					while($row = $result->fetch_row()) {
+						$count[] = $row[0];
+					}
+					if (isset($count)) {
+						if ($count[0] > (settings::STATS_THROTTLE * 1000)) {
+							$this->connection->query('DELETE FROM '.$this->clean($this->name).';');
+							while (count($data) >= settings::STATS_THROTTLE) {	array_shift($data);	}
+							foreach ($data as $data_) {	$query .= 'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$data_."'".' ); ';	}
+						}
+					}
+				}
 			}
 			$this->connection->multi_query($query.'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$this->clean($this->runtime->runtime->gwc_variables['client'].
 			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : ''))."'".' );');
@@ -2187,6 +2214,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				if (!empty($stats_cli->data->contents)) {
 					foreach ($stats_cli->data->contents as $client_vend) {
 						(!isset($client_count[$client_vend])) ? $client_count[$client_vend] = 1 : $client_count[$client_vend]++;
+						if (($count_grand_total + 1) == settings::STATS_THROTTLE) {
+							array_shift($client_count);
+							$count_grand_total--;
+						}
 						$count_grand_total++;
 					}
 				}
