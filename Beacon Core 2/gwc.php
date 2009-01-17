@@ -517,7 +517,6 @@ class mysql extends data_system {
 			foreach ($data as $per_line) {
 				if (strpos($per_line, '|') === false) {	$refresh = true; continue;	}
 				$time = $host = false;
-				$per_line = trim($per_line);
 				list($host, $time) = explode('|', $per_line);
 				if ($host) {
 					if ($this->runtime->ID == 'ip') {
@@ -544,7 +543,7 @@ class mysql extends data_system {
 					else {	$refresh = true; continue;	}
 				}
 				else {	$refresh = true; continue;	}
-				(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[] = $per_line."\r\n" : $refresh = true) : $contents[] = $per_line."\r\n";
+				(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[] = $per_line : $refresh = true) : $contents[] = $per_line;
 				$host_hold[] = $host2;
 			}
 		}
@@ -708,7 +707,6 @@ class mysql_adv extends data_system {
 			foreach ($data as $per_line) {
 				if (strpos($per_line, '|') === false) {	$refresh = true; continue;	}
 				$time = $host = false;
-				$per_line = trim($per_line);
 				list($host, $time) = explode('|', $per_line);
 				if ($host) {
 					if ($this->runtime->ID == 'ip') {
@@ -735,7 +733,7 @@ class mysql_adv extends data_system {
 					else {	$refresh = true; continue;	}
 				}
 				else {	$refresh = true; continue;	}
-				(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[] = $per_line."\r\n" : $refresh = true) : $contents[] = $per_line."\r\n";
+				(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[] = $per_line : $refresh = true) : $contents[] = $per_line;
 				$host_hold[] = $host2;
 			}
 		}
