@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.2.1';
+	const CACHE_VERSION = '0.2.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -2209,16 +2209,23 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					</td>
 				</tr>
 <?php
-				$count_grand_total = 0;	$this->no_net = true;
+				$count_grand_total_ = $count_grand_total = 0;	$this->no_net = true;
 				$stats_cli = new data_manage($this, 'down', 'stats_client');
 				if (!empty($stats_cli->data->contents)) {
-					foreach ($stats_cli->data->contents as $client_vend) {
-						(!isset($client_count[$client_vend])) ? $client_count[$client_vend] = 1 : $client_count[$client_vend]++;
-						if (($count_grand_total + 1) == settings::STATS_THROTTLE) {
-							array_shift($client_count);
-							$count_grand_total--;
+					foreach ($stats_cli->data->contents as $client_control_) {
+						$client_control__[] = $client_control_;
+						if ($count_grand_total_ == settings::STATS_THROTTLE) {
+							array_shift($client_control__);
 						}
-						$count_grand_total++;
+						else {
+							$count_grand_total_++;
+						}
+					}
+					if (!empty($client_control__)) {
+						foreach ($client_control__ as $client_vend) {
+							(!isset($client_count[$client_vend])) ? $client_count[$client_vend] = 1 : $client_count[$client_vend]++;
+							$count_grand_total++;
+						}
 					}
 				}
 				if (!empty($client_count)) {

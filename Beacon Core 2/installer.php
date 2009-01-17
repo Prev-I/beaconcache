@@ -285,8 +285,8 @@ class installer {
 					<td class="cell3">
 						<select name="STORAGE">
 							<option value="flat">flat-file (stable)</option>
-							<option value="mysql">mysql (beta)</option>
-							<option value="mysqli">mysqli (beta)</option>
+							<option value="mysql">mysql (stable)</option>
+							<option value="mysqli">mysqli (stable)</option>
 						</select>
 					</td>
 				</tr>
@@ -537,7 +537,7 @@ class installer {
 		<script type="text/javascript">
 <?php
 			if (file_exists('part.txt')) {
-				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.1';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
+				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.2';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 				$data .= $final_data;
 				$data .= file_get_contents('part.txt');
 				$file = fopen('gwc.php', 'wb');
