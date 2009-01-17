@@ -286,15 +286,11 @@ class files extends data_system {
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
 			$data = file($this->file);	$data2 = '';
-			if (!empty($data)) {
-				if (count($data) >= (settings::STATS_THROTTLE * 100)) {
-					ftruncate($file, 0);
-					while (count($data) >= settings::STATS_THROTTLE) {
-						array_shift($data);
-					}
-					foreach ($data as $data_) {	$data2 .= trim($data_)."\r\n";	}
-				}
+			ftruncate($file, 0);
+			while (count($data) >= settings::STATS_THROTTLE) {
+				array_shift($data);
 			}
+			foreach ($data as $data_) {	$data2 .= trim($data_)."\r\n";	}
 			fwrite($file, ((!empty($data2)) ? $data2 : '').$this->runtime->runtime->gwc_variables['client'].
 			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '')."\r\n");
 		}
