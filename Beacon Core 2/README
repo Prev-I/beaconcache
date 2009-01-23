@@ -7,6 +7,20 @@ How to Install / Configure automatically
 		- gwc.php will be created and will be the web application's file.
 		- Delete installer.php when you're done, as it's not needed anymore after the install.
 --------------------------------------
+For MySQL Users:
+	- MySQL 5+ server recommended.
+	- Have not tested on MySQL 4.X system, but it could work when 'mysql' (not 'mysqli') is used.
+	- Please create the database for the cache in the dba server with the name specified at install.
+	- Tables are generated automatically for you.
+		- If you see initial ERROR lnes, these are normal (Should disappear after inital browsing of the web front).
+			- These error lines are table creation after 'not found' type instance.
+	- Persistent DBA Connection
+		- Only the 'mysql' option has such (Option appears to have lost support in mysqli).
+			- Useful to prevent too many connections being opened at once.
+			- Though 'mysql' uses more archaic MySQL dba handling (So attempt 'mysqli' if you can).
+		- If you're using 'mysqli', then try to raise the max. connections limit if you can.
+			- Should not be a problem in 'mysqli' unless serious load is inbound into Beacon Cache.
+--------------------------------------
 How To Configure manually at install / after install:
 	- You must configure the settings within the gwc.php file
 		- within the settings class
