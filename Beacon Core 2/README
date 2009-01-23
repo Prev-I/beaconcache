@@ -12,7 +12,7 @@ For MySQL Users:
 	- Have not tested on MySQL 4.X system, but it could work when 'mysql' (not 'mysqli') is used.
 	- Please create the database for the cache in the dba server with the name specified at install.
 	- Tables are generated automatically for you.
-		- If you see initial ERROR lnes, these are normal (Should disappear after inital browsing of the web front).
+		- If you see initial ERROR lnes, these are normal (Should disappear after initial browsing of the web front).
 			- These error lines are table creation after 'not found' type instance.
 	- Persistent DBA Connection
 		- Only the 'mysql' option has such (Option appears to have lost support in mysqli).
