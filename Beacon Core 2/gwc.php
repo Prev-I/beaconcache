@@ -1777,6 +1777,7 @@ class web_front {
 	public $settings;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
+		$this->runtime->env_variables['url'] = $this->runtime->convert_out_of_set_chars($this->runtime->env_variables['url']);
 		web_front::display();
 	}
 	public function convert_age($timestamp) {
@@ -1954,7 +1955,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 	<head>
 		<meta name="robots" content="noindex,nofollow,noarchive" />
 		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
-		<title><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION) ?></title>
+		<title><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION); ?></title>
 		<style type="text/css">
 			#background {
 				background-color: #FFFFFF;
@@ -2032,7 +2033,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			<table id="title">
 				<tr>
 					<td>
-						<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank"><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION) ?></a>
+						<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank"><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION); ?></a>
 					</td>
 				</tr>
 			</table>
