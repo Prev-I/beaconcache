@@ -161,6 +161,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'129.47.128'
 		), 'Banned IP addresses: '),
 		'VENDOR_CODE_BAN' => array(array(	//Vendor code bans configured here,
+			'Self-Add',	//Reserved for internal use.
 			'MESH',		//Has been marked as bad by others.
 			'RAZA1.0',	//Shareaza 1.0 is a fake client (1.x was released, but never 1.0).
 			'BEAR6',	//Has been marked as bad by others.
