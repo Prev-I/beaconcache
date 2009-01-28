@@ -1707,6 +1707,7 @@ class web_front {
 				'TESTBCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache'),
 				'TESTCachechu'=>array('Cachechu','http://code.google.com/p/cachechu/'),
 				'TESTCrab-'=>array('GhostWhiteCrab','http://wiki.limewire.org/index.php?title=GhostWhiteCrab'),
+				'TESTGWCSCANNER'=>array('Multi-Network GWC Scan','http://gcachescan.grantgalitz.com/'),
 				'TESTPGDBScan'=>array('Jon Atkins GWC Scan','http://gcachescan.jonatkins.com/'),
 				'TESTSKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/'),
 				'TESTURL-ADD'=>array('URL-ADD',false),
