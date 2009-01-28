@@ -540,8 +540,11 @@ class installer {
 				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.2.1';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 				$data .= $final_data;
 				$data .= file_get_contents('part.txt');
-				$file = fopen('gwc.php', 'wb');
+				$file = fopen('gwc.php', 'r+b');
+				flock($file, LOCK_EX);
+				ftruncate($file, 0);
 				fwrite($file, $data);
+				flock($file, LOCK_UN);
 				fclose($file);
 				unlink('part.txt');
 ?>
