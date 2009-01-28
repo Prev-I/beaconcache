@@ -178,3 +178,6 @@ List Of The Settings:
 	IP_EXCEPTION
 		- Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?
 		- format: array (comma separated)
+--------------------------------------
+Visit the website for Beacon Cache at http://beacon.grantgalitz.com/
+--------------------------------------
