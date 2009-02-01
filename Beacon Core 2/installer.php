@@ -439,7 +439,7 @@ class installer {
 		if (isset($_POST)) {
 			if (!empty($_POST)) {
 				foreach ($combined_settings as $key=>$value) {
-					if (in_array($key, $_POST)) {
+					if (isset($_POST[$key])) {
 						$is_complete = true;
 					}
 					else {
