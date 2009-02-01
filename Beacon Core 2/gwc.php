@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.2.2.2';
+	const CACHE_VERSION = '0.2.3';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -102,7 +102,9 @@ class settings {
 		'http://www.iwolfnet.com/gcache/gcache.asp',
 		'http://gwc.nickstallman.net/',
 		'http://gwc1.nickstallman.net/',
-		'http://gwc2.nickstallman.net/'
+		'http://gwc2.nickstallman.net/',
+		'http://gwebcache.spearforensics.com/skulls.php',
+		'http://gwebcache.spearforensics.com/'
 	);
 	public $USER_AGENT_BAN = array(		//User agent bans configured here,
 		'Etomi',
@@ -271,7 +273,7 @@ class files extends data_system {
 	}
 	protected function grab() {
 		$file = fopen($this->file, 'rb');
-		flock($file, LOCK_EX);
+		flock($file, LOCK_SH);
 		$contents = file($this->file);
 		flock($file, LOCK_UN);
 		fclose($file);

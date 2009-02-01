@@ -127,7 +127,7 @@ class files extends data_system {
 	}
 	protected function grab() {
 		$file = fopen($this->file, 'rb');
-		flock($file, LOCK_EX);
+		flock($file, LOCK_SH);
 		$contents = file($this->file);
 		flock($file, LOCK_UN);
 		fclose($file);

@@ -204,7 +204,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'http://www.iwolfnet.com/gcache/gcache.asp',
 			'http://gwc.nickstallman.net/',
 			'http://gwc1.nickstallman.net/',
-			'http://gwc2.nickstallman.net/'
+			'http://gwc2.nickstallman.net/',
+			'http://gwebcache.spearforensics.com/skulls.php',
+			'http://gwebcache.spearforensics.com/'
 		), 'Ban which URL addresses permanently?: '),
 		'USER_AGENT_BAN' => array(array(		//User agent bans configured here,
 			'Etomi',
@@ -308,7 +310,7 @@ class installer {
 			<table class="data_table">
 				<tr>
 					<td class="table_top_cell" colspan="2">
-						Welcome! Let's begin to install Beacon Cache II!
+						Data system options:
 					</td>
 				</tr>
 <?php
@@ -370,7 +372,7 @@ class installer {
 				<table class="data_table">
 					<tr>
 						<td class="table_top_cell" colspan="2">
-							Welcome! Let's begin to install Beacon Cache II!
+							Standard and advanced options:
 							<input type="hidden" name="STORAGE" value="<?php echo($_POST['STORAGE']); ?>" />
 							<input type="hidden" name="FOLDER" value="<?php echo($_POST['FOLDER']); ?>" />
 							<input type="hidden" name="DBA_ADDRESS" value="<?php echo($_POST['DBA_ADDRESS']); ?>" />
@@ -412,8 +414,8 @@ class installer {
 				else {
 ?>
 							<select name="<?php echo($key); ?>">
-								<option value="1"<?php if ($value) {	echo(' selected="selected"');	}?>>true</option>
-								<option value=""<?php if (!$value) {	echo(' selected="selected"');	}?>>false</option>
+								<option value="1"<?php if ($value) {	echo(' selected="selected"');	} ?>>true</option>
+								<option value=""<?php if (!$value) {	echo(' selected="selected"');	} ?>>false</option>
 							</select>
 <?php
 				}
@@ -432,13 +434,21 @@ class installer {
 		}
 	}
 	private function display_result() {
-		if (!isset($_POST['STORAGE']) || !isset($_POST['FOLDER']) || !isset($_POST['DBA_ADDRESS']) || !isset($_POST['DBA_USERNAME']) || !isset($_POST['DBA_PASSWORD']) || !isset($_POST['DBA_NAME'])
-		|| !isset($_POST['CACHE_ADDRESS']) || !isset($_POST['HOSTS_IN']) || !isset($_POST['HOSTS_OUT']) || !isset($_POST['URLS_IN']) || !isset($_POST['URLS_OUT']) || !isset($_POST['BANNED_URLS_IN']) || !isset($_POST['ENABLE_V1'])
-		|| !isset($_POST['ENABLE_V2']) || !isset($_POST['SHUFFLE_HOSTS']) || !isset($_POST['SHUFFLE_URLS']) || !isset($_POST['EXPIRE_HOSTS']) || !isset($_POST['EXPIRE_URLS']) || !isset($_POST['EXPIRE_BANNED_URLS']) || !isset($_POST['DEFAULT_NET']) || !isset($_POST['FSOCKOPEN'])
-		|| !isset($_POST['IP_ALT_CACHES']) || !isset($_POST['NON_HTTP']) || !isset($_POST['RETRY_URLS']) || !isset($_POST['RETRY_BAD_URLS']) || !isset($_POST['TIMEOUT']) || !isset($_POST['WEB_FRONT'])
-		|| !isset($_POST['BLOCK_NO_USER_AGENT']) || !isset($_POST['WEBFRONT_URL_ADDS']) || !isset($_POST['ENABLE_STATS']) || !isset($_POST['STATS_THROTTLE']) || !isset($_POST['ADD_URL_TO_SHAREAZA']) || !isset($_POST['UPDATE_SELF_TO_REMOTE'])
-		|| !isset($_POST['LOG_UPDATE_WARNINGS']) || !isset($_POST['LOG_BAN_WARNINGS']) || !isset($_POST['LOG_SPLIT_SIZE']) || !isset($_POST['NETWORKS']) || !isset($_POST['BANNED']) || !isset($_POST['VENDOR_CODE_BAN']) || !isset($_POST['BANNED_URLS'])
-		|| !isset($_POST['USER_AGENT_BAN']) || !isset($_POST['BROWSER_DETECT']) || !isset($_POST['NET_SPEC1']) || !isset($_POST['BAN_GDNA_CLONES']) || !isset($_POST['IP_EXCEPTION'])) {
+		$is_complete = false;
+		$combined_settings = array_merge($this->dba_ops, $this->reg_ops);
+		if (isset($_POST)) {
+			if (!empty($_POST)) {
+				foreach ($combined_settings as $key=>$value) {
+					if (in_array($key, $_POST)) {
+						$is_complete = true;
+					}
+					else {
+						break;
+					}
+				}
+			}
+		}
+		if (!$is_complete) {
 			$this->select_dba();
 		}
 		else {
@@ -538,7 +548,7 @@ class installer {
 		<script type="text/javascript">
 <?php
 			if (file_exists('part.txt')) {
-				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.2.2';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
+				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.3';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 				$data .= $final_data;
 				$data .= file_get_contents('part.txt');
 				$file = fopen('gwc.php', 'r+b');
