@@ -1821,7 +1821,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			#title, .table_net_cell, .table_top_cell, .no_list {
 				text-align: center;
 			}
-			.table_cell, table_cell2 {
+			.table_cell, .table_cell2 {
 				text-align: left;
 			}
 			#title {
