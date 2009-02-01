@@ -49,5 +49,5 @@ class env_detect {
 }
 $env_detection = new env_detect();
 header('HTTP/1.1 301 Moved Permanently');
-die(header('Location: http://'.$env_detection->convert_out_of_set_chars($env_detection->env_variables['url']).'gwc.php'));
+die(header('Location: http://'.$env_detection->convert_out_of_set_chars($env_detection->env_variables['url']).((file_exists('gwc.php')) ? 'gwc.php' : 'installer.php')));
 ?>
