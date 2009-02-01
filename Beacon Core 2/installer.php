@@ -282,6 +282,7 @@ class installer {
 				</tr>
 			</table>
 		</center>
+		<br />
 		<center><input type="submit" value="Next" /></center>
 	</form>
 <?php
@@ -343,6 +344,7 @@ class installer {
 			</table>
 		</center>
 		<input type="hidden" name="STORAGE" value="<?php echo($_POST['STORAGE']); ?>" />
+		<br />
 		<center><input type="submit" value="Next" /></center>
 	</form>
 <?php
