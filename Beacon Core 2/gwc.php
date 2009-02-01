@@ -1961,8 +1961,14 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
 		<title><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION); ?></title>
 		<style type="text/css">
-			#background {
+			body {
 				background-color: #FFFFFF;
+			}
+			#title, .table_net_cell, .table_top_cell, .no_list {
+				text-align: center;
+			}
+			.table_cell, .table_cell2 {
+				text-align: left;
 			}
 			#title {
 				width: 95%;
@@ -1970,7 +1976,6 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				border-color: #FFCCCC;
 				border-width: thin;
 				border-style: solid;
-				text-align: center;
 			}
 			a.title_text:link {
 				color: #FF8888;
@@ -1994,19 +1999,18 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			.table_net_cell	{
 				background-color: #BABABA;
 				font-weight: bold;
-				text-align: center;
 			}
 			.table_top_cell	{
 				background-color: #CCCCCC;
-				text-align: center;
 			}
 			.table_cell	{
 				background-color: #DCDCDC;
-				text-align: left;
 			}
 			.table_cell2	{
 				background-color: #EDEDED;
-				text-align: left;
+			}
+			.table_cell:hover, .table_cell2:hover {
+				background-color: #EDEDFF;
 			}
 			.cell1 {
 				padding-left: 5px;
@@ -2028,11 +2032,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			}
 			.no_list {
 				background-color: #FFFFFF;
-				text-align: center;
 			}
 		</style>
 	</head>
-	<body id="background">
+	<body>
 		<center>
 			<table id="title">
 				<tr>
