@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.2.3';
+	const CACHE_VERSION = '0.2.3.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1732,6 +1732,9 @@ class gwc {
 						$this->gwc_variables['client'] = $this->strip_chars($this->env_variables['user_agent']);
 						$this->gwc_variables['version'] = false;
 					}
+					elseif ('LIME' == substr($this->gwc_variables['client'], 0, 4) && strpos($this->env_variables['user_agent'], 'LimeWire') === 0 && strpos($this->env_variables['user_agent'], '(Cabos/') !== false) {
+						$this->gwc_variables['client'] = 'CABO';
+					}
 					if ($this->gwc_variables['client'] == 'MUTE' && stripos($this->env_variables['user_agent'], 'Mutella') !== false) {
 						$this->gwc_variables['client'] = 'MTLL';
 					}
@@ -1805,6 +1808,7 @@ class web_front {
 				'BAZK'=>array('Bazooka','http://www.bazookanetworks.com/')	,
 				'BCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache')	,
 				'BEAR'=>array('BearShare','http://en.wikipedia.org/wiki/BearShare')	,
+				'CABO'=>array('Cabos/Limewire','http://cabos.sourceforge.jp/')	,
 				'CANN'=>array('Cannon',false)	,
 				'CHTC'=>array('CheaterCache',false)	,
 				'COCO'=>array('CocoGnut','http://www.alpha-programming.co.uk/software/cocognut/')	,
