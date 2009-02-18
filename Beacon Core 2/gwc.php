@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.2.3.1';
+	const CACHE_VERSION = '0.2.3.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -600,11 +600,11 @@ class mysql extends data_system {
 			}
 		}
 	}
-	function __destruct() {
+	/*function __destruct() {
 		if (!mysql_close($this->connection)) {
 			echo("ERROR: Failed to close the connection to the MySQL DBA\r\n");
 		}
-	}
+	}*/
 }
 class mysql_adv extends data_system {
 	public $fallback;
