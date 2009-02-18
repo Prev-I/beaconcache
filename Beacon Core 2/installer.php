@@ -218,7 +218,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'windows',
 			'firefox',
 			'infopath',
-			'mozilla'
+			'mozilla',
+			'Safari',
+			'KHTML'
 		), 'Browser detection for IP banning: '),
 		'NET_SPEC1' => array(array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>>Network)
 			'MUTE'=>'mute'					//In order for mute support to be enabled, mute needs to be added to the $NETWORKS array and BLOCK_NO_USER_AGENT edited to false (to allow updates).

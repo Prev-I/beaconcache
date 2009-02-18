@@ -129,7 +129,9 @@ class settings {
 		'windows',
 		'firefox',
 		'infopath',
-		'mozilla'
+		'mozilla',
+		'Safari',
+		'KHTML'
 	);
 	public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>Network)
 		'MUTE'=>'mute'					//In order for mute support to be enabled, mute needs to be added to the $NETWORKS array and BLOCK_NO_USER_AGENT edited to false (to allow updates).
