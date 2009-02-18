@@ -454,11 +454,11 @@ class mysql extends data_system {
 			}
 		}
 	}
-	function __destruct() {
+	/*function __destruct() {
 		if (!mysql_close($this->connection)) {
 			echo("ERROR: Failed to close the connection to the MySQL DBA\r\n");
 		}
-	}
+	}*/
 }
 class mysql_adv extends data_system {
 	public $fallback;

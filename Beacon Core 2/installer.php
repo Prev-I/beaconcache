@@ -303,28 +303,18 @@ class installer {
 						Data system options:
 					</td>
 				</tr>
-<?php
-			if ($_POST['STORAGE'] == 'flat') {
-?>
 				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
 					<td class="cell1">Folder for data storage:</td>
 					<td class="cell3">
 						<input type="text" name="FOLDER" value="<?php echo($this->dba_ops['FOLDER']); ?>" />
-						<input type="hidden" name="DBA_ADDRESS" value="<?php echo($this->dba_ops['DBA_ADDRESS']); ?>" />
-						<input type="hidden" name="DBA_USERNAME" value="<?php echo($this->dba_ops['DBA_USERNAME']); ?>" />
-						<input type="hidden" name="DBA_PASSWORD" value="<?php echo($this->dba_ops['DBA_PASSWORD']); ?>" />
-						<input type="hidden" name="DBA_NAME" value="<?php echo($this->dba_ops['DBA_NAME']); ?>" />
 					</td>
 				</tr>
 <?php
-			}
-			else {
-		
+			if ($_POST['STORAGE'] != 'flat') {
 ?>
 				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
 					<td class="cell1">Database Address:</td>
 					<td class="cell3">
-						<input type="hidden" name="FOLDER" value="<?php echo($this->dba_ops['FOLDER']); ?>" />
 						<input type="text" name="DBA_ADDRESS" value="<?php echo($this->dba_ops['DBA_ADDRESS']); ?>" />
 					</td>
 				</tr>
@@ -345,6 +335,16 @@ class installer {
 ?>
 			</table>
 		</center>
+<?php
+			if ($_POST['STORAGE'] == 'flat') {
+?>
+		<input type="hidden" name="DBA_ADDRESS" value="<?php echo($this->dba_ops['DBA_ADDRESS']); ?>" />
+		<input type="hidden" name="DBA_USERNAME" value="<?php echo($this->dba_ops['DBA_USERNAME']); ?>" />
+		<input type="hidden" name="DBA_PASSWORD" value="<?php echo($this->dba_ops['DBA_PASSWORD']); ?>" />
+		<input type="hidden" name="DBA_NAME" value="<?php echo($this->dba_ops['DBA_NAME']); ?>" />
+<?php
+			}
+?>
 		<input type="hidden" name="STORAGE" value="<?php echo($_POST['STORAGE']); ?>" />
 		<br />
 		<center><input type="submit" value="Next" /></center>
@@ -539,7 +539,7 @@ class installer {
 		<script type="text/javascript">
 <?php
 			if (file_exists('part.txt')) {
-				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.3.1';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
+				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.3.2';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 				$data .= $final_data;
 				$data .= file_get_contents('part.txt');
 				$file = fopen('gwc.php', 'r+b');
