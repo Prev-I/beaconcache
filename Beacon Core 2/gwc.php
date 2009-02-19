@@ -5,7 +5,7 @@ class settings {
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
-	const FOLDER = 'data';				//Folder name for the GWC data.
+	const FOLDER = 'beacon_data';				//Folder name for the GWC data.
 //////If you're using SQL instead of flat-file:
 	const DBA_ADDRESS = '';				//SQL server address.
 	const DBA_USERNAME = '';			//SQL server username.
