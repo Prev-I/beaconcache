@@ -1351,7 +1351,7 @@ class spec1 {
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		if (!settings::ENABLE_V1) {	die('ERROR: Specification 1 disabled');	}
-		(is_array($this->runtime->settings->NETWORKS)) ? (in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) ? spec1::decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
+		((in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS)) ? spec1::decide() : die('ERROR: Network not supported'."\r\n"));
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
@@ -1425,8 +1425,8 @@ class spec2 {
 	}
 	public function network() {
 		if (!settings::ENABLE_V2) {	die('ERROR: Specification 2 disabled');	}
-		($this->runtime->gwc_variables['net'] === false || $this->runtime->gwc_variables['net'] == 'gnutella1') ? $this->runtime->gwc_variables['net'] = 'gnutella' : $this->runtime->gwc_variables['net'] = $this->runtime->gwc_variables['net'];
-		(is_array($this->runtime->settings->NETWORKS)) ? (in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS) ? $this->decide() : die('ERROR: Network not supported'."\r\n")) : die('ERROR: Offline'."\r\n");
+		$this->runtime->gwc_variables['net'] = ($this->runtime->gwc_variables['net'] === false || $this->runtime->gwc_variables['net'] == 'gnutella1') ? 'gnutella' : $this->runtime->gwc_variables['net'];
+		((in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS)) ? $this->decide() : die('ERROR: Network not supported'."\r\n"));
 	}
 	public function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
