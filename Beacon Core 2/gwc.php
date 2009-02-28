@@ -159,8 +159,10 @@ class data_system {
 		$this->runtime = $runtime;		//Container for passed variables
 		$this->file = settings::FOLDER.'/'.$this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : (($this->runtime->runtime->no_net) ? '' : '_'.$this->runtime->runtime->gwc_variables['net'])).'.dat';
 		$this->name = $this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : (($this->runtime->runtime->no_net) ? '' : '_'.$this->runtime->runtime->gwc_variables['net']));
-		if (!file_exists(settings::FOLDER)) {
-			mkdir(settings::FOLDER);	//Create the folder
+		if ($this->runtime->ID == 'log' || strtolower(settings::STORAGE) == 'flat') {
+			if (!file_exists(settings::FOLDER)) {
+				mkdir(settings::FOLDER);	//Create the folder
+			}
 		}
 		if ($this->runtime->ID != 'log' && strtolower(settings::STORAGE) == 'flat') {	$this->check_exists($this->file);	}
 		$this->refresh = false;
@@ -819,8 +821,10 @@ class data_manage {
 				$this->data = new mysql_adv($this);
 				break;
 			case 'flat':
-			default:
 				$this->data = new files($this);
+				break;
+			default:
+				echo('ERROR: Improper configuration/Invalid STORAGE value ('.htmlentities(settings::STORAGE).')'."\r\n");
 		}
 		$this->data = (isset($this->data->fallback)) ? new files($this) : $this->data;
 	}
