@@ -152,8 +152,8 @@ class data_system {
 	public $contents;	//Raw unedited output.
 	public $output;		//Edited and 'prepped' output.
 	protected $runtime;	//Container for passed variables.
-	protected $file;	//The unique physical name that carries the requested data.
-	protected $name;
+	protected $file;	//The unique physical file-name that carries the requested data.
+	protected $name;	//The unique physical name that carries the requested data (For MySQL).
 	protected $refresh;	//Used by the stats to prevent a stat-write for read only.
 	function __construct($runtime) {
 		$this->runtime = $runtime;		//Container for passed variables
