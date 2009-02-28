@@ -493,10 +493,8 @@ class mysql extends data_system {
 						$count[] = $cont[0];
 					}
 					if (isset($count)) {
-						if ($count[0] > (settings::STATS_THROTTLE * 1000)) {
+						if ($count[0] > (settings::STATS_THROTTLE * 500)) {
 							$link = mysql_query('DELETE FROM '.$this->clean($this->name).';', $this->connection);
-							while (count($data) >= settings::STATS_THROTTLE) {	array_shift($data);	}
-							foreach ($data as $data_) {	mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$data_."'".' );', $this->connection);	}
 						}
 					}
 				}
@@ -682,10 +680,8 @@ class mysql_adv extends data_system {
 						$count[] = $row[0];
 					}
 					if (isset($count)) {
-						if ($count[0] > (settings::STATS_THROTTLE * 1000)) {
+						if ($count[0] > (settings::STATS_THROTTLE * 500)) {
 							$this->connection->query('DELETE FROM '.$this->clean($this->name).';');
-							while (count($data) >= settings::STATS_THROTTLE) {	array_shift($data);	}
-							foreach ($data as $data_) {	$query .= 'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$data_."'".' ); ';	}
 						}
 					}
 				}
