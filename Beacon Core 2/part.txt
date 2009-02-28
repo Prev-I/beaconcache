@@ -11,10 +11,12 @@ class data_system {
 		$this->runtime = $runtime;		//Container for passed variables
 		$this->file = settings::FOLDER.'/'.$this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : (($this->runtime->runtime->no_net) ? '' : '_'.$this->runtime->runtime->gwc_variables['net'])).'.dat';
 		$this->name = $this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : (($this->runtime->runtime->no_net) ? '' : '_'.$this->runtime->runtime->gwc_variables['net']));
-		if (!file_exists(settings::FOLDER)) {
-			mkdir(settings::FOLDER);	//Create the folder
+		if ($this->runtime->ID == 'log' || strtolower(settings::STORAGE) == 'flat') {
+			if (!file_exists(settings::FOLDER)) {
+				mkdir(settings::FOLDER);	//Create the folder
+			}
 		}
-		if ($this->runtime->ID != 'log') {	$this->check_exists($this->file);	}
+		if ($this->runtime->ID != 'log' && strtolower(settings::STORAGE) == 'flat') {	$this->check_exists($this->file);	}
 		$this->refresh = false;
 		switch ($this->runtime->ID) {	////Run consistency checks
 			case 'ip':					//IP consistency check
@@ -343,10 +345,8 @@ class mysql extends data_system {
 						$count[] = $cont[0];
 					}
 					if (isset($count)) {
-						if ($count[0] > (settings::STATS_THROTTLE * 1000)) {
+						if ($count[0] > (settings::STATS_THROTTLE * 500)) {
 							$link = mysql_query('DELETE FROM '.$this->clean($this->name).';', $this->connection);
-							while (count($data) >= settings::STATS_THROTTLE) {	array_shift($data);	}
-							foreach ($data as $data_) {	mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$data_."'".' );', $this->connection);	}
 						}
 					}
 				}
@@ -532,10 +532,8 @@ class mysql_adv extends data_system {
 						$count[] = $row[0];
 					}
 					if (isset($count)) {
-						if ($count[0] > (settings::STATS_THROTTLE * 1000)) {
+						if ($count[0] > (settings::STATS_THROTTLE * 500)) {
 							$this->connection->query('DELETE FROM '.$this->clean($this->name).';');
-							while (count($data) >= settings::STATS_THROTTLE) {	array_shift($data);	}
-							foreach ($data as $data_) {	$query .= 'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$data_."'".' ); ';	}
 						}
 					}
 				}
@@ -663,7 +661,7 @@ class data_manage {
 		data_manage::decide();
 	}
 	public function decide() {
-		switch (settings::STORAGE) {
+		switch (strtolower(settings::STORAGE)) {
 			case 'mysql':
 				$this->data = new mysql($this);
 				break;
@@ -671,8 +669,10 @@ class data_manage {
 				$this->data = new mysql_adv($this);
 				break;
 			case 'flat':
-			default:
 				$this->data = new files($this);
+				break;
+			default:
+				echo('ERROR: Improper configuration/Invalid STORAGE value ('.htmlentities(settings::STORAGE).')'."\r\n");
 		}
 		$this->data = (isset($this->data->fallback)) ? new files($this) : $this->data;
 	}

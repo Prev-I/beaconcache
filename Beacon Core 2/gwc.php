@@ -1,13 +1,13 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.2.3.2';
+	const CACHE_VERSION = '0.2.4';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
 	const FOLDER = 'beacon_data';				//Folder name for the GWC data.
 //////If you're using SQL instead of flat-file:
-	const DBA_ADDRESS = '';				//SQL server address.
+	const DBA_ADDRESS = 'localhost';				//SQL server address.
 	const DBA_USERNAME = '';			//SQL server username.
 	const DBA_PASSWORD = '';			//SQL server password.
 	const DBA_NAME = 'beacon';			//SQL server database for Beacon.

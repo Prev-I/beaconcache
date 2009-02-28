@@ -1,11 +1,14 @@
 --------------------------------------
 Beacon Cache (Core 2)
 --------------------------------------
-How to Install / Configure automatically
-	- Open installer.php in your web browser
+How to Install / Configure Automatically:
+	- Open installer.php in your web browser.
 		- Make sure you have part.txt for the initial install!
 		- gwc.php will be created and will be the web application's file.
 		- Delete installer.php when you're done, as it's not needed anymore after the install.
+How To Configure Manually:
+	- You must configure the settings within the gwc.php file.
+		- within the settings class (should be at the top of the file).
 --------------------------------------
 For MySQL Users:
 	- MySQL 5+ server recommended.
@@ -21,10 +24,6 @@ For MySQL Users:
 		- If you're using 'mysqli', then try to raise the max. connections limit if you can.
 			- Should not be a problem in 'mysqli' unless serious load is inbound into Beacon Cache.
 --------------------------------------
-How To Configure manually at install / after install:
-	- You must configure the settings within the gwc.php file
-		- within the settings class
---------------------------------------
 WARNING: Make sure the part.txt file has been deleted after configuring / installing!
 --------------------------------------
 ---Important!---
@@ -36,7 +35,9 @@ List Of The Settings:
 	STORAGE
 		- What storage method should be used?
 		- 'flat', 'mysql', or 'mysqli'
-		- 'flat' is recommended.
+		- 'flat' is the regular file-system.
+		- 'mysql' is the older MySQL support of PHP.
+		- 'mysqli' is the newer MySQL support of PHP.
 		- format: text
 	FOLDER
 		- Folder name for the GWC data.

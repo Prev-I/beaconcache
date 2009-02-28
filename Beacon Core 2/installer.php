@@ -94,7 +94,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'STORAGE' => 'flat',				//Storage system type - either 'mysql' or 'flat' (flat is just regular .dat files). 
 		'FOLDER' => 'beacon_data',				//Folder name for the GWC data.
 //////If you're using SQL instead of flat-file:
-		'DBA_ADDRESS' => '',				//SQL server address.
+		'DBA_ADDRESS' => 'localhost',				//SQL server address.
 		'DBA_USERNAME' => '',			//SQL server username.
 		'DBA_PASSWORD' => '',			//SQL server password.
 		'DBA_NAME' => 'beacon',				//SQL server database for Beacon.
@@ -539,7 +539,7 @@ class installer {
 		<script type="text/javascript">
 <?php
 			if (file_exists('part.txt')) {
-				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.3.2';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
+				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.4';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 				$data .= $final_data;
 				$data .= file_get_contents('part.txt');
 				$file = fopen('gwc.php', 'r+b');
