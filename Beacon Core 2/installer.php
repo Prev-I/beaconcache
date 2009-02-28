@@ -538,11 +538,11 @@ class installer {
 		</center>
 		<script type="text/javascript">
 <?php
-			if (!file_exists('gwc.php')) {
-				$file = fopen('gwc.php', 'w');
-				fclose($file);
-			}
 			if (file_exists('part.txt')) {
+				if (!file_exists('gwc.php')) {
+					$file = fopen('gwc.php', 'w');
+					fclose($file);
+				}
 				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.4';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 				$data .= $final_data;
 				$data .= file_get_contents('part.txt');
