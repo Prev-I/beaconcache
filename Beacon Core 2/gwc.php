@@ -162,7 +162,7 @@ class data_system {
 		if (!file_exists(settings::FOLDER)) {
 			mkdir(settings::FOLDER);	//Create the folder
 		}
-		if ($this->runtime->ID != 'log') {	$this->check_exists($this->file);	}
+		if ($this->runtime->ID != 'log' && strtolower(settings::STORAGE) == 'flat') {	$this->check_exists($this->file);	}
 		$this->refresh = false;
 		switch ($this->runtime->ID) {	////Run consistency checks
 			case 'ip':					//IP consistency check
@@ -811,7 +811,7 @@ class data_manage {
 		data_manage::decide();
 	}
 	public function decide() {
-		switch (settings::STORAGE) {
+		switch (strtolower(settings::STORAGE)) {
 			case 'mysql':
 				$this->data = new mysql($this);
 				break;
