@@ -1817,7 +1817,7 @@ class web_front {
 		return $hour.':'.$minute.':'.$second;
 	}
 	public function convert_name($client) {
-		$client = (strlen($client) > 20) ? substr($client, 0, 20) : $client;	$matched = false;
+		$client = (strlen($client) > 20) ? substr($client, 0, 20).'...' : $client;	$matched = false;
 		if (strlen($client) >= 1) {
 			$client = htmlentities($client);
 			$known_clients = array(
