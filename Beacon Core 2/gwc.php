@@ -1379,6 +1379,7 @@ class spec1 {
 		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 		$update_retry = new update($this->runtime, 'retry');
+		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 	}
 	public function ping() {
@@ -1457,6 +1458,7 @@ class spec2 {
 		if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
 		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
 		$update_retry = new update($this->runtime, 'retry');
+		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		echo('I|access|period|3300'."\r\n");
 	}
@@ -2148,7 +2150,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 				if (settings::ENABLE_STATS) {
 					$this->gwc_variables['net'] = $network;
-					$count_grand_total_ = $count_grand_total = 0;	$this->no_net = true;
+					$count_grand_total_ = $count_grand_total = 0;	$this->no_net = false;
 					$stats_cli = new data_manage($this, 'down', 'stats_client');
 					$client_count = array();
 					if (!empty($stats_cli->data->contents)) {
@@ -2216,7 +2218,6 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					</tr>
 <?php
 					}
-					$this->no_net = false;
 					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
 					(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
