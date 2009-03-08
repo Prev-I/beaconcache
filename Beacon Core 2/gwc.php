@@ -303,7 +303,8 @@ class files extends data_system {
 			(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
 			(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
 			(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0')."\r\n");
+			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0')."\r\n");
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$data = file($this->file);	$data2 = '';
@@ -508,7 +509,8 @@ class mysql extends data_system {
 			(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
 			(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
 			(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0'))."'".' );', $this->connection);
+			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0'))."'".' );', $this->connection);
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$link = mysql_query('DELETE FROM '.$this->clean($this->name).' WHERE data < '.(time() - 3600).';', $this->connection);
@@ -699,7 +701,8 @@ class mysql_adv extends data_system {
 			(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
 			(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
 			(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0'))."'".' );');
+			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0'))."'".' );');
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE data < '.(time() - 3600).';');
@@ -2171,14 +2174,15 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 						}
 						if (!empty($client_control__)) {
 							foreach ($client_control__ as $client_line) {
-								list($client_vend, $ip, $url, $ping, $get) = explode('|', $client_line);
-								$client_count[$client_vend] = (!isset($client_count[$client_vend])) ? array( 0, 0, 0, 0, 0) : $client_count[$client_vend];
+								list($client_vend, $ip, $url, $ping, $get, $stats) = explode('|', $client_line);
+								$client_count[$client_vend] = (!isset($client_count[$client_vend])) ? array( 0, 0, 0, 0, 0, 0) : $client_count[$client_vend];
 								$client_count[$client_vend] = array(
 									0=>(($ip === '1') ? $client_count[$client_vend][0] + 1 : $client_count[$client_vend][0]),
 									1=>(($url === '1') ? $client_count[$client_vend][1] + 1 : $client_count[$client_vend][1]),
 									2=>(($ping === '1') ? $client_count[$client_vend][2] + 1 : $client_count[$client_vend][2]),
 									3=>(($get === '1') ? $client_count[$client_vend][3] + 1 : $client_count[$client_vend][3]),
-									4=>($client_count[$client_vend][4] + 1)
+									4=>(($stats === '1') ? $client_count[$client_vend][4] + 1 : $client_count[$client_vend][4]),
+									5=>($client_count[$client_vend][5] + 1)
 								);
 								$count_grand_total++;
 							}
@@ -2200,6 +2204,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 							<td class="cell2">URL Updates:</td>
 							<td class="cell2">Pings:</td>
 							<td class="cell2">Requests:</td>
+							<td class="cell2">Other:</td>
 							<td class="cell3">Total Hits:</td>
 						</tr>
 <?php 
@@ -2212,7 +2217,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 							<td class="cell2"><?php echo($info[1]); ?></td>
 							<td class="cell2"><?php echo($info[2]); ?></td>
 							<td class="cell2"><?php echo($info[3]); ?></td>
-							<td class="cell3"><?php echo($info[4]); ?></td>
+							<td class="cell2"><?php echo($info[4]); ?></td>
+							<td class="cell3"><?php echo($info[5]); ?></td>
 						</tr>
 <?php
 						}
@@ -2343,14 +2349,15 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					}
 					if (!empty($client_control__)) {
 						foreach ($client_control__ as $client_line) {
-							list($client_vend, $ip, $url, $ping, $get) = explode('|', $client_line);
-							$client_count[$client_vend] = (!isset($client_count[$client_vend])) ? array( 0, 0, 0, 0, 0) : $client_count[$client_vend];
+							list($client_vend, $ip, $url, $ping, $get, $stats) = explode('|', $client_line);
+							$client_count[$client_vend] = (!isset($client_count[$client_vend])) ? array( 0, 0, 0, 0, 0, 0) : $client_count[$client_vend];
 							$client_count[$client_vend] = array(
 								0=>(($ip === '1') ? $client_count[$client_vend][0] + 1 : $client_count[$client_vend][0]),
 								1=>(($url === '1') ? $client_count[$client_vend][1] + 1 : $client_count[$client_vend][1]),
 								2=>(($ping === '1') ? $client_count[$client_vend][2] + 1 : $client_count[$client_vend][2]),
 								3=>(($get === '1') ? $client_count[$client_vend][3] + 1 : $client_count[$client_vend][3]),
-								4=>($client_count[$client_vend][4] + 1)
+								4=>(($stats === '1') ? $client_count[$client_vend][4] + 1 : $client_count[$client_vend][4]),
+								5=>($client_count[$client_vend][5] + 1)
 							);
 							$count_grand_total++;
 						}
@@ -2372,6 +2379,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 							<td class="cell2">URL Updates:</td>
 							<td class="cell2">Pings:</td>
 							<td class="cell2">Requests:</td>
+							<td class="cell2">Other:</td>
 							<td class="cell3">Total Hits:</td>
 						</tr>
 <?php 
@@ -2384,7 +2392,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 							<td class="cell2"><?php echo($info[1]); ?></td>
 							<td class="cell2"><?php echo($info[2]); ?></td>
 							<td class="cell2"><?php echo($info[3]); ?></td>
-							<td class="cell3"><?php echo($info[4]); ?></td>
+							<td class="cell2"><?php echo($info[4]); ?></td>
+							<td class="cell3"><?php echo($info[5]); ?></td>
 						</tr>
 <?php
 					}
