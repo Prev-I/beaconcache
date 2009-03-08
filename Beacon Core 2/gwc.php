@@ -1939,7 +1939,7 @@ class web_front {
 				(!$track) ? $track = true : $track = false;
 			}
 		}
-		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$this->gwc_variables['net'].' hosts stored.</td></tr>'."\r\n");	}
+		else {	echo("\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$this->gwc_variables['net'].' hosts stored.</td></tr>'."\r\n");	}
 	}
 	public function shorten_url($url) {
 		 if (strlen($url) > 8) {
@@ -1958,7 +1958,7 @@ class web_front {
 				list($host, $timestamp, $client, $pong) = explode('|', $url);
 				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 40) ? $pong = substr($pong, 0, 40) : $pong = $pong;
 				$host = $this->runtime->convert_out_of_set_chars($host);
-				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -1987,11 +1987,14 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			body {
 				background-color: #FFFFFF;
 			}
-			#title, .table_net_cell, .table_top_cell, .no_list {
+			#title, .table_net_cell, .table_top_cell, .no_list, #unknown_parameter, #back_to_main, #support_info {
 				text-align: center;
 			}
 			.table_cell, .table_cell2 {
 				text-align: left;
+			}
+			#title, .data_table {
+				margin: auto;
 			}
 			#title {
 				width: 95%;
@@ -2087,18 +2090,25 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			a.table_address:hover, a.table_address:active {
 				color: #FF3333;
 			}
+			#unknown_parameter, #support_info {
+				margin-top: 10px;
+			}
+			#support_info {
+				margin-bottom: 20px;
+			}
+			#back_to_main {
+				margin-top: 40px;
+			}
 		</style>
 	</head>
 	<body>
-		<center>
-			<table id="title">
-				<tr>
-					<td>
-						<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank"><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION); ?></a>
-					</td>
-				</tr>
-			</table>
-		</center>
+		<table id="title">
+			<tr>
+				<td>
+					<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank"><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION); ?></a>
+				</td>
+			</tr>
+		</table>
 		<div id="network_tabs"><span> Networks: [ 
 <?php
 		foreach ($this->settings->NETWORKS as $network) {
@@ -2114,39 +2124,38 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				$this->runtime->gwc_variables['net'] = $this->gwc_variables['net'] = $network = $this->runtime->externals['display'];
 				$color_track = false;
 ?>
-		<center>
-			<table class="data_table">
-				<tr>
-					<td class="table_net_cell"><?php	echo($network);	?></td>
-				</tr>
-				<tr>
-					<td class="table_top_cell">
-						Hosts:
-					</td>
-				</tr>
-				<tr>
-					<td>
-						<table class="sub_table">
+		<table class="data_table">
+			<tr>
+				<td class="table_net_cell"><?php	echo($network);	?></td>
+			</tr>
+			<tr>
+				<td class="table_top_cell">
+					Hosts:
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
 <?php
 				$this->grab_hosts($color_track);
 ?>
-						</table>
-					</td>
-				</tr>
-				<tr>
-					<td class="table_top_cell">
-						URLs:
-					</td>
-				</tr>
-				<tr>
-					<td>
-						<table class="sub_table">
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td class="table_top_cell">
+					URLs:
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
 <?php
 				$this->grab_urls($color_track);
 ?>
-						</table>
-					</td>
-				</tr>
+					</table>
+				</td>
+			</tr>
 <?php
 				if (settings::ENABLE_STATS) {
 					$this->gwc_variables['net'] = $network;
@@ -2182,40 +2191,40 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					}
 					if (!empty($client_count)) {
 ?>
-					<tr>
-						<td class="table_top_cell">
-							Client Hits<?php if ($count_grand_total !== 0)	{	echo(' (Out of '.$count_grand_total.')');	} ?>:
-						</td>
-					</tr>
-					<tr>
-						<td>
-							<table class="sub_table">
-								<tr class="bottom_rows">
-									<td class="cell1">Clients:</td>
-									<td class="cell2">IP Updates:</td>
-									<td class="cell2">URL Updates:</td>
-									<td class="cell2">Pings:</td>
-									<td class="cell2">Requests:</td>
-									<td class="cell3">Total Hits:</td>
-								</tr>
+			<tr>
+				<td class="table_top_cell">
+					Client Hits<?php if ($count_grand_total !== 0)	{	echo(' (Out of '.$count_grand_total.')');	} ?>:
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
+						<tr class="bottom_rows">
+							<td class="cell1">Clients:</td>
+							<td class="cell2">IP Updates:</td>
+							<td class="cell2">URL Updates:</td>
+							<td class="cell2">Pings:</td>
+							<td class="cell2">Requests:</td>
+							<td class="cell3">Total Hits:</td>
+						</tr>
 <?php 
 						ksort($client_count);
 						foreach ($client_count as $client=>$info) {
 ?>
-								<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
-									<td class="cell1"><?php echo(trim($this->convert_name($client))); ?></td>
-									<td class="cell2"><?php echo($info[0]); ?></td>
-									<td class="cell2"><?php echo($info[1]); ?></td>
-									<td class="cell2"><?php echo($info[2]); ?></td>
-									<td class="cell2"><?php echo($info[3]); ?></td>
-									<td class="cell3"><?php echo($info[4]); ?></td>
-								</tr>
+						<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
+							<td class="cell1"><?php echo(trim($this->convert_name($client))); ?></td>
+							<td class="cell2"><?php echo($info[0]); ?></td>
+							<td class="cell2"><?php echo($info[1]); ?></td>
+							<td class="cell2"><?php echo($info[2]); ?></td>
+							<td class="cell2"><?php echo($info[3]); ?></td>
+							<td class="cell3"><?php echo($info[4]); ?></td>
+						</tr>
 <?php
 						}
 ?>
-							</table>
-						</td>
-					</tr>
+					</table>
+				</td>
+			</tr>
 <?php
 					}
 					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
@@ -2232,64 +2241,58 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					(!empty($stats_get->data->contents)) ? $stat3 = count($stats_get->data->contents) : $stat3 = 0;
 					$stat5 = $stat2 + $stat3;
 ?>
-				<tr>
-					<td>
-						<table class="sub_table">
-							<tr class="bottom_rows">
-								<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
-								<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
-								<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
-								<td class="cell2">Total Updates: <?php echo($stat6); ?></td>
-								<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
-								<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
-							</tr>
-						</table>
-					</td>
-				</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
+						<tr class="bottom_rows">
+							<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
+							<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
+							<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
+							<td class="cell2">Total Updates: <?php echo($stat6); ?></td>
+							<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
+							<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
+						</tr>
+					</table>
+				</td>
+			</tr>
 <?php
 				}
 				if (settings::WEBFRONT_URL_ADDS) {
 ?>
-				<tr>
-					<td>
-						<table class="sub_table">
-							<tr class="bottom_rows">
-								<td class="cell1">
-									Add a <?php echo($network); ?> URL:
-								</td>
-								<td class="cell2">
-									<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">
-										<input name="<?php echo($network); ?>" type="text" />
-										<input type="submit" value="Add" />
-									</form>
-								</td>
-							</tr>
-						</table>
-					</td>
-				</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
+						<tr class="bottom_rows">
+							<td class="cell1">
+								Add a <?php echo($network); ?> URL:
+							</td>
+							<td class="cell2">
+								<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">
+									<input name="<?php echo($network); ?>" type="text" />
+									<input type="submit" value="Add" />
+								</form>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
 <?php
 				}
 ?>
-			</table>
-		</center>
-		<br />
-		<br />
-		<center>[ <a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>" class="table_address">Main</a> ]</center>
+		</table>
+		<div id="back_to_main">[ <a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>" class="table_address">Main</a> ]</div>
 <?php
 				$update_retry = new update($this->runtime, 'retry');
 			}
 			else {
 ?>
-		<center>
-			<b>Unknown parameter given.</b>
-		</center>
+		<div id="unknown_parameter"><b>Unknown parameter given.</b></div>
 <?php
 			}
 		}
 		else {
 ?>
-		<center>This web cache supports: <?php echo(implode(', ', $this->settings->NETWORKS)); ?></center>
-		<br />
+		<div id="support_info">This web cache supports: <?php echo(implode(', ', $this->settings->NETWORKS)); ?></div>
 <?php
 			if (settings::ENABLE_STATS) {
 				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;	$stat4 = 0;	$stat5 = 0;	$stat6 = 0;
@@ -2309,27 +2312,26 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				}
 				$stat5 += $stat2 + $stat3;
 ?>
-		<center>
-			<table class="data_table">
-				<tr>
-					<td class="table_top_cell">
-						Full Statistics:
-					</td>
-				</tr>
-				<tr>
-					<td>
-						<table class="sub_table">
-							<tr class="bottom_rows">
-								<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
-								<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
-								<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
-								<td class="cell2">Total Updates: <?php echo($stat6); ?></td>
-								<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
-								<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
-							</tr>
-						</table>
-					</td>
-				</tr>
+		<table class="data_table">
+			<tr>
+				<td class="table_top_cell">
+					Full Statistics:
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
+						<tr class="bottom_rows">
+							<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
+							<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
+							<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
+							<td class="cell2">Total Updates: <?php echo($stat6); ?></td>
+							<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
+							<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
+						</tr>
+					</table>
+				</td>
+			</tr>
 <?php
 				$count_grand_total_ = $count_grand_total = 0;	$this->no_net = true;
 				$stats_cli = new data_manage($this, 'down', 'stats_client');
@@ -2361,45 +2363,44 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				}
 				if (!empty($client_count)) {
 ?>
-				<tr>
-					<td class="table_top_cell">
-						Client Hits<?php if ($count_grand_total !== 0)	{	echo(' (Out of '.$count_grand_total.')');	} ?>:
-					</td>
-				</tr>
-				<tr>
-					<td>
-						<table class="sub_table">
-							<tr class="bottom_rows">
-								<td class="cell1">Clients:</td>
-								<td class="cell2">IP Updates:</td>
-								<td class="cell2">URL Updates:</td>
-								<td class="cell2">Pings:</td>
-								<td class="cell2">Requests:</td>
-								<td class="cell3">Total Hits:</td>
-							</tr>
+			<tr>
+				<td class="table_top_cell">
+					Client Hits<?php if ($count_grand_total !== 0)	{	echo(' (Out of '.$count_grand_total.')');	} ?>:
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
+						<tr class="bottom_rows">
+							<td class="cell1">Clients:</td>
+							<td class="cell2">IP Updates:</td>
+							<td class="cell2">URL Updates:</td>
+							<td class="cell2">Pings:</td>
+							<td class="cell2">Requests:</td>
+							<td class="cell3">Total Hits:</td>
+						</tr>
 <?php 
 					ksort($client_count);
 					foreach ($client_count as $client=>$info) {
 ?>
-							<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
-								<td class="cell1"><?php echo(trim($this->convert_name($client))); ?></td>
-								<td class="cell2"><?php echo($info[0]); ?></td>
-								<td class="cell2"><?php echo($info[1]); ?></td>
-								<td class="cell2"><?php echo($info[2]); ?></td>
-								<td class="cell2"><?php echo($info[3]); ?></td>
-								<td class="cell3"><?php echo($info[4]); ?></td>
-							</tr>
+						<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
+							<td class="cell1"><?php echo(trim($this->convert_name($client))); ?></td>
+							<td class="cell2"><?php echo($info[0]); ?></td>
+							<td class="cell2"><?php echo($info[1]); ?></td>
+							<td class="cell2"><?php echo($info[2]); ?></td>
+							<td class="cell2"><?php echo($info[3]); ?></td>
+							<td class="cell3"><?php echo($info[4]); ?></td>
+						</tr>
 <?php
 					}
 ?>
-						</table>
-					</td>
-				</tr>
+					</table>
+				</td>
+			</tr>
 <?php
 				}
 ?>
-			</table>
-		</center>
+		</table>
 <?php
 			}
 		}
