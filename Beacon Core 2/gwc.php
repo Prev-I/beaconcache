@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.0';
+	const CACHE_VERSION = '0.3.0.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1935,7 +1935,7 @@ class web_front {
 				$ip = trim($ip);
 				$client = '';	$host = '';	$timestamp = 0;	$leaves = '';
 				list($host, $timestamp, $client, , $leaves) = explode('|', $ip);
-				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" class="table_address" target="_blank">'.$host.'</a>'.((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" class="table_address" target="_blank">'.$host.'</a>'.((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -2157,6 +2157,27 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</td>
 			</tr>
 <?php
+				if (settings::WEBFRONT_URL_ADDS) {
+?>
+			<tr>
+				<td>
+					<table class="sub_table">
+						<tr class="bottom_rows">
+							<td class="cell1">
+								Add a <?php echo($network); ?> URL:
+							</td>
+							<td class="cell2">
+								<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">
+									<input name="<?php echo($network); ?>" type="text" />
+									<input type="submit" value="Add" />
+								</form>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+<?php
+				}
 				if (settings::ENABLE_STATS) {
 					$this->gwc_variables['net'] = $network;
 					$count_grand_total_ = $count_grand_total = 0;	$this->no_net = false;
@@ -2252,27 +2273,6 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 							<td class="cell2">Total Updates: <?php echo($stat6); ?></td>
 							<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
 							<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-<?php
-				}
-				if (settings::WEBFRONT_URL_ADDS) {
-?>
-			<tr>
-				<td>
-					<table class="sub_table">
-						<tr class="bottom_rows">
-							<td class="cell1">
-								Add a <?php echo($network); ?> URL:
-							</td>
-							<td class="cell2">
-								<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">
-									<input name="<?php echo($network); ?>" type="text" />
-									<input type="submit" value="Add" />
-								</form>
-							</td>
 						</tr>
 					</table>
 				</td>
