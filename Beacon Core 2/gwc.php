@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.2.4';
+	const CACHE_VERSION = '0.3.0';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -299,7 +299,12 @@ class files extends data_system {
 			}
 			foreach ($data as $data_) {	$data2 .= trim($data_)."\r\n";	}
 			fwrite($file, ((!empty($data2)) ? $data2 : '').$this->runtime->runtime->gwc_variables['client'].
-			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '')."\r\n");
+			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
+			(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
+			$this->runtime->runtime->gwc_variables['net']."\r\n");
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$data = file($this->file);	$data2 = '';
@@ -500,7 +505,12 @@ class mysql extends data_system {
 				}
 			}
 			$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$this->clean($this->runtime->runtime->gwc_variables['client'].
-			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : ''))."'".' );', $this->connection);
+			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
+			(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
+			$this->runtime->runtime->gwc_variables['net'])."'".' );', $this->connection);
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$link = mysql_query('DELETE FROM '.$this->clean($this->name).' WHERE data < '.(time() - 3600).';', $this->connection);
@@ -687,7 +697,12 @@ class mysql_adv extends data_system {
 				}
 			}
 			$this->connection->multi_query($query.'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$this->clean($this->runtime->runtime->gwc_variables['client'].
-			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : ''))."'".' );');
+			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
+			(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
+			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
+			$this->runtime->runtime->gwc_variables['net'])."'".' );');
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE data < '.(time() - 3600).';');
@@ -1871,7 +1886,7 @@ class web_front {
 					if ($known_client == substr($client , 0, strlen($known_client))) {
 						list($name, $url) = $details;
 						$client = str_replace($known_client, $name.' ', $client);
-						if ($url !== false) {	$client = '<a href="'.$url.'" target="_blank">'.$client.'</a>';	}
+						if ($url !== false) {	$client = '<a href="'.$url.'" class="table_address" target="_blank">'.$client.'</a>';	}
 						$matched = true; break;
 					}
 				}
@@ -1881,7 +1896,7 @@ class web_front {
 					$client = str_replace($client, 'WebCache( '.substr($client, 4).' )', $client);
 				}
 				else {
-					$client = str_replace($client, '<font color="#989898">Unknown( '.$client.' )</font>', $client);
+					$client = str_replace($client, '<span class="shadow_text">Unknown( '.$client.' )</span>', $client);
 				}
 			}
 		}
@@ -1903,7 +1918,7 @@ class web_front {
 			foreach ($known_pongs as $known_pong=>$url) {
 				if (strlen($pong) >= strlen($known_pong)) {
 					if ($known_pong == substr($pong , 0, strlen($known_pong))) {
-						$pong = '<a href="'.$url.'" target="_blank">'.$pong.'</a>';
+						$pong = '<a href="'.$url.'" class="table_address" target="_blank">'.$pong.'</a>';
 						break;
 					}
 				}
@@ -1918,7 +1933,7 @@ class web_front {
 				$ip = trim($ip);
 				$client = '';	$host = '';	$timestamp = 0;	$leaves = '';
 				list($host, $timestamp, $client, , $leaves) = explode('|', $ip);
-				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" target="_blank">'.$host.'</a>'.((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" class="table_address" target="_blank">'.$host.'</a>'.((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -1941,7 +1956,7 @@ class web_front {
 				list($host, $timestamp, $client, $pong) = explode('|', $url);
 				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 40) ? $pong = substr($pong, 0, 40) : $pong = $pong;
 				$host = $this->runtime->convert_out_of_set_chars($host);
-				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" target="_blank">+</a> ' : '').'<a href="'.$host.'" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -1983,16 +1998,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				border-width: thin;
 				border-style: solid;
 			}
-			a.title_text:link {
-				color: #FF8888;
+			#title:hover {
+				background-color: #D6D6F7;
 			}
-			a.title_text:visited {
-				color: #FF8888;
-			}
-			a.title_text:hover {
-				color: #FF8888;
-			}
-			a.title_text:active {
+			a.title_text:link, a.title_text:visited, a.title_text:hover, a.title_text:active {
 				color: #FF8888;
 			}
 			.data_table {
@@ -2032,12 +2041,49 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			}
 			.sub_table {
 				width: 100%;
+				border-collapse: collapse;
 			}
 			.bottom_rows {
 				background-color: #F1F1F1;
 			}
 			.no_list {
 				background-color: #FFFFFF;
+			}
+			#network_tabs {
+				margin-top: 15px;
+				margin-bottom: 15px;
+				margin-left: auto;
+				margin-right: auto;
+				text-align: center;
+				padding: 0px;
+			}
+			#network_tabs span {
+				background-color: #FFEEEE;
+				border-color: #FFCCCC;
+				border-width: thin;
+				border-style: solid;
+				vertical-align: middle;
+				padding: 5px;
+				color: #444444;
+			}
+			#network_tabs span:hover {
+				background-color: #FFE1E1;
+				color: #222222;
+			}
+			#network_tabs a:link, #network_tabs a:visited {
+				color: #4545FF;
+			}
+			#network_tabs a:hover, #network_tabs a:active {
+				color: #662200;
+			}
+			.shadow_text {
+				color: #989898;
+			}
+			a.table_address:link, a.table_address:visited {
+				color: #3333FF;
+			}
+			a.table_address:hover, a.table_address:active {
+				color: #FF3333;
 			}
 		</style>
 	</head>
@@ -2051,8 +2097,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</tr>
 			</table>
 		</center>
-		<br />
-		<center> Networks: [ 
+		<div id="network_tabs"><span> Networks: [ 
 <?php
 		foreach ($this->settings->NETWORKS as $network) {
 ?>
@@ -2060,8 +2105,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 		}
 ?>
-		]</center>
-		<br />
+		]</span></div>
 <?php
 		if (isset($this->runtime->externals['display'])) {
 			if (in_array($this->runtime->externals['display'], $this->settings->NETWORKS)) {
@@ -2104,6 +2148,75 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 				if (settings::ENABLE_STATS) {
 					$this->gwc_variables['net'] = $network;
+					$count_grand_total_ = $count_grand_total = 0;	$this->no_net = true;
+					$stats_cli = new data_manage($this, 'down', 'stats_client');
+					$client_count = array();
+					if (!empty($stats_cli->data->contents)) {
+						foreach ($stats_cli->data->contents as $client_control_) {
+							$client_control__[] = $client_control_;
+							if ($count_grand_total_ == settings::STATS_THROTTLE) {
+								array_shift($client_control__);
+							}
+							else {
+								$count_grand_total_++;
+							}
+						}
+						if (!empty($client_control__)) {
+							foreach ($client_control__ as $client_line) {
+								list($client_vend, $ip, $url, $ping, $get, $network_found) = explode('|', $client_line);
+								if ($network == $network_found) {
+									$client_count[$client_vend] = (!isset($client_count[$client_vend])) ? array( 0, 0, 0, 0, 0) : $client_count[$client_vend];
+									$client_count[$client_vend] = array(
+										0=>(($ip === '1') ? $client_count[$client_vend][0] + 1 : $client_count[$client_vend][0]),
+										1=>(($url === '1') ? $client_count[$client_vend][1] + 1 : $client_count[$client_vend][1]),
+										2=>(($ping === '1') ? $client_count[$client_vend][2] + 1 : $client_count[$client_vend][2]),
+										3=>(($get === '1') ? $client_count[$client_vend][3] + 1 : $client_count[$client_vend][3]),
+										4=>($client_count[$client_vend][4] + 1)
+									);
+									$count_grand_total++;
+								}
+							}
+						}
+					}
+					if (!empty($client_count)) {
+?>
+					<tr>
+						<td class="table_top_cell">
+							Client Hits<?php if ($count_grand_total !== 0)	{	echo(' (Out of '.$count_grand_total.')');	} ?>:
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<table class="sub_table">
+								<tr class="bottom_rows">
+									<td class="cell1">Clients:</td>
+									<td class="cell2">IP Updates:</td>
+									<td class="cell2">URL Updates:</td>
+									<td class="cell2">Pings:</td>
+									<td class="cell2">Requests:</td>
+									<td class="cell3">Total Hits:</td>
+								</tr>
+<?php 
+						ksort($client_count);
+						foreach ($client_count as $client=>$info) {
+?>
+								<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
+									<td class="cell1"><?php echo(trim($this->convert_name($client))); ?></td>
+									<td class="cell2"><?php echo($info[0]); ?></td>
+									<td class="cell2"><?php echo($info[1]); ?></td>
+									<td class="cell2"><?php echo($info[2]); ?></td>
+									<td class="cell2"><?php echo($info[3]); ?></td>
+									<td class="cell3"><?php echo($info[4]); ?></td>
+								</tr>
+<?php
+						}
+?>
+							</table>
+						</td>
+					</tr>
+<?php
+					}
+					$this->no_net = false;
 					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
 					(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
@@ -2160,7 +2273,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		</center>
 		<br />
 		<br />
-		<center>[ <a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">Main</a> ]</center>
+		<center>[ <a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>" class="table_address">Main</a> ]</center>
 <?php
 				$update_retry = new update($this->runtime, 'retry');
 			}
@@ -2219,6 +2332,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 				$count_grand_total_ = $count_grand_total = 0;	$this->no_net = true;
 				$stats_cli = new data_manage($this, 'down', 'stats_client');
+				$client_count = array();
 				if (!empty($stats_cli->data->contents)) {
 					foreach ($stats_cli->data->contents as $client_control_) {
 						$client_control__[] = $client_control_;
@@ -2230,8 +2344,16 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 						}
 					}
 					if (!empty($client_control__)) {
-						foreach ($client_control__ as $client_vend) {
-							(!isset($client_count[$client_vend])) ? $client_count[$client_vend] = 1 : $client_count[$client_vend]++;
+						foreach ($client_control__ as $client_line) {
+							list($client_vend, $ip, $url, $ping, $get) = explode('|', $client_line);
+							$client_count[$client_vend] = (!isset($client_count[$client_vend])) ? array( 0, 0, 0, 0, 0) : $client_count[$client_vend];
+							$client_count[$client_vend] = array(
+								0=>(($ip === '1') ? $client_count[$client_vend][0] + 1 : $client_count[$client_vend][0]),
+								1=>(($url === '1') ? $client_count[$client_vend][1] + 1 : $client_count[$client_vend][1]),
+								2=>(($ping === '1') ? $client_count[$client_vend][2] + 1 : $client_count[$client_vend][2]),
+								3=>(($get === '1') ? $client_count[$client_vend][3] + 1 : $client_count[$client_vend][3]),
+								4=>($client_count[$client_vend][4] + 1)
+							);
 							$count_grand_total++;
 						}
 					}
@@ -2246,15 +2368,25 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				<tr>
 					<td>
 						<table class="sub_table">
+							<tr class="bottom_rows">
+								<td class="cell1">Clients:</td>
+								<td class="cell2">IP Updates:</td>
+								<td class="cell2">URL Updates:</td>
+								<td class="cell2">Pings:</td>
+								<td class="cell2">Requests:</td>
+								<td class="cell3">Total Hits:</td>
+							</tr>
 <?php 
-					
-					natcasesort($client_count);
-					$client_count = array_reverse($client_count);
-					foreach ($client_count as $client=>$count) {
+					ksort($client_count);
+					foreach ($client_count as $client=>$info) {
 ?>
 							<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
 								<td class="cell1"><?php echo(trim($this->convert_name($client))); ?></td>
-								<td class="cell2"><?php echo($count); ?></td>
+								<td class="cell2"><?php echo($info[0]); ?></td>
+								<td class="cell2"><?php echo($info[1]); ?></td>
+								<td class="cell2"><?php echo($info[2]); ?></td>
+								<td class="cell2"><?php echo($info[3]); ?></td>
+								<td class="cell3"><?php echo($info[4]); ?></td>
 							</tr>
 <?php
 					}
