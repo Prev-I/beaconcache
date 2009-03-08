@@ -874,7 +874,7 @@ class statistics {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_total_updates');
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
 			}
-			elseif ($this->type == 'client') {
+			elseif ($this->type == 'client' && settings::WEB_FRONT) {
 				$stats_up = new data_manage($this->runtime, 'up', 'stats_client');
 			}
 		}
