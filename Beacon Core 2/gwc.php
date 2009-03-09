@@ -1987,10 +1987,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			body {
 				background-color: #FFFFFF;
 			}
-			#title, .table_net_cell, .table_top_cell, .no_list, #unknown_parameter, #back_to_main, #support_info {
+			#title, .table_net_cell, .table_top_cell, .no_list, #unknown_parameter, #back_to_main, #support_info, #network_tabs {
 				text-align: center;
 			}
-			.table_cell, .table_cell2 {
+			.table_cell, .table_cell2, .bottom_rows {
 				text-align: left;
 			}
 			#title, .data_table {
@@ -1999,6 +1999,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			#title {
 				width: 95%;
 				background-color: #DEDEFF;
+			}
+			#title, #network_tabs span {
 				border-color: #FFCCCC;
 				border-width: thin;
 				border-style: solid;
@@ -2059,14 +2061,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				margin-bottom: 15px;
 				margin-left: auto;
 				margin-right: auto;
-				text-align: center;
 				padding: 0px;
 			}
 			#network_tabs span {
 				background-color: #FFEEEE;
-				border-color: #FFCCCC;
-				border-width: thin;
-				border-style: solid;
 				vertical-align: middle;
 				padding: 5px;
 				color: #444444;
