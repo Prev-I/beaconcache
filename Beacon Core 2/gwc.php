@@ -102,9 +102,7 @@ class settings {
 		'http://www.iwolfnet.com/gcache/gcache.asp',
 		'http://gwc.nickstallman.net/',
 		'http://gwc1.nickstallman.net/',
-		'http://gwc2.nickstallman.net/',
-		'http://gwebcache.spearforensics.com/skulls.php',
-		'http://gwebcache.spearforensics.com/'
+		'http://gwc2.nickstallman.net/'
 	);
 	public $USER_AGENT_BAN = array(		//User agent bans configured here,
 		'Etomi',
