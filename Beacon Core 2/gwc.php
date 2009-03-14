@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.0.1';
+	const CACHE_VERSION = '0.3.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -35,7 +35,8 @@ class settings {
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
 	const WEBFRONT_URL_ADDS = true;		//Shall the cache accept URL adds through the web front?
-	const ENABLE_STATS = true;			//Shall the cache keep track of statistics? (*Disabling it reduces the load by a lot!*)
+	const ENABLE_HIT_STATS = true;		//Shall the cache keep track of per-hit (number tracking) statistics? (*Disabling it reduces the load by a lot!*)
+	const ENABLE_CLIENT_STATS = true;	//Shall the cache keep track of per-client (name tracking) statistics? (*Disabling it reduces the load by a lot!*)
 	const STATS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats?
 	const ADD_URL_TO_SHAREAZA = true;	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
 	const UPDATE_SELF_TO_REMOTE = true;	//Shall the cache update self-url to other GWCs?
@@ -846,7 +847,7 @@ class statistics {
 		$this->type = $type;
 	}
 	public function output() {
-		if (settings::ENABLE_STATS) {
+		if (settings::ENABLE_HIT_STATS) {
 			$stats_get = new data_manage($this->runtime, 'down', 'stats_total_requests');
 			(!empty($stats_get->data->contents)) ? $stats[0] = $stats_get->data->contents[0] : $stats[0] = 0;
 			$stats_get = new data_manage($this->runtime, 'down', 'stats_total_updates');
@@ -863,18 +864,16 @@ class statistics {
 		}
 	}
 	public function update() {
-		if (settings::ENABLE_STATS) {
-			if ($this->type == 'request') {
-				$stats_up = new data_manage($this->runtime, 'up', 'stats_total_requests');
-				$stats_up = new data_manage($this->runtime, 'up', 'stats_requests');
-			}
-			elseif ($this->type == 'update') {
-				$stats_up = new data_manage($this->runtime, 'up', 'stats_total_updates');
-				$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
-			}
-			elseif ($this->type == 'client' && settings::WEB_FRONT) {
-				$stats_up = new data_manage($this->runtime, 'up', 'stats_client');
-			}
+		if ($this->type == 'request'  && settings::ENABLE_HIT_STATS) {
+			$stats_up = new data_manage($this->runtime, 'up', 'stats_total_requests');
+			$stats_up = new data_manage($this->runtime, 'up', 'stats_requests');
+		}
+		elseif ($this->type == 'update' && settings::ENABLE_HIT_STATS) {
+			$stats_up = new data_manage($this->runtime, 'up', 'stats_total_updates');
+			$stats_up = new data_manage($this->runtime, 'up', 'stats_updates');
+		}
+		elseif ($this->type == 'client' && settings::WEB_FRONT && settings::ENABLE_CLIENT_STATS) {
+			$stats_up = new data_manage($this->runtime, 'up', 'stats_client');
 		}
 	}
 }
@@ -1543,7 +1542,7 @@ class spec2 {
 				echo('I|web-front|'.((settings::WEB_FRONT) ? '1' : '0')."\r\n");
 				echo('I|blocks-no-useragent|'.((settings::BLOCK_NO_USER_AGENT) ? '1' : '0')."\r\n");
 				echo('I|url-adds|'.((settings::WEBFRONT_URL_ADDS) ? '1' : '0')."\r\n");
-				echo('I|stats-enabled|'.((settings::ENABLE_STATS) ? '1' : '0')."\r\n");
+				echo('I|stats-enabled|'.((settings::ENABLE_HIT_STATS) ? '1' : '0')."\r\n");
 				echo('I|gwc-advertise|'.((settings::UPDATE_SELF_TO_REMOTE) ? '1' : '0')."\r\n");
 				echo('I|fsockopen|'.((settings::FSOCKOPEN) ? '1' : '0')."\r\n");
 				break;
@@ -1803,7 +1802,7 @@ class web_front {
 		$this->runtime->env_variables['url'] = $this->runtime->convert_out_of_set_chars($this->runtime->env_variables['url']);
 		web_front::display();
 	}
-	public function convert_age($timestamp) {
+	private function convert_age($timestamp) {
 		$hour = 0;	$minute = 0;	$minute_handle = 0;	$second = 0;
 		$timestamp_diff = time() - $timestamp;
 		$hour = $timestamp_diff / 3600;
@@ -1814,7 +1813,7 @@ class web_front {
 		if ($minute_handle - ($minute * 60) >= 0) {	$second = $minute_handle - ($minute * 60);	}
 		return $hour.':'.$minute.':'.$second;
 	}
-	public function convert_name($client) {
+	private function convert_name($client) {
 		$client = (strlen($client) > 20) ? substr($client, 0, 20).'...' : $client;	$matched = false;
 		if (strlen($client) >= 1) {
 			$client = htmlentities($client);
@@ -1902,7 +1901,7 @@ class web_front {
 		}
 		return $client;
 	}
-	public function convert_pong($pong) {
+	private function convert_pong($pong) {
 		$pong = htmlentities($pong);
 		if (strlen($pong) >= 1) {
 			$known_pongs = array(
@@ -1926,8 +1925,18 @@ class web_front {
 		}
 		return $pong;
 	}
-	public function grab_hosts(&$track) {
+	private function grab_hosts(&$track) {
 		$grab = new data_manage($this, 'down', 'ip');
+?>
+			<tr>
+				<td class="table_top_cell">
+					Hosts<?php echo(((!empty($grab->data->contents)) ? ' (Out of '.count($grab->data->contents).')' : '')); ?>:
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
+<?php
 		if (!empty($grab->data->contents)) {
 			foreach ($grab->data->contents as $ip) {
 				$ip = trim($ip);
@@ -1938,8 +1947,13 @@ class web_front {
 			}
 		}
 		else {	echo("\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$this->gwc_variables['net'].' hosts stored.</td></tr>'."\r\n");	}
+?>
+					</table>
+				</td>
+			</tr>
+<?php
 	}
-	public function shorten_url($url) {
+	private function shorten_url($url) {
 		 if (strlen($url) > 8) {
 			$url = substr($url, 7);
 			if (strpos($url, '/')) {	$url = substr($url, 0, strpos($url, '/'));	}
@@ -1947,8 +1961,18 @@ class web_front {
 		 }
 		return $url;
 	}
-	public function grab_urls(&$track) {
+	private function grab_urls(&$track) {
 		$grab = new data_manage($this, 'down', 'url');
+?>
+			<tr>
+				<td class="table_top_cell">
+					URLs<?php echo(((!empty($grab->data->contents)) ? ' (Out of '.count($grab->data->contents).')' : '')); ?>:
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
+<?php
 		if (!empty($grab->data->contents)) {
 			foreach ($grab->data->contents as $url) {
 				$url = trim($url);
@@ -1961,8 +1985,86 @@ class web_front {
 			}
 		}
 		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$this->gwc_variables['net'].' URLs stored.</td></tr>'."\r\n");	}
+?>
+					</table>
+				</td>
+			</tr>
+<?php
 	}
-	public function display() {
+	private function client_stats($carry_network=false) {
+		if (settings::ENABLE_CLIENT_STATS) {
+			$count_grand_total_ = $count_grand_total = 0;	$this->no_net = (bool) $carry_network;
+			$stats_cli = new data_manage($this, 'down', 'stats_client');
+			$client_count = array();
+			if (!empty($stats_cli->data->contents)) {
+				foreach ($stats_cli->data->contents as $client_control_) {
+					$client_control__[] = $client_control_;
+					if ($count_grand_total_ == settings::STATS_THROTTLE) {
+						array_shift($client_control__);
+					}
+					else {
+						$count_grand_total_++;
+					}
+				}
+				if (!empty($client_control__)) {
+					foreach ($client_control__ as $client_line) {
+						list($client_vend, $ip, $url, $ping, $get, $stats) = explode('|', $client_line);
+						$client_count[$client_vend] = (!isset($client_count[$client_vend])) ? array( 0, 0, 0, 0, 0, 0) : $client_count[$client_vend];
+						$client_count[$client_vend] = array(
+							0=>(($ip === '1') ? $client_count[$client_vend][0] + 1 : $client_count[$client_vend][0]),
+							1=>(($url === '1') ? $client_count[$client_vend][1] + 1 : $client_count[$client_vend][1]),
+							2=>(($ping === '1') ? $client_count[$client_vend][2] + 1 : $client_count[$client_vend][2]),
+							3=>(($get === '1') ? $client_count[$client_vend][3] + 1 : $client_count[$client_vend][3]),
+							4=>(($stats === '1') ? $client_count[$client_vend][4] + 1 : $client_count[$client_vend][4]),
+							5=>($client_count[$client_vend][5] + 1)
+						);
+						$count_grand_total++;
+					}
+				}
+			}
+			if (!empty($client_count)) {
+?>
+			<tr>
+				<td class="table_top_cell">
+					Client Hits<?php if ($count_grand_total !== 0)	{	echo(' (Out of '.$count_grand_total.')');	} ?>:
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
+						<tr class="bottom_rows">
+							<td class="cell1">Clients:</td>
+							<td class="cell2">IP Updates:</td>
+							<td class="cell2">URL Updates:</td>
+							<td class="cell2">Pings:</td>
+							<td class="cell2">Requests:</td>
+							<td class="cell2">Other:</td>
+							<td class="cell3">Total Hits:</td>
+						</tr>
+<?php 
+				ksort($client_count);
+				foreach ($client_count as $client=>$info) {
+?>
+						<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
+							<td class="cell1"><?php echo(trim($this->convert_name($client))); ?></td>
+							<td class="cell2"><?php echo($info[0]); ?></td>
+							<td class="cell2"><?php echo($info[1]); ?></td>
+							<td class="cell2"><?php echo($info[2]); ?></td>
+							<td class="cell2"><?php echo($info[3]); ?></td>
+							<td class="cell2"><?php echo($info[4]); ?></td>
+							<td class="cell3"><?php echo($info[5]); ?></td>
+						</tr>
+<?php
+				}
+?>
+					</table>
+				</td>
+			</tr>
+<?php
+			}
+		}
+	}
+	private function display() {
 		$this->settings = new settings();
 		if (isset($_POST)) {
 			foreach ($_POST as $network__=>$url_adding) {
@@ -2124,35 +2226,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			<tr>
 				<td class="table_net_cell"><?php	echo($network);	?></td>
 			</tr>
-			<tr>
-				<td class="table_top_cell">
-					Hosts:
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<table class="sub_table">
 <?php
-				$this->grab_hosts($color_track);
-?>
-					</table>
-				</td>
-			</tr>
-			<tr>
-				<td class="table_top_cell">
-					URLs:
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<table class="sub_table">
-<?php
-				$this->grab_urls($color_track);
-?>
-					</table>
-				</td>
-			</tr>
-<?php
+				$this->grab_hosts($color_track);	//Execute the hosts output.
+				$this->grab_urls($color_track);		//Execute the URLs output.
 				if (settings::WEBFRONT_URL_ADDS) {
 ?>
 			<tr>
@@ -2174,77 +2250,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			</tr>
 <?php
 				}
-				if (settings::ENABLE_STATS) {
-					$this->gwc_variables['net'] = $network;
-					$count_grand_total_ = $count_grand_total = 0;	$this->no_net = false;
-					$stats_cli = new data_manage($this, 'down', 'stats_client');
-					$client_count = array();
-					if (!empty($stats_cli->data->contents)) {
-						foreach ($stats_cli->data->contents as $client_control_) {
-							$client_control__[] = $client_control_;
-							if ($count_grand_total_ == settings::STATS_THROTTLE) {
-								array_shift($client_control__);
-							}
-							else {
-								$count_grand_total_++;
-							}
-						}
-						if (!empty($client_control__)) {
-							foreach ($client_control__ as $client_line) {
-								list($client_vend, $ip, $url, $ping, $get, $stats) = explode('|', $client_line);
-								$client_count[$client_vend] = (!isset($client_count[$client_vend])) ? array( 0, 0, 0, 0, 0, 0) : $client_count[$client_vend];
-								$client_count[$client_vend] = array(
-									0=>(($ip === '1') ? $client_count[$client_vend][0] + 1 : $client_count[$client_vend][0]),
-									1=>(($url === '1') ? $client_count[$client_vend][1] + 1 : $client_count[$client_vend][1]),
-									2=>(($ping === '1') ? $client_count[$client_vend][2] + 1 : $client_count[$client_vend][2]),
-									3=>(($get === '1') ? $client_count[$client_vend][3] + 1 : $client_count[$client_vend][3]),
-									4=>(($stats === '1') ? $client_count[$client_vend][4] + 1 : $client_count[$client_vend][4]),
-									5=>($client_count[$client_vend][5] + 1)
-								);
-								$count_grand_total++;
-							}
-						}
-					}
-					if (!empty($client_count)) {
-?>
-			<tr>
-				<td class="table_top_cell">
-					Client Hits<?php if ($count_grand_total !== 0)	{	echo(' (Out of '.$count_grand_total.')');	} ?>:
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<table class="sub_table">
-						<tr class="bottom_rows">
-							<td class="cell1">Clients:</td>
-							<td class="cell2">IP Updates:</td>
-							<td class="cell2">URL Updates:</td>
-							<td class="cell2">Pings:</td>
-							<td class="cell2">Requests:</td>
-							<td class="cell2">Other:</td>
-							<td class="cell3">Total Hits:</td>
-						</tr>
-<?php 
-						ksort($client_count);
-						foreach ($client_count as $client=>$info) {
-?>
-						<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
-							<td class="cell1"><?php echo(trim($this->convert_name($client))); ?></td>
-							<td class="cell2"><?php echo($info[0]); ?></td>
-							<td class="cell2"><?php echo($info[1]); ?></td>
-							<td class="cell2"><?php echo($info[2]); ?></td>
-							<td class="cell2"><?php echo($info[3]); ?></td>
-							<td class="cell2"><?php echo($info[4]); ?></td>
-							<td class="cell3"><?php echo($info[5]); ?></td>
-						</tr>
-<?php
-						}
-?>
-					</table>
-				</td>
-			</tr>
-<?php
-					}
+				$this->gwc_variables['net'] = $network;
+				$this->client_stats(false);	//Execute the client table...
+				if (settings::ENABLE_HIT_STATS) {
 					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
 					(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
 					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
@@ -2291,7 +2299,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 ?>
 		<div id="support_info">This web cache supports: <?php echo(implode(', ', $this->settings->NETWORKS)); ?></div>
 <?php
-			if (settings::ENABLE_STATS) {
+			if (settings::ENABLE_HIT_STATS) {
 				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;	$stat4 = 0;	$stat5 = 0;	$stat6 = 0;
 				foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
 					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
@@ -2330,79 +2338,11 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</td>
 			</tr>
 <?php
-				$count_grand_total_ = $count_grand_total = 0;	$this->no_net = true;
-				$stats_cli = new data_manage($this, 'down', 'stats_client');
-				$client_count = array();
-				if (!empty($stats_cli->data->contents)) {
-					foreach ($stats_cli->data->contents as $client_control_) {
-						$client_control__[] = $client_control_;
-						if ($count_grand_total_ == settings::STATS_THROTTLE) {
-							array_shift($client_control__);
-						}
-						else {
-							$count_grand_total_++;
-						}
-					}
-					if (!empty($client_control__)) {
-						foreach ($client_control__ as $client_line) {
-							list($client_vend, $ip, $url, $ping, $get, $stats) = explode('|', $client_line);
-							$client_count[$client_vend] = (!isset($client_count[$client_vend])) ? array( 0, 0, 0, 0, 0, 0) : $client_count[$client_vend];
-							$client_count[$client_vend] = array(
-								0=>(($ip === '1') ? $client_count[$client_vend][0] + 1 : $client_count[$client_vend][0]),
-								1=>(($url === '1') ? $client_count[$client_vend][1] + 1 : $client_count[$client_vend][1]),
-								2=>(($ping === '1') ? $client_count[$client_vend][2] + 1 : $client_count[$client_vend][2]),
-								3=>(($get === '1') ? $client_count[$client_vend][3] + 1 : $client_count[$client_vend][3]),
-								4=>(($stats === '1') ? $client_count[$client_vend][4] + 1 : $client_count[$client_vend][4]),
-								5=>($client_count[$client_vend][5] + 1)
-							);
-							$count_grand_total++;
-						}
-					}
-				}
-				if (!empty($client_count)) {
-?>
-			<tr>
-				<td class="table_top_cell">
-					Client Hits<?php if ($count_grand_total !== 0)	{	echo(' (Out of '.$count_grand_total.')');	} ?>:
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<table class="sub_table">
-						<tr class="bottom_rows">
-							<td class="cell1">Clients:</td>
-							<td class="cell2">IP Updates:</td>
-							<td class="cell2">URL Updates:</td>
-							<td class="cell2">Pings:</td>
-							<td class="cell2">Requests:</td>
-							<td class="cell2">Other:</td>
-							<td class="cell3">Total Hits:</td>
-						</tr>
-<?php 
-					ksort($client_count);
-					foreach ($client_count as $client=>$info) {
-?>
-						<tr class="table_cell<?php echo((!$color_track) ? '' : '2'); (!$color_track) ? $color_track = true : $color_track = false; ?>">
-							<td class="cell1"><?php echo(trim($this->convert_name($client))); ?></td>
-							<td class="cell2"><?php echo($info[0]); ?></td>
-							<td class="cell2"><?php echo($info[1]); ?></td>
-							<td class="cell2"><?php echo($info[2]); ?></td>
-							<td class="cell2"><?php echo($info[3]); ?></td>
-							<td class="cell2"><?php echo($info[4]); ?></td>
-							<td class="cell3"><?php echo($info[5]); ?></td>
-						</tr>
-<?php
-					}
-?>
-					</table>
-				</td>
-			</tr>
-<?php
-				}
+			}
+			$this->client_stats(true);	//Execute the client table...
 ?>
 		</table>
-<?php
-			}
+<?php		
 		}
 ?>
 	</body>
