@@ -124,7 +124,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'WEB_FRONT' => array(true, 'Shall a web front be displayed?: '),				//Shall a web front be displayed?
 		'BLOCK_NO_USER_AGENT' => array(true, 'Shall the cache block clients with no user agent header from updating an IP?: '),	//Shall the cache block clients with no user agent header from updating an IP?
 		'WEBFRONT_URL_ADDS' => array(true, 'Shall the cache accept URL adds through the web front?: '),		//Shall the cache accept URL adds through the web front?
-		'ENABLE_STATS' => array(true, 'Shall the cache keep track of statistics?: '),			//Shall the cache keep track of statistics? (*Disabling it reduces the load by a lot!*)
+		'ENABLE_HIT_STATS' => array(true, 'Shall the cache keep track of hit rate statistics?: '),			//Shall the cache keep track of per-hit (number tracking) statistics? (*Disabling it reduces the load by a lot!*)
+		'ENABLE_CLIENT_STATS' => array(true, 'Shall the cache keep track of client entry statistics?: '),			//Shall the cache keep track of per-client (name tracking) statistics? (*Disabling it reduces the load by a lot!*)
 		'STATS_THROTTLE' => array(1000, 'How many clients shall be kept track of at any one time in the stats?: '),		//How many clients shall be kept track of at any one time in the stats?
 		'ADD_URL_TO_SHAREAZA' => array(true, 'Add  side links to enter URLs in Shareaza automatically?: '),	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
 		'UPDATE_SELF_TO_REMOTE' => array(true, 'Shall the cache update self-url to other GWCs?: '),	//Shall the cache update self-url to other GWCs?
@@ -497,7 +498,8 @@ class installer {
 	'const WEB_FRONT = '."'".$_POST['WEB_FRONT']."'".';				//Shall a web front be displayed?'."\r\n\t".
 	'const BLOCK_NO_USER_AGENT = '."'".$_POST['BLOCK_NO_USER_AGENT']."'".';	//Shall the cache block clients with no user agent header from updating an IP?'."\r\n\t".
 	'const WEBFRONT_URL_ADDS = '."'".$_POST['WEBFRONT_URL_ADDS']."'".';		//Shall the cache accept URL adds through the web front?'."\r\n\t".
-	'const ENABLE_STATS = '."'".$_POST['ENABLE_STATS']."'".';			//Shall the cache keep track of statistics? (*Disabling it reduces the load by a lot!*)'."\r\n\t".
+	'const ENABLE_HIT_STATS = '."'".$_POST['ENABLE_HIT_STATS']."'".';			//Shall the cache keep track of per-hit (number tracking) statistics? (*Disabling it reduces the load by a lot!*)'."\r\n\t".
+	'const ENABLE_CLIENT_STATS = '."'".$_POST['ENABLE_CLIENT_STATS']."'".';			//Shall the cache keep track of per-client (name tracking) statistics? (*Disabling it reduces the load by a lot!*)'."\r\n\t".
 	'const STATS_THROTTLE = '."'".$_POST['STATS_THROTTLE']."'".';		//How many clients shall be kept track of at any one time in the stats?'."\r\n\t".
 	'const ADD_URL_TO_SHAREAZA = '."'".$_POST['ADD_URL_TO_SHAREAZA']."'".';	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.'."\r\n\t".
 	'const UPDATE_SELF_TO_REMOTE = '."'".$_POST['UPDATE_SELF_TO_REMOTE']."'".';	//Shall the cache update self-url to other GWCs?'."\r\n\t".
