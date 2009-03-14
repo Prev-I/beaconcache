@@ -127,8 +127,11 @@ List Of The Settings:
 	WEBFRONT_URL_ADDS
 		- Shall the cache accept URL adds through the web front?
 		- format: true / false
-	ENABLE_STATS
-		- Shall the cache keep track of statistics?
+	ENABLE_HIT_STATS
+		- Shall the cache keep track of hit rate statistics?
+		- format: true / false
+	ENABLE_CLIENT_STATS
+		- Shall the cache keep track of client entry statistics?
 		- format: true / false
 	STATS_THROTTLE
 		- How many clients shall be kept track of at any one time in the stats?
