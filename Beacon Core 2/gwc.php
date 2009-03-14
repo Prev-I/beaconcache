@@ -2299,25 +2299,29 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 ?>
 		<div id="support_info">This web cache supports: <?php echo(implode(', ', $this->settings->NETWORKS)); ?></div>
 <?php
-			if (settings::ENABLE_HIT_STATS) {
-				$stat1 = 0;	$stat2 = 0;	$stat3 = 0;	$stat4 = 0;	$stat5 = 0;	$stat6 = 0;
-				foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
-					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 += 0;
-					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
-					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-					(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
-					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-					(!empty($stats_get->data->contents)) ? $stat6 += $stats_get->data->contents[0] : $stat6 += 0;
-					$stats_get = new data_manage($this, 'down', 'stats_requests');
-					(!empty($stats_get->data->contents)) ? $stat2 += count($stats_get->data->contents) : $stat2 += 0;
-					$stats_get = new data_manage($this, 'down', 'stats_updates');
-					(!empty($stats_get->data->contents)) ? $stat3 += count($stats_get->data->contents) : $stat3 += 0;
-				}
-				$stat5 += $stat2 + $stat3;
+			if (settings::ENABLE_HIT_STATS || settings::ENABLE_CLIENT_STATS) {
 ?>
 		<table class="data_table">
+<?php
+			
+				if (settings::ENABLE_HIT_STATS) {
+					$stat1 = 0;	$stat2 = 0;	$stat3 = 0;	$stat4 = 0;	$stat5 = 0;	$stat6 = 0;
+					foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
+						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
+						(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 += 0;
+						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+						(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
+						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
+						(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
+						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+						(!empty($stats_get->data->contents)) ? $stat6 += $stats_get->data->contents[0] : $stat6 += 0;
+						$stats_get = new data_manage($this, 'down', 'stats_requests');
+						(!empty($stats_get->data->contents)) ? $stat2 += count($stats_get->data->contents) : $stat2 += 0;
+						$stats_get = new data_manage($this, 'down', 'stats_updates');
+						(!empty($stats_get->data->contents)) ? $stat3 += count($stats_get->data->contents) : $stat3 += 0;
+					}
+					$stat5 += $stat2 + $stat3;
+?>
 			<tr>
 				<td class="table_top_cell">
 					Full Statistics:
@@ -2338,11 +2342,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</td>
 			</tr>
 <?php
-			}
-			$this->client_stats(true);	//Execute the client table...
+				}
+				$this->client_stats(true);	//Execute the client table...
 ?>
 		</table>
-<?php		
+<?php	
+			}	
 		}
 ?>
 	</body>
