@@ -1663,8 +1663,8 @@ class gwc {
 			$this->gwc_variables['ping'] = (isset($this->externals['ping'])) ? true : false;
 			$this->gwc_variables['info'] = (isset($this->externals['info'])) ? true : false;
 			$this->gwc_variables['support'] = (isset($this->externals['support'])) ? true : false;
-			$this->gwc_variables['multi'] = (isset($this->externals['multi'])) ? true : false;
-			$this->gwc_variables['cache'] = (isset($this->externals['cache'])) ? true : false;
+			$this->gwc_variables['multi'] = (isset($this->externals['multi'])) ? true : false;	//Not used - Bad policy (Beacon wants to keep network addressment strict).
+			$this->gwc_variables['cache'] = (isset($this->externals['cache'])) ? true : false;	//Not used - unnecessary Skulls GWC variable specifying cache connect.
 			$this->gwc_variables['update'] = (isset($this->externals['update'])) ? true : false;
 			//Checking for GWC requesting:
 			$this->gwc_variables = (($this->gwc_variables['url'] !== false || $this->gwc_variables['ip'] !== false || $this->gwc_variables['client'] !== false || $this->gwc_variables['version'] !== false ||
@@ -1716,9 +1716,6 @@ class gwc {
 				$this->spec = 2;
 			}
 			elseif ($this->gwc_variables['support']) {
-				$this->spec = 2;
-			}
-			elseif ($this->gwc_variables['multi']) {
 				$this->spec = 2;
 			}
 			if ($this->gwc_variables['update'] || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false) {
