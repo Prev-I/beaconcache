@@ -182,6 +182,11 @@ List Of The Settings:
 	IP_EXCEPTION
 		- Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?
 		- format: array (comma separated)
+	NETWORKS_ALT
+		- Alternate names for the implemented networks.
+		- format: array (comma separated)
+			- Use this format: Alternate Network=>Network
+				- ex: 'gnutella1'=>'gnutella','g1'=>'gnutella','g'=>'gnutella2'
 --------------------------------------
 Visit the website for Beacon Cache at http://beacon.grantgalitz.com/
 --------------------------------------

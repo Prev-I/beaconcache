@@ -233,7 +233,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		), 'Which vendor codes to block on GDNA clone-catch?: '),
 		'IP_EXCEPTION' => array(array(	//Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?
 			'mute'
-		), 'Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?: ')
+		), 'Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?: '),
+		'NETWORKS_ALT' => array(array(	//Alternate names for the implemented networks.(Alternate Network=>Network)
+			'gnutella1'=>'gnutella',
+			'g1'=>'gnutella',
+			'g2'=>'gnutella2'
+		), 'Alternate names for the accepted networks: ')
 	);
 class installer {
 	private $dba_ops;
@@ -258,6 +263,17 @@ class installer {
 			default:
 				$this->select_dba();
 		}
+	}
+	private function bool_cleanse($value) {
+		$value = ($value === '') ? 'false' : 'true';
+		return $value;
+	}
+	private function int_cleanse($value) {
+		$value = (int) $value;
+		if (!ctype_digit($value) || strlen($value) == 0 || $value === '') {
+			$value = '0';
+		}
+		return $value;
 	}
 	private function select_dba() {
 ?>
@@ -385,7 +401,7 @@ class installer {
 					if (!is_array($value)) {
 						echo($value);
 					}
-					elseif ($key == 'NET_SPEC1') {
+					elseif ($key == 'NET_SPEC1' || $key == 'NETWORKS_ALT') {
 						$tt_try = false;
 						foreach ($value as $key_=>$value_) {
 							if (count($value) > 1 && $tt_try) {
@@ -476,36 +492,36 @@ class installer {
 	'const DBA_PASSWORD = '."'".$_POST['DBA_PASSWORD']."'".';			//SQL server password.'."\r\n\t".
 	'const DBA_NAME = '."'".$_POST['DBA_NAME']."'".';				//SQL server database for Beacon.'."\r\n//////END SQL Settings\r\n\t".
 	'const CACHE_ADDRESS = '."'".$_POST['CACHE_ADDRESS']."'".';			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).'."\r\n\t".
-	'const HOSTS_IN = '."'".$_POST['HOSTS_IN']."'".';				//How many hosts to store.'."\r\n\t".
-	'const HOSTS_OUT = '."'".$_POST['HOSTS_OUT']."'".';				//How many hosts to output.'."\r\n\t".
-	'const URLS_IN = '."'".$_POST['URLS_IN']."'".';					//How many URLs to store.'."\r\n\t".
-	'const URLS_OUT = '."'".$_POST['URLS_OUT']."'".';				//How many URLs to output.'."\r\n\t".
-	'const BANNED_URLS_IN = '."'".$_POST['BANNED_URLS_IN']."'".';			//How many temp. banned URLs to keep track of per network.'."\r\n\t".
-	'const ENABLE_V1 = '."'".$_POST['ENABLE_V1']."'".';				//Shall the cache accept GWC specification 1 requests?'."\r\n\t".
-	'const ENABLE_V2 = '."'".$_POST['ENABLE_V2']."'".';				//Shall the cache accept GWC specification 2 requests?'."\r\n\t".
-	'const SHUFFLE_HOSTS = '."'".$_POST['SHUFFLE_HOSTS']."'".';			//Shall the cache shuffle hosts on output?'."\r\n\t".
-	'const SHUFFLE_URLS = '."'".$_POST['SHUFFLE_URLS']."'".';			//Shall the cache shuffle URLs on output?'."\r\n\t".
-	'const EXPIRE_HOSTS = '."'".$_POST['EXPIRE_HOSTS']."'".';			//At how many hours shall a host expire?'."\r\n\t".
-	'const EXPIRE_URLS = '."'".$_POST['EXPIRE_URLS']."'".';				//At how many hours shall a URL expire?'."\r\n\t".
-	'const EXPIRE_BANNED_URLS = '."'".$_POST['EXPIRE_BANNED_URLS']."'".';		//At how many hours shall a temp. banned URL expire?'."\r\n\t".
+	'const HOSTS_IN = '.$this->int_cleanse($_POST['HOSTS_IN']).';				//How many hosts to store.'."\r\n\t".
+	'const HOSTS_OUT = '.$this->int_cleanse($_POST['HOSTS_OUT']).';				//How many hosts to output.'."\r\n\t".
+	'const URLS_IN = '.$this->int_cleanse($_POST['URLS_IN']).';					//How many URLs to store.'."\r\n\t".
+	'const URLS_OUT = '.$this->int_cleanse($_POST['URLS_OUT']).';				//How many URLs to output.'."\r\n\t".
+	'const BANNED_URLS_IN = '.$this->int_cleanse($_POST['BANNED_URLS_IN']).';			//How many temp. banned URLs to keep track of per network.'."\r\n\t".
+	'const ENABLE_V1 = '.$this->bool_cleanse($_POST['ENABLE_V1']).';				//Shall the cache accept GWC specification 1 requests?'."\r\n\t".
+	'const ENABLE_V2 = '.$this->bool_cleanse($_POST['ENABLE_V2']).';				//Shall the cache accept GWC specification 2 requests?'."\r\n\t".
+	'const SHUFFLE_HOSTS = '.$this->bool_cleanse($_POST['SHUFFLE_HOSTS']).';			//Shall the cache shuffle hosts on output?'."\r\n\t".
+	'const SHUFFLE_URLS = '.$this->bool_cleanse($_POST['SHUFFLE_URLS']).';			//Shall the cache shuffle URLs on output?'."\r\n\t".
+	'const EXPIRE_HOSTS = '.$this->int_cleanse($_POST['EXPIRE_HOSTS']).';			//At how many hours shall a host expire?'."\r\n\t".
+	'const EXPIRE_URLS = '.$this->int_cleanse($_POST['EXPIRE_URLS']).';				//At how many hours shall a URL expire?'."\r\n\t".
+	'const EXPIRE_BANNED_URLS = '.$this->int_cleanse($_POST['EXPIRE_BANNED_URLS']).';		//At how many hours shall a temp. banned URL expire?'."\r\n\t".
 	'const DEFAULT_NET = '."'".$_POST['DEFAULT_NET']."'".';		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).'."\r\n\t".
-	'const FSOCKOPEN = '."'".$_POST['FSOCKOPEN']."'".';				//Can this cache use sockets?'."\r\n\t".
-	'const IP_ALT_CACHES = '."'".$_POST['IP_ALT_CACHES']."'".';				//Shall this cache accept IP addresses as URLs?'."\r\n\t".
-	'const NON_HTTP = '."'".$_POST['NON_HTTP']."'".';				//Can this cache connect on ports other than port 80 for sockets?'."\r\n\t".
-	'const RETRY_URLS = '."'".$_POST['RETRY_URLS']."'".';			//Can the cache retry expired URLs?'."\r\n\t".
-	'const RETRY_BAD_URLS = '."'".$_POST['RETRY_BAD_URLS']."'".';		//Can the cache retry expired bad URLs?'."\r\n\t".
-	'const TIMEOUT = '."'".$_POST['TIMEOUT']."'".';					//Timeout for the sockets.'."\r\n\t".
-	'const WEB_FRONT = '."'".$_POST['WEB_FRONT']."'".';				//Shall a web front be displayed?'."\r\n\t".
-	'const BLOCK_NO_USER_AGENT = '."'".$_POST['BLOCK_NO_USER_AGENT']."'".';	//Shall the cache block clients with no user agent header from updating an IP?'."\r\n\t".
-	'const WEBFRONT_URL_ADDS = '."'".$_POST['WEBFRONT_URL_ADDS']."'".';		//Shall the cache accept URL adds through the web front?'."\r\n\t".
-	'const ENABLE_HIT_STATS = '."'".$_POST['ENABLE_HIT_STATS']."'".';			//Shall the cache keep track of per-hit (number tracking) statistics? (*Disabling it reduces the load by a lot!*)'."\r\n\t".
-	'const ENABLE_CLIENT_STATS = '."'".$_POST['ENABLE_CLIENT_STATS']."'".';			//Shall the cache keep track of per-client (name tracking) statistics? (*Disabling it reduces the load by a lot!*)'."\r\n\t".
-	'const STATS_THROTTLE = '."'".$_POST['STATS_THROTTLE']."'".';		//How many clients shall be kept track of at any one time in the stats?'."\r\n\t".
-	'const ADD_URL_TO_SHAREAZA = '."'".$_POST['ADD_URL_TO_SHAREAZA']."'".';	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.'."\r\n\t".
-	'const UPDATE_SELF_TO_REMOTE = '."'".$_POST['UPDATE_SELF_TO_REMOTE']."'".';	//Shall the cache update self-url to other GWCs?'."\r\n\t".
-	'const LOG_UPDATE_WARNINGS = '."'".$_POST['LOG_UPDATE_WARNINGS']."'".';	//Shall the cache log update warnings generated in the update class?'."\r\n\t".
-	'const LOG_BAN_WARNINGS = '."'".$_POST['LOG_BAN_WARNINGS']."'".';		//Shall the cache log ban warnings generated in the client check class?'."\r\n\t".
-	'const LOG_SPLIT_SIZE = '."'".$_POST['LOG_SPLIT_SIZE']."'".';		//The size of a log file in bytes at which a new one is generated.'."\r\n\t".
+	'const FSOCKOPEN = '.$this->bool_cleanse($_POST['FSOCKOPEN']).';				//Can this cache use sockets?'."\r\n\t".
+	'const IP_ALT_CACHES = '.$this->bool_cleanse($_POST['IP_ALT_CACHES']).';				//Shall this cache accept IP addresses as URLs?'."\r\n\t".
+	'const NON_HTTP = '.$this->bool_cleanse($_POST['NON_HTTP']).';				//Can this cache connect on ports other than port 80 for sockets?'."\r\n\t".
+	'const RETRY_URLS = '.$this->bool_cleanse($_POST['RETRY_URLS']).';			//Can the cache retry expired URLs?'."\r\n\t".
+	'const RETRY_BAD_URLS = '.$this->bool_cleanse($_POST['RETRY_BAD_URLS']).';		//Can the cache retry expired bad URLs?'."\r\n\t".
+	'const TIMEOUT = '.$this->int_cleanse($_POST['TIMEOUT']).';					//Timeout for the sockets.'."\r\n\t".
+	'const WEB_FRONT = '.$this->bool_cleanse($_POST['WEB_FRONT']).';				//Shall a web front be displayed?'."\r\n\t".
+	'const BLOCK_NO_USER_AGENT = '.$this->bool_cleanse($_POST['BLOCK_NO_USER_AGENT']).';	//Shall the cache block clients with no user agent header from updating an IP?'."\r\n\t".
+	'const WEBFRONT_URL_ADDS = '.$this->bool_cleanse($_POST['WEBFRONT_URL_ADDS']).';		//Shall the cache accept URL adds through the web front?'."\r\n\t".
+	'const ENABLE_HIT_STATS = '.$this->bool_cleanse($_POST['ENABLE_HIT_STATS']).';			//Shall the cache keep track of per-hit (number tracking) statistics? (*Disabling it reduces the load by a lot!*)'."\r\n\t".
+	'const ENABLE_CLIENT_STATS = '.$this->bool_cleanse($_POST['ENABLE_CLIENT_STATS']).';			//Shall the cache keep track of per-client (name tracking) statistics? (*Disabling it reduces the load by a lot!*)'."\r\n\t".
+	'const STATS_THROTTLE = '.$this->int_cleanse($_POST['STATS_THROTTLE']).';		//How many clients shall be kept track of at any one time in the stats?'."\r\n\t".
+	'const ADD_URL_TO_SHAREAZA = '.$this->bool_cleanse($_POST['ADD_URL_TO_SHAREAZA']).';	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.'."\r\n\t".
+	'const UPDATE_SELF_TO_REMOTE = '.$this->bool_cleanse($_POST['UPDATE_SELF_TO_REMOTE']).';	//Shall the cache update self-url to other GWCs?'."\r\n\t".
+	'const LOG_UPDATE_WARNINGS = '.$this->bool_cleanse($_POST['LOG_UPDATE_WARNINGS']).';	//Shall the cache log update warnings generated in the update class?'."\r\n\t".
+	'const LOG_BAN_WARNINGS = '.$this->bool_cleanse($_POST['LOG_BAN_WARNINGS']).';		//Shall the cache log ban warnings generated in the client check class?'."\r\n\t".
+	'const LOG_SPLIT_SIZE = '.$this->int_cleanse($_POST['LOG_SPLIT_SIZE']).';		//The size of a log file in bytes at which a new one is generated.'."\r\n\t".
 	'public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache. (**Must be lower-case!**)'."\r\n\t".
 		((!empty($_POST['NETWORKS'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['NETWORKS']))."'" : '').
 	');'."\r\n\t".
@@ -532,6 +548,9 @@ class installer {
 	');'."\r\n\t".
 	'public $IP_EXCEPTION = array(			//Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?'."\r\n\t".
 		((!empty($_POST['IP_EXCEPTION'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['IP_EXCEPTION']))."'" : '').
+	');'."\r\n\t".
+	'public $NETWORKS_ALT = array(			//Alternate names for the implemented networks.(Alternate Network=>Network)'."\r\n\t".
+		((!empty($_POST['NETWORKS_ALT'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', implode("'=>'", explode('=>', $_POST['NETWORKS_ALT']))))."'" : '').
 	');';
 ?>
 			</table>

@@ -145,6 +145,11 @@ class settings {
 	public $IP_EXCEPTION = array(		//Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?
 		'mute'
 	);
+	public $NETWORKS_ALT = array(		//Alternate names for the implemented networks. (Alternate Network=>Network)
+		'gnutella1'=>'gnutella',
+		'g1'=>'gnutella',
+		'g2'=>'gnutella2'
+	);
 }
 /////////////////////////////////////////////END Settings
 class data_system {
@@ -1363,6 +1368,11 @@ class spec1 {
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		if (!settings::ENABLE_V1) {	die('ERROR: Specification 1 disabled');	}
+		if (!empty($this->runtime->settings->NETWORKS_ALT)) {
+			if (array_key_exists($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS_ALT)) {
+				$this->runtime->gwc_variables['net'] = $this->runtime->settings->NETWORKS_ALT[$this->runtime->gwc_variables['net']];
+			}
+		}
 		((in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS)) ? spec1::decide() : die('ERROR: Network not supported'."\r\n"));
 	}
 	public function decide() {
@@ -1438,6 +1448,11 @@ class spec2 {
 	}
 	public function network() {
 		if (!settings::ENABLE_V2) {	die('ERROR: Specification 2 disabled');	}
+		if (!empty($this->runtime->settings->NETWORKS_ALT)) {
+			if (array_key_exists($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS_ALT)) {
+				$this->runtime->gwc_variables['net'] = $this->runtime->settings->NETWORKS_ALT[$this->runtime->gwc_variables['net']];
+			}
+		}
 		$this->runtime->gwc_variables['net'] = ($this->runtime->gwc_variables['net'] === false || $this->runtime->gwc_variables['net'] == 'gnutella1') ? 'gnutella' : $this->runtime->gwc_variables['net'];
 		((in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS)) ? $this->decide() : die('ERROR: Network not supported'."\r\n"));
 	}
