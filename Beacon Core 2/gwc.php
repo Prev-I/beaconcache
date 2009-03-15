@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.1';
+	const CACHE_VERSION = '0.3.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1644,37 +1644,38 @@ class gwc {
 	}
 	public function process_variables() {
 		if (isset($this->externals)) {
-			(isset($this->externals['url'])) ? $this->gwc_variables['url'] = $this->externals['url'] : $this->gwc_variables['url'] = false;
-			(isset($this->externals['url1'])) ? $this->gwc_variables['url'] = $this->externals['url1'] : $this->gwc_variables['url1'] = false;
-			(isset($this->externals['ip'])) ? $this->gwc_variables['ip'] = $this->externals['ip'] : $this->gwc_variables['ip'] = false;
-			(isset($this->externals['ip1'])) ? $this->gwc_variables['ip'] = $this->externals['ip1'] : $this->gwc_variables['ip1'] = false;
-			(isset($this->externals['client'])) ? $this->gwc_variables['client'] = $this->externals['client'] : $this->gwc_variables['client'] = false;
-			(isset($this->externals['version'])) ? $this->gwc_variables['version'] = $this->externals['version'] : $this->gwc_variables['version'] = false;
-			(isset($this->externals['net'])) ? $this->gwc_variables['net'] = $this->externals['net'] : $this->gwc_variables['net'] = false;
-			(isset($this->externals['cluster'])) ? $this->gwc_variables['cluster'] = $this->externals['cluster'] : $this->gwc_variables['cluster'] = false;
-			(isset($this->externals['x_leaves'])) ? $this->gwc_variables['x_leaves'] = $this->externals['x_leaves'] : $this->gwc_variables['x_leaves'] = false;
-			(isset($this->externals['spec'])) ? $this->gwc_variables['spec'] = $this->externals['spec'] : $this->gwc_variables['spec'] = false;
-			(isset($this->externals['get'])) ? $this->gwc_variables['get'] = true : $this->gwc_variables['get'] = false;
-			(isset($this->externals['hostfile'])) ? $this->gwc_variables['hostfile'] = true : $this->gwc_variables['hostfile'] = false;
-			(isset($this->externals['urlfile'])) ? $this->gwc_variables['urlfile'] = true : $this->gwc_variables['urlfile'] = false;
-			(isset($this->externals['bfile'])) ? $this->gwc_variables['bfile'] = true : $this->gwc_variables['bfile'] = false;
-			(isset($this->externals['statfile'])) ? $this->gwc_variables['statfile'] = true : $this->gwc_variables['statfile'] = false;
-			(isset($this->externals['gwcs'])) ? $this->gwc_variables['gwcs'] = true : $this->gwc_variables['gwcs'] = false;
-			(isset($this->externals['ping'])) ? $this->gwc_variables['ping'] = true : $this->gwc_variables['ping'] = false;
-			(isset($this->externals['info'])) ? $this->gwc_variables['info'] = true : $this->gwc_variables['info'] = false;
-			(isset($this->externals['support'])) ? $this->gwc_variables['support'] = true : $this->gwc_variables['support'] = false;
-			(isset($this->externals['multi'])) ? $this->gwc_variables['multi'] = true : $this->gwc_variables['multi'] = false;
-			(isset($this->externals['cache'])) ? $this->gwc_variables['cache'] = true : $this->gwc_variables['cache'] = false;
-			(isset($this->externals['update'])) ? $this->gwc_variables['update'] = true : $this->gwc_variables['update'] = false;
-			($this->gwc_variables['url'] !== false || $this->gwc_variables['ip'] !== false || $this->gwc_variables['client'] !== false || $this->gwc_variables['version'] !== false ||
+			//Preparing GWC parameters:
+			$this->gwc_variables['url'] = (isset($this->externals['url'])) ? $this->externals['url'] : ((isset($this->externals['url1'])) ? $this->externals['url1'] : false);
+			$this->gwc_variables['ip'] = (isset($this->externals['ip'])) ? $this->externals['ip'] : ((isset($this->externals['ip1'])) ? $this->externals['ip1'] : false);
+			$this->gwc_variables['client'] = (isset($this->externals['client'])) ? $this->externals['client'] : false;
+			$this->gwc_variables['version'] = (isset($this->externals['version'])) ? $this->externals['version'] : false;
+			$this->gwc_variables['net'] = (isset($this->externals['net'])) ? $this->externals['net'] : false;
+			$this->gwc_variables['cluster'] = (isset($this->externals['cluster'])) ? $this->externals['cluster'] : false;
+			$this->gwc_variables['x_leaves'] = (isset($this->externals['x_leaves'])) ? $this->externals['x_leaves'] : false;
+			$this->gwc_variables['spec'] = (isset($this->externals['spec'])) ? $this->externals['spec'] : false;
+			$this->gwc_variables['pv'] = (isset($this->externals['pv'])) ? $this->externals['pv'] : false;
+			$this->gwc_variables['get'] = (isset($this->externals['get'])) ? true : false;
+			$this->gwc_variables['hostfile'] = (isset($this->externals['hostfile'])) ? true : false;
+			$this->gwc_variables['urlfile'] = (isset($this->externals['urlfile'])) ? true : false;
+			$this->gwc_variables['bfile'] = (isset($this->externals['bfile'])) ? true : false;
+			$this->gwc_variables['statfile'] = (isset($this->externals['statfile'])) ? true : false;
+			$this->gwc_variables['gwcs'] = (isset($this->externals['gwcs'])) ? true : false;
+			$this->gwc_variables['ping'] = (isset($this->externals['ping'])) ? true : false;
+			$this->gwc_variables['info'] = (isset($this->externals['info'])) ? true : false;
+			$this->gwc_variables['support'] = (isset($this->externals['support'])) ? true : false;
+			$this->gwc_variables['multi'] = (isset($this->externals['multi'])) ? true : false;
+			$this->gwc_variables['cache'] = (isset($this->externals['cache'])) ? true : false;
+			$this->gwc_variables['update'] = (isset($this->externals['update'])) ? true : false;
+			//Checking for GWC requesting:
+			$this->gwc_variables = (($this->gwc_variables['url'] !== false || $this->gwc_variables['ip'] !== false || $this->gwc_variables['client'] !== false || $this->gwc_variables['version'] !== false ||
 			$this->gwc_variables['net'] !== false || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['get'] || $this->gwc_variables['spec'] !== false ||
 			$this->gwc_variables['hostfile'] || $this->gwc_variables['urlfile'] || $this->gwc_variables['bfile'] || $this->gwc_variables['statfile'] ||
 			$this->gwc_variables['gwcs'] || $this->gwc_variables['ping'] || $this->gwc_variables['info'] || $this->gwc_variables['support'] ||
-			$this->gwc_variables['multi'] || $this->gwc_variables['cache'] || $this->gwc_variables['update']) ? $this->gwc_variables = $this->gwc_variables : $this->gwc_variables = false;
+			$this->gwc_variables['multi'] || $this->gwc_variables['cache'] || $this->gwc_variables['update'] || $this->gwc_variables['pv'] !== false) ? $this->gwc_variables : false);
 		} else { $this->gwc_variables = false; }
 	}
 	public function specification() {
-		if ($this->gwc_variables) {
+		if ($this->gwc_variables !== false) {
 			$this->spec = 1;
 			if ($this->gwc_variables['client'] === false) {
 				$this->warn[] = 'Client Name Required';
