@@ -270,7 +270,7 @@ class installer {
 	}
 	private function int_cleanse($value) {
 		$value = (int) $value;
-		if (!ctype_digit($value) || strlen($value) == 0 || $value === '') {
+		if (strlen($value) == 0) {
 			$value = '0';
 		}
 		return $value;
@@ -562,7 +562,7 @@ class installer {
 					$file = fopen('gwc.php', 'w');
 					fclose($file);
 				}
-				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.2.4';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
+				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.3.2';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 				$data .= $final_data;
 				$data .= file_get_contents('part.txt');
 				$file = fopen('gwc.php', 'r+b');
