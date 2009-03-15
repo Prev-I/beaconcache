@@ -1676,7 +1676,7 @@ class gwc {
 	}
 	public function specification() {
 		if ($this->gwc_variables !== false) {
-			$this->spec = 1;
+			$this->spec = 1;	//ALWAYS default to GWebCache specification 1.
 			if ($this->gwc_variables['client'] === false) {
 				$this->warn[] = 'Client Name Required';
 			}
@@ -1736,7 +1736,16 @@ class gwc {
 				}
 			}
 			if ($this->gwc_variables['spec']) {
-				($this->gwc_variables['spec'] == 1 || $this->gwc_variables['spec'] == 2) ? $this->spec = $this->gwc_variables['spec'] : $this->spec = $this->spec;
+				if (ctype_digit($this->gwc_variables['spec'])) {
+					$this->spec = ($this->gwc_variables['spec'] == 1 || $this->gwc_variables['spec'] == 2) ? ((int) $this->gwc_variables['spec']) : $this->spec;
+				}
+			}
+			if ($this->gwc_variables['pv']) {
+				if (ctype_digit($this->gwc_variables['pv'])) {
+					if ($this->gwc_variables['pv'] < $this->spec && $this->gwc_variables['pv'] >= 1) {
+						$this->spec = (int) $this->gwc_variables['pv'];
+					}
+				}
 			}
 			if ($this->gwc_variables['client'] !== false) {
 				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false && $this->gwc_variables['hostfile'] == false &&
