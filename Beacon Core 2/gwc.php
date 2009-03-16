@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.3';
+	const CACHE_VERSION = '0.3.3.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -901,8 +901,9 @@ class client_check {
 				if (stripos($client_modified, $bad_vendor) === 0)	{	$this->warn[] = 'Banned Vendor Code';	break;	}
 			}
 		}
-		if ($this->runtime->gwc_variables['ip'] && $this->runtime->gwc_variables['client'] == 'TEST') {
-			$this->warn[] = 'Vendor code TEST not allowed to update an IP address';
+		if ($this->runtime->gwc_variables['ip'] !== false) {
+			if($this->runtime->gwc_variables['client'] == 'TEST') {	$this->warn[] = 'Vendor code TEST not allowed to update an IP address';	}
+			if ($this->runtime->gwc_variables['cache']) {	$this->warn[] = 'IP updates from web caches not allowed';	}
 		}
 		if ($this->runtime->env_variables['user_agent']) {
 			if (!empty($this->runtime->settings->USER_AGENT_BAN)) {
@@ -1748,9 +1749,6 @@ class gwc {
 					elseif ($this->gwc_variables['update'] && $this->gwc_variables['url'] === false) {
 						$this->warn[] = 'Improper Update';
 					}
-				}
-				elseif ($this->gwc_variables['cache']) {
-					$this->warn[] = 'IP updates from web caches not allowed.';
 				}
 			}
 			if ($this->gwc_variables['spec']) {
