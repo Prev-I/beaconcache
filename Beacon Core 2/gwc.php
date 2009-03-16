@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.2.1';
+	const CACHE_VERSION = '0.3.3';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1679,7 +1679,7 @@ class gwc {
 			$this->gwc_variables['info'] = (isset($this->externals['info'])) ? true : false;
 			$this->gwc_variables['support'] = (isset($this->externals['support'])) ? true : false;
 			$this->gwc_variables['multi'] = (isset($this->externals['multi'])) ? true : false;	//Used for compatibility workaround with Skulls GWC.
-			$this->gwc_variables['cache'] = (isset($this->externals['cache'])) ? true : false;	//Not used - unnecessary Skulls GWC variable specifying cache connect.
+			$this->gwc_variables['cache'] = (isset($this->externals['cache'])) ? true : false;	//Used as an added check to block a cache from updating an IP address.
 			$this->gwc_variables['update'] = (isset($this->externals['update'])) ? true : false;
 			//Checking for GWC requesting:
 			$this->gwc_variables = (($this->gwc_variables['url'] !== false || $this->gwc_variables['ip'] !== false || $this->gwc_variables['client'] !== false || $this->gwc_variables['version'] !== false ||
@@ -1748,6 +1748,9 @@ class gwc {
 					elseif ($this->gwc_variables['update'] && $this->gwc_variables['url'] === false) {
 						$this->warn[] = 'Improper Update';
 					}
+				}
+				elseif ($this->gwc_variables['cache']) {
+					$this->warn[] = 'IP updates from web caches not allowed.';
 				}
 			}
 			if ($this->gwc_variables['spec']) {
