@@ -758,7 +758,7 @@ class client_check {
 					if (stripos($this->runtime->env_variables['user_agent'], $bad_user_agent) !== false) {	$this->warn[] = 'Banned User Agent';	break;	}
 				}
 			}
-			if (!empty($this->runtime->settings->BROWSER_DETECT) && $this->runtime->gwc_variables['ip']) {
+			if (!empty($this->runtime->settings->BROWSER_DETECT) && $this->runtime->gwc_variables['ip'] !== false) {
 				if ($this->runtime->env_variables['user_agent'] != 'Mozilla/4.0') {
 					foreach ($this->runtime->settings->BROWSER_DETECT as $browser_user_agent) {
 						if (stripos($this->runtime->env_variables['user_agent'], $browser_user_agent) !== false) {
