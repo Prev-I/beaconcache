@@ -161,6 +161,9 @@ List Of The Settings:
 	VENDOR_CODE_BAN
 		- Banned vendor codes.
 		- format: array (comma separated)
+	VENDOR_CODE_IP_UPDATE_BAN
+		- Banned vendor codes from specifically updating IP addresses.
+		- format: array (comma separated)
 	BANNED_URLS
 		- Used to ban bad URLs on a permanent basis...
 		- format: array (comma separated)
