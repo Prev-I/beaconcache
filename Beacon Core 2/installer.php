@@ -10,29 +10,28 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			body {
 				background-color: #FFFFFF;
 			}
-			#title, .table_top_cell {
+			#title, .table_net_cell, .table_top_cell, .no_list, #unknown_parameter, #back_to_main, #support_info, #network_tabs {
 				text-align: center;
 			}
-			.table_cell, .table_cell2 {
+			.table_cell, .table_cell2, .bottom_rows {
 				text-align: left;
+			}
+			#title, .data_table {
+				margin: auto;
 			}
 			#title {
 				width: 95%;
 				background-color: #DEDEFF;
+			}
+			#title, #network_tabs span {
 				border-color: #FFCCCC;
 				border-width: thin;
 				border-style: solid;
 			}
-			a.title_text:link {
-				color: #FF8888;
+			#title:hover {
+				background-color: #D6D6F7;
 			}
-			a.title_text:visited {
-				color: #FF8888;
-			}
-			a.title_text:hover {
-				color: #FF8888;
-			}
-			a.title_text:active {
+			a.title_text:link, a.title_text:visited, a.title_text:hover, a.title_text:active {
 				color: #FF8888;
 			}
 			.data_table {
@@ -42,9 +41,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				max-width: 90%;
 				min-width: 80%;
 			}
+			.table_net_cell	{
+				background-color: #BABABA;
+				font-weight: bold;
+			}
 			.table_top_cell	{
 				background-color: #CCCCCC;
-				font-weight: bold;
 			}
 			.table_cell	{
 				background-color: #DCDCDC;
@@ -59,12 +61,64 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				padding-left: 5px;
 				padding-right: 15px;
 			}
+			.cell2 {
+				padding-left: 10px;
+				padding-right: 10px;
+			}
 			.cell3 {
 				padding-left: 5px;
 				padding-right: 5px;
 			}
-			.colorific {
-				color: #00FF00;
+			.sub_table {
+				width: 100%;
+				border-collapse: collapse;
+			}
+			.bottom_rows {
+				background-color: #F1F1F1;
+			}
+			.no_list {
+				background-color: #FFFFFF;
+			}
+			#network_tabs {
+				margin-top: 15px;
+				margin-bottom: 15px;
+				margin-left: auto;
+				margin-right: auto;
+				padding: 0px;
+			}
+			#network_tabs span {
+				background-color: #FFEEEE;
+				vertical-align: middle;
+				padding: 5px;
+				color: #444444;
+			}
+			#network_tabs span:hover {
+				background-color: #FFE1E1;
+				color: #222222;
+			}
+			#network_tabs a:link, #network_tabs a:visited {
+				color: #4545FF;
+			}
+			#network_tabs a:hover, #network_tabs a:active {
+				color: #662200;
+			}
+			.shadow_text {
+				color: #989898;
+			}
+			a.table_address:link, a.table_address:visited {
+				color: #3333FF;
+			}
+			a.table_address:hover, a.table_address:active {
+				color: #FF3333;
+			}
+			#unknown_parameter, #support_info {
+				margin-top: 10px;
+			}
+			#support_info {
+				margin-bottom: 20px;
+			}
+			#back_to_main {
+				margin-top: 40px;
 			}
 		</style>
 		<script type="text/javascript">
@@ -158,6 +212,18 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'BEAR9',	//Has been marked as bad by others.
 			'limewire'	//Fake client (A trojan trying to DDoS multiple caches) (Not the real limewire!!!)
 		), 'Vendor code bans: '),
+		'VENDOR_CODE_IP_UPDATE_BAN' => array(array(	//Block certain vendor codes from updating IP addresses here.
+			'TEST',
+			'GCII',
+			'WURM',
+			'BAZK',
+			'BCON',
+			'BCII',
+			'SKLL',
+			'LIME4.18.8',
+			'LIME5.0.',
+			'LIME5.1.'
+		), 'IP update blocking by vendor code: '),
 		'BANNED_URLS' => array(array(		//Used to ban bad URLs on a permanent basis...
 			'http://gwc.nickstallman.net/beta.php',
 			'http://websamba.com/doscache/',
@@ -528,8 +594,11 @@ class installer {
 	'public $BANNED = array(				//Banned IPs configured here.'."\r\n\t".
 		((!empty($_POST['BANNED'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BANNED']))."'" : '').
 	');'."\r\n\t".
-	'public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here,'."\r\n\t".
+	'public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here.'."\r\n\t".
 		((!empty($_POST['VENDOR_CODE_BAN'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['VENDOR_CODE_BAN']))."'" : '').
+	');'."\r\n\t".
+	'public $VENDOR_CODE_IP_UPDATE_BAN = array(	//Block certain vendor codes from updating IP addresses here.'."\r\n\t".
+		((!empty($_POST['VENDOR_CODE_IP_UPDATE_BAN'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['VENDOR_CODE_IP_UPDATE_BAN']))."'" : '').
 	');'."\r\n\t".
 	'public $BANNED_URLS = array(		//Used to ban bad URLs on a permanent basis...'."\r\n\t".
 		((!empty($_POST['BANNED_URLS'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BANNED_URLS']))."'" : '').
@@ -562,7 +631,7 @@ class installer {
 					$file = fopen('gwc.php', 'w');
 					fclose($file);
 				}
-				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.3.3';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
+				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.3.4';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 				$data .= $final_data;
 				$data .= file_get_contents('part.txt');
 				$file = fopen('gwc.php', 'r+b');
