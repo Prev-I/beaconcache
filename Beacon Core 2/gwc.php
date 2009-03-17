@@ -59,7 +59,7 @@ class settings {
 		'72.172.91',
 		'129.47.128'
 	);
-	public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here,
+	public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here.
 		'Self-Add',	//Reserved for internal use.
 		'MESH',		//Has been marked as bad by others.
 		'RAZA1.0',	//Shareaza 1.0 is a fake client (1.x was released, but never 1.0).
@@ -68,6 +68,18 @@ class settings {
 		'BEAR8',	//Has been marked as bad by others.
 		'BEAR9',	//Has been marked as bad by others.
 		'limewire'	//Fake client (A trojan trying to DDoS multiple caches) (Not the real limewire!!!)
+	);
+	public $VENDOR_CODE_IP_UPDATE_BAN = array(	//Block certain vendor codes from updating IP addresses here.
+		'TEST',
+		'GCII',
+		'WURM',
+		'BAZK',
+		'BCON',
+		'BCII',
+		'SKLL',
+		'LIME4.18.8',
+		'LIME5.0.',
+		'LIME5.1.'
 	);
 	public $BANNED_URLS = array(		//Used to ban bad URLs on a permanent basis...
 		'http://gwc.nickstallman.net/beta.php',
@@ -896,13 +908,18 @@ class client_check {
 			}
 		}
 		if (!empty($this->runtime->settings->VENDOR_CODE_BAN) && $this->runtime->gwc_variables['client'] !== false) {
-			($this->runtime->gwc_variables['version'] !== false) ? $client_modified = $this->runtime->gwc_variables['client'].$this->runtime->gwc_variables['version'] : $client_modified = $this->runtime->gwc_variables['client'];
+			$client_modified = ($this->runtime->gwc_variables['version'] !== false) ? $this->runtime->gwc_variables['client'].$this->runtime->gwc_variables['version'] : $this->runtime->gwc_variables['client'];
 			foreach ($this->runtime->settings->VENDOR_CODE_BAN as $bad_vendor) {
 				if (stripos($client_modified, $bad_vendor) === 0)	{	$this->warn[] = 'Banned Vendor Code';	break;	}
 			}
 		}
 		if ($this->runtime->gwc_variables['ip'] !== false) {
-			if($this->runtime->gwc_variables['client'] == 'TEST') {	$this->warn[] = 'Vendor code TEST not allowed to update an IP address';	}
+			if (!empty($this->runtime->settings->VENDOR_CODE_IP_UPDATE_BAN) && $this->runtime->gwc_variables['client'] !== false) {
+				$client_vendor_update = ($this->runtime->gwc_variables['version'] !== false) ? $this->runtime->gwc_variables['client'].$this->runtime->gwc_variables['version'] : $this->runtime->gwc_variables['client'];
+				foreach ($this->runtime->settings->VENDOR_CODE_IP_UPDATE_BAN as $bad_update_vendor) {
+					if (stripos($client_vendor_update, $bad_update_vendor) === 0) {	$this->warn[] = 'Vendor Code banned from updating an IP address';	}
+				}
+			}
 			if ($this->runtime->gwc_variables['cache']) {	$this->warn[] = 'IP updates from web caches not allowed';	}
 		}
 		if ($this->runtime->env_variables['user_agent']) {
@@ -1854,6 +1871,7 @@ class web_front {
 				'CANN'=>array('Cannon',false)	,
 				'CHTC'=>array('CheaterCache',false)	,
 				'COCO'=>array('CocoGnut','http://www.alpha-programming.co.uk/software/cocognut/')	,
+				'Dianlei'=>array('Dianlei','http://www.dianlei.com/')	,
 				'dianlei'=>array('Dianlei','http://www.dianlei.com/')	,
 				'FLOX'=>array('Flox','http://sourceforge.net/projects/flox/')	,
 				'FOXY'=>array('Foxy P2P','http://tw.gofoxy.net/')	,
