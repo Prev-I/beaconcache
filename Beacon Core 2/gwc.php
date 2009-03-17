@@ -291,10 +291,20 @@ class files extends data_system {
 	function __construct($runtime) {
 		parent::__construct($runtime);
 	}
+	protected function file($handle, $rewind=false) {
+		$data = array();
+		while(!feof($handle)) {
+			$data[] = fgets($handle);
+		}
+		if ($rewind) {
+			@rewind($handle);
+		}
+		return $data;
+	}
 	protected function grab() {
 		$file = fopen($this->file, 'rb');
 		flock($file, LOCK_SH);
-		$contents = file($this->file);
+		$contents = $this->file($file);
 		flock($file, LOCK_UN);
 		fclose($file);
 		return array_map('trim', $contents);
@@ -303,12 +313,12 @@ class files extends data_system {
 		$file = fopen($this->file, 'r+b');
 		flock($file, LOCK_EX);
 		if ($this->runtime->ID == 'stats_total_requests' || $this->runtime->ID == 'stats_total_updates') {
-			$data = file($this->file);
+			$data = $this->file($file);
 			ftruncate($file, 0);
 			fwrite($file, (!empty($data) ? ($data[0] + 1) : '1'));
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
-			$data = file($this->file);	$data2 = '';
+			$data = $this->file($file);	$data2 = '';
 			ftruncate($file, 0);
 			while (count($data) >= settings::STATS_THROTTLE) {
 				array_shift($data);
@@ -323,7 +333,7 @@ class files extends data_system {
 			(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0')."\r\n");
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
-			$data = file($this->file);	$data2 = '';
+			$data = $this->file($file);	$data2 = '';
 			foreach ($data as $time) {
 				if ((time() - $time) <= 3600) {
 					$data2 .= trim($time)."\r\n";
@@ -338,7 +348,7 @@ class files extends data_system {
 	protected function bad_check($expire_horizon, $max_lines) {
 		$file = fopen($this->file, 'r+b');
 		flock($file, LOCK_EX);
-		$data = file($this->file);	$refresh = false;
+		$data = $this->file($file);	$refresh = false;
 		foreach ($data as $per_line) {
 			if (strpos($per_line, '|') === false) {	$refresh = true; continue;	}
 			$time = $host = false;
@@ -416,7 +426,7 @@ class files extends data_system {
 	protected function url_retry() {
 		$file = fopen($this->file, 'r+b');
 		flock($file, LOCK_EX);
-		$this->contents = file($this->file);
+		$this->contents = $this->file($file);
 		if (!empty($this->contents)) {
 			$contents_ = '';
 			if (count($this->contents) > 1) {	
