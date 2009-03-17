@@ -294,7 +294,10 @@ class files extends data_system {
 	protected function file($handle, $rewind=false) {
 		$data = array();
 		while(!feof($handle)) {
-			$data[] = fgets($handle);
+			$data_found = fgets($handle);
+			if (strlen($data_found) >= 1) {
+				$data[] = $data_found;
+			}
 		}
 		if ($rewind) {
 			@rewind($handle);
