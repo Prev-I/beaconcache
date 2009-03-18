@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.5.1';
+	const CACHE_VERSION = '0.3.5.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -291,7 +291,7 @@ class files extends data_system {
 	function __construct($runtime) {
 		parent::__construct($runtime);
 	}
-	protected function file($handle, $rewind=false) {
+	protected function file($handle) {
 		$data = array();
 		while(!feof($handle)) {
 			if ($data_found = fgets($handle)) {
@@ -303,9 +303,7 @@ class files extends data_system {
 				}
 			}
 		}
-		if ($rewind) {
-			@rewind($handle);
-		}
+		@rewind($handle);	//We have to rewind, as there's a file-system bug in Unix that places a NULL character on data append for next operation.
 		return $data;
 	}
 	protected function grab() {
