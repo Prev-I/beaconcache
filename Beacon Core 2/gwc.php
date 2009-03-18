@@ -296,7 +296,7 @@ class files extends data_system {
 		while(!feof($handle)) {
 			$data_found = fgets($handle);
 			if (strlen($data_found) >= 1) {
-				$data[] = $data_found;
+				$data[] = trim($data_found);
 			}
 		}
 		if ($rewind) {
@@ -310,7 +310,7 @@ class files extends data_system {
 		$contents = $this->file($file);
 		flock($file, LOCK_UN);
 		fclose($file);
-		return array_map('trim', $contents);
+		return $contents;
 	}
 	protected function update_stats() {
 		$file = fopen($this->file, 'r+b');
@@ -326,7 +326,7 @@ class files extends data_system {
 			while (count($data) >= settings::STATS_THROTTLE) {
 				array_shift($data);
 			}
-			foreach ($data as $data_) {	$data2 .= trim($data_)."\r\n";	}
+			foreach ($data as $data_) {	$data2 .= $data_."\r\n";	}
 			fwrite($file, ((!empty($data2)) ? $data2 : '').$this->runtime->runtime->gwc_variables['client'].
 			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
 			(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
@@ -339,7 +339,7 @@ class files extends data_system {
 			$data = $this->file($file);	$data2 = '';
 			foreach ($data as $time) {
 				if ((time() - $time) <= 3600) {
-					$data2 .= trim($time)."\r\n";
+					$data2 .= $time."\r\n";
 				}
 			}
 			ftruncate($file, 0);
@@ -355,7 +355,6 @@ class files extends data_system {
 		foreach ($data as $per_line) {
 			if (strpos($per_line, '|') === false) {	$refresh = true; continue;	}
 			$time = $host = false;
-			$per_line = trim($per_line);
 			list($host, $time) = explode('|', $per_line);
 			if ($host) {
 				if ($this->runtime->ID == 'ip') {
@@ -434,7 +433,7 @@ class files extends data_system {
 			$contents_ = '';
 			if (count($this->contents) > 1) {	
 				array_shift($this->contents);
-				foreach ($this->contents as $per_line__) {	$contents_ .= trim($per_line__)."\r\n";	}
+				foreach ($this->contents as $per_line__) {	$contents_ .= $per_line__."\r\n";	}
 			}
 			ftruncate($file, 0);
 			fwrite($file, $contents_);
