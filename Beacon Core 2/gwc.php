@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.5';
+	const CACHE_VERSION = '0.3.5.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -270,14 +270,14 @@ class data_system {
 		while (settings::LOG_SPLIT_SIZE <= filesize(settings::FOLDER.'/log_'.$log_marker.'.dat')) {	$log_marker++;	$this->check_exists(settings::FOLDER.'/log_'.$log_marker.'.dat');	}
 		$file = fopen(settings::FOLDER.'/log_'.$log_marker.'.dat', 'ab');
 		flock($file, LOCK_EX);
-		fwrite($file, '--'.gmdate('Y/m/d H:i')."--\r\n");
-		fwrite($file, '*[ENVIRONMENT VARIABLES]*'."\r\n");
+		fwrite($file, '######################################'."\r\n".'--'.gmdate('Y/m/d H:i')."--\r\n");
+		fwrite($file, '-->*[ENVIRONMENT VARIABLES]*'."\r\n");
 		foreach ($this->runtime->runtime->env_variables as $key=>$value) {
 			if ($key !== false && $value !== false) {
 				fwrite($file, '['.$key.']'.'('.$value.")\r\n");
 			}
 		}
-		fwrite($file, '*[GWC VARIABLES]*'."\r\n");
+		fwrite($file, '-->*[GWC VARIABLES]*'."\r\n");
 		foreach ($this->runtime->runtime->gwc_variables as $key=>$value) {
 			if ($key !== false && $value !== false) {
 				fwrite($file, '['.$key.']'.'('.$value.")\r\n");
@@ -294,9 +294,13 @@ class files extends data_system {
 	protected function file($handle, $rewind=false) {
 		$data = array();
 		while(!feof($handle)) {
-			$data_found = fgets($handle);
-			if (strlen($data_found) >= 1) {
-				$data[] = trim($data_found);
+			if ($data_found = fgets($handle)) {
+				if (strlen($data_found) >= 1) {
+					$data_found = trim($data_found);
+					if (strlen($data_found) >= 1) {
+						$data[] = $data_found;
+					}
+				}
 			}
 		}
 		if ($rewind) {
