@@ -1859,11 +1859,11 @@ class web_front {
 				'ACQX'=>array('Acquisition','http://www.acquisitionx.com/')	,
 				'AGIO'=>array('Adagio','http://sourceforge.net/projects/agio')	,
 				'BAZK'=>array('Bazooka','http://www.bazookanetworks.com/')	,
-				'BCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache')	,
+				'BCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache/')	,
 				'BEAR'=>array('BearShare','http://en.wikipedia.org/wiki/BearShare')	,
 				'CABO'=>array('Cabos/Limewire','http://cabos.sourceforge.jp/')	,
 				'CANN'=>array('Cannon',false)	,
-				'CHTC'=>array('CheaterCache',false)	,
+				'CHTC'=>array('Cheater Cache',false)	,
 				'COCO'=>array('CocoGnut','http://www.alpha-programming.co.uk/software/cocognut/')	,
 				'Dianlei'=>array('Dianlei','http://www.dianlei.com/')	,
 				'dianlei'=>array('Dianlei','http://www.dianlei.com/')	,
@@ -1907,8 +1907,8 @@ class web_front {
 				'SNOW'=>array('Frostwire','http://www.frostwire.com/')	,
 				'SWAP'=>array('Swapper','http://www.revolutionarystuff.com/swapper/')	,
 				'TESTBazooka'=>array('Bazooka GWC','http://www.bazookanetworks.com/'),
-				'TESTBCII'=>array('Beacon Cache II','http://sourceforge.net/projects/beaconcache'),
-				'TESTBCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache'),
+				'TESTBCII'=>array('Beacon Cache II','http://sourceforge.net/projects/beaconcache/'),
+				'TESTBCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache/'),
 				'TESTCachechu'=>array('Cachechu','http://code.google.com/p/cachechu/'),
 				'TESTCrab-'=>array('GhostWhiteCrab','http://wiki.limewire.org/index.php?title=GhostWhiteCrab'),
 				'TESTGWCSCANNER'=>array('Multi-Network GWC Scan','http://gcachescan.grantgalitz.com/'),
@@ -1950,7 +1950,8 @@ class web_front {
 				'PHPGnuCacheII'=>'http://gwcii.sourceforge.net/',
 				'Bazooka'=>'http://www.bazookanetworks.com/',
 				'Skulls'=>'http://sourceforge.net/projects/skulls/',
-				'Beacon Cache'=>'http://sourceforge.net/projects/beaconcache'
+				'Beacon Cache'=>'http://sourceforge.net/projects/beaconcache/'
+				'GERRY'=>'http://www.edazzle.net/'
 			);
 			foreach ($known_pongs as $known_pong=>$url) {
 				if (strlen($pong) >= strlen($known_pong)) {
