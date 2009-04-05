@@ -1184,7 +1184,7 @@ class update {
 			if (!isset($this->warnings[0]) && $do_add) {
 				if (settings::FSOCKOPEN && function_exists('fsockopen')) {
 					$query_base = '?client=TEST&version='.$this->info->convert_out_of_set_chars(settings::CACHE_VENDOR.' '.settings::CACHE_VERSION).'&cache=1';
-					$query_net = '&net='.$network;
+					$query_net = '&net='.urlencode($network);
 					$query_ping = '&ping=1';
 					$query_get = '&get=1&hostfile=1';
 					$query_update_url = '&update=1&url='.urlencode('http://'.$this->info->env_variables['url']);
@@ -1614,7 +1614,9 @@ class gwc {
 			(isset($_SERVER['HTTP_USER_AGENT'])) ? $this->env_variables['user_agent'] = $_SERVER['HTTP_USER_AGENT'] : $this->env_variables['user_agent'] = false;
 			(isset($_SERVER['SERVER_NAME'])) ? $this->env_variables['server_name'] = $_SERVER['SERVER_NAME'] : ((isset($_SERVER['SERVER_HOST'])) ? $this->env_variables['server_name'] = $_SERVER['SERVER_HOST'] : die('ERROR: Server name not detected!'));
 			(isset($_SERVER['PHP_SELF'])) ? ($this->env_variables['url'] = $this->env_variables['server_name'].(($this->env_variables['port'] != 80) ? ':'.$this->env_variables['port'] : '').$_SERVER['PHP_SELF']) : die('ERROR: File directory reference not detected!');
-			(isset($_SERVER['HTTP_X_FORWARDED_FOR'])) ? $this->env_variables['give_rem_ip'] = $_SERVER['HTTP_X_FORWARDED_FOR'] : $this->env_variables['give_rem_ip'] = $this->env_variables['client_ip'];
+			$this->env_variables['give_rem_ip'] = (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) ? $_SERVER['HTTP_X_FORWARDED_FOR'] : $this->env_variables['client_ip'];
+			$this->env_variables['https'] = (isset($_SERVER['HTTPS'])) ? $_SERVER['HTTPS'] : '';
+			(!empty($this->env_variables['https'])) ? die('ERROR: HTTPS is not allowed for GWebCache connections.') : $this->env_variables['https'] = 'http://';	//HTTPS is not allowed, as pretty much almost all GWebCaches cannot test each other with HTTPS through sockets.
 		}
 		else {
 			die('ERROR: Environment variables missing!');
@@ -1986,7 +1988,7 @@ class web_front {
 				(!$track) ? $track = true : $track = false;
 			}
 		}
-		else {	echo("\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$this->gwc_variables['net'].' hosts stored.</td></tr>'."\r\n");	}
+		else {	echo("\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' hosts stored.</td></tr>'."\r\n");	}
 ?>
 					</table>
 				</td>
@@ -2024,7 +2026,7 @@ class web_front {
 				(!$track) ? $track = true : $track = false;
 			}
 		}
-		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.$this->gwc_variables['net'].' URLs stored.</td></tr>'."\r\n");	}
+		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
 ?>
 					</table>
 				</td>
@@ -2104,13 +2106,16 @@ class web_front {
 			}
 		}
 	}
+	private function query_safe($input) {
+		return (htmlentities(urlencode($input)));
+	}
 	private function display() {
 		$this->settings = new settings();
 		if (isset($_POST)) {
 			foreach ($_POST as $network__=>$url_adding) {
 				if (in_array($network__, $this->settings->NETWORKS)) {
 					header('HTTP/1.1 301 Moved Permanently');
-					die(header('Location: http://'.$this->runtime->env_variables['url'].'?client=TEST&version=URL-ADD&update=1&net='.$network__.'&url='.urlencode($url_adding)));
+					die(header('Location: http://'.$this->runtime->env_variables['url'].'?client=TEST&version=URL-ADD&update=1&net='.urlencode($network__).'&url='.urlencode($url_adding)));
 				}
 			}
 		}
@@ -2122,7 +2127,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 	<head>
 		<meta name="robots" content="noindex,nofollow,noarchive" />
 		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
-		<title><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION); ?></title>
+		<title><?php echo(htmlentities(settings::CACHE_NAME.' '.settings::CACHE_VERSION)); ?></title>
 		<style type="text/css">
 			body {
 				background-color: #FFFFFF;
@@ -2243,7 +2248,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<table id="title">
 			<tr>
 				<td>
-					<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank"><?php echo(settings::CACHE_NAME.' '.settings::CACHE_VERSION); ?></a>
+					<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank"><?php echo(htmlentities(settings::CACHE_NAME.' '.settings::CACHE_VERSION)); ?></a>
 				</td>
 			</tr>
 		</table>
@@ -2251,7 +2256,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 		foreach ($this->settings->NETWORKS as $network) {
 ?>
-			<a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>?display=<?php echo($network); ?>"><?php echo($network); ?></a>
+			<a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>?display=<?php echo($this->query_safe($network)); ?>"><?php echo(htmlentities($network)); ?></a>
 <?php
 		}
 ?>
@@ -2259,12 +2264,13 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 		if (isset($this->runtime->externals['display'])) {
 			if (in_array($this->runtime->externals['display'], $this->settings->NETWORKS)) {
-				$this->runtime->gwc_variables['net'] = $this->gwc_variables['net'] = $network = $this->runtime->externals['display'];
+				$this->runtime->gwc_variables['net'] = $this->gwc_variables['net'] = $this->runtime->externals['display'];	//Copying network parameter into the gwc_variables array for use by the other classes called upon.
+				$html_safe_network = htmlentities($this->runtime->externals['display']);	//If, for what ever reason, the network name is irregular, it will be parsed right in html by html safe-encoding it...
 				$color_track = false;
 ?>
 		<table class="data_table">
 			<tr>
-				<td class="table_net_cell"><?php	echo($network);	?></td>
+				<td class="table_net_cell"><?php	echo($html_safe_network);	?></td>
 			</tr>
 <?php
 				$this->grab_hosts($color_track);	//Execute the hosts output.
@@ -2276,11 +2282,11 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					<table class="sub_table">
 						<tr class="bottom_rows">
 							<td class="cell1">
-								Add a <?php echo($network); ?> URL:
+								Add a <?php echo($html_safe_network); ?> URL:
 							</td>
 							<td class="cell2">
 								<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">
-									<input name="<?php echo($network); ?>" type="text" />
+									<input name="<?php echo($html_safe_network); ?>" type="text" />
 									<input type="submit" value="Add" />
 								</form>
 							</td>
@@ -2290,7 +2296,6 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			</tr>
 <?php
 				}
-				$this->gwc_variables['net'] = $network;
 				$this->client_stats(false);	//Execute the client table...
 				if (settings::ENABLE_HIT_STATS) {
 					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
@@ -2337,7 +2342,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		}
 		else {
 ?>
-		<div id="support_info">This web cache supports: <?php echo(implode(', ', $this->settings->NETWORKS)); ?></div>
+		<div id="support_info">This web cache supports: <?php echo(htmlentities(implode(', ', $this->settings->NETWORKS))); ?></div>
 <?php
 			if (settings::ENABLE_HIT_STATS || settings::ENABLE_CLIENT_STATS) {
 ?>
