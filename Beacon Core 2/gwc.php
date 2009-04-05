@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.5.2';
+	const CACHE_VERSION = '0.3.6';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -512,27 +512,19 @@ class mysql extends data_system {
 			}
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
-			$link = mysql_query('SELECT data FROM '.$this->clean($this->name).';', $this->connection);
+			$link = mysql_query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).';', $this->connection);
 			if ($link !== false) {
-				while($cont = mysql_fetch_row($link)) {
-					$data[] = $cont[0];
+				if ($cont = mysql_fetch_row($link)) {
+					$count[0] = $cont[0];
+				}
+				if (isset($count)) {
+					if ($count[0] > (settings::STATS_THROTTLE * 5)) {
+						$link = mysql_query('DELETE FROM '.$this->clean($this->name).';', $this->connection);
+					}
 				}
 			}
 			else {
 				$this->generate_table();
-			}
-			if (is_array($data)) {	
-				$link = mysql_query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).';', $this->connection);
-				if ($link !== false) {
-					while($cont = mysql_fetch_row($link)) {
-						$count[] = $cont[0];
-					}
-					if (isset($count)) {
-						if ($count[0] > (settings::STATS_THROTTLE * 500)) {
-							$link = mysql_query('DELETE FROM '.$this->clean($this->name).';', $this->connection);
-						}
-					}
-				}
 			}
 			$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$this->clean($this->runtime->runtime->gwc_variables['client'].
 			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
@@ -548,19 +540,19 @@ class mysql extends data_system {
 		}
 	}
 	protected function bad_check($expire_horizon, $max_lines) {
-		$link = mysql_query('SELECT data FROM '.$this->clean($this->name).';', $this->connection);
+		$bad_lines = array();
+		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).';', $this->connection);
 		if ($link !== false) {
-			while($cont = mysql_fetch_row($link)) {
-					$data[] = $cont[0];
-				}
+			while ($row = mysql_fetch_row($link)) {
+				$data[$row[1]] = $row[0];
+			}
 		}
 		else {
 			$this->generate_table();
 		}
-		$refresh = false;
 		if (is_array($data)) {
-			foreach ($data as $per_line) {
-				if (strpos($per_line, '|') === false) {	$refresh = true; continue;	}
+			foreach ($data as $id=>$per_line) {
+				if (strpos($per_line, '|') === false) {	$bad_lines[] = $id; continue;	}
 				$time = $host = false;
 				list($host, $time) = explode('|', $per_line);
 				if ($host) {
@@ -582,32 +574,38 @@ class mysql extends data_system {
 							if (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS)) {
 								$link = mysql_query('INSERT INTO '.'retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( '."'".$host.'|'.time().'|'.'Self-Add'.'|'."'".' )'.';', $this->connection);
 							}
-							$refresh = true; continue;
+							$bad_lines[] = $id; continue;
 						}
 					}
-					else {	$refresh = true; continue;	}
+					else {	$bad_lines[] = $id; continue;	}
 				}
-				else {	$refresh = true; continue;	}
-				(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[] = $per_line : $refresh = true) : $contents[] = $per_line;
+				else {	$bad_lines[] = $id; continue;	}
+				(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[$id] = $per_line : $bad_lines[] = $id) : $contents[$id] = $per_line;
 				$host_hold[] = $host2;
 			}
 		}
 		if (is_array($contents)) {
-			while (count($contents) > $max_lines) {	$refresh = true; array_shift($contents);	}
+			if (count($contents) > $max_lines) {
+				$counter = 0;
+				$all = array_keys($contents);
+				while (count($all) > $max_lines) {
+					$bad_lines[] = $all[$counter];
+					$counter++;
+				}
+			}
 		}
-		if ($refresh) {
-			$link = mysql_query('DELETE FROM '.$this->clean($this->name).';', $this->connection);
-			if (is_array($contents)) {
-				foreach ($contents as $per_line__) {	$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$per_line__."'".' );', $this->connection);	}
+		if (!empty($bad_lines)) {
+			foreach ($bad_lines as $id) {
+				$link = mysql_query('DELETE FROM '.$this->clean($this->name).' WHERE id = \''.$this->clean($id).'\';', $this->connection);
 			}
 		}
 	}
 	protected function add() {
-		$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$this->clean($this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
+		$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
 		time().'|'.
 		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|')."'".' );', $this->connection);
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|').'\' );', $this->connection);
 	}
 	protected function all_requests($shuffle, $number_out) {
 		$contents = $this->grab();
@@ -624,22 +622,18 @@ class mysql extends data_system {
 		$this->output = $contents;
 	}
 	protected function url_retry() {
-		$link = mysql_query('SELECT data FROM '.$this->clean($this->name).';', $this->connection);
+		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).';', $this->connection);
 		if ($link !== false) {
-			while($cont = mysql_fetch_row($link)) {
-				$this->contents[] = $cont[0];
+			if ($row = mysql_fetch_row($link)) {
+				$this->contents[0] = $row[0];
+				$id = $row[1];
 			}
 		}
 		else {
 			$this->generate_table();
 		}
-		if (!empty($this->contents)) {
-			$contents_ = '';
-			$link = mysql_query('DELETE FROM '.$this->clean($this->name).';', $this->connection);
-			if (count($this->contents) > 1) {	
-				array_shift($this->contents);
-				foreach ($this->contents as $per_line__) {	$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$per_line__."'".' );', $this->connection);	}
-			}
+		if (isset($id)) {
+			$link = mysql_query('DELETE FROM '.$this->clean($this->name).' WHERE id = \''.$this->clean($id).'\';', $this->connection);
 		}
 	}
 	/*function __destruct() {
@@ -692,47 +686,35 @@ class mysql_adv extends data_system {
 				}
 			}
 			if (empty($data)) {
-				$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".'1'."'".' )'.';');
+				$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.'1'.'\' );');
 				$data[0] = 1;
 			}
 			else {
-				$this->connection->query('UPDATE '.$this->clean($this->name).' SET data = '."'".($data[0] + 1)."'".';');
+				$this->connection->query('UPDATE '.$this->clean($this->name).' SET data = \''.($data[0] + 1).'\';');
 			}
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
-			$query = '';
-			$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+			$result = $this->connection->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).';');
 			if ($this->connection->error) {
 				$this->generate_table();
 			}
 			else {
-				while($row = $result->fetch_row()) {
-					$data[] = $row[0];
+				while ($row = $result->fetch_row()) {
+					$count[] = $row[0];
 				}
-			}
-			if (is_array($data)) {	
-				$result = $this->connection->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).';');
-				if ($this->connection->error) {
-					$this->generate_table();
-				}
-				else {
-					while($row = $result->fetch_row()) {
-						$count[] = $row[0];
-					}
-					if (isset($count)) {
-						if ($count[0] > (settings::STATS_THROTTLE * 500)) {
-							$this->connection->query('DELETE FROM '.$this->clean($this->name).';');
-						}
+				if (isset($count)) {
+					if ($count[0] > (settings::STATS_THROTTLE * 5)) {
+						$this->connection->query('DELETE FROM '.$this->clean($this->name).';');
 					}
 				}
 			}
-			$this->connection->multi_query($query.'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$this->clean($this->runtime->runtime->gwc_variables['client'].
+			$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '.'\''.$this->clean($this->runtime->runtime->gwc_variables['client'].
 			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
 			(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
 			(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
 			(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
 			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0'))."'".' );');
+			(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0')).'\''.' );');
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE data < '.(time() - 3600).';');
@@ -740,20 +722,19 @@ class mysql_adv extends data_system {
 		}
 	}
 	protected function bad_check($expire_horizon, $max_lines) {
-		$query = '';
-		$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+		$bad_lines = array();
+		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).';');
 		if ($this->connection->error) {
 			$this->generate_table();
 		}
 		else {
 			while($row = $result->fetch_row()) {
-				$data[] = $row[0];
+				$data[$row[1]] = $row[0];
 			}
 		}
-		$refresh = false;
 		if (is_array($data)) {
-			foreach ($data as $per_line) {
-				if (strpos($per_line, '|') === false) {	$refresh = true; continue;	}
+			foreach ($data as $id=>$per_line) {
+				if (strpos($per_line, '|') === false) {	$bad_lines[] = $id; continue;	}
 				$time = $host = false;
 				list($host, $time) = explode('|', $per_line);
 				if ($host) {
@@ -775,26 +756,29 @@ class mysql_adv extends data_system {
 							if (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS)) {
 								$this->connection->query('INSERT INTO '.'retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( '."'".$host.'|'.time().'|'.'Self-Add'.'|'."'".' )'.';');
 							}
-							$refresh = true; continue;
+							$bad_lines[] = $id; continue;
 						}
 					}
-					else {	$refresh = true; continue;	}
+					else {	$bad_lines[] = $id; continue;	}
 				}
-				else {	$refresh = true; continue;	}
-				(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[] = $per_line : $refresh = true) : $contents[] = $per_line;
+				else {	$bad_lines[] = $id; continue;	}
+				(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[$id] = $per_line : $bad_lines[] = $id) : $contents[$id] = $per_line;
 				$host_hold[] = $host2;
 			}
 		}
 		if (is_array($contents)) {
-			while (count($contents) > $max_lines) {	$refresh = true; array_shift($contents);	}
-		}
-		if ($refresh) {
-			$this->connection->query('DELETE FROM '.$this->clean($this->name).';');
-			if (is_array($contents)) {
-				foreach ($contents as $per_line__) {	$query .= 'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$per_line__."'".' ); ';	}
-				if ($query !== '') {
-					$this->connection->multi_query($query);
+			if (count($contents) > $max_lines) {
+				$counter = 0;
+				$all = array_keys($contents);
+				while (count($all) > $max_lines) {
+					$bad_lines[] = $all[$counter];
+					$counter++;
 				}
+			}
+		}
+		if (!empty($bad_lines)) {
+			foreach ($bad_lines as $id) {
+				$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE id = \''.$this->clean($id).'\';');
 			}
 		}
 	}
@@ -820,22 +804,18 @@ class mysql_adv extends data_system {
 		$this->output = $contents;
 	}
 	protected function url_retry() {
-		$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).';');
 		if ($this->connection->error) {
 			$this->generate_table();
 		}
 		else {
-			while($row = $result->fetch_row()) {
-				$this->contents[] = $row[0];
+			if ($row = $result->fetch_row()) {
+				$this->contents[0] = $row[0];
+				$id = $row[1];
 			}
 		}
-		if (!empty($this->contents)) {
-			$contents_ = '';
-			if (count($this->contents) > 1) {
-				array_shift($this->contents);
-				foreach ($this->contents as $per_line__) {	$contents_ .= 'INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$per_line__."'".' ); ';	}
-			}
-			$this->connection->multi_query('DELETE FROM '.$this->clean($this->name).'; '.$contents_);
+		if (isset($id)) {
+			$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE id = \''.$this->clean($id).'\';');
 		}
 	}
 	function __destruct() {
