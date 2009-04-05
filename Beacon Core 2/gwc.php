@@ -1950,8 +1950,9 @@ class web_front {
 				'PHPGnuCacheII'=>'http://gwcii.sourceforge.net/',
 				'Bazooka'=>'http://www.bazookanetworks.com/',
 				'Skulls'=>'http://sourceforge.net/projects/skulls/',
-				'Beacon Cache'=>'http://sourceforge.net/projects/beaconcache/'
-				'GERRY'=>'http://www.edazzle.net/'
+				'Beacon Cache'=>'http://sourceforge.net/projects/beaconcache/',
+				'GERRY'=>'http://www.edazzle.net/',
+				'Lynn'=>'https://www.planet-source-code.com/vb/scripts/ShowCode.asp?txtCodeId=7846&lngWId=4'
 			);
 			foreach ($known_pongs as $known_pong=>$url) {
 				if (strlen($pong) >= strlen($known_pong)) {
