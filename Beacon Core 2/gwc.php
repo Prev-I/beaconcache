@@ -1268,7 +1268,7 @@ class update {
 										break;
 									}
 									elseif (stripos($line, 'ERROR') === 0) {
-										$this->warnings[0] = 'Ping Error';
+										$this->warnings[0] = 'Query Error';
 										break;
 									}
 									elseif (stripos($line, 'I|net-not-supported') === 0) {
