@@ -1484,6 +1484,7 @@ class spec2 {
 	}
 	private function getnetworks() {
 		echo('I|networks|'.implode('|', $this->runtime->settings->NETWORKS)."\r\n");
+		echo('I|nets|'.implode('-', $this->runtime->settings->NETWORKS)."\r\n");
 	}
 	private function hosts() {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
