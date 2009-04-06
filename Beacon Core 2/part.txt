@@ -1327,7 +1327,7 @@ class spec2 {
 			foreach ($grab->data->output as $ip) {
 				list($host, $time, , $cluster, $leaves) = explode('|', $ip);
 				$time_ = time() - $time;
-				echo('H|'.$host.'|'.$time_.((!empty($cluster) && $this->gwc_variables['getclusters']) ? '|'.$cluster : '').(((!empty($leaves) || $leaves === '0') and $this->gwc_variables['getleaves']) ? '|'.$leaves : '')."\r\n");
+				echo('H|'.$host.'|'.$time_.((!empty($cluster) && $this->runtime->gwc_variables['getclusters']) ? '|'.$cluster : '').(((!empty($leaves) || $leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? ((empty($cluster) || !$this->runtime->gwc_variables['getclusters']) ? '|' : '').'|'.$leaves : '')."\r\n");
 			}
 		}
 		else {	echo('I|NO-HOSTS'."\r\n".'H|0.0.0.0:0'."\r\n");	}
