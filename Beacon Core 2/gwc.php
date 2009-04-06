@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.6';
+	const CACHE_VERSION = '0.3.7';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1380,18 +1380,15 @@ class spec1 {
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		if (!settings::ENABLE_V1) {	die('ERROR: Specification 1 disabled');	}
-		if (!empty($this->runtime->settings->NETWORKS_ALT)) {
-			if (array_key_exists($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS_ALT)) {
-				$this->runtime->gwc_variables['net'] = $this->runtime->settings->NETWORKS_ALT[$this->runtime->gwc_variables['net']];
-			}
-		}
-		((in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS)) ? spec1::decide() : die('ERROR: Network not supported'."\r\n"));
+		$this->runtime->network($this->runtime);
+		$this->decide();
 	}
-	public function decide() {
+	private function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
+		if ($this->runtime->gwc_variables['getnetworks']) {	$this->getnetworks();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
 		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
@@ -1401,10 +1398,13 @@ class spec1 {
 		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 	}
-	public function ping() {
+	private function ping() {
 		echo('PONG '.settings::CACHE_NAME.' '.settings::CACHE_VERSION."\r\n");
 	}
-	public function hosts() {
+	private function getnetworks() {
+		echo('nets: '.implode('|', $this->runtime->settings->NETWORKS)."\r\n");
+	}
+	private function hosts() {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
@@ -1414,7 +1414,7 @@ class spec1 {
 		}
 		else {	echo("0.0.0.0:0\r\n");	}
 	}
-	public function urls() {
+	private function urls() {
 		$grab = new data_manage($this->runtime, 'down', 'url');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
@@ -1424,11 +1424,11 @@ class spec1 {
 		}
 		else {	echo('http://'.$this->runtime->convert_out_of_set_chars($this->runtime->env_variables['url'])."\r\n");	}
 	}
-	public function stats() {
+	private function stats() {
 		$this->stats = new statistics($this->runtime, 'request');
 		echo($this->stats->output());
 	}
-	public function cache_host() {
+	private function cache_host() {
 		$update_host = new update($this->runtime, 'ip');
 		echo("OK\r\n");
 		$this->execute['ok'] = true;
@@ -1436,7 +1436,7 @@ class spec1 {
 			$this->warn($update_host->warnings);
 		}
 	}
-	public function cache_url() {
+	private function cache_url() {
 		$update_url = new update($this->runtime, 'url');
 		if (isset($this->execute['ok']) == false) {
 			echo("OK\r\n");
@@ -1445,7 +1445,7 @@ class spec1 {
 			$this->warn($update_url->warnings);
 		}
 	}
-	public function warn($warnings) {
+	private function warn($warnings) {
 		foreach ($warnings as $warned) {
 			echo('WARNING: '.$warned."\r\n");
 		}
@@ -1456,23 +1456,16 @@ class spec2 {
 	public $execute;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
-		spec2::network();
-	}
-	public function network() {
 		if (!settings::ENABLE_V2) {	die('ERROR: Specification 2 disabled');	}
-		if (!empty($this->runtime->settings->NETWORKS_ALT)) {
-			if (array_key_exists($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS_ALT)) {
-				$this->runtime->gwc_variables['net'] = $this->runtime->settings->NETWORKS_ALT[$this->runtime->gwc_variables['net']];
-			}
-		}
-		$this->runtime->gwc_variables['net'] = ($this->runtime->gwc_variables['net'] === false || $this->runtime->gwc_variables['net'] == 'gnutella1') ? 'gnutella' : $this->runtime->gwc_variables['net'];
-		((in_array($this->runtime->gwc_variables['net'], $this->runtime->settings->NETWORKS)) ? $this->decide() : die('ERROR: Network not supported'."\r\n"));
+		$this->runtime->network($this->runtime);
+		$this->decide();
 	}
-	public function decide() {
+	private function decide() {
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
+		if ($this->runtime->gwc_variables['ping'] || $this->runtime->gwc_variables['getnetworks']) {	$this->getnetworks();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
 		if ($this->runtime->gwc_variables['get']) {	$this->hosts(); $this->urls();	}
@@ -1486,22 +1479,24 @@ class spec2 {
 		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		echo('I|access|period|3300'."\r\n");
 	}
-	public function ping() {
+	private function ping() {
 		echo('I|pong|'.settings::CACHE_NAME.' '.settings::CACHE_VERSION.'|'.implode('-', $this->runtime->settings->NETWORKS)."\r\n");
+	}
+	private function getnetworks() {
 		echo('I|networks|'.implode('|', $this->runtime->settings->NETWORKS)."\r\n");
 	}
-	public function hosts() {
+	private function hosts() {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
-				list($host, $time, , $cluster) = explode('|', $ip);
+				list($host, $time, , $cluster, $leaves) = explode('|', $ip);
 				$time_ = time() - $time;
-				echo('H|'.$host.'|'.$time_.((!empty($cluster)) ? '|'.$cluster : '')."\r\n");
+				echo('H|'.$host.'|'.$time_.((!empty($cluster) && $this->gwc_variables['getclusters']) ? '|'.$cluster : '').(((!empty($leaves) || $leaves === '0') and $this->gwc_variables['getleaves']) ? '|'.$leaves : '')."\r\n");
 			}
 		}
 		else {	echo('I|NO-HOSTS'."\r\n".'H|0.0.0.0:0'."\r\n");	}
 	}
-	public function urls() {
+	private function urls() {
 		$grab = new data_manage($this->runtime, 'down', 'url');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
@@ -1512,21 +1507,21 @@ class spec2 {
 		}
 		else {	echo('I|NO-URL'."\r\n".'U|http://'.$this->runtime->convert_out_of_set_chars($this->runtime->env_variables['url'])."\r\n");	}
 	}
-	public function cache_host($ip) {
+	private function cache_host($ip) {
 		$update_host = new update($this->runtime, 'ip');
 		echo('I|update|OK'.(($update_host->success) ? ((isset($update_host->warnings[0])) ? '|HOST|WARNING|'.$update_host->warnings[0] : '|HOST|GOOD') : '|HOST|WARNING|BAD|'.$update_host->warnings[0])."\r\n");
 		echo('I|update|period|'.(settings::EXPIRE_HOSTS * 3600)."\r\n");	$this->execute['update'] = true;
 	}
-	public function cache_url($url) {
+	private function cache_url($url) {
 		$update_url = new update($this->runtime, 'url');
 		echo('I|update|OK'.(($update_url->success) ? ((isset($update_url->warnings[0])) ? '|URL|WARNING|'.$update_url->warnings[0] : '|URL|GOOD') : '|URL|WARNING|BAD|'.$update_url->warnings[0])."\r\n");
 		if ($this->execute['update'] == false) {	echo('I|update|period|'.(settings::EXPIRE_HOSTS * 3600)."\r\n");	}
 	}
-	public function stats() {
+	private function stats() {
 		$this->stats = new statistics($this->runtime, 'request');
 		echo($this->stats->output());
 	}
-	public function extra($type) {
+	private function extra($type) {
 		switch ($type) {
 			case 'info':
 				echo('I|name|'.settings::CACHE_NAME."\r\n");
@@ -1575,7 +1570,7 @@ class spec2 {
 				break;
 		}
 	}
-	public function warn($warnings) {
+	private function warn($warnings) {
 		foreach ($warnings as $warned) {
 			echo('I|WARNING|'.$warned."\r\n");
 		}
@@ -1695,12 +1690,16 @@ class gwc {
 			$this->gwc_variables['multi'] = (isset($this->externals['multi'])) ? true : false;	//Used for compatibility workaround with Skulls GWC.
 			$this->gwc_variables['cache'] = (isset($this->externals['cache'])) ? true : false;	//Used as an added check to block a cache from updating an IP address.
 			$this->gwc_variables['update'] = (isset($this->externals['update'])) ? true : false;
+			//Extensions to specification 2, via 2.1:
+			$this->gwc_variables['getclusters'] = (isset($this->externals['getclusters'])) ? (bool)$this->externals['getclusters'] : true;		//Output clusters (Spec 2 default is to do so).
+			$this->gwc_variables['getleaves'] = (isset($this->externals['getleaves'])) ? true : false;			//Output leaf counts.
+			$this->gwc_variables['getnetworks'] = (isset($this->externals['getnetworks'])) ? true : false;		//Output supported networks (Automatically given on v2 ping requests).
 			//Checking for GWC requesting:
 			$this->gwc_variables = (($this->gwc_variables['url'] !== false || $this->gwc_variables['ip'] !== false || $this->gwc_variables['client'] !== false || $this->gwc_variables['version'] !== false ||
 			$this->gwc_variables['net'] !== false || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['get'] || $this->gwc_variables['spec'] !== false ||
-			$this->gwc_variables['hostfile'] || $this->gwc_variables['urlfile'] || $this->gwc_variables['bfile'] || $this->gwc_variables['statfile'] ||
-			$this->gwc_variables['gwcs'] || $this->gwc_variables['ping'] || $this->gwc_variables['info'] || $this->gwc_variables['support'] ||
-			$this->gwc_variables['multi'] || $this->gwc_variables['cache'] || $this->gwc_variables['update'] || $this->gwc_variables['pv'] !== false) ? $this->gwc_variables : false);
+			$this->gwc_variables['hostfile'] || $this->gwc_variables['urlfile'] || $this->gwc_variables['bfile'] || $this->gwc_variables['statfile'] || $this->gwc_variables['gwcs'] || $this->gwc_variables['ping'] || 
+			$this->gwc_variables['info'] || $this->gwc_variables['support'] || $this->gwc_variables['multi'] || $this->gwc_variables['cache'] || $this->gwc_variables['update'] || $this->gwc_variables['pv'] !== false ||
+			$this->gwc_variables['getnetworks'] || $this->gwc_variables['getleaves'] || isset($this->externals['getclusters'])) ? $this->gwc_variables : false);
 		} else { $this->gwc_variables = false; }
 	}
 	public function specification() {
@@ -1748,6 +1747,15 @@ class gwc {
 				$this->spec = 2;
 			}
 			elseif ($this->gwc_variables['multi']) {
+				$this->spec = 2;
+			}
+			elseif (isset($this->externals['getclusters'])) {
+				$this->spec = 2;
+			}
+			elseif ($this->gwc_variables['getleaves']) {
+				$this->spec = 2;
+			}
+			elseif ($this->gwc_variables['getnetworks']) {
 				$this->spec = 2;
 			}
 			if ($this->gwc_variables['update'] || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false) {
@@ -1832,6 +1840,14 @@ class gwc {
 	}
 	public function web_front() {
 		$webfront = new web_front($this);
+	}
+	public function network(&$runtime) {
+		if (!empty($runtime->settings->NETWORKS_ALT)) {
+			if (array_key_exists($runtime->gwc_variables['net'], $runtime->settings->NETWORKS_ALT)) {
+				$runtime->gwc_variables['net'] = $runtime->settings->NETWORKS_ALT[$runtime->gwc_variables['net']];
+			}
+		}
+		if (in_array($runtime->gwc_variables['net'], $runtime->settings->NETWORKS)) ? {	die('ERROR: Network not supported'."\r\n");	}
 	}
 }
 class web_front {
