@@ -1326,9 +1326,11 @@ class spec2 {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
-				list($host, $time, , $cluster, $leaves) = explode('|', $ip);
+				list($host, $time, $vendor, $cluster, $leaves) = explode('|', $ip);
 				$time_ = time() - $time;
-				echo('H|'.$host.'|'.$time_.((!empty($cluster) && $this->runtime->gwc_variables['getclusters']) ? '|'.$cluster : '').(((!empty($leaves) || $leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? ((empty($cluster) || !$this->runtime->gwc_variables['getclusters']) ? '|' : '').'|'.$leaves : '')."\r\n");
+				echo('H|'.$host.'|'.$time_.((!empty($cluster) && $this->runtime->gwc_variables['getclusters']) ? '|'.$cluster : '').
+				(((!empty($leaves) || $leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? ((empty($cluster) || !$this->runtime->gwc_variables['getclusters']) ? '|' : '').'|'.$leaves : '').
+				((!empty($vendor) && $this->runtime->gwc_variables['getvendors']) ? ((((empty($leaves) && $leaves !== '0') or !$this->runtime->gwc_variables['getleaves']) and (empty($cluster) || !$this->runtime->gwc_variables['getclusters'])) ? '|' : '').(((empty($leaves) && $leaves !== '0') or !$this->runtime->gwc_variables['getleaves']) ? '|' : '').'|'.$vendor : '')."\r\n");
 			}
 		}
 		else {	echo('I|NO-HOSTS'."\r\n".'H|0.0.0.0:0'."\r\n");	}
@@ -1531,12 +1533,13 @@ class gwc {
 			$this->gwc_variables['getclusters'] = (isset($this->externals['getclusters'])) ? (bool)$this->externals['getclusters'] : true;		//Output clusters (Spec 2 default is to do so).
 			$this->gwc_variables['getleaves'] = (isset($this->externals['getleaves'])) ? true : false;			//Output leaf counts.
 			$this->gwc_variables['getnetworks'] = (isset($this->externals['getnetworks'])) ? true : false;		//Output supported networks (Automatically given on v2 ping requests).
+			$this->gwc_variables['getvendors'] = (isset($this->externals['getvendors'])) ? true : false;		//Output vendor codes for host requests.
 			//Checking for GWC requesting:
 			$this->gwc_variables = (($this->gwc_variables['url'] !== false || $this->gwc_variables['ip'] !== false || $this->gwc_variables['client'] !== false || $this->gwc_variables['version'] !== false ||
 			$this->gwc_variables['net'] !== false || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['get'] || $this->gwc_variables['spec'] !== false ||
 			$this->gwc_variables['hostfile'] || $this->gwc_variables['urlfile'] || $this->gwc_variables['bfile'] || $this->gwc_variables['statfile'] || $this->gwc_variables['gwcs'] || $this->gwc_variables['ping'] || 
 			$this->gwc_variables['info'] || $this->gwc_variables['support'] || $this->gwc_variables['multi'] || $this->gwc_variables['cache'] || $this->gwc_variables['update'] || $this->gwc_variables['pv'] !== false ||
-			$this->gwc_variables['getnetworks'] || $this->gwc_variables['getleaves'] || isset($this->externals['getclusters'])) ? $this->gwc_variables : false);
+			$this->gwc_variables['getnetworks'] || $this->gwc_variables['getleaves'] || isset($this->externals['getclusters']) || $this->gwc_variables['getvendors']) ? $this->gwc_variables : false);
 		} else { $this->gwc_variables = false; }
 	}
 	public function specification() {
@@ -1593,6 +1596,9 @@ class gwc {
 				$this->spec = 2;
 			}
 			elseif ($this->gwc_variables['getnetworks']) {
+				$this->spec = 2;
+			}
+			elseif ($this->gwc_variables['getvendors']) {
 				$this->spec = 2;
 			}
 			if ($this->gwc_variables['update'] || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false) {
