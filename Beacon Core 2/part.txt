@@ -1238,7 +1238,7 @@ class spec1 {
 		echo('PONG '.settings::CACHE_NAME.' '.settings::CACHE_VERSION."\r\n");
 	}
 	private function getnetworks() {
-		echo('nets: '.implode('|', $this->runtime->settings->NETWORKS)."\r\n");
+		echo('nets: '.implode('-', $this->runtime->settings->NETWORKS)."\r\n");
 	}
 	private function hosts() {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
