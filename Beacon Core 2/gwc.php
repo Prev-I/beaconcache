@@ -1847,7 +1847,7 @@ class gwc {
 				$runtime->gwc_variables['net'] = $runtime->settings->NETWORKS_ALT[$runtime->gwc_variables['net']];
 			}
 		}
-		if (in_array($runtime->gwc_variables['net'], $runtime->settings->NETWORKS)) ? {	die('ERROR: Network not supported'."\r\n");	}
+		if (!in_array($runtime->gwc_variables['net'], $runtime->settings->NETWORKS)) {	die('ERROR: Network not supported'."\r\n");	}
 	}
 }
 class web_front {
