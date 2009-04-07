@@ -1646,6 +1646,8 @@ class gwc {
 				$this->spec = 2;
 				if ($this->gwc_variables['x_leaves'] !== false) {
 					(ctype_digit($this->gwc_variables['x_leaves'])) ? ((strlen($this->gwc_variables['x_leaves']) > 5) ? $this->gwc_variables['x_leaves'] = false : $this->gwc_variables['x_leaves'] = $this->gwc_variables['x_leaves']) : $this->warn[] = 'Bad leaf count';
+				}
+				if ($this->gwc_variables['uptime'] !== false) {
 					(ctype_digit($this->gwc_variables['uptime'])) ? ((strlen($this->gwc_variables['uptime']) > 8) ? $this->gwc_variables['uptime'] = false : $this->gwc_variables['uptime'] = $this->gwc_variables['uptime']) : $this->warn[] = 'Bad uptime count';
 				}
 				if ($this->gwc_variables['ip'] === false) {
