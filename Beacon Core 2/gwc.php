@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.8';
+	const CACHE_VERSION = '0.3.8.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1810,6 +1810,7 @@ class gwc {
 				$this->spec = 2;
 				if ($this->gwc_variables['x_leaves'] !== false) {
 					(ctype_digit($this->gwc_variables['x_leaves'])) ? ((strlen($this->gwc_variables['x_leaves']) > 5) ? $this->gwc_variables['x_leaves'] = false : $this->gwc_variables['x_leaves'] = $this->gwc_variables['x_leaves']) : $this->warn[] = 'Bad leaf count';
+					(ctype_digit($this->gwc_variables['uptime'])) ? ((strlen($this->gwc_variables['uptime']) > 8) ? $this->gwc_variables['x_leaves'] = false : $this->gwc_variables['x_leaves'] = $this->gwc_variables['x_leaves']) : $this->warn[] = 'Bad uptime count';
 				}
 				if ($this->gwc_variables['ip'] === false) {
 					if ($this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['uptime'] !== false) {
@@ -2047,8 +2048,8 @@ class web_front {
 			foreach ($grab->data->contents as $ip) {
 				$ip = trim($ip);
 				$client = '';	$host = '';	$timestamp = 0;	$leaves = '';
-				list($host, $timestamp, $client, , $leaves) = explode('|', $ip);
-				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" class="table_address" target="_blank">'.$host.'</a>'.((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				list($host, $timestamp, $client, , $leaves, $uptime) = explode('|', $ip);
+				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" class="table_address" target="_blank">'.$host.'</a>'.((!empty($uptime) || $uptime === '0') ? ' (Uptime: '.$this->convert_age(time() - ((int)$uptime)).') ' : '').((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
