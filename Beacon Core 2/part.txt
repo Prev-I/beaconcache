@@ -246,7 +246,8 @@ class files extends data_system {
 		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|'."\r\n");
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : '').'|'."\r\n");
 		flock($file, LOCK_UN);
 		fclose($file);
 	}
@@ -443,7 +444,8 @@ class mysql extends data_system {
 		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|').'\' );', $this->connection);
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : '').'|').'\' );', $this->connection);
 	}
 	protected function all_requests($shuffle, $number_out) {
 		$contents = $this->grab();
@@ -621,12 +623,13 @@ class mysql_adv extends data_system {
 		}
 	}
 	protected function add() {
-		$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$this->clean($this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
+		$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
 		time().'|'.
 		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|')."'".' );');
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : '').'|').'\' );');
 	}
 	protected function all_requests($shuffle, $number_out) {
 		$contents = $this->grab();
@@ -1329,36 +1332,48 @@ class spec2 {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
-				list($host, $time, $vendor, $cluster, $leaves, $uptime) = explode('|', $ip);
+				list($host, $time, $vendor, $cluster, $leaves, $uptime, $max_leaves) = explode('|', $ip);
+				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
 				$time_ = time() - $time;
+				if ($time_ > (settings::EXPIRE_HOSTS * 3600)) {	continue;	}	//Time Check
 				$cluster_ = ((!empty($cluster) && $this->runtime->gwc_variables['getclusters']) ? $cluster : '');
 				$leaves_ = (((!empty($leaves) || $leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $leaves : '');
 				$vendor_ = ((!empty($vendor) && $this->runtime->gwc_variables['getvendors']) ? $vendor : '');
 				$uptime_ = ((!empty($uptime) || $uptime === '0') and $this->runtime->gwc_variables['getuptime']) ? $uptime : '';
+				$max_leaves_ = ((!empty($max_leaves_) || $max_leaves_ === '0') and $this->runtime->gwc_variables['getleaves']) ? $max_leaves : '';
 				$request_build = 'H|'.$host.'|'.$time_;
-				if (strlen($cluster_) || strlen($leaves_) || strlen($vendor_) || strlen($uptime_)) {
+				//Pattern used below to output the available data without 'ghost' || brackets:
+				if (strlen($cluster_) || strlen($leaves_) || strlen($vendor_) || strlen($uptime_) || strlen($max_leaves_)) {
 					if (strlen($cluster_)) {
 						$request_build .= '|'.$cluster_;
 					}
-					elseif (strlen($leaves_) || strlen($vendor_) || strlen($uptime_)) {
+					elseif (strlen($leaves_) || strlen($vendor_) || strlen($uptime_) || strlen($max_leaves_)) {
 						$request_build .= '|';
 					}
-					if (strlen($leaves_) || strlen($vendor_) || strlen($uptime_)) {
+					if (strlen($leaves_) || strlen($vendor_) || strlen($uptime_) || strlen($max_leaves_)) {
 						if (strlen($leaves_)) {
 							$request_build .= '|'.$leaves_;
 						}
-						elseif (strlen($vendor_) || strlen($uptime_)) {
+						elseif (strlen($vendor_) || strlen($uptime_) || strlen($max_leaves_)) {
 							$request_build .= '|';
 						}
-						if (strlen($vendor_) || strlen($uptime_)) {
+						if (strlen($vendor_) || strlen($uptime_) || strlen($max_leaves_)) {
 							if (strlen($vendor_)) {
 								$request_build .= '|'.$vendor_;
 							}
-							elseif (strlen($uptime_)) {
+							elseif (strlen($uptime_) || strlen($max_leaves_)) {
 								$request_build .= '|';
 							}
-							if (strlen($uptime_)) {
-								$request_build .= '|'.$uptime_;
+							if (strlen($uptime_) || strlen($max_leaves_)) {
+								if (strlen($uptime_)) {
+									$request_build .= '|'.$uptime_;
+								}
+								elseif (strlen($max_leaves_)) {
+									$request_build .= '|';
+								}
+								if (strlen($max_leaves_)) {
+									$request_build .= '|'.$max_leaves_;
+								}
 							}
 						}
 					}
@@ -1373,7 +1388,9 @@ class spec2 {
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
 				list($host, $time) = explode('|', $url);
+				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
 				$time_ = time() - $time;
+				if ($time_ > (settings::EXPIRE_URLS * 3600)) {	continue;	}	//Time Check
 				echo('U|'.$this->runtime->convert_out_of_set_chars($host).'|'.$time_."\r\n");
 			}
 		}
@@ -1417,6 +1434,14 @@ class spec2 {
 						echo('I|support|'.$network."\r\n");
 					}
 				}
+				if (is_array($this->runtime->settings->NETWORKS_ALT)) {
+					if (!empty($this->runtime->settings->NETWORKS_ALT)) {
+						foreach ($this->runtime->settings->NETWORKS_ALT as $network) {
+							echo('I|alternate-net-names|'.$network."\r\n");
+						}
+					}
+				}
+				echo('I|storage-type|'.settings::STORAGE."\r\n");
 				echo('I|hosts-in|'.settings::HOSTS_IN."\r\n");
 				echo('I|hosts-out|'.settings::HOSTS_OUT."\r\n");
 				echo('I|urls-in|'.settings::URLS_IN."\r\n");
@@ -1564,17 +1589,18 @@ class gwc {
 			$this->gwc_variables['update'] = (isset($this->externals['update'])) ? true : false;
 			//Extensions to specification 2, via 2.1:
 			$this->gwc_variables['getclusters'] = (isset($this->externals['getclusters'])) ? (bool)$this->externals['getclusters'] : true;		//Output clusters (Spec 2 default is to do so).
-			$this->gwc_variables['getleaves'] = (isset($this->externals['getleaves'])) ? true : false;			//Output leaf counts.
-			$this->gwc_variables['getnetworks'] = (isset($this->externals['getnetworks'])) ? true : false;		//Output supported networks (Automatically given on v2 ping requests).
-			$this->gwc_variables['getvendors'] = (isset($this->externals['getvendors'])) ? true : false;		//Output vendor codes for host requests.
-			$this->gwc_variables['uptime'] = (isset($this->externals['uptime'])) ? $this->externals['uptime'] : false;	//Input for uptime.
-			$this->gwc_variables['getuptime'] = (isset($this->externals['getuptime'])) ? true : false;	//Output for uptime.
+			$this->gwc_variables['getleaves'] = (isset($this->externals['getleaves'])) ? true : false;											//Output leaf counts.
+			$this->gwc_variables['getnetworks'] = (isset($this->externals['getnetworks'])) ? true : false;										//Output supported networks (Automatically given on v2 ping requests).
+			$this->gwc_variables['getvendors'] = (isset($this->externals['getvendors'])) ? true : false;										//Output vendor codes for host requests.
+			$this->gwc_variables['uptime'] = (isset($this->externals['uptime'])) ? $this->externals['uptime'] : false;							//Input for uptime.
+			$this->gwc_variables['getuptime'] = (isset($this->externals['getuptime'])) ? true : false;											//Output for uptime.
+			$this->gwc_variables['x_max'] = (isset($this->externals['x_max'])) ? $this->externals['x_max'] : false;								//Input for maximum leaf slots available.
 			//Checking for GWC requesting:
 			$this->gwc_variables = (($this->gwc_variables['url'] !== false || $this->gwc_variables['ip'] !== false || $this->gwc_variables['client'] !== false || $this->gwc_variables['version'] !== false ||
 			$this->gwc_variables['net'] !== false || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['get'] || $this->gwc_variables['spec'] !== false ||
 			$this->gwc_variables['hostfile'] || $this->gwc_variables['urlfile'] || $this->gwc_variables['bfile'] || $this->gwc_variables['statfile'] || $this->gwc_variables['gwcs'] || $this->gwc_variables['ping'] || 
 			$this->gwc_variables['info'] || $this->gwc_variables['support'] || $this->gwc_variables['multi'] || $this->gwc_variables['cache'] || $this->gwc_variables['update'] || $this->gwc_variables['pv'] !== false ||
-			$this->gwc_variables['getnetworks'] || $this->gwc_variables['getleaves'] || isset($this->externals['getclusters']) || $this->gwc_variables['getvendors']) ? $this->gwc_variables : false);
+			$this->gwc_variables['getnetworks'] || $this->gwc_variables['getleaves'] || isset($this->externals['getclusters']) || $this->gwc_variables['getvendors'] || $this->gwc_variables['x_max'] !== false) ? $this->gwc_variables : false);
 		} else { $this->gwc_variables = false; }
 	}
 	public function specification() {
@@ -1642,16 +1668,19 @@ class gwc {
 			elseif ($this->gwc_variables['getuptime']) {
 				$this->spec = 2;
 			}
-			if ($this->gwc_variables['update'] || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['uptime'] !== false) {
+			if ($this->gwc_variables['update'] || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['uptime'] !== false || $this->gwc_variables['x_max'] !== false) {
 				$this->spec = 2;
 				if ($this->gwc_variables['x_leaves'] !== false) {
 					(ctype_digit($this->gwc_variables['x_leaves'])) ? ((strlen($this->gwc_variables['x_leaves']) > 5) ? $this->gwc_variables['x_leaves'] = false : $this->gwc_variables['x_leaves'] = $this->gwc_variables['x_leaves']) : $this->warn[] = 'Bad leaf count';
+				}
+				if ($this->gwc_variables['x_max'] !== false) {
+					(ctype_digit($this->gwc_variables['x_max'])) ? ((strlen($this->gwc_variables['x_max']) > 5) ? $this->gwc_variables['x_max'] = false : $this->gwc_variables['x_max'] = $this->gwc_variables['x_max']) : $this->warn[] = 'Bad maximum leaf slots count';
 				}
 				if ($this->gwc_variables['uptime'] !== false) {
 					(ctype_digit($this->gwc_variables['uptime'])) ? ((strlen($this->gwc_variables['uptime']) > 8) ? $this->gwc_variables['uptime'] = false : $this->gwc_variables['uptime'] = $this->gwc_variables['uptime']) : $this->warn[] = 'Bad uptime count';
 				}
 				if ($this->gwc_variables['ip'] === false) {
-					if ($this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['uptime'] !== false) {
+					if ($this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['uptime'] !== false || $this->gwc_variables['x_max'] !== false) {
 						$this->warn[] = 'Improper IP Update';
 					}
 					elseif ($this->gwc_variables['update'] && $this->gwc_variables['url'] === false) {
@@ -1886,8 +1915,8 @@ class web_front {
 			foreach ($grab->data->contents as $ip) {
 				$ip = trim($ip);
 				$client = '';	$host = '';	$timestamp = 0;	$leaves = '';
-				list($host, $timestamp, $client, , $leaves, $uptime) = explode('|', $ip);
-				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" class="table_address" target="_blank">'.$host.'</a>'.((!empty($uptime) || $uptime === '0') ? ' (Uptime: '.$this->convert_age(time() - ((int)$uptime)).') ' : '').((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves) ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				list($host, $timestamp, $client, /*$cluster*/, $leaves, $uptime, $max_leaves) = explode('|', $ip);
+				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" class="table_address" target="_blank">'.$host.'</a>'.((!empty($uptime) || $uptime === '0') ? ' (Uptime: '.$this->convert_age(time() - ((int)$uptime)).') ' : '').((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves'.((!empty($max_leaves) || $max_leaves === '0') ? ((!empty($leaves) || $leaves === '0') ? ' / ' : '').$max_leaves.' max. slots' : '').') ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
