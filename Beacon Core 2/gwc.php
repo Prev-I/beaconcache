@@ -477,7 +477,7 @@ class mysql extends data_system {
 		}
 	}
 	protected function grab() {
-		$link = mysql_query('SELECT data FROM '.$this->clean($this->name).';', $this->connection);
+		$link = mysql_query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
 		$contents = array();
 		if ($link !== false) {
 			while($cont = mysql_fetch_row($link)) {
@@ -496,7 +496,7 @@ class mysql extends data_system {
 	}
 	protected function update_stats() {
 		if ($this->runtime->ID == 'stats_total_requests' || $this->runtime->ID == 'stats_total_updates') {
-			$link = mysql_query('SELECT data FROM '.$this->clean($this->name).';', $this->connection);
+			$link = mysql_query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
 			if ($link !== false) {
 				while($cont = mysql_fetch_row($link)) {
 					$data[] = $cont[0];
@@ -514,7 +514,7 @@ class mysql extends data_system {
 			}
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
-			$link = mysql_query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).';', $this->connection);
+			$link = mysql_query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
 			if ($link !== false) {
 				if ($cont = mysql_fetch_row($link)) {
 					$count[0] = $cont[0];
@@ -543,7 +543,7 @@ class mysql extends data_system {
 	}
 	protected function bad_check($expire_horizon, $max_lines) {
 		$bad_lines = array();
-		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).';', $this->connection);
+		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
 		if ($link !== false) {
 			while ($row = mysql_fetch_row($link)) {
 				$data[$row[1]] = $row[0];
@@ -626,7 +626,7 @@ class mysql extends data_system {
 		$this->output = $contents;
 	}
 	protected function url_retry() {
-		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).';', $this->connection);
+		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
 		if ($link !== false) {
 			if ($row = mysql_fetch_row($link)) {
 				$this->contents[0] = $row[0];
@@ -667,7 +667,7 @@ class mysql_adv extends data_system {
 		}
 	}
 	protected function grab() {
-		$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+		$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
 		if ($this->connection->error) {
 			$this->generate_table();
 		}
@@ -680,7 +680,7 @@ class mysql_adv extends data_system {
 	}
 	protected function update_stats() {
 		if ($this->runtime->ID == 'stats_total_requests' || $this->runtime->ID == 'stats_total_updates') {
-			$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+			$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
 			if ($this->connection->error) {
 				$this->generate_table();
 			}
@@ -698,7 +698,7 @@ class mysql_adv extends data_system {
 			}
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
-			$result = $this->connection->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).';');
+			$result = $this->connection->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).' ORDER BY id;');
 			if ($this->connection->error) {
 				$this->generate_table();
 			}
@@ -727,7 +727,7 @@ class mysql_adv extends data_system {
 	}
 	protected function bad_check($expire_horizon, $max_lines) {
 		$bad_lines = array();
-		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).';');
+		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;');
 		if ($this->connection->error) {
 			$this->generate_table();
 		}
@@ -810,7 +810,7 @@ class mysql_adv extends data_system {
 		$this->output = $contents;
 	}
 	protected function url_retry() {
-		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).';');
+		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;');
 		if ($this->connection->error) {
 			$this->generate_table();
 		}
@@ -1414,7 +1414,10 @@ class spec1 {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
-				list($host) = explode('|', $ip);
+				list($host, $time) = explode('|', $ip);
+				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
+				$time_ = time() - $time;
+				if ($time_ > (settings::EXPIRE_HOSTS * 3600)) {	continue;	}	//Time Check
 				echo($host."\r\n");
 			}
 		}
@@ -1424,7 +1427,10 @@ class spec1 {
 		$grab = new data_manage($this->runtime, 'down', 'url');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
-				list($host) = explode('|', $url);
+				list($host, $time) = explode('|', $url);
+				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
+				$time_ = time() - $time;
+				if ($time_ > (settings::EXPIRE_URLS * 3600)) {	continue;	}	//Time Check
 				echo($this->runtime->convert_out_of_set_chars($host)."\r\n");
 			}
 		}
