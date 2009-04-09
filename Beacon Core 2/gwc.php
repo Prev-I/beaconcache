@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.9';
+	const CACHE_VERSION = '0.3.9.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1504,7 +1504,7 @@ class spec2 {
 				$leaves_ = (((!empty($leaves) || $leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $leaves : '');
 				$vendor_ = ((!empty($vendor) && $this->runtime->gwc_variables['getvendors']) ? $vendor : '');
 				$uptime_ = ((!empty($uptime) || $uptime === '0') and $this->runtime->gwc_variables['getuptime']) ? $uptime : '';
-				$max_leaves_ = ((!empty($max_leaves_) || $max_leaves_ === '0') and $this->runtime->gwc_variables['getleaves']) ? $max_leaves : '';
+				$max_leaves_ = ((!empty($max_leaves) || $max_leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $max_leaves : '';
 				$request_build = 'H|'.$host.'|'.$time_;
 				//Pattern used below to output the available data without 'ghost' || brackets:
 				if (strlen($cluster_) || strlen($leaves_) || strlen($vendor_) || strlen($uptime_) || strlen($max_leaves_)) {
