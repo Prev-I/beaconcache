@@ -1669,7 +1669,7 @@ class gwc {
 		$string = str_ireplace('|', '', $string);
 		return $string;
 	}
-	public function server_variables() {
+	private function server_variables() {
 		if (isset($_SERVER)) {
 			(isset($_SERVER['REMOTE_ADDR'])) ? $this->env_variables['client_ip'] = $_SERVER['REMOTE_ADDR'] : die('ERROR: Remote IP not detected!');
 			(isset($_SERVER['SERVER_PORT'])) ? $this->env_variables['port'] = $_SERVER['SERVER_PORT'] : $this->env_variables['port'] = 80;
@@ -1725,7 +1725,7 @@ class gwc {
 			}
 		}
 	}
-	public function get_vars() {
+	private function get_vars() {
 		if (isset($_GET)) {
 			foreach ($_GET as $key=>$value) {
 				$key = strtolower($key);
@@ -1733,7 +1733,7 @@ class gwc {
 			}
 		}
 	}
-	public function process_variables() {
+	private function process_variables() {
 		if (isset($this->externals)) {
 			//Preparing GWC parameters:
 			$this->gwc_variables['url'] = (isset($this->externals['url'])) ? $this->externals['url'] : ((isset($this->externals['url1'])) ? $this->externals['url1'] : false);
@@ -1773,7 +1773,7 @@ class gwc {
 			$this->gwc_variables['getnetworks'] || $this->gwc_variables['getleaves'] || isset($this->externals['getclusters']) || $this->gwc_variables['getvendors'] || $this->gwc_variables['x_max'] !== false) ? $this->gwc_variables : false);
 		} else { $this->gwc_variables = false; }
 	}
-	public function specification() {
+	private function specification() {
 		if ($this->gwc_variables !== false) {
 			$this->spec = 1;	//ALWAYS default to GWebCache specification 1.
 			if ($this->gwc_variables['client'] === false) {
@@ -1901,7 +1901,7 @@ class gwc {
 		header('X-Remote-IP: '.$this->env_variables['give_rem_ip']);
 		header('X-GWC-URL: http://'.$this->env_variables['url']);
 	}
-	public function proto_1() {
+	private function proto_1() {
 		if (!empty($this->settings->NET_SPEC1)) {
 			if ($this->gwc_variables['client'] !== false) {
 				$joined_vend = $this->gwc_variables['client'];
@@ -1921,10 +1921,10 @@ class gwc {
 		}
 		$handle_spec1 = new spec1($this);
 	}
-	public function proto_2() {
+	private function proto_2() {
 		$handle_spec2 = new spec2($this);
 	}
-	public function web_front() {
+	private function web_front() {
 		$webfront = new web_front($this);
 	}
 	public function network(&$runtime) {
