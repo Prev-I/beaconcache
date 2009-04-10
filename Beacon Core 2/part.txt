@@ -313,7 +313,7 @@ class mysql extends data_system {
 		}
 	}
 	protected function grab() {
-		$link = mysql_query('SELECT data FROM '.$this->clean($this->name).';', $this->connection);
+		$link = mysql_query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
 		$contents = array();
 		if ($link !== false) {
 			while($cont = mysql_fetch_row($link)) {
@@ -332,7 +332,7 @@ class mysql extends data_system {
 	}
 	protected function update_stats() {
 		if ($this->runtime->ID == 'stats_total_requests' || $this->runtime->ID == 'stats_total_updates') {
-			$link = mysql_query('SELECT data FROM '.$this->clean($this->name).';', $this->connection);
+			$link = mysql_query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
 			if ($link !== false) {
 				while($cont = mysql_fetch_row($link)) {
 					$data[] = $cont[0];
@@ -350,7 +350,7 @@ class mysql extends data_system {
 			}
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
-			$link = mysql_query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).';', $this->connection);
+			$link = mysql_query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
 			if ($link !== false) {
 				if ($cont = mysql_fetch_row($link)) {
 					$count[0] = $cont[0];
@@ -379,7 +379,7 @@ class mysql extends data_system {
 	}
 	protected function bad_check($expire_horizon, $max_lines) {
 		$bad_lines = array();
-		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).';', $this->connection);
+		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
 		if ($link !== false) {
 			while ($row = mysql_fetch_row($link)) {
 				$data[$row[1]] = $row[0];
@@ -462,7 +462,7 @@ class mysql extends data_system {
 		$this->output = $contents;
 	}
 	protected function url_retry() {
-		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).';', $this->connection);
+		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
 		if ($link !== false) {
 			if ($row = mysql_fetch_row($link)) {
 				$this->contents[0] = $row[0];
@@ -503,7 +503,7 @@ class mysql_adv extends data_system {
 		}
 	}
 	protected function grab() {
-		$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+		$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
 		if ($this->connection->error) {
 			$this->generate_table();
 		}
@@ -516,7 +516,7 @@ class mysql_adv extends data_system {
 	}
 	protected function update_stats() {
 		if ($this->runtime->ID == 'stats_total_requests' || $this->runtime->ID == 'stats_total_updates') {
-			$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).';');
+			$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
 			if ($this->connection->error) {
 				$this->generate_table();
 			}
@@ -534,7 +534,7 @@ class mysql_adv extends data_system {
 			}
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
-			$result = $this->connection->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).';');
+			$result = $this->connection->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).' ORDER BY id;');
 			if ($this->connection->error) {
 				$this->generate_table();
 			}
@@ -563,7 +563,7 @@ class mysql_adv extends data_system {
 	}
 	protected function bad_check($expire_horizon, $max_lines) {
 		$bad_lines = array();
-		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).';');
+		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;');
 		if ($this->connection->error) {
 			$this->generate_table();
 		}
@@ -646,7 +646,7 @@ class mysql_adv extends data_system {
 		$this->output = $contents;
 	}
 	protected function url_retry() {
-		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).';');
+		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;');
 		if ($this->connection->error) {
 			$this->generate_table();
 		}
@@ -1250,7 +1250,10 @@ class spec1 {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
-				list($host) = explode('|', $ip);
+				list($host, $time) = explode('|', $ip);
+				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
+				$time_ = time() - $time;
+				if ($time_ > (settings::EXPIRE_HOSTS * 3600)) {	continue;	}	//Time Check
 				echo($host."\r\n");
 			}
 		}
@@ -1260,7 +1263,10 @@ class spec1 {
 		$grab = new data_manage($this->runtime, 'down', 'url');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
-				list($host) = explode('|', $url);
+				list($host, $time) = explode('|', $url);
+				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
+				$time_ = time() - $time;
+				if ($time_ > (settings::EXPIRE_URLS * 3600)) {	continue;	}	//Time Check
 				echo($this->runtime->convert_out_of_set_chars($host)."\r\n");
 			}
 		}
@@ -1436,8 +1442,8 @@ class spec2 {
 				}
 				if (is_array($this->runtime->settings->NETWORKS_ALT)) {
 					if (!empty($this->runtime->settings->NETWORKS_ALT)) {
-						foreach ($this->runtime->settings->NETWORKS_ALT as $network) {
-							echo('I|alternate-net-names|'.$network."\r\n");
+						foreach ($this->runtime->settings->NETWORKS_ALT as $alt_network=>$network) {
+							echo('I|alternate-net-names|'.$alt_network.'|'.$network."\r\n");
 						}
 					}
 				}
@@ -1482,6 +1488,7 @@ class gwc {
 	public $gwc_variables;
 	public $settings;
 	private $bans;
+	private $gwc_connect;
 	function __construct() {
 		gwc::server_variables();
 		gwc::check_address();
@@ -1499,7 +1506,7 @@ class gwc {
 		$string = str_ireplace('|', '', $string);
 		return $string;
 	}
-	public function server_variables() {
+	private function server_variables() {
 		if (isset($_SERVER)) {
 			(isset($_SERVER['REMOTE_ADDR'])) ? $this->env_variables['client_ip'] = $_SERVER['REMOTE_ADDR'] : die('ERROR: Remote IP not detected!');
 			(isset($_SERVER['SERVER_PORT'])) ? $this->env_variables['port'] = $_SERVER['SERVER_PORT'] : $this->env_variables['port'] = 80;
@@ -1555,7 +1562,7 @@ class gwc {
 			}
 		}
 	}
-	public function get_vars() {
+	private function get_vars() {
 		if (isset($_GET)) {
 			foreach ($_GET as $key=>$value) {
 				$key = strtolower($key);
@@ -1563,48 +1570,54 @@ class gwc {
 			}
 		}
 	}
-	public function process_variables() {
+	private function determine_bool($id, $reverse) {
+		$this->gwc_variables[$id] = (isset($this->externals[$id])) ? (($this->externals[$id] !== '0') ? true : false) : (($reverse) ? true : false);
+		$this->gwc_connect = (isset($this->externals[$id])) ? true : $this->gwc_connect;
+	}
+	private function determine_exact($id, $id_mask='') {
+		$this->gwc_variables[((strlen((string)$id_mask)) ? $id_mask : $id)] = (isset($this->externals[$id])) ? $this->externals[$id] : ((isset($this->gwc_variables[((strlen((string)$id_mask)) ? $id_mask : $id)])) ? $this->gwc_variables[((strlen((string)$id_mask)) ? $id_mask : $id)] : false);
+		$this->gwc_connect = (isset($this->externals[$id])) ? true : $this->gwc_connect;
+	}
+	private function process_variables() {
+		$this->gwc_connect = false;
+		$this->gwc_variables = array();
 		if (isset($this->externals)) {
 			//Preparing GWC parameters:
-			$this->gwc_variables['url'] = (isset($this->externals['url'])) ? $this->externals['url'] : ((isset($this->externals['url1'])) ? $this->externals['url1'] : false);
-			$this->gwc_variables['ip'] = (isset($this->externals['ip'])) ? $this->externals['ip'] : ((isset($this->externals['ip1'])) ? $this->externals['ip1'] : false);
-			$this->gwc_variables['client'] = (isset($this->externals['client'])) ? $this->externals['client'] : false;
-			$this->gwc_variables['version'] = (isset($this->externals['version'])) ? $this->externals['version'] : false;
-			$this->gwc_variables['net'] = (isset($this->externals['net'])) ? $this->externals['net'] : false;
-			$this->gwc_variables['cluster'] = (isset($this->externals['cluster'])) ? $this->externals['cluster'] : false;
-			$this->gwc_variables['x_leaves'] = (isset($this->externals['x_leaves'])) ? $this->externals['x_leaves'] : false;
-			$this->gwc_variables['spec'] = (isset($this->externals['spec'])) ? $this->externals['spec'] : false;
-			$this->gwc_variables['pv'] = (isset($this->externals['pv'])) ? $this->externals['pv'] : false;
-			$this->gwc_variables['get'] = (isset($this->externals['get'])) ? true : false;
-			$this->gwc_variables['hostfile'] = (isset($this->externals['hostfile'])) ? true : false;
-			$this->gwc_variables['urlfile'] = (isset($this->externals['urlfile'])) ? true : false;
-			$this->gwc_variables['bfile'] = (isset($this->externals['bfile'])) ? true : false;
-			$this->gwc_variables['statfile'] = (isset($this->externals['statfile'])) ? true : false;
-			$this->gwc_variables['gwcs'] = (isset($this->externals['gwcs'])) ? true : false;
-			$this->gwc_variables['ping'] = (isset($this->externals['ping'])) ? true : false;
-			$this->gwc_variables['info'] = (isset($this->externals['info'])) ? true : false;
-			$this->gwc_variables['support'] = (isset($this->externals['support'])) ? true : false;
-			$this->gwc_variables['multi'] = (isset($this->externals['multi'])) ? true : false;	//Used for compatibility workaround with Skulls GWC.
-			$this->gwc_variables['cache'] = (isset($this->externals['cache'])) ? true : false;	//Used as an added check to block a cache from updating an IP address.
-			$this->gwc_variables['update'] = (isset($this->externals['update'])) ? true : false;
+			$this->determine_exact('url1', 'url');
+			$this->determine_exact('url');
+			$this->determine_exact('ip1', 'ip');
+			$this->determine_exact('ip');
+			$this->determine_exact('client');
+			$this->determine_exact('version');
+			$this->determine_exact('net');
+			$this->determine_exact('cluster');
+			$this->determine_exact('x_leaves');
+			$this->determine_exact('spec');
+			$this->determine_exact('pv');
+			$this->determine_bool('get');
+			$this->determine_bool('hostfile');
+			$this->determine_bool('urlfile');
+			$this->determine_bool('bfile');
+			$this->determine_bool('statfile');
+			$this->determine_bool('gwcs');
+			$this->determine_bool('ping');
+			$this->determine_bool('info');
+			$this->determine_bool('support');
+			$this->determine_bool('multi');												//Used for compatibility workaround with Skulls GWC.
+			$this->determine_bool('cache');												//Used as an added check to block a cache from updating an IP address.
+			$this->determine_bool('update');
 			//Extensions to specification 2, via 2.1:
-			$this->gwc_variables['getclusters'] = (isset($this->externals['getclusters'])) ? (bool)$this->externals['getclusters'] : true;		//Output clusters (Spec 2 default is to do so).
-			$this->gwc_variables['getleaves'] = (isset($this->externals['getleaves'])) ? true : false;											//Output leaf counts.
-			$this->gwc_variables['getnetworks'] = (isset($this->externals['getnetworks'])) ? true : false;										//Output supported networks (Automatically given on v2 ping requests).
-			$this->gwc_variables['getvendors'] = (isset($this->externals['getvendors'])) ? true : false;										//Output vendor codes for host requests.
-			$this->gwc_variables['uptime'] = (isset($this->externals['uptime'])) ? $this->externals['uptime'] : false;							//Input for uptime.
-			$this->gwc_variables['getuptime'] = (isset($this->externals['getuptime'])) ? true : false;											//Output for uptime.
-			$this->gwc_variables['x_max'] = (isset($this->externals['x_max'])) ? $this->externals['x_max'] : false;								//Input for maximum leaf slots available.
-			//Checking for GWC requesting:
-			$this->gwc_variables = (($this->gwc_variables['url'] !== false || $this->gwc_variables['ip'] !== false || $this->gwc_variables['client'] !== false || $this->gwc_variables['version'] !== false ||
-			$this->gwc_variables['net'] !== false || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['get'] || $this->gwc_variables['spec'] !== false ||
-			$this->gwc_variables['hostfile'] || $this->gwc_variables['urlfile'] || $this->gwc_variables['bfile'] || $this->gwc_variables['statfile'] || $this->gwc_variables['gwcs'] || $this->gwc_variables['ping'] || 
-			$this->gwc_variables['info'] || $this->gwc_variables['support'] || $this->gwc_variables['multi'] || $this->gwc_variables['cache'] || $this->gwc_variables['update'] || $this->gwc_variables['pv'] !== false ||
-			$this->gwc_variables['getnetworks'] || $this->gwc_variables['getleaves'] || isset($this->externals['getclusters']) || $this->gwc_variables['getvendors'] || $this->gwc_variables['x_max'] !== false) ? $this->gwc_variables : false);
-		} else { $this->gwc_variables = false; }
+			$this->determine_bool('getclusters', true);									//Output clusters (Spec 2 default is to do so).
+			$this->determine_bool('getleaves');											//Output leaf counts.
+			$this->determine_bool('getnetworks');										//Output supported networks (Automatically given on v2 ping requests).
+			$this->determine_bool('getvendors');										//Output vendor codes for host requests.
+			$this->determine_exact('uptime');											//Input for uptime.
+			$this->determine_bool('getuptime');											//Output for uptime.
+			$this->determine_exact('x_max');											//Input for maximum leaf slots available.
+		}
 	}
-	public function specification() {
-		if ($this->gwc_variables !== false) {
+	private function specification() {
+		if (!empty($this->gwc_variables) && $this->gwc_connect) {
 			$this->spec = 1;	//ALWAYS default to GWebCache specification 1.
 			if ($this->gwc_variables['client'] === false) {
 				$this->warn[] = 'Client Name Required';
@@ -1731,7 +1744,7 @@ class gwc {
 		header('X-Remote-IP: '.$this->env_variables['give_rem_ip']);
 		header('X-GWC-URL: http://'.$this->env_variables['url']);
 	}
-	public function proto_1() {
+	private function proto_1() {
 		if (!empty($this->settings->NET_SPEC1)) {
 			if ($this->gwc_variables['client'] !== false) {
 				$joined_vend = $this->gwc_variables['client'];
@@ -1751,10 +1764,10 @@ class gwc {
 		}
 		$handle_spec1 = new spec1($this);
 	}
-	public function proto_2() {
+	private function proto_2() {
 		$handle_spec2 = new spec2($this);
 	}
-	public function web_front() {
+	private function web_front() {
 		$webfront = new web_front($this);
 	}
 	public function network(&$runtime) {
