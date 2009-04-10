@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.3.9.1';
+	const CACHE_VERSION = '0.4.0';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1606,8 +1606,8 @@ class spec2 {
 				}
 				if (is_array($this->runtime->settings->NETWORKS_ALT)) {
 					if (!empty($this->runtime->settings->NETWORKS_ALT)) {
-						foreach ($this->runtime->settings->NETWORKS_ALT as $network) {
-							echo('I|alternate-net-names|'.$network."\r\n");
+						foreach ($this->runtime->settings->NETWORKS_ALT as $alt_network=>$network) {
+							echo('I|alternate-net-names|'.$alt_network.'|'.$network."\r\n");
 						}
 					}
 				}
