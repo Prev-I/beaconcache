@@ -1734,7 +1734,7 @@ class gwc {
 			}
 		}
 	}
-	private function determine_bool($id, $reverse) {
+	private function determine_bool($id, $reverse=false) {
 		$this->gwc_variables[$id] = (isset($this->externals[$id])) ? (($this->externals[$id] !== '0') ? true : false) : (($reverse) ? true : false);
 		$this->gwc_connect = (isset($this->externals[$id])) ? true : $this->gwc_connect;
 	}
