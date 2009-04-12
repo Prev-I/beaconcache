@@ -1491,7 +1491,7 @@ class spec2 {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
-				list($host, $time, $vendor, $cluster, $leaves, $uptime, $max_leaves) = explode('|', $ip);
+				list($host, $time, , $cluster, $leaves, $uptime, $max_leaves, $vendor) = explode('|', $ip);
 				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
 				$time_ = time() - $time;
 				if ($time_ > (settings::EXPIRE_HOSTS * 3600)) {	continue;	}	//Time Check
@@ -1872,6 +1872,7 @@ class gwc {
 				$this->gwc_variables['get'] == false && $this->gwc_variables['info'] == false && $this->gwc_variables['support'] == false) {
 					$this->warn[] = 'Incomplete Request';
 				}
+				$this->gwc_variables['vendor_only'] = $this->gwc_variables['client'];	//To avoid overwrites from user-agent matchings on specific vendor codes.
 				if ($this->env_variables['user_agent']) {
 					if ('RAZA' == substr($this->gwc_variables['client'], 0, 4) and (strpos($this->env_variables['user_agent'], 'Shareaza') !== 0 || stripos($this->env_variables['user_agent'], 'pro') !== false || stripos($this->env_variables['user_agent'], 'lite') !== false)) {
 						$this->gwc_variables['client'] = $this->strip_chars($this->env_variables['user_agent']);
