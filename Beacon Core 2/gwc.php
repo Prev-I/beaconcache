@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.4.0';
+	const CACHE_VERSION = '0.4.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -286,6 +286,25 @@ class data_system {
 		flock($file, LOCK_UN);
 		fclose($file);
 	}
+	protected function compile_saves() {
+		return ($this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
+		time().'|'.
+		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : '').'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['vendor_only'] !== false) ? $this->runtime->runtime->gwc_variables['vendor_only'] : '') : '').'|');
+	}
+	protected function compile_client_stats() {
+		return ($this->runtime->runtime->gwc_variables['client'].
+		(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
+		(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
+		(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
+		(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
+		(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
+		(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0'));
+	}
 }
 class files extends data_system {
 	function __construct($runtime) {
@@ -329,13 +348,7 @@ class files extends data_system {
 				array_shift($data);
 			}
 			foreach ($data as $data_) {	$data2 .= $data_."\r\n";	}
-			fwrite($file, ((!empty($data2)) ? $data2 : '').$this->runtime->runtime->gwc_variables['client'].
-			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
-			(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0')."\r\n");
+			fwrite($file, ((!empty($data2)) ? $data2 : '').$this->compile_client_stats()."\r\n");
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$data = $this->file($file);	$data2 = '';
@@ -363,7 +376,7 @@ class files extends data_system {
 					list($host2) = explode(':', $host);
 				}
 				elseif ($this->runtime->ID == 'url') {
-					$host2 = substr($host, 7);
+					$host2 = substr(strtolower($host), 7);
 					list($host2) = explode('/', $host2);
 				}
 				else {
@@ -405,13 +418,7 @@ class files extends data_system {
 	protected function add() {
 		$file = fopen($this->file, 'ab');
 		flock($file, LOCK_EX);
-		fwrite($file, $this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
-		time().'|'.
-		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : '').'|'."\r\n");
+		fwrite($file, $this->compile_saves()."\r\n");
 		flock($file, LOCK_UN);
 		fclose($file);
 	}
@@ -506,11 +513,11 @@ class mysql extends data_system {
 				$this->generate_table();
 			}
 			if (empty($data)) {
-				$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".'1'."'".' )'.';', $this->connection);
+				$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \'1\' );', $this->connection);
 				$data[0] = 1;
 			}
 			else {
-				$link = mysql_query('UPDATE '.$this->clean($this->name).' SET data = '."'".($data[0] + 1)."'".';', $this->connection);
+				$link = mysql_query('UPDATE '.$this->clean($this->name).' SET data = \''.($data[0] + 1).'\';', $this->connection);
 			}
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
@@ -528,17 +535,11 @@ class mysql extends data_system {
 			else {
 				$this->generate_table();
 			}
-			$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".$this->clean($this->runtime->runtime->gwc_variables['client'].
-			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
-			(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0'))."'".' );', $this->connection);
+			$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_client_stats()).'\' );', $this->connection);
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$link = mysql_query('DELETE FROM '.$this->clean($this->name).' WHERE data < '.(time() - 3600).';', $this->connection);
-			if (!$this->refresh) {	$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".time()."'".' )'.';', $this->connection);	}
+			if (!$this->refresh) {	$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.time().'\' );', $this->connection);	}
 		}
 	}
 	protected function bad_check($expire_horizon, $max_lines) {
@@ -562,7 +563,7 @@ class mysql extends data_system {
 						list($host2) = explode(':', $host);
 					}
 					elseif ($this->runtime->ID == 'url') {
-						$host2 = substr($host, 7);
+						$host2 = substr(strtolower($host), 7);
 						list($host2) = explode('/', $host2);
 					}
 					else {
@@ -574,7 +575,7 @@ class mysql extends data_system {
 						$time_time *= 3600;
 						if ($time_diff > $time_time) {
 							if (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS)) {
-								$link = mysql_query('INSERT INTO '.'retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( '."'".$host.'|'.time().'|'.'Self-Add'.'|'."'".' )'.';', $this->connection);
+								$link = mysql_query('INSERT INTO retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( \''.$host.'|'.time().'|'.'Self-Add'.'|\' )'.';', $this->connection);
 							}
 							$bad_lines[] = $id; continue;
 						}
@@ -597,19 +598,16 @@ class mysql extends data_system {
 			}
 		}
 		if (!empty($bad_lines)) {
+			$ids = array();
 			foreach ($bad_lines as $id) {
-				$link = mysql_query('DELETE FROM '.$this->clean($this->name).' WHERE id = \''.$this->clean($id).'\';', $this->connection);
+				$ids[] = 'id = \''.$this->clean($id).'\'';
 			}
+			$id_string = implode(' OR ', $ids);
+			$link = mysql_query('DELETE FROM '.$this->clean($this->name).' WHERE '.$id_string.';', $this->connection);
 		}
 	}
 	protected function add() {
-		$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
-		time().'|'.
-		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : '').'|').'\' );', $this->connection);
+		$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_saves()).'\' );', $this->connection);
 	}
 	protected function all_requests($shuffle, $number_out) {
 		$contents = $this->grab();
@@ -690,7 +688,7 @@ class mysql_adv extends data_system {
 				}
 			}
 			if (empty($data)) {
-				$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.'1'.'\' );');
+				$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \'1\' );');
 				$data[0] = 1;
 			}
 			else {
@@ -712,13 +710,7 @@ class mysql_adv extends data_system {
 					}
 				}
 			}
-			$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '.'\''.$this->clean($this->runtime->runtime->gwc_variables['client'].
-			(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
-			(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
-			(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0')).'\''.' );');
+			$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_client_stats()).'\' );');
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE data < '.(time() - 3600).';');
@@ -746,7 +738,7 @@ class mysql_adv extends data_system {
 						list($host2) = explode(':', $host);
 					}
 					elseif ($this->runtime->ID == 'url') {
-						$host2 = substr($host, 7);
+						$host2 = substr(strtolower($host), 7);
 						list($host2) = explode('/', $host2);
 					}
 					else {
@@ -781,19 +773,16 @@ class mysql_adv extends data_system {
 			}
 		}
 		if (!empty($bad_lines)) {
+			$ids = array();
 			foreach ($bad_lines as $id) {
-				$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE id = \''.$this->clean($id).'\';');
+				$ids[] = 'id = \''.$this->clean($id).'\'';
 			}
+			$id_string = implode(' OR ', $ids);
+			$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE '.$id_string.';');
 		}
 	}
 	protected function add() {
-		$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
-		time().'|'.
-		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : '').'|').'\' );');
+		$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_saves()).'\' );');
 	}
 	protected function all_requests($shuffle, $number_out) {
 		$contents = $this->grab();
