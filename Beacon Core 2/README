@@ -190,6 +190,11 @@ List Of The Settings:
 		- format: array (comma separated)
 			- Use this format: Alternate Network=>Network
 				- ex: 'gnutella1'=>'gnutella','g1'=>'gnutella','g'=>'gnutella2'
+	VENDOR_CODE_MATCHINGS
+		- Vendor code to client name and URL matchings.
+		- format: array (comma separated)
+			- Use this format: (vendor code)=>array((Actual name), (URL or put a boolean false))
+		- Is not in the installer, as it does not need tampering.
 --------------------------------------
 Visit the website for Beacon Cache at http://beacon.grantgalitz.com/
 --------------------------------------

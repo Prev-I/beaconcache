@@ -155,7 +155,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 //////END SQL Settings
 	);
 	$reg_ops = array(
-		'CACHE_ADDRESS' => array($url, "Your cache's address: "),			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
+		'CACHE_ADDRESS' => array($url, 'Your cache\'s address: '),			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
 		'HOSTS_IN' => array(30, 'How many hosts to store: '),				//How many hosts to store.
 		'HOSTS_OUT' => array(25, 'How many hosts to output: '),				//How many hosts to output.
 		'URLS_IN' => array(100, 'How many URLs to store: '),					//How many URLs to store.
@@ -168,7 +168,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'EXPIRE_HOSTS' => array(16, 'At how many hours shall a host expire?: '),			//At how many hours shall a host expire?
 		'EXPIRE_URLS' => array(24, 'At how many hours shall a URL expire?: '),				//At how many hours shall a URL expire?
 		'EXPIRE_BANNED_URLS' => array(24, 'At how many hours shall a temp. banned URL expire?: '),		//At how many hours shall a temp. banned URL expire?
-		'DEFAULT_NET' => array('gnutella', 'The defaulting network of this cache: '),		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).
+		'DEFAULT_NET' => array('gnutella', 'The defaulting network of this cache <b>(Do not touch / For experts only)</b>: '),		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).
 		'FSOCKOPEN' => array(((function_exists('fsockopen')) ? true : false), 'Can this cache use sockets?: '),				//Can this cache use sockets?
 		'IP_ALT_CACHES' => array(false, 'Shall this cache accept IP addresses as URLs?: '),		//Shall this cache accept IP addresses as URLs?
 		'NON_HTTP' => array(true, 'Can this cache connect on ports other than port 80 for sockets?: '),				//Can this cache connect on ports other than port 80 for sockets?
@@ -340,6 +340,12 @@ class installer {
 			$value = '0';
 		}
 		return $value;
+	}
+	private function settings_prep_single($ID) {
+		return ((!empty($_POST[$ID])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST[$ID])).'\'' : '');
+	}
+	private function settings_prep_double($ID) {
+		return ((!empty($_POST[$ID])) ? "\t'".implode("',\r\n\t\t'", explode( ',', implode('\'=>\'', explode('=>', $_POST[$ID])))).'\'' : '');
 	}
 	private function select_dba() {
 ?>
@@ -551,13 +557,13 @@ class installer {
 <?php
 		}
 		$final_data = 
-	'const STORAGE = '."'".$_POST['STORAGE']."'".';				//Storage system type - either "mysql" or "flat" (flat is just regular .dat files). '."\r\n\t".
-	'const FOLDER = '."'".$_POST['FOLDER']."'".';				//Folder name for the GWC data.'."\r\n//////If you're using SQL instead of flat-file:\r\n\t".
-	'const DBA_ADDRESS = '."'".$_POST['DBA_ADDRESS']."'".';				//SQL server address.'."\r\n\t".
-	'const DBA_USERNAME = '."'".$_POST['DBA_USERNAME']."'".';			//SQL server username.'."\r\n\t".
-	'const DBA_PASSWORD = '."'".$_POST['DBA_PASSWORD']."'".';			//SQL server password.'."\r\n\t".
-	'const DBA_NAME = '."'".$_POST['DBA_NAME']."'".';				//SQL server database for Beacon.'."\r\n//////END SQL Settings\r\n\t".
-	'const CACHE_ADDRESS = '."'".$_POST['CACHE_ADDRESS']."'".';			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).'."\r\n\t".
+	'const STORAGE = \''.$_POST['STORAGE'].'\';				//Storage system type - either "mysql" or "flat" (flat is just regular .dat files). '."\r\n\t".
+	'const FOLDER = \''.$_POST['FOLDER'].'\';				//Folder name for the GWC data.'."\r\n//////If you're using SQL instead of flat-file:\r\n\t".
+	'const DBA_ADDRESS = \''.$_POST['DBA_ADDRESS'].'\';				//SQL server address.'."\r\n\t".
+	'const DBA_USERNAME = \''.$_POST['DBA_USERNAME'].'\';			//SQL server username.'."\r\n\t".
+	'const DBA_PASSWORD = \''.$_POST['DBA_PASSWORD'].'\';			//SQL server password.'."\r\n\t".
+	'const DBA_NAME = \''.$_POST['DBA_NAME'].'\';				//SQL server database for Beacon.'."\r\n//////END SQL Settings\r\n\t".
+	'const CACHE_ADDRESS = \''.$_POST['CACHE_ADDRESS'].'\';			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).'."\r\n\t".
 	'const HOSTS_IN = '.$this->int_cleanse($_POST['HOSTS_IN']).';				//How many hosts to store.'."\r\n\t".
 	'const HOSTS_OUT = '.$this->int_cleanse($_POST['HOSTS_OUT']).';				//How many hosts to output.'."\r\n\t".
 	'const URLS_IN = '.$this->int_cleanse($_POST['URLS_IN']).';					//How many URLs to store.'."\r\n\t".
@@ -570,7 +576,7 @@ class installer {
 	'const EXPIRE_HOSTS = '.$this->int_cleanse($_POST['EXPIRE_HOSTS']).';			//At how many hours shall a host expire?'."\r\n\t".
 	'const EXPIRE_URLS = '.$this->int_cleanse($_POST['EXPIRE_URLS']).';				//At how many hours shall a URL expire?'."\r\n\t".
 	'const EXPIRE_BANNED_URLS = '.$this->int_cleanse($_POST['EXPIRE_BANNED_URLS']).';		//At how many hours shall a temp. banned URL expire?'."\r\n\t".
-	'const DEFAULT_NET = '."'".$_POST['DEFAULT_NET']."'".';		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).'."\r\n\t".
+	'const DEFAULT_NET = '.'\''.$_POST['DEFAULT_NET'].'\''.';		//The defaulting network of this cache (This really should not be changed to prevent the leakage of Gnutella onto another network).'."\r\n\t".
 	'const FSOCKOPEN = '.$this->bool_cleanse($_POST['FSOCKOPEN']).';				//Can this cache use sockets?'."\r\n\t".
 	'const IP_ALT_CACHES = '.$this->bool_cleanse($_POST['IP_ALT_CACHES']).';				//Shall this cache accept IP addresses as URLs?'."\r\n\t".
 	'const NON_HTTP = '.$this->bool_cleanse($_POST['NON_HTTP']).';				//Can this cache connect on ports other than port 80 for sockets?'."\r\n\t".
@@ -589,37 +595,37 @@ class installer {
 	'const LOG_BAN_WARNINGS = '.$this->bool_cleanse($_POST['LOG_BAN_WARNINGS']).';		//Shall the cache log ban warnings generated in the client check class?'."\r\n\t".
 	'const LOG_SPLIT_SIZE = '.$this->int_cleanse($_POST['LOG_SPLIT_SIZE']).';		//The size of a log file in bytes at which a new one is generated.'."\r\n\t".
 	'public $NETWORKS = array(			//Configure here to enable certain networks to bootstrap from this cache. (**Must be lower-case!**)'."\r\n\t".
-		((!empty($_POST['NETWORKS'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['NETWORKS']))."'" : '').
+		$this->settings_prep_single('NETWORKS').
 	');'."\r\n\t".
 	'public $BANNED = array(				//Banned IPs configured here.'."\r\n\t".
-		((!empty($_POST['BANNED'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BANNED']))."'" : '').
+		$this->settings_prep_single('BANNED').
 	');'."\r\n\t".
 	'public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here.'."\r\n\t".
-		((!empty($_POST['VENDOR_CODE_BAN'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['VENDOR_CODE_BAN']))."'" : '').
+		$this->settings_prep_single('VENDOR_CODE_BAN').
 	');'."\r\n\t".
 	'public $VENDOR_CODE_IP_UPDATE_BAN = array(	//Block certain vendor codes from updating IP addresses here.'."\r\n\t".
-		((!empty($_POST['VENDOR_CODE_IP_UPDATE_BAN'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['VENDOR_CODE_IP_UPDATE_BAN']))."'" : '').
+		$this->settings_prep_single('VENDOR_CODE_IP_UPDATE_BAN').
 	');'."\r\n\t".
 	'public $BANNED_URLS = array(		//Used to ban bad URLs on a permanent basis...'."\r\n\t".
-		((!empty($_POST['BANNED_URLS'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BANNED_URLS']))."'" : '').
+		$this->settings_prep_single('BANNED_URLS').
 	');'."\r\n\t".
 	'public $USER_AGENT_BAN = array(		//User agent bans configured here,'."\r\n\t".
-		((!empty($_POST['USER_AGENT_BAN'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['USER_AGENT_BAN']))."'" : '').
+		$this->settings_prep_single('USER_AGENT_BAN').
 	');'."\r\n\t".
 	'public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here,'."\r\n\t".
-		((!empty($_POST['BROWSER_DETECT'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BROWSER_DETECT']))."'" : '').
+		$this->settings_prep_single('BROWSER_DETECT').
 	');'."\r\n\t".
 	'public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>Network)'."\r\n\t".
-		((!empty($_POST['NET_SPEC1'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', implode("'=>'", explode('=>', $_POST['NET_SPEC1']))))."'" : '').
+		$this->settings_prep_double('NET_SPEC1').
 	');'."\r\n\t".
 	'public $BAN_GDNA_CLONES = array(	//Which vendor codes to block on GDNA clone-catch...'."\r\n\t".
-		((!empty($_POST['BAN_GDNA_CLONES'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['BAN_GDNA_CLONES']))."'" : '').
+		$this->settings_prep_single('BAN_GDNA_CLONES').
 	');'."\r\n\t".
 	'public $IP_EXCEPTION = array(			//Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?'."\r\n\t".
-		((!empty($_POST['IP_EXCEPTION'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', $_POST['IP_EXCEPTION']))."'" : '').
+		$this->settings_prep_single('IP_EXCEPTION').
 	');'."\r\n\t".
 	'public $NETWORKS_ALT = array(			//Alternate names for the implemented networks.(Alternate Network=>Network)'."\r\n\t".
-		((!empty($_POST['NETWORKS_ALT'])) ? "\t'".implode("',\r\n\t\t'", explode( ',', implode("'=>'", explode('=>', $_POST['NETWORKS_ALT']))))."'" : '').
+		$this->settings_prep_double('NETWORKS_ALT').
 	');';
 ?>
 			</table>
@@ -631,7 +637,7 @@ class installer {
 					$file = fopen('gwc.php', 'w');
 					fclose($file);
 				}
-				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.4.1';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
+				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.4.2';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 				$data .= $final_data;
 				$data .= file_get_contents('part.txt');
 				$file = fopen('gwc.php', 'r+b');

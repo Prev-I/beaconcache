@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.4.1';
+	const CACHE_VERSION = '0.4.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -161,6 +161,73 @@ class settings {
 		'gnutella1'=>'gnutella',
 		'g1'=>'gnutella',
 		'g2'=>'gnutella2'
+	);
+	public $VENDOR_CODE_MATCHINGS = array(	//Vendor code conversions for matching to client names and URLs.
+		//URLs are optional to add ino the conversions, just replace with a false statement before doing.
+		//(vendor code)=>array((Actual name), (URL or put a boolean false))
+		'ACQL'=>array('Acqlite','http://acqlite.sourceforge.net/'),
+		'ACQX'=>array('Acquisition','http://www.acquisitionx.com/'),
+		'AGIO'=>array('Adagio','http://sourceforge.net/projects/agio'),
+		'BAZK'=>array('Bazooka','http://www.bazookanetworks.com/'),
+		'BCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache/'),
+		'BEAR'=>array('BearShare','http://en.wikipedia.org/wiki/BearShare'),
+		'CABO'=>array('Cabos/Limewire','http://cabos.sourceforge.jp/'),
+		'CANN'=>array('Cannon',false),
+		'CHTC'=>array('Cheater Cache',false),
+		'COCO'=>array('CocoGnut','http://www.alpha-programming.co.uk/software/cocognut/'),
+		'Dianlei'=>array('Dianlei','http://www.dianlei.com/'),
+		'dianlei'=>array('Dianlei','http://www.dianlei.com/'),
+		'FLOX'=>array('Flox','http://sourceforge.net/projects/flox/'),
+		'FOXY'=>array('Foxy P2P','http://tw.gofoxy.net/'),
+		'GCII'=>array('PHPGnuCacheII','http://gwcii.sourceforge.net/'),
+		'GDNA'=>array('GnucDNA','http://www.gnucleus.com/GnucDNA/'),
+		'GIFT'=>array('giFT','http://gift.sourceforge.net/'),
+		'GNZL'=>array('Gnoozle',false),
+		'GNUC'=>array('Gnucleus','http://www.gnucleus.com/Gnucleus/'),
+		'GNUT'=>array('Gnut','http://www.mrob.com/gnut/'),
+		'GOLD'=>array('Ares Gold','http://www.aresgold.com/'),
+		'GTKG'=>array('GTK Gnutella','http://gtk-gnutella.sourceforge.net/'),
+		'GWCC'=>array('Cheater Cache',false),
+		'iswip'=>array('iSwipe','http://www.hillmanminx.net/iswipe/'),
+		'JGWC'=>array('Jums Web Cache','http://www1.mager.org/GWebCache/'),
+		'JTEL'=>array('JTella','http://jtella.sourceforge.net/'),
+		'KIWI'=>array('Kiwi Alpha','http://www.kiwialpha.com/'),
+		'LIME'=>array('LimeWire','http://limewire.com/'),
+		'MESH'=>array('iMesh','http://en.wikipedia.org/wiki/IMesh'),
+		'MLDK'=>array('MLDonkey','http://mldonkey.sourceforge.net/Main_Page'),
+		'MMMM'=>array('Morpheus','http://www.morpheus.com/'),
+		'MNAP'=>array('MyNapster','http://mynapster.sourceforge.net/'),
+		'MRPH'=>array('Morpheus','http://www.morpheus.com/'),
+		'MTLL'=>array('Mutella','http://mutella.sourceforge.net/'),
+		'MUTE'=>array('Mute-Net','http://mute-net.sourceforge.net/'),
+		'NOVA'=>array('Nova P2P','http://novap2p.sourceforge.net/'),
+		'PEER'=>array('Peer Project','http://sourceforge.net/projects/peerproject/'),
+		'PGII'=>array('Pocket G2',false),
+		'PHEX'=>array('Phex','http://www.phex.org/'),
+		'PNTH'=>array('Panthera Project','http://pantheraproject.sourceforge.net/'),
+		'QTEL'=>array('Qtella','http://qtella.sourceforge.net/'), 
+		'RAZA'=>array('Shareaza','http://shareaza.sourceforge.net/'),
+		'RAZB'=>array('Shareaza Beta','http://shareaza.sourceforge.net/'),
+		'RAZL'=>array('ShareazaLite',false),
+		'RZCA'=>array('ShareazaPlus (Alpha)','http://shareazaplus.sourceforge.net/'),
+		'RZCB'=>array('ShareazaPlus (Beta)','http://shareazaplus.sourceforge.net/'),
+		'RZCC'=>array('ShareazaPlus','http://shareazaplus.sourceforge.net/'),
+		'Self-Add'=>array('Cache Retry System',false),
+		'Sharetastic'=>array('Sharetastic','http://goforsharing.com/index.php/home-mainmenu-1/sharetastic-mainmenu-126'),
+		'SKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/'),
+		'SNOW'=>array('Frostwire','http://www.frostwire.com/'),
+		'SWAP'=>array('Swapper','http://www.revolutionarystuff.com/swapper/'),
+		'TESTBazooka'=>array('Bazooka GWC','http://www.bazookanetworks.com/'),
+		'TESTBCII'=>array('Beacon Cache II','http://sourceforge.net/projects/beaconcache/'),
+		'TESTBCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache/'),
+		'TESTCachechu'=>array('Cachechu','http://code.google.com/p/cachechu/'),
+		'TESTCrab-'=>array('GhostWhiteCrab','http://wiki.limewire.org/index.php?title=GhostWhiteCrab'),
+		'TESTGWCSCANNER'=>array('Multi-Network GWC Scan','http://gcachescan.grantgalitz.com/'),
+		'TESTPGDBScan'=>array('Jon Atkins GWC Scan','http://gcachescan.jonatkins.com/'),
+		'TESTSKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/'),
+		'TESTURL-ADD'=>array('URL-ADD',false),
+		'TFLS'=>array('TrustyFiles','http://www.trustyfiles.com/')	,
+		'WURM'=>array('Wurm GWC Scanner','http://kevogod.trillinux.org/')
 	);
 }
 /////////////////////////////////////////////END Settings
@@ -1872,8 +1939,9 @@ class gwc {
 				$this->gwc_variables['get'] == false && $this->gwc_variables['info'] == false && $this->gwc_variables['support'] == false) {
 					$this->warn[] = 'Incomplete Request';
 				}
-				$this->gwc_variables['vendor_only'] = $this->gwc_variables['client'];	//To avoid overwrites from user-agent matchings on specific vendor codes.
+				$this->gwc_variables['vendor_only'] = substr($this->gwc_variables['client'], 0, 4);	//To avoid overwrites from user-agent matchings on specific vendor codes.
 				if ($this->env_variables['user_agent']) {
+					//Client vendor code overrides for finding clones, fakes, mod, etc:
 					if ('RAZA' == substr($this->gwc_variables['client'], 0, 4) and (strpos($this->env_variables['user_agent'], 'Shareaza') !== 0 || stripos($this->env_variables['user_agent'], 'pro') !== false || stripos($this->env_variables['user_agent'], 'lite') !== false)) {
 						$this->gwc_variables['client'] = $this->strip_chars($this->env_variables['user_agent']);
 						$this->gwc_variables['version'] = false;
@@ -1955,78 +2023,15 @@ class web_front {
 		$client = (strlen($client) > 20) ? substr($client, 0, 20).'...' : $client;	$matched = false;
 		if (strlen($client) >= 1) {
 			$client = htmlentities($client);
-			$known_clients = array(
-				'ACQL'=>array('Acqlite','http://acqlite.sourceforge.net/')	,
-				'ACQX'=>array('Acquisition','http://www.acquisitionx.com/')	,
-				'AGIO'=>array('Adagio','http://sourceforge.net/projects/agio')	,
-				'BAZK'=>array('Bazooka','http://www.bazookanetworks.com/')	,
-				'BCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache/')	,
-				'BEAR'=>array('BearShare','http://en.wikipedia.org/wiki/BearShare')	,
-				'CABO'=>array('Cabos/Limewire','http://cabos.sourceforge.jp/')	,
-				'CANN'=>array('Cannon',false)	,
-				'CHTC'=>array('Cheater Cache',false)	,
-				'COCO'=>array('CocoGnut','http://www.alpha-programming.co.uk/software/cocognut/')	,
-				'Dianlei'=>array('Dianlei','http://www.dianlei.com/')	,
-				'dianlei'=>array('Dianlei','http://www.dianlei.com/')	,
-				'FLOX'=>array('Flox','http://sourceforge.net/projects/flox/')	,
-				'FOXY'=>array('Foxy P2P','http://tw.gofoxy.net/')	,
-				'GCII'=>array('PHPGnuCacheII','http://gwcii.sourceforge.net/')	,
-				'GDNA'=>array('GnucDNA','http://www.gnucleus.com/GnucDNA/')	,
-				'GIFT'=>array('giFT','http://gift.sourceforge.net/')	,
-				'GNZL'=>array('Gnoozle',false)	,
-				'GNUC'=>array('Gnucleus','http://www.gnucleus.com/Gnucleus/')	,
-				'GNUT'=>array('Gnut','http://www.mrob.com/gnut/')	,
-				'GOLD'=>array('Ares Gold','http://www.aresgold.com/')	,
-				'GTKG'=>array('GTK Gnutella','http://gtk-gnutella.sourceforge.net/')	,
-				'GWCC'=>array('Cheater Cache',false)	,
-				'iswip'=>array('iSwipe','http://www.hillmanminx.net/iswipe/')	,
-				'JGWC'=>array('Jums Web Cache','http://www1.mager.org/GWebCache/')	,
-				'JTEL'=>array('JTella','http://jtella.sourceforge.net/')	,
-				'KIWI'=>array('Kiwi Alpha','http://www.kiwialpha.com/')	,
-				'LIME'=>array('LimeWire','http://limewire.com/')	,
-				'MESH'=>array('iMesh','http://en.wikipedia.org/wiki/IMesh')	,
-				'MLDK'=>array('MLDonkey','http://mldonkey.sourceforge.net/Main_Page')	,
-				'MMMM'=>array('Morpheus','http://www.morpheus.com/')	,
-				'MNAP'=>array('MyNapster','http://mynapster.sourceforge.net/')	,
-				'MRPH'=>array('Morpheus','http://www.morpheus.com/')	,
-				'MTLL'=>array('Mutella','http://mutella.sourceforge.net/')	,
-				'MUTE'=>array('Mute-Net','http://mute-net.sourceforge.net/')	,
-				'NOVA'=>array('Nova P2P','http://novap2p.sourceforge.net/')	,
-				'PEER'=>array('Peer Project','http://sourceforge.net/projects/peerproject/')	,
-				'PGII'=>array('Pocket G2',false)	,
-				'PHEX'=>array('Phex','http://www.phex.org/')	,
-				'PNTH'=>array('Panthera Project','http://pantheraproject.sourceforge.net/')	,
-				'QTEL'=>array('Qtella','http://qtella.sourceforge.net/')	, 
-				'RAZA'=>array('Shareaza','http://shareaza.sourceforge.net/')	,
-				'RAZB'=>array('Shareaza Beta','http://shareaza.sourceforge.net/')	,
-				'RAZL'=>array('ShareazaLite',false)	,
-				'RZCA'=>array('ShareazaPlus (Alpha)','http://shareazaplus.sourceforge.net/')	,
-				'RZCB'=>array('ShareazaPlus (Beta)','http://shareazaplus.sourceforge.net/')	,
-				'RZCC'=>array('ShareazaPlus','http://shareazaplus.sourceforge.net/')	,
-				'Self-Add'=>array('Cache Retry System',false),
-				'Sharetastic'=>array('Sharetastic','http://goforsharing.com/index.php/home-mainmenu-1/sharetastic-mainmenu-126'),
-				'SKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/'),
-				'SNOW'=>array('Frostwire','http://www.frostwire.com/')	,
-				'SWAP'=>array('Swapper','http://www.revolutionarystuff.com/swapper/')	,
-				'TESTBazooka'=>array('Bazooka GWC','http://www.bazookanetworks.com/'),
-				'TESTBCII'=>array('Beacon Cache II','http://sourceforge.net/projects/beaconcache/'),
-				'TESTBCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache/'),
-				'TESTCachechu'=>array('Cachechu','http://code.google.com/p/cachechu/'),
-				'TESTCrab-'=>array('GhostWhiteCrab','http://wiki.limewire.org/index.php?title=GhostWhiteCrab'),
-				'TESTGWCSCANNER'=>array('Multi-Network GWC Scan','http://gcachescan.grantgalitz.com/'),
-				'TESTPGDBScan'=>array('Jon Atkins GWC Scan','http://gcachescan.jonatkins.com/'),
-				'TESTSKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/'),
-				'TESTURL-ADD'=>array('URL-ADD',false),
-				'TFLS'=>array('TrustyFiles','http://www.trustyfiles.com/')	,
-				'WURM'=>array('Wurm GWC Scanner','http://kevogod.trillinux.org/')
-			);
-			foreach ($known_clients as $known_client=>$details) {
-				if (strlen($client) >= strlen($known_client)) {
-					if ($known_client == substr($client , 0, strlen($known_client))) {
-						list($name, $url) = $details;
-						$client = str_replace($known_client, $name.' ', $client);
-						if ($url !== false) {	$client = '<a href="'.$url.'" class="table_address" target="_blank">'.$client.'</a>';	}
-						$matched = true; break;
+			if (!empty($this->settings->VENDOR_CODE_MATCHINGS)) {
+				foreach ($this->settings->VENDOR_CODE_MATCHINGS as $known_client=>$details) {
+					if (strlen($client) >= strlen($known_client)) {
+						if ($known_client == substr($client , 0, strlen($known_client))) {
+							list($name, $url) = $details;
+							$client = str_replace($known_client, $name.' ', $client);
+							if ($url !== false) {	$client = '<a href="'.$url.'" class="table_address" target="_blank">'.$client.'</a>';	}
+							$matched = true; break;
+						}
 					}
 				}
 			}
