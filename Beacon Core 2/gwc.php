@@ -660,6 +660,7 @@ class mysql extends data_system {
 				$all = array_keys($contents);
 				while (count($all) > $max_lines) {
 					$bad_lines[] = $all[$counter];
+					array_shift($all);
 					$counter++;
 				}
 			}
@@ -835,6 +836,7 @@ class mysql_adv extends data_system {
 				$all = array_keys($contents);
 				while (count($all) > $max_lines) {
 					$bad_lines[] = $all[$counter];
+					array_shift($all);
 					$counter++;
 				}
 			}
