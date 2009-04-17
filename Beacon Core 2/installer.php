@@ -358,7 +358,7 @@ class installer {
 				</tr>
 				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
 					<td class="cell1">Database Password:</td>
-					<td class="cell3"><input type="text" name="DBA_PASSWORD" value="<?php echo($this->dba_ops['DBA_PASSWORD']); ?>" /></td>
+					<td class="cell3"><input type="password" name="DBA_PASSWORD" value="<?php echo($this->dba_ops['DBA_PASSWORD']); ?>" /></td>
 				</tr>
 				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
 					<td class="cell1">Database Name:</td>
