@@ -10,7 +10,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			body {
 				background-color: #FFFFFF;
 			}
-			#title, .table_top_cell {
+			#title, .table_top_cell, #bottom_input_submit {
 				text-align: center;
 			}
 			.table_cell, .table_cell2 {
@@ -318,7 +318,9 @@ class installer {
 					</td>
 				</tr>
 			</table>
-			<input type="submit" id="bottom_input_submit" value="Next" />
+			<div id="bottom_input_submit">
+				<input type="submit" value="Next" />
+			</div>
 		</form>
 <?php
 	}
@@ -377,7 +379,9 @@ class installer {
 			}
 ?>
 			<input type="hidden" name="STORAGE" value="<?php echo($_POST['STORAGE']); ?>" />
-			<input type="submit" id="bottom_input_submit" value="Next" />
+			<div id="bottom_input_submit">
+				<input type="submit" value="Next" />
+			</div>
 		</form>
 <?php
 		}
@@ -446,7 +450,9 @@ class installer {
 			}
 ?>
 			</table>
-			<input type="submit" id="bottom_input_submit" value="Save Settings" />
+			<div id="bottom_input_submit">
+				<input type="submit" value="Save Settings" />
+			</div>
 		</form>
 <?php
 		}
