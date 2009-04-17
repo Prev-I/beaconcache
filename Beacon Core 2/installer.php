@@ -10,23 +10,20 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			body {
 				background-color: #FFFFFF;
 			}
-			#title, .table_net_cell, .table_top_cell, .no_list, #unknown_parameter, #back_to_main, #support_info, #network_tabs {
+			#title, .table_top_cell {
 				text-align: center;
 			}
-			.table_cell, .table_cell2, .bottom_rows {
+			.table_cell, .table_cell2 {
 				text-align: left;
-			}
-			#title, .data_table {
-				margin: auto;
 			}
 			#title {
 				width: 95%;
 				background-color: #DEDEFF;
-			}
-			#title, #network_tabs span {
 				border-color: #FFCCCC;
 				border-width: thin;
 				border-style: solid;
+				margin-top: 0px;
+				margin-bottom: 15px;
 			}
 			#title:hover {
 				background-color: #D6D6F7;
@@ -38,12 +35,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				border-color: #000000;
 				border-width: medium;
 				border-style: solid;
+				margin: auto;
 				max-width: 90%;
 				min-width: 80%;
-			}
-			.table_net_cell	{
-				background-color: #BABABA;
-				font-weight: bold;
+				border-collapse: collapse;
 			}
 			.table_top_cell	{
 				background-color: #CCCCCC;
@@ -69,56 +64,13 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				padding-left: 5px;
 				padding-right: 5px;
 			}
-			.sub_table {
-				width: 100%;
-				border-collapse: collapse;
-			}
-			.bottom_rows {
-				background-color: #F1F1F1;
-			}
-			.no_list {
-				background-color: #FFFFFF;
-			}
-			#network_tabs {
+			#bottom_input_submit {
 				margin-top: 15px;
-				margin-bottom: 15px;
+				margin-bottom: 0px;
+			}
+			#bottom_input_submit, #title {
 				margin-left: auto;
 				margin-right: auto;
-				padding: 0px;
-			}
-			#network_tabs span {
-				background-color: #FFEEEE;
-				vertical-align: middle;
-				padding: 5px;
-				color: #444444;
-			}
-			#network_tabs span:hover {
-				background-color: #FFE1E1;
-				color: #222222;
-			}
-			#network_tabs a:link, #network_tabs a:visited {
-				color: #4545FF;
-			}
-			#network_tabs a:hover, #network_tabs a:active {
-				color: #662200;
-			}
-			.shadow_text {
-				color: #989898;
-			}
-			a.table_address:link, a.table_address:visited {
-				color: #3333FF;
-			}
-			a.table_address:hover, a.table_address:active {
-				color: #FF3333;
-			}
-			#unknown_parameter, #support_info {
-				margin-top: 10px;
-			}
-			#support_info {
-				margin-bottom: 20px;
-			}
-			#back_to_main {
-				margin-top: 40px;
 			}
 		</style>
 		<script type="text/javascript">
@@ -128,16 +80,13 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		</script>
 	</head>
 	<body id="background">
-		<center>
-			<table id="title">
-				<tr>
-					<td>
-						<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank">Beacon Cache II Installer</a>
-					</td>
-				</tr>
-			</table>
-		</center>
-		<br />
+		<table id="title">
+			<tr>
+				<td>
+					<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank">Beacon Cache II Installer</a>
+				</td>
+			</tr>
+		</table>
 <?php
 //////Detecting GWC Address:
 	$port = (isset($_SERVER['SERVER_PORT'])) ? $_SERVER['SERVER_PORT'] : 80;
@@ -349,8 +298,7 @@ class installer {
 	}
 	private function select_dba() {
 ?>
-	<form method="post" action="?page=1">
-		<center>
+		<form method="post" action="?page=1">
 			<table class="data_table">
 				<tr>
 					<td class="table_top_cell" colspan="2">
@@ -370,10 +318,8 @@ class installer {
 					</td>
 				</tr>
 			</table>
-		</center>
-		<br />
-		<center><input type="submit" value="Next" /></center>
-	</form>
+			<input type="submit" id="bottom_input_submit" value="Next" />
+		</form>
 <?php
 	}
 	private function dba_options() {
@@ -382,8 +328,7 @@ class installer {
 		}
 		else {
 ?>
-	<form method="post" action="?page=2">
-		<center>
+		<form method="post" action="?page=2">
 			<table class="data_table">
 				<tr>
 					<td class="table_top_cell" colspan="2">
@@ -421,21 +366,19 @@ class installer {
 			}
 ?>
 			</table>
-		</center>
 <?php
 			if ($_POST['STORAGE'] == 'flat') {
 ?>
-		<input type="hidden" name="DBA_ADDRESS" value="<?php echo($this->dba_ops['DBA_ADDRESS']); ?>" />
-		<input type="hidden" name="DBA_USERNAME" value="<?php echo($this->dba_ops['DBA_USERNAME']); ?>" />
-		<input type="hidden" name="DBA_PASSWORD" value="<?php echo($this->dba_ops['DBA_PASSWORD']); ?>" />
-		<input type="hidden" name="DBA_NAME" value="<?php echo($this->dba_ops['DBA_NAME']); ?>" />
+			<input type="hidden" name="DBA_ADDRESS" value="<?php echo($this->dba_ops['DBA_ADDRESS']); ?>" />
+			<input type="hidden" name="DBA_USERNAME" value="<?php echo($this->dba_ops['DBA_USERNAME']); ?>" />
+			<input type="hidden" name="DBA_PASSWORD" value="<?php echo($this->dba_ops['DBA_PASSWORD']); ?>" />
+			<input type="hidden" name="DBA_NAME" value="<?php echo($this->dba_ops['DBA_NAME']); ?>" />
 <?php
 			}
 ?>
-		<input type="hidden" name="STORAGE" value="<?php echo($_POST['STORAGE']); ?>" />
-		<br />
-		<center><input type="submit" value="Next" /></center>
-	</form>
+			<input type="hidden" name="STORAGE" value="<?php echo($_POST['STORAGE']); ?>" />
+			<input type="submit" id="bottom_input_submit" value="Next" />
+		</form>
 <?php
 		}
 	}
@@ -446,30 +389,29 @@ class installer {
 		else {
 ?>
 		<form method="post" action="?page=3">
-			<center>
-				<table class="data_table">
-					<tr>
-						<td class="table_top_cell" colspan="2">
-							Standard and advanced options:
-							<input type="hidden" name="STORAGE" value="<?php echo($_POST['STORAGE']); ?>" />
-							<input type="hidden" name="FOLDER" value="<?php echo($_POST['FOLDER']); ?>" />
-							<input type="hidden" name="DBA_ADDRESS" value="<?php echo($_POST['DBA_ADDRESS']); ?>" />
-							<input type="hidden" name="DBA_USERNAME" value="<?php echo($_POST['DBA_USERNAME']); ?>" />
-							<input type="hidden" name="DBA_PASSWORD" value="<?php echo($_POST['DBA_PASSWORD']); ?>" />
-							<input type="hidden" name="DBA_NAME" value="<?php echo($_POST['DBA_NAME']); ?>" />
-						</td>
-					</tr>
+			<table class="data_table">
+				<tr>
+					<td class="table_top_cell" colspan="2">
+						Standard and advanced options:
+						<input type="hidden" name="STORAGE" value="<?php echo($_POST['STORAGE']); ?>" />
+						<input type="hidden" name="FOLDER" value="<?php echo($_POST['FOLDER']); ?>" />
+						<input type="hidden" name="DBA_ADDRESS" value="<?php echo($_POST['DBA_ADDRESS']); ?>" />
+						<input type="hidden" name="DBA_USERNAME" value="<?php echo($_POST['DBA_USERNAME']); ?>" />
+						<input type="hidden" name="DBA_PASSWORD" value="<?php echo($_POST['DBA_PASSWORD']); ?>" />
+						<input type="hidden" name="DBA_NAME" value="<?php echo($_POST['DBA_NAME']); ?>" />
+					</td>
+				</tr>
 <?php
 			foreach ($this->reg_ops as $key=>$val) {
 				list($value, $name) = $val;
 ?>
-					<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
-						<td class="cell1"><?php echo($name); ?></td>
-						<td class="cell3">
+				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
+					<td class="cell1"><?php echo($name); ?></td>
+					<td class="cell3">
 <?php
 				if (!is_bool($value)) {
 ?>
-							<input type="text" name="<?php echo($key); ?>" value="<?php
+						<input type="text" name="<?php echo($key); ?>" value="<?php
 					if (!is_array($value)) {
 						echo($value);
 					}
@@ -491,22 +433,20 @@ class installer {
 				}
 				else {
 ?>
-							<select name="<?php echo($key); ?>">
-								<option value="1"<?php if ($value) {	echo(' selected="selected"');	} ?>>true</option>
-								<option value=""<?php if (!$value) {	echo(' selected="selected"');	} ?>>false</option>
-							</select>
+						<select name="<?php echo($key); ?>">
+							<option value="1"<?php if ($value) {	echo(' selected="selected"');	} ?>>true</option>
+							<option value=""<?php if (!$value) {	echo(' selected="selected"');	} ?>>false</option>
+						</select>
 <?php
 				}
 ?>
-						</td>
-					</tr>
+					</td>
+				</tr>
 <?php
 			}
 ?>
-				</table>
-			</center>
-			<br />
-			<center><input type="submit" value="Save Settings" /></center>
+			</table>
+			<input type="submit" id="bottom_input_submit" value="Save Settings" />
 		</form>
 <?php
 		}
@@ -532,19 +472,18 @@ class installer {
 		else {
 			$_POST = array_map('trim', $_POST);
 ?>
-		<center>
-			<table class="data_table">
-				<tr>
-					<td class="table_top_cell" colspan="2">
-						Creating gwc.php...
-					</td>
-				</tr>
+		<table class="data_table">
+			<tr>
+				<td class="table_top_cell" colspan="2">
+					Creating gwc.php...
+				</td>
+			</tr>
 <?php
 			foreach ($_POST as $key=>$value) {
 ?>
-				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
-					<td class="cell1"><?php echo($key); ?></td>
-					<td class="cell3 colorific"><?php
+			<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
+				<td class="cell1"><?php echo($key); ?></td>
+				<td class="cell3 colorific"><?php
 				if (strpos($value, ',')) {	$value = explode(',', $value);	}
 					if (!is_array($value)) {
 						echo($value);
@@ -553,7 +492,7 @@ class installer {
 						echo(implode(', <br />', $value));
 					}
 						?></td>
-				</tr>
+			</tr>
 <?php
 		}
 		$final_data = 
@@ -628,8 +567,7 @@ class installer {
 		$this->settings_prep_double('NETWORKS_ALT').
 	');'."\r\n";
 ?>
-			</table>
-		</center>
+		</table>
 		<script type="text/javascript">
 <?php
 			if (file_exists('part.txt')) {
