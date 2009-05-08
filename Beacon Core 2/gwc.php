@@ -57,7 +57,8 @@ class settings {
 		'72.172.89',
 		'72.172.90',
 		'72.172.91',
-		'129.47.128'
+		'129.47.128',
+		'174.136.255'
 	);
 	public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here.
 		'Self-Add',	//Reserved for internal use.
