@@ -2139,6 +2139,98 @@ class web_front {
 			</tr>
 <?php
 	}
+	private function check_url(&$track, $url_to_check) {
+		$grab = new data_manage($this, 'down', 'url');
+?>
+			<tr>
+				<td class="table_top_cell">
+					<?php echo(htmlentities($url_to_check)); ?>:
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
+<?php
+		if (!empty($grab->data->contents)) {
+			foreach ($grab->data->contents as $url) {
+				$url = trim($url);
+				$client = '';	$host = '';	$timestamp = 0;
+				list($host, $timestamp, $client, $pong, $host_count, $url_count) = explode('|', $url);
+				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 40) ? $pong = substr($pong, 0, 40) : $pong = $pong;
+				if ($host == $url_to_check) {
+					$host = $this->runtime->convert_out_of_set_chars($host);
+					echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+?>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td class="table_top_cell">
+					Quality Checks:
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
+						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
+							<td class="cell_debug_head">Cache Name:</td>
+							<td class="cell3"><?php echo($pong); ?></td>
+						</tr>
+						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
+							<td class="cell_debug_head">Host Count:</td>
+							<td class="cell3"><?php echo($host_count); ?></td>
+						</tr>
+						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
+							<td class="cell_debug_head">URL Count:</td>
+							<td class="cell3"><?php echo($url_count); ?></td>
+						</tr>
+						<tr class="bottom_rows">
+							<td class="cell_debug_head">Final Grade:</td>
+							<td class="cell3"><?php 
+						$grade = 100;
+						if ($host_count == 0 || $host_count > 500) {
+							$grade -= 25;
+						}
+						elseif ($host_count < 5 || $host_count > 250) {
+							$grade -= 15;
+						}
+						elseif ($host_count < 10 || $host_count > 100) {
+							$grade -= 10;
+						}
+						if ($url_count == 0) {
+							$grade -= 20;
+						}
+						elseif ($url_count > 500) {
+							$grade -= 25;
+						}
+						elseif ($url_count == 1 || $url_count > 250) {
+							$grade -= 15;
+						}
+						elseif ($url_count < 10 || $url_count > 100) {
+							$grade -= 5;
+						}
+						if (!strlen($pong)) {
+							$grade -= 30;
+						}
+						echo($grade); ?></td>
+						</tr>
+					</table>
+				</td>
+			</tr>	
+<?php
+					return;
+				}
+				$track = (!$track) ? true : false;
+			}
+			echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>URL '.htmlentities($url_to_check).' not found.</td></tr>'."\r\n");
+		}
+		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
+?>
+					</table>
+				</td>
+			</tr>
+<?php
+	}
 	private function client_stats($carry_network=false) {
 		if (settings::ENABLE_CLIENT_STATS) {
 			$count_grand_total_ = $count_grand_total = 0;	$this->no_net = (bool) $carry_network;
@@ -2348,6 +2440,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			#back_to_main {
 				margin-top: 40px;
 			}
+			.cell_debug_head {
+				width: 100px;
+			}
 		</style>
 	</head>
 	<body>
@@ -2379,9 +2474,13 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				<td class="table_net_cell"><?php	echo($html_safe_network);	?></td>
 			</tr>
 <?php
-				$this->grab_hosts($color_track);	//Execute the hosts output.
-				$this->grab_urls($color_track);		//Execute the URLs output.
-				if (settings::WEBFRONT_URL_ADDS) {
+				if (isset($this->runtime->externals['check'])) {
+					
+				}
+				else {
+					$this->grab_hosts($color_track);	//Execute the hosts output.
+					$this->grab_urls($color_track);		//Execute the URLs output.
+					if (settings::WEBFRONT_URL_ADDS) {
 ?>
 			<tr>
 				<td>
@@ -2401,22 +2500,22 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</td>
 			</tr>
 <?php
-				}
-				$this->client_stats(false);	//Execute the client table...
-				if (settings::ENABLE_HIT_STATS) {
-					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-					(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
-					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
-					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-					(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = 0;
-					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-					(!empty($stats_get->data->contents)) ? $stat6 = $stats_get->data->contents[0] : $stat6 = 0;
-					$stats_get = new data_manage($this, 'down', 'stats_requests');
-					(!empty($stats_get->data->contents)) ? $stat2 = count($stats_get->data->contents) : $stat2 = 0;
-					$stats_get = new data_manage($this, 'down', 'stats_updates');
-					(!empty($stats_get->data->contents)) ? $stat3 = count($stats_get->data->contents) : $stat3 = 0;
-					$stat5 = $stat2 + $stat3;
+					}
+					$this->client_stats(false);	//Execute the client table...
+					if (settings::ENABLE_HIT_STATS) {
+						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
+						(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
+						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+						(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
+						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
+						(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = 0;
+						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+						(!empty($stats_get->data->contents)) ? $stat6 = $stats_get->data->contents[0] : $stat6 = 0;
+						$stats_get = new data_manage($this, 'down', 'stats_requests');
+						(!empty($stats_get->data->contents)) ? $stat2 = count($stats_get->data->contents) : $stat2 = 0;
+						$stats_get = new data_manage($this, 'down', 'stats_updates');
+						(!empty($stats_get->data->contents)) ? $stat3 = count($stats_get->data->contents) : $stat3 = 0;
+						$stat5 = $stat2 + $stat3;
 ?>
 			<tr>
 				<td>
@@ -2433,11 +2532,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</td>
 			</tr>
 <?php
-				}
+					}
 ?>
 		</table>
 		<div id="back_to_main">[ <a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>" class="table_address">Main</a> ]</div>
 <?php
+				}
 				$update_retry = new update($this->runtime, 'retry');
 			}
 			else {
