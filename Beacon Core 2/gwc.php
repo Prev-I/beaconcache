@@ -172,10 +172,11 @@ class settings {
 		'BAZK'=>array('Bazooka','http://www.bazookanetworks.com/'),
 		'BCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache/'),
 		'BEAR'=>array('BearShare','http://en.wikipedia.org/wiki/BearShare'),
-		'CABO'=>array('Cabos/Limewire','http://cabos.sourceforge.jp/'),
+		'CABO'=>array('Cabos/LimeWire','http://cabos.sourceforge.jp/'),
 		'CANN'=>array('Cannon',false),
 		'CHTC'=>array('Cheater Cache',false),
 		'COCO'=>array('CocoGnut','http://www.alpha-programming.co.uk/software/cocognut/'),
+		'DNET'=>array('http://www.deepnetexplorer.com/',false),
 		'Dianlei'=>array('Dianlei','http://www.dianlei.com/'),
 		'dianlei'=>array('Dianlei','http://www.dianlei.com/'),
 		'FLOX'=>array('Flox','http://sourceforge.net/projects/flox/'),
@@ -2012,14 +2013,11 @@ class web_front {
 		web_front::display();
 	}
 	private function convert_age($timestamp) {
-		$hour = 0;	$minute = 0;	$minute_handle = 0;	$second = 0;
-		$timestamp_diff = time() - $timestamp;
-		$hour = $timestamp_diff / 3600;
-		$hour = floor($hour);
-		if ($timestamp_diff - ($hour * 3600) >= 0) {	$minute_handle = $timestamp_diff - ($hour * 3600);	}
-		$minute = $minute_handle / 60;
-		$minute = floor($minute);
-		if ($minute_handle - ($minute * 60) >= 0) {	$second = $minute_handle - ($minute * 60);	}
+		$timestamp_diff = ((time() - (int)$timestamp) > 0) ? (time() - (int)$timestamp) : 0;
+		$hour = floor($timestamp_diff / 3600);
+		$minute_handle = $timestamp_diff - ($hour * 3600);
+		$minute = floor($minute_handle / 60);
+		$second = $minute_handle - ($minute * 60);
 		return $hour.':'.$minute.':'.$second;
 	}
 	private function convert_name($client) {
