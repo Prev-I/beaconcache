@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.5 Alpha';
+	const CACHE_VERSION = '0.5 Beta';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -39,6 +39,7 @@ class settings {
 	const ENABLE_CLIENT_STATS = true;	//Shall the cache keep track of per-client (name tracking) statistics? (*Disabling it reduces the load by a lot!*)
 	const STATS_THROTTLE = 1000;		//How many clients shall be kept track of at any one time in the stats?
 	const ADD_URL_TO_SHAREAZA = true;	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
+	const CHECKS_ALLOWED = true;
 	const UPDATE_SELF_TO_REMOTE = true;	//Shall the cache update self-url to other GWCs?
 	const LOG_UPDATE_WARNINGS = false;	//Shall the cache log update warnings generated in the update class?
 	const LOG_BAN_WARNINGS = false;		//Shall the cache log ban warnings generated in the client check class?
@@ -2138,8 +2139,8 @@ class web_front {
 				list($host, $timestamp, $client, $pong) = explode('|', $url);
 				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 40) ? $pong = substr($pong, 0, 40) : $pong = $pong;
 				$host = $this->runtime->convert_out_of_set_chars($host);
-				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
-				(!$track) ? $track = true : $track = false;
+				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a>'.((settings::CHECKS_ALLOWED) ? ' <a href="http://'.htmlentities($this->runtime->env_variables['url']).'?display='.$this->query_safe($this->gwc_variables['net']).'&amp;query='.$this->query_safe($host).'" class="table_address" target="_blank">*</a> ' : '').'</td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				$track = (!$track) ? true :  false;
 			}
 		}
 		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
@@ -2151,26 +2152,16 @@ class web_front {
 	}
 	private function check_url(&$track, $url_to_check) {
 		$grab = new data_manage($this, 'down', 'url');
-?>
-			<tr>
-				<td class="table_top_cell">
-					<?php echo(htmlentities($url_to_check)); ?>:
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<table class="sub_table">
-<?php
 		if (!empty($grab->data->contents)) {
 			foreach ($grab->data->contents as $url) {
 				$url = trim($url);
-				$client = '';	$host = '';	$timestamp = 0;
+				$client = '';	$host = '';	$timestamp = 0; $host_count = 0; $url_count = 0; $grade = 100;
 				list($host, $timestamp, $client, $pong, $host_count, $url_count) = explode('|', $url);
 				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 40) ? $pong = substr($pong, 0, 40) : $pong = $pong;
+				$host_count = (!$host_count) ? 0 : $host_count;
+				$url_count = (!$url_count) ? 0 : $url_count;
 				if ($host == $url_to_check) {
 					$host = $this->runtime->convert_out_of_set_chars($host);
-					echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
-					$grade = 100;
 					if ($host_count == 0 || $host_count > 500) {
 						$grade -= 25;
 					}
@@ -2196,40 +2187,46 @@ class web_front {
 						$grade -= 30;
 					}
 ?>
+			<tr>
+				<td>
+					<table class="sub_table">
+<?php
+					echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+					$track = (!$track) ? true :  false;
+?>
 					</table>
 				</td>
 			</tr>
 			<tr>
 				<td class="table_top_cell">
-					Quality Checks:
+					Quality Check:
 				</td>
 			</tr>
 			<tr>
 				<td>
 					<table class="sub_table">
 						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
-							<td class="cell_debug_head">Cache Name:</td>
-							<td class="cell3"><?php echo($pong); ?></td>
+							<td class="cell_debug_head">Cache:</td>
+							<td class="cell3"><?php echo($this->convert_pong($pong)); ?></td>
 						</tr>
 						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
 							<td class="cell_debug_head">Host Count:</td>
-							<td class="cell3"><?php echo($host_count); ?></td>
+							<td class="cell3"><?php echo((string)$host_count); ?></td>
 						</tr>
 						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
 							<td class="cell_debug_head">URL Count:</td>
-							<td class="cell3"><?php echo($url_count); ?></td>
+							<td class="cell3"><?php echo((string)$url_count); ?></td>
 						</tr>
-						<tr class="bottom_rows">
+						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
 							<td class="cell_debug_head">Final Grade:</td>
-							<td class="cell3" id="<?php echo(($grade >= 70) ? (($grade >= 80) ? 'green' : 'yellow') : 'red'); ?>"><?php echo($grade); ?></td>
+							<td class="cell3" id="<?php echo((string)($grade >= 70) ? (($grade >= 80) ? 'green' : 'yellow') : 'red'); ?>"><?php echo($grade); ?></td>
 						</tr>
 					</table>
 				</td>
-			</tr>	
+			</tr>
 <?php
 					return;
 				}
-				$track = (!$track) ? true : false;
 			}
 			echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>URL '.htmlentities($url_to_check).' not found.</td></tr>'."\r\n");
 		}
@@ -2494,8 +2491,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				<td class="table_net_cell"><?php	echo($html_safe_network);	?></td>
 			</tr>
 <?php
-				if (isset($this->runtime->externals['check'])) {
-					$this->check_url($color_track, $this->runtime->externals['check'])
+				if (isset($this->runtime->externals['query'])) {
+					$this->check_url($color_track, $this->runtime->externals['query']);
 				}
 				else {
 					$this->grab_hosts($color_track);	//Execute the hosts output.
@@ -2553,11 +2550,11 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			</tr>
 <?php
 					}
+				}
 ?>
 		</table>
 		<div id="back_to_main">[ <a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>" class="table_address">Main</a> ]</div>
 <?php
-				}
 				$update_retry = new update($this->runtime, 'retry');
 			}
 			else {
