@@ -2183,7 +2183,7 @@ class web_front {
 				if ($host == $url_to_check) {
 					$host = $this->runtime->convert_out_of_set_chars($host);
 					if ($host_count == 0 || $host_count > 500) {
-						$grade -= 25;
+						$grade -= 30;
 					}
 					elseif ($host_count < 5 || $host_count > 250) {
 						$grade -= 15;
@@ -2195,7 +2195,7 @@ class web_front {
 						$grade -= 20;
 					}
 					elseif ($url_count > 500) {
-						$grade -= 25;
+						$grade -= 30;
 					}
 					elseif ($url_count == 1 || $url_count > 250) {
 						$grade -= 15;
@@ -2209,6 +2209,7 @@ class web_front {
 					if (((bool)$v1_support) && ((bool)$v2_support)) {
 						$grade -= 30;
 					}
+					$grade = ($grade > 0) ? $grade : 0;
 ?>
 			<tr>
 				<td>
