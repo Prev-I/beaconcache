@@ -153,7 +153,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'129.47.128',
 			'174.136.255'
 		), 'Banned IP addresses: '),
-		'VENDOR_CODE_BAN' => array(array(	//Vendor code bans configured here,
+		'VENDOR_CODE_BAN' => array(array(	//Vendor code bans configured here.
 			'Self-Add',	//Reserved for internal use.
 			'MESH',		//Has been marked as bad by others.
 			'RAZA1.0',	//Shareaza 1.0 is a fake client (1.x was released, but never 1.0).
@@ -211,7 +211,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'http://gwc1.nickstallman.net/',
 			'http://gwc2.nickstallman.net/'
 		), 'Ban which URL addresses permanently?: '),
-		'USER_AGENT_BAN' => array(array(		//User agent bans configured here,
+		'USER_AGENT_BAN' => array(array(		//User agent bans configured here.
 			'Etomi',
 			'360Share',
 			'Shareaza PRO',
@@ -227,7 +227,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'Gnutella Turbo',
 			'Trilix'
 		), 'User-Agent bans: '),
-		'BROWSER_DETECT' => array(array(		//Browser detection for IP banning configured here,
+		'BROWSER_DETECT' => array(array(		//Browser detection for IP banning configured here.
 			'opera',
 			'MSIE',
 			'gecko',
@@ -557,10 +557,10 @@ class installer {
 	'public $BANNED_URLS = array(		//Used to ban bad URLs on a permanent basis...'."\r\n\t".
 		$this->settings_prep_single('BANNED_URLS').
 	');'."\r\n\t".
-	'public $USER_AGENT_BAN = array(		//User agent bans configured here,'."\r\n\t".
+	'public $USER_AGENT_BAN = array(		//User agent bans configured here.'."\r\n\t".
 		$this->settings_prep_single('USER_AGENT_BAN').
 	');'."\r\n\t".
-	'public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here,'."\r\n\t".
+	'public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here.'."\r\n\t".
 		$this->settings_prep_single('BROWSER_DETECT').
 	');'."\r\n\t".
 	'public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>Network)'."\r\n\t".

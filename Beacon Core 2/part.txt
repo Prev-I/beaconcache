@@ -16,6 +16,7 @@
 		'dianlei'=>array('Dianlei','http://www.dianlei.com/'),
 		'FLOX'=>array('Flox','http://sourceforge.net/projects/flox/'),
 		'FOXY'=>array('Foxy P2P','http://tw.gofoxy.net/'),
+		'FTWC'=>array('FTWebCache',false),
 		'GCII'=>array('PHPGnuCacheII','http://gwcii.sourceforge.net/'),
 		'GDNA'=>array('GnucDNA','http://www.gnucleus.com/GnucDNA/'),
 		'GIFT'=>array('giFT','http://gift.sourceforge.net/'),

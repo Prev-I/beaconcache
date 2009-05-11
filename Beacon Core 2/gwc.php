@@ -5,9 +5,9 @@ class settings {
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
-	const FOLDER = 'beacon_data';				//Folder name for the GWC data.
+	const FOLDER = 'beacon_data';		//Folder name for the GWC data.
 //////If you're using SQL instead of flat-file:
-	const DBA_ADDRESS = 'localhost';				//SQL server address.
+	const DBA_ADDRESS = 'localhost';	//SQL server address.
 	const DBA_USERNAME = '';			//SQL server username.
 	const DBA_PASSWORD = '';			//SQL server password.
 	const DBA_NAME = 'beacon';			//SQL server database for Beacon.
@@ -119,7 +119,7 @@ class settings {
 		'http://gwc1.nickstallman.net/',
 		'http://gwc2.nickstallman.net/'
 	);
-	public $USER_AGENT_BAN = array(		//User agent bans configured here,
+	public $USER_AGENT_BAN = array(		//User agent bans configured here.
 		'Etomi',
 		'360Share',
 		'Shareaza PRO',
@@ -135,7 +135,7 @@ class settings {
 		'Gnutella Turbo',
 		'Trilix'
 	);
-	public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here,
+	public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here.
 		'opera',
 		'MSIE',
 		'gecko',
@@ -182,6 +182,7 @@ class settings {
 		'dianlei'=>array('Dianlei','http://www.dianlei.com/'),
 		'FLOX'=>array('Flox','http://sourceforge.net/projects/flox/'),
 		'FOXY'=>array('Foxy P2P','http://tw.gofoxy.net/'),
+		'FTWC'=>array('FTWebCache',false),
 		'GCII'=>array('PHPGnuCacheII','http://gwcii.sourceforge.net/'),
 		'GDNA'=>array('GnucDNA','http://www.gnucleus.com/GnucDNA/'),
 		'GIFT'=>array('giFT','http://gift.sourceforge.net/'),
