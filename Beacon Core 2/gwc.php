@@ -1353,12 +1353,15 @@ class update {
 										$this->info->url_count++;
 									}
 									elseif (substr_count($line, '.') == 3) {
-										if (strpos($line, ':') !== false && stripos($line, 'http://') === false) {
-											$flat_ip = true;
-											if (stripos($line, 'h|') === 0) {
-												$flat_ip2 = true;
+										if (strpos($line, ':') !== false && stripos($line, 'http://') === false && stripos($line, 'u|http://') === false) {
+											$ip_found___ = explode(':', $line);
+											if (count($ip_found___) == 2 and (ip2long($ip_found___[0]) || ip2long(substr($ip_found___[0], 2)))) {
+												$flat_ip = true;
+												if (stripos($line, 'h|') === 0) {
+													$flat_ip2 = true;
+												}
+												$this->info->host_count++;
 											}
-											$this->info->host_count++;
 										}
 									}
 								}
