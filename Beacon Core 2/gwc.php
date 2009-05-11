@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.4.2.1';
+	const CACHE_VERSION = '0.5 Alpha';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -360,8 +360,8 @@ class data_system {
 		time().'|'.
 		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : ((isset($this->runtime->runtime->host_count)) ? $this->runtime->runtime->host_count : '')).'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : ((isset($this->runtime->runtime->url_count)) ? $this->runtime->runtime->url_count : '')).'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : '').'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['vendor_only'] !== false) ? $this->runtime->runtime->gwc_variables['vendor_only'] : '') : '').'|');
 	}
@@ -1032,6 +1032,9 @@ class update {
 		$this->info = $info;
 		$this->success = false;
 		$this->warnings = array();
+		$this->info->host_count = 0;
+		$this->info->url_count = 0;
+		$this->info->pong = '';
 		switch ($type) {
 			case 'ip':
 				$this->ip_validate();
@@ -1345,12 +1348,16 @@ class update {
 										$pong_found = true;
 										break;
 									}
-									if (substr_count($line, '.') == 3) {
+									elseif (stripos($line, 'http://') === 0 || stripos($line, 'u|http://') === 0) {
+										$this->info->url_count++;
+									}
+									elseif (substr_count($line, '.') == 3) {
 										if (strpos($line, ':') !== false && stripos($line, 'http://') === false) {
 											$flat_ip = true;
 											if (stripos($line, 'h|') === 0) {
 												$flat_ip2 = true;
 											}
+											$this->info->host_count++;
 										}
 									}
 								}
@@ -1711,6 +1718,9 @@ class gwc {
 	public $env_variables;
 	public $gwc_variables;
 	public $settings;
+	public $pong;
+	public $host_count;
+	public $url_count;
 	private $bans;
 	private $gwc_connect;
 	function __construct() {
@@ -2160,6 +2170,31 @@ class web_front {
 				if ($host == $url_to_check) {
 					$host = $this->runtime->convert_out_of_set_chars($host);
 					echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+					$grade = 100;
+					if ($host_count == 0 || $host_count > 500) {
+						$grade -= 25;
+					}
+					elseif ($host_count < 5 || $host_count > 250) {
+						$grade -= 15;
+					}
+					elseif ($host_count < 10 || $host_count > 100) {
+						$grade -= 10;
+					}
+					if ($url_count == 0) {
+						$grade -= 20;
+					}
+					elseif ($url_count > 500) {
+						$grade -= 25;
+					}
+					elseif ($url_count == 1 || $url_count > 250) {
+						$grade -= 15;
+					}
+					elseif ($url_count < 10 || $url_count > 100) {
+						$grade -= 5;
+					}
+					if (!strlen($pong)) {
+						$grade -= 30;
+					}
 ?>
 					</table>
 				</td>
@@ -2186,33 +2221,7 @@ class web_front {
 						</tr>
 						<tr class="bottom_rows">
 							<td class="cell_debug_head">Final Grade:</td>
-							<td class="cell3"><?php 
-						$grade = 100;
-						if ($host_count == 0 || $host_count > 500) {
-							$grade -= 25;
-						}
-						elseif ($host_count < 5 || $host_count > 250) {
-							$grade -= 15;
-						}
-						elseif ($host_count < 10 || $host_count > 100) {
-							$grade -= 10;
-						}
-						if ($url_count == 0) {
-							$grade -= 20;
-						}
-						elseif ($url_count > 500) {
-							$grade -= 25;
-						}
-						elseif ($url_count == 1 || $url_count > 250) {
-							$grade -= 15;
-						}
-						elseif ($url_count < 10 || $url_count > 100) {
-							$grade -= 5;
-						}
-						if (!strlen($pong)) {
-							$grade -= 30;
-						}
-						echo($grade); ?></td>
+							<td class="cell3" id="<?php echo(($grade >= 70) ? (($grade >= 80) ? 'green' : 'yellow') : 'red'); ?>"><?php echo($grade); ?></td>
 						</tr>
 					</table>
 				</td>
@@ -2442,6 +2451,17 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			}
 			.cell_debug_head {
 				width: 100px;
+				padding-left: 5px;
+				padding-right: 15px;
+			}
+			#green {
+				color: #33BB33;
+			}
+			#yellow {
+				color: #BBBB33;
+			}
+			#red {
+				color: #BB3333;
 			}
 		</style>
 	</head>
@@ -2475,7 +2495,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			</tr>
 <?php
 				if (isset($this->runtime->externals['check'])) {
-					
+					$this->check_url($color_track, $this->runtime->externals['check'])
 				}
 				else {
 					$this->grab_hosts($color_track);	//Execute the hosts output.
