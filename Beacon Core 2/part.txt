@@ -7,10 +7,11 @@
 		'BAZK'=>array('Bazooka','http://www.bazookanetworks.com/'),
 		'BCON'=>array('Beacon Cache','http://sourceforge.net/projects/beaconcache/'),
 		'BEAR'=>array('BearShare','http://en.wikipedia.org/wiki/BearShare'),
-		'CABO'=>array('Cabos/Limewire','http://cabos.sourceforge.jp/'),
+		'CABO'=>array('Cabos/LimeWire','http://cabos.sourceforge.jp/'),
 		'CANN'=>array('Cannon',false),
 		'CHTC'=>array('Cheater Cache',false),
 		'COCO'=>array('CocoGnut','http://www.alpha-programming.co.uk/software/cocognut/'),
+		'DNET'=>array('http://www.deepnetexplorer.com/',false),
 		'Dianlei'=>array('Dianlei','http://www.dianlei.com/'),
 		'dianlei'=>array('Dianlei','http://www.dianlei.com/'),
 		'FLOX'=>array('Flox','http://sourceforge.net/projects/flox/'),
@@ -194,10 +195,10 @@ class data_system {
 		time().'|'.
 		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : '').'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['vendor_only'] !== false) ? $this->runtime->runtime->gwc_variables['vendor_only'] : '') : '').'|');
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : ((isset($this->runtime->runtime->host_count)) ? $this->runtime->runtime->host_count : '0')).'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : ((isset($this->runtime->runtime->url_count)) ? $this->runtime->runtime->url_count : '0')).'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : ((isset($this->runtime->runtime->v1_cache)) ? (int)$this->runtime->runtime->v1_cache : '0')).'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['vendor_only'] !== false) ? $this->runtime->runtime->gwc_variables['vendor_only'] : '') : ((isset($this->runtime->runtime->v2_cache)) ? (int)$this->runtime->runtime->v2_cache : '0')).'|');
 	}
 	protected function compile_client_stats() {
 		return ($this->runtime->runtime->gwc_variables['client'].
@@ -866,6 +867,11 @@ class update {
 		$this->info = $info;
 		$this->success = false;
 		$this->warnings = array();
+		$this->info->host_count = 0;
+		$this->info->url_count = 0;
+		$this->info->pong = '';
+		$this->info->v1_cache = false;
+		$this->info->v2_cache = false;
 		switch ($type) {
 			case 'ip':
 				$this->ip_validate();
@@ -1130,6 +1136,7 @@ class update {
 								}
 								$pong_found = true;
 								$this->info->pong = $this->info->strip_chars(substr($line, 5));
+								$this->info->v1_cache = true;
 							}
 							elseif (stripos($line, 'i|pong|') !== false) {
 								$pong_found = true;
@@ -1141,6 +1148,7 @@ class update {
 								if (isset($this->info->pong)) {
 									$this->info->pong = $this->info->strip_chars($this->info->pong);
 								}
+								$this->info->v2_cache = true;
 							}
 						}
 						fclose($socket);
@@ -1179,11 +1187,28 @@ class update {
 										$pong_found = true;
 										break;
 									}
-									if (substr_count($line, '.') == 3) {
-										if (strpos($line, ':') !== false && stripos($line, 'http://') === false) {
-											$flat_ip = true;
-											if (stripos($line, 'h|') === 0) {
-												$flat_ip2 = true;
+									elseif (stripos($line, 'http://') === 0 || stripos($line, 'u|http://') === 0) {
+										$this->info->url_count++;
+										if (stripos($line, 'u|http://') === 0) {
+											$this->info->v2_cache = true;
+										}
+										else {
+											$this->info->v1_cache = true;
+										}
+									}
+									elseif (substr_count($line, '.') == 3) {
+										if (strpos($line, ':') !== false && stripos($line, 'http://') === false && stripos($line, 'u|http://') === false) {
+											$ip_found___ = explode(':', $line);
+											if (count($ip_found___) == 2 and (ip2long($ip_found___[0]) || ip2long(substr($ip_found___[0], 2)))) {
+												$flat_ip = true;
+												if (stripos($line, 'h|') === 0) {
+													$flat_ip2 = true;
+													$this->info->v2_cache = true;
+												}
+												else {
+													$this->info->v1_cache = true;
+												}
+												$this->info->host_count++;
 											}
 										}
 									}
@@ -1545,6 +1570,11 @@ class gwc {
 	public $env_variables;
 	public $gwc_variables;
 	public $settings;
+	public $pong;
+	public $host_count;
+	public $url_count;
+	public $v1_cache;
+	public $v2_cache;
 	private $bans;
 	private $gwc_connect;
 	function __construct() {
@@ -1847,14 +1877,11 @@ class web_front {
 		web_front::display();
 	}
 	private function convert_age($timestamp) {
-		$hour = 0;	$minute = 0;	$minute_handle = 0;	$second = 0;
-		$timestamp_diff = time() - $timestamp;
-		$hour = $timestamp_diff / 3600;
-		$hour = floor($hour);
-		if ($timestamp_diff - ($hour * 3600) >= 0) {	$minute_handle = $timestamp_diff - ($hour * 3600);	}
-		$minute = $minute_handle / 60;
-		$minute = floor($minute);
-		if ($minute_handle - ($minute * 60) >= 0) {	$second = $minute_handle - ($minute * 60);	}
+		$timestamp_diff = ((time() - (int)$timestamp) > 0) ? (time() - (int)$timestamp) : 0;
+		$hour = floor($timestamp_diff / 3600);
+		$minute_handle = $timestamp_diff - ($hour * 3600);
+		$minute = floor($minute_handle / 60);
+		$second = $minute_handle - ($minute * 60);
 		return $hour.':'.$minute.':'.$second;
 	}
 	private function convert_name($client) {
@@ -1961,13 +1988,107 @@ class web_front {
 		if (!empty($grab->data->contents)) {
 			foreach ($grab->data->contents as $url) {
 				$url = trim($url);
-				$client = '';	$host = '';	$timestamp = 0;
-				list($host, $timestamp, $client, $pong) = explode('|', $url);
+				$client = '';	$$host_unsafe = '';	$timestamp = 0;
+				list($host_unsafe, $timestamp, $client, $pong) = explode('|', $url);
 				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 40) ? $pong = substr($pong, 0, 40) : $pong = $pong;
-				$host = $this->runtime->convert_out_of_set_chars($host);
-				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
-				(!$track) ? $track = true : $track = false;
+				$host = $this->runtime->convert_out_of_set_chars($host_unsafe);
+				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address no_underline" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a>'.((settings::CHECKS_ALLOWED) ? ' <a href="http://'.htmlentities($this->runtime->env_variables['url']).'?display='.$this->query_safe($this->gwc_variables['net']).'&amp;query='.$this->query_safe($host_unsafe).'" class="table_address no_underline" target="_blank">*</a> ' : '').'</td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				$track = (!$track) ? true :  false;
 			}
+		}
+		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
+?>
+					</table>
+				</td>
+			</tr>
+<?php
+	}
+	private function check_url(&$track, $url_to_check) {
+		$grab = new data_manage($this, 'down', 'url');
+		if (!empty($grab->data->contents)) {
+			foreach ($grab->data->contents as $url) {
+				$url = trim($url);
+				$client = '';	$host = '';	$timestamp = 0; $host_count = 0; $url_count = 0; $grade = 100;
+				list($host, $timestamp, $client, $pong, $host_count, $url_count, $v1_support, $v2_support) = explode('|', $url);
+				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 40) ? $pong = substr($pong, 0, 40) : $pong = $pong;
+				$host_count = (!$host_count) ? 0 : $host_count;
+				$url_count = (!$url_count) ? 0 : $url_count;
+				if ($host == $url_to_check) {
+					$host = $this->runtime->convert_out_of_set_chars($host);
+					if ($host_count == 0 || $host_count > 500) {
+						$grade -= 25;
+					}
+					elseif ($host_count < 5 || $host_count > 250) {
+						$grade -= 15;
+					}
+					elseif ($host_count < 10 || $host_count > 100) {
+						$grade -= 10;
+					}
+					if ($url_count == 0) {
+						$grade -= 20;
+					}
+					elseif ($url_count > 500) {
+						$grade -= 25;
+					}
+					elseif ($url_count == 1 || $url_count > 250) {
+						$grade -= 15;
+					}
+					elseif ($url_count < 10 || $url_count > 100) {
+						$grade -= 5;
+					}
+					if (!strlen($pong)) {
+						$grade -= 20;
+					}
+					if (((bool)$v1_support) && ((bool)$v2_support)) {
+						$grade -= 30;
+					}
+?>
+			<tr>
+				<td>
+					<table class="sub_table">
+<?php
+					echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address no_underline" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+					$track = (!$track) ? true :  false;
+?>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td class="table_top_cell">
+					Quality Check:
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<table class="sub_table">
+						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
+							<td class="cell_debug_head">V1 On Query:</td>
+							<td class="cell3"><?php echo(((bool)$v1_support) ? 'true' : 'false'); ?></td>
+						</tr>
+						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
+							<td class="cell_debug_head">V2 On Query:</td>
+							<td class="cell3"><?php echo(((bool)$v2_support) ? 'true' : 'false'); ?></td>
+						</tr>
+						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
+							<td class="cell_debug_head">Host Count:</td>
+							<td class="cell3"><?php echo((string)$host_count); ?></td>
+						</tr>
+						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
+							<td class="cell_debug_head">URL Count:</td>
+							<td class="cell3"><?php echo((string)$url_count); ?></td>
+						</tr>
+						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
+							<td class="cell_debug_head">Final Grade:</td>
+							<td class="cell3" id="<?php echo((string)($grade >= 70) ? (($grade >= 80) ? 'green' : 'yellow') : 'red'); ?>"><?php echo($grade); ?></td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+<?php
+					return;
+				}
+			}
+			echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>URL '.htmlentities($url_to_check).' not found.</td></tr>'."\r\n");
 		}
 		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
 ?>
@@ -2185,6 +2306,23 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			#back_to_main {
 				margin-top: 40px;
 			}
+			.cell_debug_head {
+				width: 100px;
+				padding-left: 5px;
+				padding-right: 15px;
+			}
+			#green {
+				color: #33BB33;
+			}
+			#yellow {
+				color: #BBBB33;
+			}
+			#red {
+				color: #BB3333;
+			}
+			a.no_underline {
+				text-decoration: none;
+			}
 		</style>
 	</head>
 	<body>
@@ -2216,9 +2354,13 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				<td class="table_net_cell"><?php	echo($html_safe_network);	?></td>
 			</tr>
 <?php
-				$this->grab_hosts($color_track);	//Execute the hosts output.
-				$this->grab_urls($color_track);		//Execute the URLs output.
-				if (settings::WEBFRONT_URL_ADDS) {
+				if (isset($this->runtime->externals['query']) && settings::CHECKS_ALLOWED) {
+					$this->check_url($color_track, $this->runtime->externals['query']);
+				}
+				else {
+					$this->grab_hosts($color_track);	//Execute the hosts output.
+					$this->grab_urls($color_track);		//Execute the URLs output.
+					if (settings::WEBFRONT_URL_ADDS) {
 ?>
 			<tr>
 				<td>
@@ -2238,22 +2380,22 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</td>
 			</tr>
 <?php
-				}
-				$this->client_stats(false);	//Execute the client table...
-				if (settings::ENABLE_HIT_STATS) {
-					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-					(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
-					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-					(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
-					$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-					(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = 0;
-					$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-					(!empty($stats_get->data->contents)) ? $stat6 = $stats_get->data->contents[0] : $stat6 = 0;
-					$stats_get = new data_manage($this, 'down', 'stats_requests');
-					(!empty($stats_get->data->contents)) ? $stat2 = count($stats_get->data->contents) : $stat2 = 0;
-					$stats_get = new data_manage($this, 'down', 'stats_updates');
-					(!empty($stats_get->data->contents)) ? $stat3 = count($stats_get->data->contents) : $stat3 = 0;
-					$stat5 = $stat2 + $stat3;
+					}
+					$this->client_stats(false);	//Execute the client table...
+					if (settings::ENABLE_HIT_STATS) {
+						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
+						(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
+						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+						(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
+						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
+						(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = 0;
+						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+						(!empty($stats_get->data->contents)) ? $stat6 = $stats_get->data->contents[0] : $stat6 = 0;
+						$stats_get = new data_manage($this, 'down', 'stats_requests');
+						(!empty($stats_get->data->contents)) ? $stat2 = count($stats_get->data->contents) : $stat2 = 0;
+						$stats_get = new data_manage($this, 'down', 'stats_updates');
+						(!empty($stats_get->data->contents)) ? $stat3 = count($stats_get->data->contents) : $stat3 = 0;
+						$stat5 = $stat2 + $stat3;
 ?>
 			<tr>
 				<td>
@@ -2270,6 +2412,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</td>
 			</tr>
 <?php
+					}
 				}
 ?>
 		</table>

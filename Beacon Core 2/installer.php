@@ -130,6 +130,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'ENABLE_HIT_STATS' => array(true, 'Shall the cache keep track of hit rate statistics?: '),			//Shall the cache keep track of per-hit (number tracking) statistics? (*Disabling it reduces the load by a lot!*)
 		'ENABLE_CLIENT_STATS' => array(true, 'Shall the cache keep track of client entry statistics?: '),			//Shall the cache keep track of per-client (name tracking) statistics? (*Disabling it reduces the load by a lot!*)
 		'STATS_THROTTLE' => array(1000, 'How many clients shall be kept track of at any one time in the stats?: '),		//How many clients shall be kept track of at any one time in the stats?
+		'CHECKS_ALLOWED' => array(true, 'Add the \'Quality Check\' option to the URL reporting on the web front?: '),	//This adds the extra link to each URL to let the user see a detailed debug of the selected cache.
 		'ADD_URL_TO_SHAREAZA' => array(true, 'Add  side links to enter URLs in Shareaza automatically?: '),	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.
 		'UPDATE_SELF_TO_REMOTE' => array(true, 'Shall the cache update self-url to other GWCs?: '),	//Shall the cache update self-url to other GWCs?
 		'LOG_UPDATE_WARNINGS' => array(false, 'Shall the cache log update warnings generated in the update class?: '),	//Shall the cache log update warnings generated in the update class?
@@ -536,6 +537,7 @@ class installer {
 	'const ENABLE_CLIENT_STATS = '.$this->bool_cleanse($_POST['ENABLE_CLIENT_STATS']).';			//Shall the cache keep track of per-client (name tracking) statistics? (*Disabling it reduces the load by a lot!*)'."\r\n\t".
 	'const STATS_THROTTLE = '.$this->int_cleanse($_POST['STATS_THROTTLE']).';		//How many clients shall be kept track of at any one time in the stats?'."\r\n\t".
 	'const ADD_URL_TO_SHAREAZA = '.$this->bool_cleanse($_POST['ADD_URL_TO_SHAREAZA']).';	//This adds the extra link to each URL to let the user have the URL auto-entered into Shareaza.'."\r\n\t".
+	'const CHECKS_ALLOWED = '.$this->bool_cleanse($_POST['CHECKS_ALLOWED']).';	//This adds the extra link to each URL to let the user see a detailed debug of the selected cache.'."\r\n\t".
 	'const UPDATE_SELF_TO_REMOTE = '.$this->bool_cleanse($_POST['UPDATE_SELF_TO_REMOTE']).';	//Shall the cache update self-url to other GWCs?'."\r\n\t".
 	'const LOG_UPDATE_WARNINGS = '.$this->bool_cleanse($_POST['LOG_UPDATE_WARNINGS']).';	//Shall the cache log update warnings generated in the update class?'."\r\n\t".
 	'const LOG_BAN_WARNINGS = '.$this->bool_cleanse($_POST['LOG_BAN_WARNINGS']).';		//Shall the cache log ban warnings generated in the client check class?'."\r\n\t".
@@ -582,7 +584,7 @@ class installer {
 					$file = fopen('gwc.php', 'w');
 					fclose($file);
 				}
-				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.4.2.1';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
+				$data = '<?php'."\r\n".'class settings {'."\r\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\r\n\t"."const CACHE_VERSION = '0.5.0';"."\r\n\t"."const CACHE_VENDOR = 'BCII';"."\r\n\t".'/////////////////////////////////////////////BEGIN Settings'."\r\n\t";
 				$data .= $final_data;
 				$data .= file_get_contents('part.txt');
 				$file = fopen('gwc.php', 'r+b');
