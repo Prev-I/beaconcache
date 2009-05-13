@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.5.0';
+	const CACHE_VERSION = '0.5.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1220,7 +1220,7 @@ class update {
 			}
 		}
 	}
-	private function test_prechecks() {
+	private function test_prechecks($url) {
 		if (!isset($this->warnings[0])) {
 			if (!empty($this->info->settings->BANNED_URLS)) {
 				if (in_array($this->info->gwc_variables['url'], $this->info->settings->BANNED_URLS)) {
@@ -1270,7 +1270,7 @@ class update {
 			$this->domain_compute($url);
 			$this->port_obtain();
 			if (!isset($this->warnings[0])) {
-				$this->test_prechecks();
+				$this->test_prechecks($url);
 				if (!isset($this->warnings[0]) && !$this->already_submitted) {
 					if (settings::FSOCKOPEN && function_exists('fsockopen')) {
 						$query_base = '?client=TEST&version='.$this->info->convert_out_of_set_chars(settings::CACHE_VENDOR.' '.settings::CACHE_VERSION).'&cache=1';
