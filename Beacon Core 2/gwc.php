@@ -1030,6 +1030,10 @@ class update {
 	public $warnings;
 	public $ip_upline;
 	public $url_upline;
+	private $already_submitted;
+	private $url_port;
+	private $domain;
+	private $folder;
 	function __construct($info, $type) {
 		$this->info = $info;
 		$this->success = false;
@@ -1039,6 +1043,10 @@ class update {
 		$this->info->pong = '';
 		$this->info->v1_cache = false;
 		$this->info->v2_cache = false;
+		$this->already_submitted = false;
+		$this->url_port = 80;
+		$this->ip_v1_found_in_cache = false;
+		$this->ip_v2_found_in_cache = false;
 		switch ($type) {
 			case 'ip':
 				$this->ip_validate();
@@ -1190,274 +1198,272 @@ class update {
 			$this->warnings[0] = 'URL too short';
 		}
 	}
+	private function domain_compute($url) {
+		$domain_length = strpos($url, '/');
+		$this->domain = substr($url, 0, $domain_length);
+		$this->folder = $this->info->convert_out_of_set_chars(substr($url, $domain_length));	//To encode out-of-set chars...
+	}
+	private function port_obtain() {
+		 if ($port_begin = strpos($this->domain, ':')) {
+			$this->url_port = substr($this->domain, ($port_begin + 1));
+			if (strlen($this->url_port) === 0) {
+				$this->warnings[0] = 'Port number is zero-length.';
+			}
+			elseif (ctype_digit($this->url_port) !== true) {
+				$this->warnings[0] = 'Port number contains illegal characters';
+			}
+			elseif (((int)$this->url_port) == 80) {
+				 $this->info->gwc_variables['url'] = substr_replace($this->info->gwc_variables['url'], '', strpos($this->info->gwc_variables['url'], ':'), (strpos($this->info->gwc_variables['url'], '/') - strpos($this->info->gwc_variables['url'], ':')));
+			}
+			if ($this->url_port != 80 && !settings::NON_HTTP && settings::FSOCKOPEN && function_exists('fsockopen')) {
+				$this->warnings[0] = 'Port of URL is out of reach for this cache';
+			}
+		}
+	}
+	private function test_prechecks() {
+		if (!isset($this->warnings[0])) {
+			if (!empty($this->info->settings->BANNED_URLS)) {
+				if (in_array($this->info->gwc_variables['url'], $this->info->settings->BANNED_URLS)) {
+					$this->warnings[0] = 'Permanently banned URL';
+				}
+			}
+		}
+		if (ip2long($domain) && !settings::IP_ALT_CACHES) {
+			$this->warnings[0] = 'IP addresses not accepted';
+		}
+		if (!isset($this->warnings[0])) {
+			$grab = new data_manage($this->info, 'down', 'bad_url');
+			if (isset($grab->data->contents)) {
+				if (!empty($grab->data->contents)) {
+					foreach ($grab->data->contents as $listing) {
+						list($bracketless_url) = explode('|', $listing);
+						$dba_url = substr($bracketless_url, 7);
+						if ($url == $dba_url) {
+							$this->warnings[0] = 'Temporarily banned URL';
+							$this->success = false;
+							break;
+						}
+					}
+				}
+			}
+		}
+		if (!isset($this->warnings[0])) {
+			$grab = new data_manage($this->info, 'down', 'url');
+			if (isset($grab->data->contents)) {
+				if (!empty($grab->data->contents)) {
+					foreach ($grab->data->contents as $listing) {
+						list($bracketless_url) = explode('|', $listing);
+						$dba_url = substr($bracketless_url, 7);
+						if (stripos($url, $dba_url) !== false || stripos($dba_url, $url) !== false) {
+							$this->already_submitted = true;
+							$this->warnings[0] = 'Already Submitted';
+							$this->success = true;
+							break;
+						}
+					}
+				}
+			}
+		}
+	}
 	public function test_gwc($url, $network) {
-		$port = 80;
-		if ($this->info->env_variables['url'] != $url) {
-			$domain_length = strpos($url, '/');
-			$domain = substr($url, 0, $domain_length);
-			$folder = substr($url, $domain_length);
-			$folder = $this->info->convert_out_of_set_chars($folder);	//To encode out-of-set chars...
-			if ($port_begin = strpos($domain, ':')) {
-				$port_begin++;
-				$port = substr($domain, $port_begin);
-				if (ctype_digit($port) !== true) {
-					$this->warnings[0] = 'Port number contains illegal characters';
-				}
-				elseif ($port == 80) {
-					 $this->info->gwc_variables['url'] = str_replace(':80/', '/', $this->info->gwc_variables['url']);
-				}
-				if ($port != 80 && !settings::NON_HTTP && settings::FSOCKOPEN) {
-					$this->warnings[0] = 'Port of URL is out of reach for this cache';
-				}
-			}
-			$do_add = true;
+		if ($this->info->env_variables['url'] != $url && $this->info->env_variables['url'] != $this->info->convert_out_of_set_chars($url)) {
+			$this->domain_compute($url);
+			$this->port_obtain();
 			if (!isset($this->warnings[0])) {
-				if (!empty($this->info->settings->BANNED_URLS)) {
-					if (in_array($this->info->gwc_variables['url'], $this->info->settings->BANNED_URLS)) {
-						$this->warnings[0] = 'Permanently banned URL';
-					}
-				}
-			}
-			if (ip2long($domain) && !settings::IP_ALT_CACHES) {
-				$this->warnings[0] = 'IP addresses not accepted';
-			}
-			if (!isset($this->warnings[0])) {
-				$grab = new data_manage($this->info, 'down', 'bad_url');
-				if (isset($grab->data->contents)) {
-					if (!empty($grab->data->contents)) {
-						foreach ($grab->data->contents as $listing) {
-							list($bracketless_url) = explode('|', $listing);
-							$bracketless_url = substr($bracketless_url, 7);
-							if ($url == $bracketless_url) {
-								$this->warnings[0] = 'Temporarily banned URL';
-								$this->success = false;
-								break;
-							}
-						}
-					}
-				}
-			}
-			if (!isset($this->warnings[0])) {
-				$grab = new data_manage($this->info, 'down', 'url');
-				if (isset($grab->data->contents)) {
-					if (!empty($grab->data->contents)) {
-						foreach ($grab->data->contents as $listing) {
-							list($bracketless_url) = explode('|', $listing);
-							$bracketless_url = substr($bracketless_url, 7);
-							if (stripos($url, $bracketless_url) !== false || stripos($bracketless_url, $url) !== false) {
-								$do_add = false;
-								$this->warnings[0] = 'Already Submitted';
-								$this->success = true;
-								break;
-							}
-						}
-					}
-				}
-			}
-			if (!isset($this->warnings[0]) && $do_add) {
-				if (settings::FSOCKOPEN && function_exists('fsockopen')) {
-					$query_base = '?client=TEST&version='.$this->info->convert_out_of_set_chars(settings::CACHE_VENDOR.' '.settings::CACHE_VERSION).'&cache=1';
-					$query_net = '&net='.urlencode($network);
-					$query_ping = '&ping=1';
-					$query_get = '&get=1&hostfile=1';
-					$query_update_url = '&update=1&url='.urlencode('http://'.$this->info->env_variables['url']);
-					$pong_found = false;	$mute_cache = false;
-					$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
-					if ($socket) {
-						$writing = 'GET '.$folder.$query_base.$query_net.$query_ping." HTTP/1.0\r\n";
-						$writing .= 'Host: '.$domain."\r\n";
-						$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
-						$writing .= 'Connection: Close'."\r\n\r\n";
-						fwrite($socket, $writing);
-						while(!feof($socket)) {
-							$line = fgets($socket);
-							if (stripos($line, '<') !== false) {
-								$this->warnings[0] = 'HTML-like format detected ';
-								break;
-							}
-							elseif (stripos($line, 'ERROR: Network not supported') !== false) {
-								$this->warnings[0] = 'Network not supported';
-								break;
-							}
-							elseif (stripos($line, 'ERROR') !== false) {
-								$this->warnings[0] = 'Ping Error';
-								break;
-							}
-							elseif (stripos($line, 'I|net-not-supported') !== false) {
-								$this->warnings[0] = 'Network not supported';
-								break;
-							}
-							elseif (strpos($line, 'PONG') !== false) {
-								if (strpos($line, 'PONG MWebCache') !== false) {
-									if ($network != 'mute') {
-										$this->warnings[0] = 'Bugged Mute-Net cache detected';
-										break;
-									}
-									elseif (strpos($line, 'PONG MWebCache 0.1.1') !== false) {
-										$this->warnings[0] = 'Bugged Mute-Net cache(vs. 0.1.1) detected';
-										break;
-									}
-									else {
-										$mute_cache = true;
-									}
+				$this->test_prechecks();
+				if (!isset($this->warnings[0]) && !$this->already_submitted) {
+					if (settings::FSOCKOPEN && function_exists('fsockopen')) {
+						$query_base = '?client=TEST&version='.$this->info->convert_out_of_set_chars(settings::CACHE_VENDOR.' '.settings::CACHE_VERSION).'&cache=1';
+						$query_net = '&net='.urlencode($network);
+						$query_ping = '&ping=1';
+						$query_get = '&get=1&hostfile=1';
+						$query_update_url = '&update=1&url='.urlencode('http://'.$this->info->env_variables['url']);
+						$pong_found = false;	$mute_cache = false;
+						$socket = @fsockopen($this->domain, $this->url_port, $errno, $errstr, settings::TIMEOUT);
+						if ($socket) {
+							$writing = 'GET '.$this->folder.$query_base.$query_net.$query_ping." HTTP/1.0\r\n";
+							$writing .= 'Host: '.$this->domain."\r\n";
+							$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
+							$writing .= 'Connection: Close'."\r\n\r\n";
+							fwrite($socket, $writing);
+							while(!feof($socket)) {
+								$line = fgets($socket);
+								if (stripos($line, '<') !== false) {
+									$this->warnings[0] = 'HTML-like format detected ';
+									break;
 								}
-								$pong_found = true;
-								$this->info->pong = $this->info->strip_chars(substr($line, 5));
-								$this->info->v1_cache = true;
-							}
-							elseif (stripos($line, 'i|pong|') !== false) {
-								$pong_found = true;
-								$this->info->pong = substr($line, 7);
-								$end_ping = strpos($this->info->pong, '|');
-								if ($end_ping !== false) {
-									$this->info->pong = substr($this->info->pong, 0, $end_ping);
+								elseif (stripos($line, 'ERROR: Network not supported') !== false) {
+									$this->warnings[0] = 'Network not supported';
+									break;
 								}
-								if (isset($this->info->pong)) {
-									$this->info->pong = $this->info->strip_chars($this->info->pong);
+								elseif (stripos($line, 'ERROR') !== false) {
+									$this->warnings[0] = 'Ping Error';
+									break;
 								}
-								$this->info->v2_cache = true;
-							}
-						}
-						fclose($socket);
-						($pong_found || isset($this->warnings[0])) ? $pong_found = false : $this->warnings[0] = 'No PONG found';
-						if (!isset($this->warnings[0])) {
-							$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
-							if ($socket) {
-								$flat_ip = false;
-								$flat_ip2 = false;
-								$content = '';
-								$writing = 'GET '.$folder.$query_base.$query_net.$query_get." HTTP/1.0\r\n";
-								$writing .= 'Host: '.$domain."\r\n";
-								$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
-								$writing .= 'Connection: Close'."\r\n\r\n";
-								fwrite($socket, $writing);
-								while(!feof($socket)) {
-									$line = fgets($socket);
-									$content .= $line;
-									if (stripos($line, '<') === 0) {
-										$this->warnings[0] = 'HTML-like format detected ';
-										break;
-									}
-									elseif (stripos($line, 'ERROR: Network not supported') === 0) {
-										$this->warnings[0] = 'Network not supported';
-										break;
-									}
-									elseif (stripos($line, 'ERROR') === 0) {
-										$this->warnings[0] = 'Query Error';
-										break;
-									}
-									elseif (stripos($line, 'I|net-not-supported') === 0) {
-										$this->warnings[0] = 'Network not supported';
-										break;
-									}
-									elseif (strpos($line, 'PONG') === 0 || stripos($line, 'i|pong|') === 0) {
-										$pong_found = true;
-										break;
-									}
-									elseif (stripos($line, 'http://') === 0 || stripos($line, 'u|http://') === 0) {
-										$this->info->url_count++;
-										if (stripos($line, 'u|http://') === 0) {
-											$this->info->v2_cache = true;
+								elseif (stripos($line, 'I|net-not-supported') !== false) {
+									$this->warnings[0] = 'Network not supported';
+									break;
+								}
+								elseif (strpos($line, 'PONG') !== false) {
+									if (strpos($line, 'PONG MWebCache') !== false) {
+										if ($network != 'mute') {
+											$this->warnings[0] = 'Bugged Mute-Net cache detected';
+											break;
+										}
+										elseif (strpos($line, 'PONG MWebCache 0.1.1') !== false) {
+											$this->warnings[0] = 'Bugged Mute-Net cache(vs. 0.1.1) detected';
+											break;
 										}
 										else {
-											$this->info->v1_cache = true;
+											$mute_cache = true;
 										}
 									}
-									elseif (substr_count($line, '.') == 3) {
-										if (strpos($line, ':') !== false && stripos($line, 'http://') === false && stripos($line, 'u|http://') === false) {
-											$ip_found___ = explode(':', $line);
-											if (count($ip_found___) == 2 and (ip2long($ip_found___[0]) || ip2long(substr($ip_found___[0], 2)))) {
-												$flat_ip = true;
+									$pong_found = true;
+									$this->info->pong = $this->info->strip_chars(substr($line, 5));
+									$this->info->v1_cache = true;
+								}
+								elseif (stripos($line, 'i|pong|') !== false) {
+									$pong_found = true;
+									$this->info->pong = substr($line, 7);
+									if (($end_ping = strpos($this->info->pong, '|')) !== false) {
+										$this->info->pong = substr($this->info->pong, 0, $end_ping);
+									}
+									if (isset($this->info->pong)) {
+										$this->info->pong = $this->info->strip_chars($this->info->pong);
+									}
+									$this->info->v2_cache = true;
+								}
+							}
+							fclose($socket);
+							($pong_found || isset($this->warnings[0])) ? $pong_found = false : $this->warnings[0] = 'No PONG found';
+							if (!isset($this->warnings[0])) {
+								$socket = @fsockopen($this->domain, $this->url_port, $errno, $errstr, settings::TIMEOUT);
+								if ($socket) {
+									$content = '';
+									$writing = 'GET '.$this->folder.$query_base.$query_net.$query_get." HTTP/1.0\r\n";
+									$writing .= 'Host: '.$this->domain."\r\n";
+									$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
+									$writing .= 'Connection: Close'."\r\n\r\n";
+									fwrite($socket, $writing);
+									while(!feof($socket)) {
+										$line = fgets($socket);
+										$content .= $line;
+										if (stripos($line, '<') === 0) {
+											$this->warnings[0] = 'HTML-like format detected ';
+											break;
+										}
+										elseif (stripos($line, 'ERROR: Network not supported') === 0) {
+											$this->warnings[0] = 'Network not supported';
+											break;
+										}
+										elseif (stripos($line, 'ERROR') === 0 || stripos($line, 'I|ERROR') === 0) {
+											$this->warnings[0] = 'Query Error';
+											break;
+										}
+										elseif (stripos($line, 'I|net-not-supported') === 0) {
+											$this->warnings[0] = 'Network not supported';
+											break;
+										}
+										elseif (strpos($line, 'PONG') === 0 || stripos($line, 'i|pong|') === 0) {
+											$this->warnings[0] = 'PONG found on no ping';
+											break;
+										}
+										elseif (stripos($line, 'http://') === 0 || stripos($line, 'u|http://') === 0) {
+											$this->info->url_count++;
+											if (stripos($line, 'u|http://') === 0) {
+												$this->info->v2_cache = true;
+											}
+											else {
+												$this->info->v1_cache = true;
+											}
+										}
+										elseif (substr_count($line, '.') == 3 && strpos($line, ':') !== false) {
+											$ip_to_test = explode(':', $line);
+											if (count($ip_to_test) == 2 and (ip2long($ip_to_test[0]) === true || ip2long(substr($ip_to_test[0], 2)) === true)) {
 												if (stripos($line, 'h|') === 0) {
-													$flat_ip2 = true;
+													$this->ip_v2_found_in_cache = true;
 													$this->info->v2_cache = true;
 												}
 												else {
+													$this->ip_v1_found_in_cache = true;
 													$this->info->v1_cache = true;
 												}
 												$this->info->host_count++;
 											}
 										}
 									}
-								}
-								fclose($socket);
-								$http_pos = stripos($content, 'http://');
-								if (!isset($this->warnings[0])) {
-									($http_pos === false) ? $new_content = $content : $new_content = substr($content, 0, $http_pos);
-									if (stripos($new_content, '<') !== false) {
-										$this->warnings[0] = 'HTML-like format detected ';
-									}
-									elseif (stripos($new_content, 'ERROR: Network not supported') !== false) {
-										$this->warnings[0] = 'Network not supported';
-									}
-									elseif (stripos($new_content, 'ERROR') !== false) {
-										$this->warnings[0] = 'Ping Error';
-									}
-									elseif (stripos($new_content, 'I|net-not-supported') !== false) {
-										$this->warnings[0] = 'Network not supported';
-									}
-									elseif (strpos($new_content, 'PONG') !== false) {
-										$pong_found = true;
-									}
-									elseif (stripos($new_content, 'i|pong|') !== false) {
-										$pong_found = true;
-									}
-								}
-								if (!isset($this->warnings[0])) {
-									if (stripos($content, 'h|') === false && stripos($content, 'u|') === false && stripos($content, 'i|') === false) {
-										if ($network != 'gnutella' && $network != 'mute') {
-											$this->warnings[0] = 'No GWC-type(v2) output detected';
-										}
-										elseif ($network == 'mute' && !$mute_cache) {
-											$this->warnings[0] = 'URL is not a MUTE cache';
-										}
-										elseif ($http_pos !== false) {
-											$this->warnings[0] = 'Invalid GWC-type(v1) output detected';
-										}
-										elseif (!$flat_ip && $http_pos === false) {
-											$this->warnings[0] = 'No GWC-type(v1) output detected';
-										}
-									}
-									elseif (stripos($content, 'h||') !== false || stripos($content, 'u||') !== false) {
-										$this->warnings[0] = 'Invalid GWC-type(v2) output detected';
-									}
-									elseif (!$flat_ip2 && stripos($content, 'h|') !== false) {
-										$this->warnings[0] = 'Invalid GWC-type(v2) IP output detected';
-									}
-									($pong_found) ? $this->warnings[0] = 'PONG found on no ping' : $pong_found = false;
+									fclose($socket);
+									$http_pos = stripos($content, 'http://');
 									if (!isset($this->warnings[0])) {
-										if (settings::UPDATE_SELF_TO_REMOTE) {
-											$socket = @fsockopen($domain, $port, $errno, $errstr, settings::TIMEOUT);
-											if ($socket) {
-												$writing = 'GET '.$folder.$query_base.$query_net.$query_update_url." HTTP/1.0\r\n";
-												$writing .= 'Host: '.$domain."\r\n";
-												$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
-												$writing .= 'Connection: Close'."\r\n\r\n";
-												fwrite($socket, $writing);
-												fclose($socket);
+										$new_content = ($http_pos === false) ? $content : substr($content, 0, $http_pos);
+										if (stripos($new_content, '<') !== false) {
+											$this->warnings[0] = 'HTML-like format detected ';
+										}
+										elseif (stripos($new_content, 'ERROR: Network not supported') !== false) {
+											$this->warnings[0] = 'Network not supported';
+										}
+										elseif (stripos($new_content, 'ERROR') !== false) {
+											$this->warnings[0] = 'Query Error';
+										}
+										elseif (stripos($new_content, 'I|net-not-supported') !== false) {
+											$this->warnings[0] = 'Network not supported';
+										}
+									}
+									if (!isset($this->warnings[0])) {
+										if (stripos($content, 'h|') === false && stripos($content, 'u|') === false && stripos($content, 'i|') === false) {
+											if ($network != 'gnutella' && $network != 'mute') {
+												$this->warnings[0] = 'No GWC-type(v2) output detected';
+											}
+											elseif ($network == 'mute' && !$mute_cache) {
+												$this->warnings[0] = 'URL is not a MUTE cache';
+											}
+											elseif ($http_pos !== false) {
+												$this->warnings[0] = 'Invalid GWC-type(v1) output detected';
+											}
+											elseif (!$this->ip_v1_found_in_cache && $http_pos === false) {
+												$this->warnings[0] = 'No GWC-type(v1) output detected';
 											}
 										}
-										$this->save('url');
-										$this->success = true;
+										elseif (stripos($content, 'h||') !== false || stripos($content, 'u||') !== false) {
+											$this->warnings[0] = 'Invalid GWC-type(v2) output detected';
+										}
+										elseif (!$this->ip_v2_found_in_cache && stripos($content, 'h|') !== false) {
+											$this->warnings[0] = 'Invalid GWC-type(v2) IP output detected';
+										}
+										if (!isset($this->warnings[0])) {
+											if (settings::UPDATE_SELF_TO_REMOTE) {
+												$socket = @fsockopen($this->domain, $this->url_port, $errno, $errstr, settings::TIMEOUT);
+												if ($socket) {
+													$writing = 'GET '.$this->folder.$query_base.$query_net.$query_update_url." HTTP/1.0\r\n";
+													$writing .= 'Host: '.$this->domain."\r\n";
+													$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
+													$writing .= 'Connection: Close'."\r\n\r\n";
+													fwrite($socket, $writing);
+													fclose($socket);
+												}
+											}
+											$this->save('url');
+											$this->success = true;
+										}
 									}
 								}
+								else {
+									$this->warnings[0] = 'Failed to connect';
+								}
 							}
-							else {
-								$this->warnings[0] = 'Failed to connect';
-							}
+						}
+						else {
+							$this->warnings[0] = 'Failed to connect';
+						}
+						if (isset($this->warnings[0]) && !$this->success) {
+							$this->info->gwc_variables['bad_url'] = $this->info->gwc_variables['url'];
+							$this->save('bad_url');
 						}
 					}
 					else {
-						$this->warnings[0] = 'Failed to connect';
+						$this->save('url');
+						$this->success = true;
 					}
-					if (isset($this->warnings[0]) && !$this->success) {
-						$this->info->gwc_variables['bad_url'] = $this->info->gwc_variables['url'];
-						$this->save('bad_url');
-					}
-				}
-				else {
-					$this->save('url');
-					$this->success = true;
 				}
 			}
 		}
