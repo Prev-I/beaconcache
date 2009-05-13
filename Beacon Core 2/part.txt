@@ -941,7 +941,7 @@ class update {
 			if (count($ipv4) == 4) {
 				foreach ($ipv4 as $ipv4_segment) {
 					if (strlen($ipv4_segment) >= 1 && strlen($ipv4_segment) <= 3) {
-						if (ctype_digit($ipv4_segment) === true) {
+						if (ctype_digit($ipv4_segment)) {
 							if ($ipv4_segment > 255) {
 								$this->warnings[0] = 'IP numerical segment out-of-bounds';
 								break;
@@ -1041,9 +1041,10 @@ class update {
 		 if ($port_begin = strpos($this->domain, ':')) {
 			$this->url_port = substr($this->domain, ($port_begin + 1));
 			if (strlen($this->url_port) === 0) {
+				//This check added for PHP 5.0.X returning true on an empty string to ctype_digit().
 				$this->warnings[0] = 'Port number is zero-length.';
 			}
-			elseif (ctype_digit($this->url_port) !== true) {
+			elseif (!ctype_digit($this->url_port)) {
 				$this->warnings[0] = 'Port number contains illegal characters';
 			}
 			elseif (((int)$this->url_port) == 80) {
@@ -1181,6 +1182,7 @@ class update {
 									fwrite($socket, $writing);
 									while(!feof($socket)) {
 										$line = fgets($socket);
+										$v2_break_feed = explode('|', strtolower($line));
 										$content .= $line;
 										if (stripos($line, '<') === 0) {
 											$this->warnings[0] = 'HTML-like format detected ';
@@ -1202,27 +1204,36 @@ class update {
 											$this->warnings[0] = 'PONG found on no ping';
 											break;
 										}
-										elseif (stripos($line, 'http://') === 0 || stripos($line, 'u|http://') === 0) {
+										
+										elseif (stripos($line, 'http://') === 0) {
+											$this->info->v1_cache = true;
 											$this->info->url_count++;
-											if (stripos($line, 'u|http://') === 0) {
-												$this->info->v2_cache = true;
-											}
-											else {
-												$this->info->v1_cache = true;
+										}
+										elseif ($v2_break_feed[0] == 'u' && count($v2_break_feed) >= 2) {
+											$this->info->v2_cache = true;
+											if (stripos($v2_break_feed[1], 'http://') === 0) {
+												$this->info->url_count++;
 											}
 										}
-										elseif (substr_count($line, '.') == 3 && strpos($line, ':') !== false) {
-											$ip_to_test = explode(':', $line);
-											if (count($ip_to_test) == 2 and (ip2long($ip_to_test[0]) === true || ip2long(substr($ip_to_test[0], 2)) === true)) {
-												if (stripos($line, 'h|') === 0) {
+										elseif ($v2_break_feed[0] == 'h' && count($v2_break_feed) >= 2) {
+											$this->info->v2_cache = true;
+											if (!empty($v2_break_feed[1]) && strpos($v2_break_feed[1], ':') !== false) {
+												list($ip_to_check, $port_to_check) = explode(':', $v2_break_feed[1]);
+												if (ip2long($ip_to_check) != $ip_to_check && ip2long($ip_to_check) !== false && ctype_digit(rtrim($port_to_check))) {
 													$this->ip_v2_found_in_cache = true;
-													$this->info->v2_cache = true;
+													$this->info->host_count++;
 												}
-												else {
-													$this->ip_v1_found_in_cache = true;
+											}
+										}
+										elseif ($v2_break_feed[0] != 'i' && count($v2_break_feed) == 1) {
+											if (substr_count($line, '.') == 3 && strpos($line, ':') !== false) {
+												list($ip_to_check, $port_to_check) = explode(':', $line);
+												if (ip2long($ip_to_check) != $ip_to_check && ip2long($ip_to_check) !== false && ctype_digit(rtrim($port_to_check))) {
 													$this->info->v1_cache = true;
+													$this->ip_v1_found_in_cache = true;
+													$this->info->host_count++;
 												}
-												$this->info->host_count++;
+												
 											}
 										}
 									}
