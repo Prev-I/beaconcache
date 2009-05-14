@@ -1034,6 +1034,9 @@ class update {
 	private $url_port;
 	private $domain;
 	private $folder;
+	private $domain_parts;
+	private $unsafe_folder;
+	private $domain_without_port;
 	function __construct($info, $type) {
 		$this->info = $info;
 		$this->success = false;
