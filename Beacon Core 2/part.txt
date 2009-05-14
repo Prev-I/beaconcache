@@ -1034,12 +1034,30 @@ class update {
 	}
 	private function domain_compute($url) {
 		$domain_length = strpos($url, '/');
-		$this->domain = substr($url, 0, $domain_length);
-		$this->folder = $this->info->convert_out_of_set_chars(substr($url, $domain_length));	//To encode out-of-set chars...
+		$this->domain = strtolower(substr($url, 0, $domain_length));
+		$this->domain_parts = explode('.', $this->domain);
+		$this->unsafe_folder = substr($url, $domain_length);
+		$this->folder = $this->info->convert_out_of_set_chars($this->unsafe_folder);	//To encode out-of-set chars...
+	}
+	private function compare_domains($url) {
+		$domain_url = substr($url, 0, strpos($url, '/'));
+		if ($port_begin = strpos($domain_url, ':')) {
+			$domain_url = substr($domain_url, 0, $port_begin);
+		}
+		$domain_parts = explode('.', $domain_url);
+		$domain_global_parts = explode('.', $this->domain_without_port);
+		if ($domain_parts[count($domain_parts) - 1] == $domain_global_parts[count($domain_global_parts) - 1] && $domain_parts[count($domain_parts) - 2] == $domain_global_parts[count($domain_global_parts) - 2]) {
+			return true;
+		}
+		else {
+			return false;
+		}
 	}
 	private function port_obtain() {
+		 $this->domain_without_port = $this->domain;
 		 if ($port_begin = strpos($this->domain, ':')) {
 			$this->url_port = substr($this->domain, ($port_begin + 1));
+			$this->domain_without_port = substr($this->domain, 0, $port_begin);
 			if (strlen($this->url_port) === 0) {
 				//This check added for PHP 5.0.X returning true on an empty string to ctype_digit().
 				$this->warnings[0] = 'Port number is zero-length.';
@@ -1048,14 +1066,18 @@ class update {
 				$this->warnings[0] = 'Port number contains illegal characters';
 			}
 			elseif (((int)$this->url_port) == 80) {
-				 $this->info->gwc_variables['url'] = substr_replace($this->info->gwc_variables['url'], '', strpos($this->info->gwc_variables['url'], ':'), (strpos($this->info->gwc_variables['url'], '/') - strpos($this->info->gwc_variables['url'], ':')));
+				$this->info->gwc_variables['url'] = 'http://'.$this->domain_without_port.$this->unsafe_folder;
+			}
+			else {
+				$this->info->gwc_variables['url'] = 'http://'.$this->domain.$this->unsafe_folder;
 			}
 			if ($this->url_port != 80 && !settings::NON_HTTP && settings::FSOCKOPEN && function_exists('fsockopen')) {
 				$this->warnings[0] = 'Port of URL is out of reach for this cache';
 			}
+			$this->url_port = (int)$this->url_port;
 		}
 	}
-	private function test_prechecks($url) {
+	private function test_prechecks() {
 		if (!isset($this->warnings[0])) {
 			if (!empty($this->info->settings->BANNED_URLS)) {
 				if (in_array($this->info->gwc_variables['url'], $this->info->settings->BANNED_URLS)) {
@@ -1072,8 +1094,7 @@ class update {
 				if (!empty($grab->data->contents)) {
 					foreach ($grab->data->contents as $listing) {
 						list($bracketless_url) = explode('|', $listing);
-						$dba_url = substr($bracketless_url, 7);
-						if ($url == $dba_url) {
+						if (strtolower($this->info->gwc_variables['url']) == strtolower($bracketless_url)) {
 							$this->warnings[0] = 'Temporarily banned URL';
 							$this->success = false;
 							break;
@@ -1088,8 +1109,7 @@ class update {
 				if (!empty($grab->data->contents)) {
 					foreach ($grab->data->contents as $listing) {
 						list($bracketless_url) = explode('|', $listing);
-						$dba_url = substr($bracketless_url, 7);
-						if (stripos($url, $dba_url) !== false || stripos($dba_url, $url) !== false) {
+						if ($this->compare_domains(substr($bracketless_url, 7))) {
 							$this->already_submitted = true;
 							$this->warnings[0] = 'Already Submitted';
 							$this->success = true;
@@ -1105,7 +1125,7 @@ class update {
 			$this->domain_compute($url);
 			$this->port_obtain();
 			if (!isset($this->warnings[0])) {
-				$this->test_prechecks($url);
+				$this->test_prechecks();
 				if (!isset($this->warnings[0]) && !$this->already_submitted) {
 					if (settings::FSOCKOPEN && function_exists('fsockopen')) {
 						$query_base = '?client=TEST&version='.$this->info->convert_out_of_set_chars(settings::CACHE_VENDOR.' '.settings::CACHE_VERSION).'&cache=1';
