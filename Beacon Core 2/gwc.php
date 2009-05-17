@@ -1037,7 +1037,7 @@ class update {
 		else {
 			$this->warnings[0] = 'IP too short';
 		}
-		if ($this->success) {
+		if ($this->success && settings::EXPIRE_HOSTS > 0) {
 			$grab = new data_manage($this->info, 'down', 'ip');
 			if (isset($grab->data->contents)) {
 				if (!empty($grab->data->contents)) {
@@ -1195,7 +1195,7 @@ class update {
 		if ($this->info->env_variables['url'] != $url && $this->info->env_variables['url'] != $this->info->convert_out_of_set_chars($url)) {
 			$this->domain_compute($url);
 			$this->port_obtain();
-			if (!isset($this->warnings[0])) {
+			if (!isset($this->warnings[0]) && settings::EXPIRE_URLS > 0) {
 				$this->test_prechecks();
 				if (!isset($this->warnings[0]) && !$this->already_submitted) {
 					if (settings::FSOCKOPEN && function_exists('fsockopen')) {
