@@ -1108,6 +1108,7 @@ class update {
 		$this->domain_parts = explode('.', $this->domain);
 		$this->unsafe_folder = substr($url, $domain_length);
 		$this->folder = $this->info->convert_out_of_set_chars($this->unsafe_folder);	//To encode out-of-set chars...
+		$this->info->gwc_variables['url'] = 'http://'.$this->domain.$this->unsafe_folder;
 	}
 	private function compare_domains($url) {
 		$domain_url = substr($url, 0, strpos($url, '/'));
@@ -1124,8 +1125,7 @@ class update {
 		}
 	}
 	private function port_obtain() {
-		 $this->domain_without_port = $this->domain;
-		 if ($port_begin = strpos($this->domain, ':')) {
+		if ($port_begin = strpos($this->domain, ':')) {
 			$this->url_port = substr($this->domain, ($port_begin + 1));
 			$this->domain_without_port = substr($this->domain, 0, $port_begin);
 			if (strlen($this->url_port) === 0) {
@@ -1138,13 +1138,13 @@ class update {
 			elseif (((int)$this->url_port) == 80) {
 				$this->info->gwc_variables['url'] = 'http://'.$this->domain_without_port.$this->unsafe_folder;
 			}
-			else {
-				$this->info->gwc_variables['url'] = 'http://'.$this->domain.$this->unsafe_folder;
-			}
 			if ($this->url_port != 80 && !settings::NON_HTTP && settings::FSOCKOPEN && function_exists('fsockopen')) {
 				$this->warnings[0] = 'Port of URL is out of reach for this cache';
 			}
 			$this->url_port = (int)$this->url_port;
+		}
+		else {
+			 $this->domain_without_port = $this->domain;
 		}
 	}
 	private function test_prechecks() {
