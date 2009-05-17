@@ -2100,7 +2100,7 @@ class web_front {
 				$track = (!$track) ? true :  false;
 			}
 		}
-		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
+		else {	echo("\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
 ?>
 					</table>
 				</td>
@@ -2193,9 +2193,9 @@ class web_front {
 					return;
 				}
 			}
-			echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>URL '.htmlentities($url_to_check).' not found.</td></tr>'."\r\n");
+			echo("\t\t\t\t\t\t".'<tr class="no_list"><td>URL '.htmlentities($url_to_check).' not found.</td></tr>'."\r\n");
 		}
-		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
+		else {	echo("\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
 ?>
 					</table>
 				</td>
