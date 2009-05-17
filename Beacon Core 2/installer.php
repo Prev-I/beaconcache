@@ -210,7 +210,11 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'http://www.iwolfnet.com/gcache/gcache.asp',
 			'http://gwc.nickstallman.net/',
 			'http://gwc1.nickstallman.net/',
-			'http://gwc2.nickstallman.net/'
+			'http://gwc2.nickstallman.net/',
+			'http://gwc.nonexiste.net/',
+			'http://gwc2.nonexiste.net/',
+			'http://gwc3.nonexiste.net/',
+			'http://gwc4.nonexiste.net/'
 		), 'Ban which URL addresses permanently?: '),
 		'USER_AGENT_BAN' => array(array(		//User agent bans configured here.
 			'Etomi',
