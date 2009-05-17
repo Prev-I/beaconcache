@@ -63,6 +63,7 @@ class settings {
 	);
 	public $VENDOR_CODE_BAN = array(	//Vendor code bans configured here.
 		'Self-Add',	//Reserved for internal use.
+		'URL-ADD',	//Reserved for internal use.
 		'MESH',		//Has been marked as bad by others.
 		'RAZA1.0',	//Shareaza 1.0 is a fake client (1.x was released, but never 1.0).
 		'BEAR6',	//Has been marked as bad by others.
@@ -233,8 +234,8 @@ class settings {
 		'TESTGWCSCANNER'=>array('Multi-Network GWC Scan','http://gcachescan.grantgalitz.com/'),
 		'TESTPGDBScan'=>array('Jon Atkins GWC Scan','http://gcachescan.jonatkins.com/'),
 		'TESTSKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/'),
-		'TESTURL-ADD'=>array('URL-ADD',false),
-		'TFLS'=>array('TrustyFiles','http://www.trustyfiles.com/')	,
+		'TFLS'=>array('TrustyFiles','http://www.trustyfiles.com/'),
+		'URL-ADD'=>array('URL-ADD',false),
 		'WURM'=>array('Wurm GWC Scanner','http://kevogod.trillinux.org/')
 	);
 }
@@ -2111,6 +2112,31 @@ class web_front {
 			</tr>
 <?php
 	}
+	private function url_add(&$track, $url_to_add) {
+		$this->runtime->gwc_variables['client'] = 'URL-ADD';
+		$this->runtime->gwc_variables['url'] = $url_to_add;
+		$update_url = new update($this->runtime, 'url');
+		if (isset($update_url->warnings[0])) {
+?>
+			<tr>
+				<td class="table_top_cell" id="red">
+					Submission Failed
+				</td>
+			</tr>
+			<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
+				<td class="cell1" id="yellow">Error Message: <?php echo($update_url->warnings[0]); ?></td>
+			</tr>
+<?php	
+		}
+		else {
+?>
+			<tr class="table_top_cell">
+				<td class="cell1" id="green">Submission Passed</td>
+			</tr>
+<?php
+			$this->check_url(&$track, $url_to_add);
+		}
+	}
 	private function check_url(&$track, $url_to_check) {
 		$grab = new data_manage($this, 'down', 'url');
 		if (!empty($grab->data->contents)) {
@@ -2284,14 +2310,6 @@ class web_front {
 	}
 	private function display() {
 		$this->settings = new settings();
-		if (isset($_POST)) {
-			foreach ($_POST as $network__=>$url_adding) {
-				if (in_array($network__, $this->settings->NETWORKS)) {
-					header('HTTP/1.1 301 Moved Permanently');
-					die(header('Location: http://'.$this->runtime->env_variables['url'].'?client=TEST&version=URL-ADD&update=1&net='.urlencode($network__).'&url='.urlencode($url_adding)));
-				}
-			}
-		}
 ?>
 <!DOCTYPE html
 PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
@@ -2463,7 +2481,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				<td class="table_net_cell"><?php	echo($html_safe_network);	?></td>
 			</tr>
 <?php
-				if (isset($this->runtime->externals['query']) && settings::CHECKS_ALLOWED) {
+				if (isset($_POST['cache_submit']) && settings::WEBFRONT_URL_ADDS) {
+					$this->url_add($color_track, $this->runtime->strip_chars($_POST['cache_submit']));
+				}
+				elseif (isset($this->runtime->externals['query']) && settings::CHECKS_ALLOWED) {
 					$this->check_url($color_track, $this->runtime->externals['query']);
 				}
 				else {
@@ -2479,8 +2500,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 								Add a <?php echo($html_safe_network); ?> URL:
 							</td>
 							<td class="cell2">
-								<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">
-									<input name="<?php echo($html_safe_network); ?>" type="text" />
+								<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url'].'?display='.urlencode($html_safe_network)); ?>">
+									<input name="cache_submit" type="text" />
 									<input type="submit" value="Add" />
 								</form>
 							</td>

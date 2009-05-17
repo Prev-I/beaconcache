@@ -63,19 +63,21 @@
 		'TESTGWCSCANNER'=>array('Multi-Network GWC Scan','http://gcachescan.grantgalitz.com/'),
 		'TESTPGDBScan'=>array('Jon Atkins GWC Scan','http://gcachescan.jonatkins.com/'),
 		'TESTSKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/'),
-		'TESTURL-ADD'=>array('URL-ADD',false),
-		'TFLS'=>array('TrustyFiles','http://www.trustyfiles.com/')	,
+		'TFLS'=>array('TrustyFiles','http://www.trustyfiles.com/'),
+		'URL-ADD'=>array('URL-ADD',false),
 		'WURM'=>array('Wurm GWC Scanner','http://kevogod.trillinux.org/')
 	);
 }
 /////////////////////////////////////////////END Settings
-class data_system {
+abstract class data_system {
 	public $contents;	//Raw unedited output.
 	public $output;		//Edited and 'prepped' output.
 	protected $runtime;	//Container for passed variables.
 	protected $file;	//The unique physical file-name that carries the requested data.
 	protected $name;	//The unique physical name that carries the requested data (For MySQL).
 	protected $refresh;	//Used by the stats to prevent a stat-write for read only.
+	protected $expire;	//Time (in hours) for which a host cannot be older than.
+	protected $maximum;	//Maximum count stored.
 	function __construct($runtime) {
 		$this->runtime = $runtime;		//Container for passed variables
 		$this->file = settings::FOLDER.'/'.$this->runtime->ID.((!isset($this->runtime->runtime->no_net)) ? '_'.$this->runtime->runtime->gwc_variables['net'] : (($this->runtime->runtime->no_net) ? '' : '_'.$this->runtime->runtime->gwc_variables['net'])).'.dat';
@@ -89,14 +91,17 @@ class data_system {
 		$this->refresh = false;
 		switch ($this->runtime->ID) {	////Run consistency checks
 			case 'ip':					//IP consistency check
-				$this->bad_check(settings::EXPIRE_HOSTS, settings::HOSTS_IN);
+				$this->expire = settings::EXPIRE_HOSTS;
+				$this->maximum = settings::HOSTS_IN;
 				break;
 			case 'bad_url':				//banned-URL consistency check
-				$this->bad_check(settings::EXPIRE_BANNED_URLS, settings::BANNED_URLS_IN);
+				$this->expire = settings::EXPIRE_BANNED_URLS;
+				$this->maximum = settings::BANNED_URLS_IN;
 				break;
 			case 'retry':				//Retry-URL consistency check
 			case 'url':					//URL consistency check
-				$this->bad_check(settings::EXPIRE_URLS, settings::URLS_IN);
+				$this->expire = settings::EXPIRE_URLS;
+				$this->maximum = settings::URLS_IN;
 		}
 		switch ($this->runtime->flow) {
 			case 'up':					//An update
@@ -210,6 +215,57 @@ class data_system {
 		(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
 		(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0'));
 	}
+	protected function filter_bad($data) {
+		$filtered = array(
+			'good'=>array(),
+			'bad'=>array(),
+			'bad_at'=>array(),
+			'expired'=>array(),
+			'duplicate'=>array()
+		);
+		if (!empty($data)) {
+			while (count($data) > $this->maximum) {
+				$filtered['bad'][] = array_shift($data);
+			}
+			foreach ($data as $line) {
+				$host = $timestamp = '';
+				list($host, $timestamp) = explode('|', $line);
+				if (strlen($host) === 0 || strlen($timestamp) === 0) {
+					$filtered['bad'][] = $line;
+					$filtered['bad_at'][] = $host;
+				}
+				elseif ((time() - (int)$timestamp) >= ($this->expire * 3600)) {
+					$filtered['expired'][] = $line;
+				}
+				else {
+					$filtered['good'][] = $line;
+				}
+			}
+		}
+		if (!empty($filtered['good'])) {
+			$filtered['good'] = array_unique($filtered['good'], SORT_STRING);
+			$filtered['duplicate'] = array_diff($data, $filtered['good']);
+		}
+		if (!empty($filtered['expired']) && (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS))) {
+			$this->add_retry($filtered['expired']);
+		}
+		if (!empty($filtered['bad']) || !empty($filtered['expired']) || !empty($filtered['duplicate'])) {
+			$this->remove_bad($filtered);
+		}
+		return $filtered['good'];
+	}
+	protected function all_requests($shuffle, $number_out) {
+		$contents = $this->contents = array_reverse($this->filter_bad($this->grab()));
+		if (!empty($contents)) {
+			($shuffle) ? shuffle($contents) : $contents = $contents;
+			if (count($contents) > $number_out) {
+				while (count($contents) > $number_out) {
+					array_shift($contents);
+				}
+			}
+		}
+		$this->output = $contents;
+	}
 }
 class files extends data_system {
 	function __construct($runtime) {
@@ -268,54 +324,32 @@ class files extends data_system {
 		flock($file, LOCK_UN);
 		fclose($file);
 	}
-	protected function bad_check($expire_horizon, $max_lines) {
+	protected function add_retry($retries) {
+		$file2 = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'ab');
+		flock($file2, LOCK_EX);
+		foreach (retries as $host) {
+			fwrite($file2, $host.'|'.time().'|'.'Self-Add'.'|'."\r\n");
+		}
+		flock($file2, LOCK_UN);
+		fclose($file2);
+	}
+	protected function remove_bad($filtered) {
 		$file = fopen($this->file, 'r+b');
 		flock($file, LOCK_EX);
-		$data = $this->file($file);	$refresh = false;
-		foreach ($data as $per_line) {
-			if (strpos($per_line, '|') === false) {	$refresh = true; continue;	}
-			$time = $host = false;
-			list($host, $time) = explode('|', $per_line);
-			if ($host) {
-				if ($this->runtime->ID == 'ip') {
-					list($host2) = explode(':', $host);
-				}
-				elseif ($this->runtime->ID == 'url') {
-					$host2 = substr(strtolower($host), 7);
-					list($host2) = explode('/', $host2);
-				}
-				else {
-					$host2 = $host;
-				}
-				if ($time) {
-					$time_diff = time() - $time;
-					$time_time = $expire_horizon;
-					$time_time *= 3600;
-					if ($time_diff > $time_time) {
-						if (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS)) {
-							$file2 = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'ab');
-							flock($file2, LOCK_EX);
-							fwrite($file2, $host.'|'.time().'|'.'Self-Add'.'|'."\r\n");
-							flock($file2, LOCK_UN);
-							fclose($file2);
-						}
-						$refresh = true; continue;
+		$data = $this->file($file);
+		ftruncate($file, 0);
+		foreach ($data as $line) {
+			if (!in_array($line, $filtered['bad']) && !in_array($line, $filtered['expired']) && !in_array($line, $filtered['duplicate'])) {
+				fwrite($file, $line."\r\n");
+			}
+			elseif (in_array($line, $filtered['expired'])) {
+				foreach ($filtered['expired'] as $key=>$expired) {
+					if ($expired == $line) {
+						unset($filtered['expired'][$key]);
+						break;
 					}
 				}
-				else {	$refresh = true; continue;	}
 			}
-			else {	$refresh = true; continue;	}
-			(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[] = $per_line."\r\n" : $refresh = true) : $contents[] = $per_line."\r\n";
-			$host_hold[] = $host2;
-		}
-		$contents_ = '';
-		if (is_array($contents)) {
-			while (count($contents) > $max_lines) {	$refresh = true; array_shift($contents);	}
-			foreach ($contents as $per_line__) {	$contents_ .= $per_line__;	}
-		}
-		if ($refresh) {
-			ftruncate($file, 0);
-			fwrite($file, $contents_);
 		}
 		flock($file, LOCK_UN);
 		fclose($file);
@@ -326,20 +360,6 @@ class files extends data_system {
 		fwrite($file, $this->compile_saves()."\r\n");
 		flock($file, LOCK_UN);
 		fclose($file);
-	}
-	protected function all_requests($shuffle, $number_out) {
-		$contents = $this->grab();
-		$contents = array_reverse($contents);
-		$this->contents = $contents;
-		if (!empty($contents)) {
-			($shuffle) ? shuffle($contents) : $contents = $contents;
-			if (count($contents) > $number_out) {
-				while (count($contents) > $number_out) {
-					array_shift($contents);
-				}
-			}
-		}
-		$this->output = $contents;
 	}
 	protected function url_retry() {
 		$file = fopen($this->file, 'r+b');
@@ -447,87 +467,27 @@ class mysql extends data_system {
 			if (!$this->refresh) {	$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.time().'\' );', $this->connection);	}
 		}
 	}
-	protected function bad_check($expire_horizon, $max_lines) {
-		$bad_lines = array();
-		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
-		if ($link !== false) {
-			while ($row = mysql_fetch_row($link)) {
-				$data[$row[1]] = $row[0];
+	protected function add_retry($retries) {
+		foreach ($retries as $host) {
+			if (mysql_query('INSERT INTO retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( \''.$host.'|'.time().'|'.'Self-Add'.'|\' )'.';', $this->connection)) {
+				$this->generate_table();
 			}
 		}
-		else {
+	}
+	protected function remove_bad($filtered) {
+		$bad_lines = array_merge($filtered['bad'], $filtered['expired'], $filtered['duplicate']);
+		foreach ($bad_lines as $line) {
+			$lines[] = 'data = \''.$this->clean($line).'\'';
+		}
+		$clear_string = implode(' OR ', $lines);
+		if (mysql_query('DELETE FROM '.$this->clean($this->name).' WHERE '.$clear_string.';', $this->connection) === false) {
 			$this->generate_table();
-		}
-		if (is_array($data)) {
-			foreach ($data as $id=>$per_line) {
-				if (strpos($per_line, '|') === false) {	$bad_lines[] = $id; continue;	}
-				$time = $host = false;
-				list($host, $time) = explode('|', $per_line);
-				if ($host) {
-					if ($this->runtime->ID == 'ip') {
-						list($host2) = explode(':', $host);
-					}
-					elseif ($this->runtime->ID == 'url') {
-						$host2 = substr(strtolower($host), 7);
-						list($host2) = explode('/', $host2);
-					}
-					else {
-						$host2 = $host;
-					}
-					if ($time) {
-						$time_diff = time() - $time;
-						$time_time = $expire_horizon;
-						$time_time *= 3600;
-						if ($time_diff > $time_time) {
-							if (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS)) {
-								$link = mysql_query('INSERT INTO retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( \''.$host.'|'.time().'|'.'Self-Add'.'|\' )'.';', $this->connection);
-							}
-							$bad_lines[] = $id; continue;
-						}
-					}
-					else {	$bad_lines[] = $id; continue;	}
-				}
-				else {	$bad_lines[] = $id; continue;	}
-				(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[$id] = $per_line : $bad_lines[] = $id) : $contents[$id] = $per_line;
-				$host_hold[] = $host2;
-			}
-		}
-		if (is_array($contents)) {
-			if (count($contents) > $max_lines) {
-				$counter = 0;
-				$all = array_keys($contents);
-				while (count($all) > $max_lines) {
-					$bad_lines[] = $all[$counter];
-					array_shift($all);
-					$counter++;
-				}
-			}
-		}
-		if (!empty($bad_lines)) {
-			$ids = array();
-			foreach ($bad_lines as $id) {
-				$ids[] = 'id = \''.$this->clean($id).'\'';
-			}
-			$id_string = implode(' OR ', $ids);
-			$link = mysql_query('DELETE FROM '.$this->clean($this->name).' WHERE '.$id_string.';', $this->connection);
 		}
 	}
 	protected function add() {
-		$link = mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_saves()).'\' );', $this->connection);
-	}
-	protected function all_requests($shuffle, $number_out) {
-		$contents = $this->grab();
-		$contents = array_reverse($contents);
-		$this->contents = $contents;
-		if (!empty($contents)) {
-			($shuffle) ? shuffle($contents) : $contents = $contents;
-			if (count($contents) > $number_out) {
-				while (count($contents) > $number_out) {
-					array_shift($contents);
-				}
-			}
+		if (mysql_query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_saves()).'\' );', $this->connection) === false) {
+			$this->generate_table();
 		}
-		$this->output = $contents;
 	}
 	protected function url_retry() {
 		$link = mysql_query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;', $this->connection);
@@ -544,11 +504,6 @@ class mysql extends data_system {
 			$link = mysql_query('DELETE FROM '.$this->clean($this->name).' WHERE id = \''.$this->clean($id).'\';', $this->connection);
 		}
 	}
-	/*function __destruct() {
-		if (!mysql_close($this->connection)) {
-			echo("ERROR: Failed to close the connection to the MySQL DBA\r\n");
-		}
-	}*/
 }
 class mysql_adv extends data_system {
 	public $fallback;
@@ -623,87 +578,29 @@ class mysql_adv extends data_system {
 			if (!$this->refresh) {	$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".time()."'".' )'.';');	}
 		}
 	}
-	protected function bad_check($expire_horizon, $max_lines) {
-		$bad_lines = array();
-		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;');
+	protected function add_retry($retries) {
+		$hosts = array();
+		foreach ($retries as $host) {
+			$hosts[] = 'INSERT INTO retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( \''.$host.'|'.time().'|'.'Self-Add'.'|\' )'.';';
+		}
+		$this->connection->multi_query(implode(' ', $hosts));
+	}
+	protected function remove_bad($filtered) {
+		$bad_lines = array_merge($filtered['bad'], $filtered['expired'], $filtered['duplicate']);
+		foreach ($bad_lines as $line) {
+			$lines[] = 'data = \''.$this->clean($line).'\'';
+		}
+		$clear_string = implode(' OR ', $lines);
+		$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE '.$clear_string.';', $this->connection);
 		if ($this->connection->error) {
 			$this->generate_table();
-		}
-		else {
-			while($row = $result->fetch_row()) {
-				$data[$row[1]] = $row[0];
-			}
-		}
-		if (is_array($data)) {
-			foreach ($data as $id=>$per_line) {
-				if (strpos($per_line, '|') === false) {	$bad_lines[] = $id; continue;	}
-				$time = $host = false;
-				list($host, $time) = explode('|', $per_line);
-				if ($host) {
-					if ($this->runtime->ID == 'ip') {
-						list($host2) = explode(':', $host);
-					}
-					elseif ($this->runtime->ID == 'url') {
-						$host2 = substr(strtolower($host), 7);
-						list($host2) = explode('/', $host2);
-					}
-					else {
-						$host2 = $host;
-					}
-					if ($time) {
-						$time_diff = time() - $time;
-						$time_time = $expire_horizon;
-						$time_time *= 3600;
-						if ($time_diff > $time_time) {
-							if (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS)) {
-								$this->connection->query('INSERT INTO '.'retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( '."'".$host.'|'.time().'|'.'Self-Add'.'|'."'".' )'.';');
-							}
-							$bad_lines[] = $id; continue;
-						}
-					}
-					else {	$bad_lines[] = $id; continue;	}
-				}
-				else {	$bad_lines[] = $id; continue;	}
-				(isset($host_hold)) ? ((!in_array($host2, $host_hold)) ? $contents[$id] = $per_line : $bad_lines[] = $id) : $contents[$id] = $per_line;
-				$host_hold[] = $host2;
-			}
-		}
-		if (is_array($contents)) {
-			if (count($contents) > $max_lines) {
-				$counter = 0;
-				$all = array_keys($contents);
-				while (count($all) > $max_lines) {
-					$bad_lines[] = $all[$counter];
-					array_shift($all);
-					$counter++;
-				}
-			}
-		}
-		if (!empty($bad_lines)) {
-			$ids = array();
-			foreach ($bad_lines as $id) {
-				$ids[] = 'id = \''.$this->clean($id).'\'';
-			}
-			$id_string = implode(' OR ', $ids);
-			$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE '.$id_string.';');
 		}
 	}
 	protected function add() {
 		$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_saves()).'\' );');
-	}
-	protected function all_requests($shuffle, $number_out) {
-		$contents = $this->grab();
-		$contents = array_reverse($contents);
-		$this->contents = $contents;
-		if (!empty($contents)) {
-			($shuffle) ? shuffle($contents) : $contents = $contents;
-			if (count($contents) > $number_out) {
-				while (count($contents) > $number_out) {
-					array_shift($contents);
-				}
-			}
+		if ($this->connection->error) {
+			$this->generate_table();
 		}
-		$this->output = $contents;
 	}
 	protected function url_retry() {
 		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;');
@@ -1041,6 +938,7 @@ class update {
 		$this->domain_parts = explode('.', $this->domain);
 		$this->unsafe_folder = substr($url, $domain_length);
 		$this->folder = $this->info->convert_out_of_set_chars($this->unsafe_folder);	//To encode out-of-set chars...
+		$this->info->gwc_variables['url'] = 'http://'.$this->domain.$this->unsafe_folder;
 	}
 	private function compare_domains($url) {
 		$domain_url = substr($url, 0, strpos($url, '/'));
@@ -1057,8 +955,7 @@ class update {
 		}
 	}
 	private function port_obtain() {
-		 $this->domain_without_port = $this->domain;
-		 if ($port_begin = strpos($this->domain, ':')) {
+		if ($port_begin = strpos($this->domain, ':')) {
 			$this->url_port = substr($this->domain, ($port_begin + 1));
 			$this->domain_without_port = substr($this->domain, 0, $port_begin);
 			if (strlen($this->url_port) === 0) {
@@ -1071,13 +968,13 @@ class update {
 			elseif (((int)$this->url_port) == 80) {
 				$this->info->gwc_variables['url'] = 'http://'.$this->domain_without_port.$this->unsafe_folder;
 			}
-			else {
-				$this->info->gwc_variables['url'] = 'http://'.$this->domain.$this->unsafe_folder;
-			}
 			if ($this->url_port != 80 && !settings::NON_HTTP && settings::FSOCKOPEN && function_exists('fsockopen')) {
 				$this->warnings[0] = 'Port of URL is out of reach for this cache';
 			}
 			$this->url_port = (int)$this->url_port;
+		}
+		else {
+			 $this->domain_without_port = $this->domain;
 		}
 	}
 	private function test_prechecks() {
@@ -2037,12 +1934,37 @@ class web_front {
 				$track = (!$track) ? true :  false;
 			}
 		}
-		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
+		else {	echo("\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
 ?>
 					</table>
 				</td>
 			</tr>
 <?php
+	}
+	private function url_add(&$track, $url_to_add) {
+		$this->runtime->gwc_variables['client'] = 'URL-ADD';
+		$this->runtime->gwc_variables['url'] = $url_to_add;
+		$update_url = new update($this->runtime, 'url');
+		if (isset($update_url->warnings[0])) {
+?>
+			<tr>
+				<td class="table_top_cell" id="red">
+					Submission Failed
+				</td>
+			</tr>
+			<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
+				<td class="cell1" id="yellow">Error Message: <?php echo($update_url->warnings[0]); ?></td>
+			</tr>
+<?php	
+		}
+		else {
+?>
+			<tr class="table_top_cell">
+				<td class="cell1" id="green">Submission Passed</td>
+			</tr>
+<?php
+			$this->check_url(&$track, $url_to_add);
+		}
 	}
 	private function check_url(&$track, $url_to_check) {
 		$grab = new data_manage($this, 'down', 'url');
@@ -2130,9 +2052,9 @@ class web_front {
 					return;
 				}
 			}
-			echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>URL '.htmlentities($url_to_check).' not found.</td></tr>'."\r\n");
+			echo("\t\t\t\t\t\t".'<tr class="no_list"><td>URL '.htmlentities($url_to_check).' not found.</td></tr>'."\r\n");
 		}
-		else {	echo("\t\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
+		else {	echo("\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->gwc_variables['net']).' URLs stored.</td></tr>'."\r\n");	}
 ?>
 					</table>
 				</td>
@@ -2217,14 +2139,6 @@ class web_front {
 	}
 	private function display() {
 		$this->settings = new settings();
-		if (isset($_POST)) {
-			foreach ($_POST as $network__=>$url_adding) {
-				if (in_array($network__, $this->settings->NETWORKS)) {
-					header('HTTP/1.1 301 Moved Permanently');
-					die(header('Location: http://'.$this->runtime->env_variables['url'].'?client=TEST&version=URL-ADD&update=1&net='.urlencode($network__).'&url='.urlencode($url_adding)));
-				}
-			}
-		}
 ?>
 <!DOCTYPE html
 PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
@@ -2396,7 +2310,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				<td class="table_net_cell"><?php	echo($html_safe_network);	?></td>
 			</tr>
 <?php
-				if (isset($this->runtime->externals['query']) && settings::CHECKS_ALLOWED) {
+				if (isset($_POST['cache_submit']) && settings::WEBFRONT_URL_ADDS) {
+					$this->url_add($color_track, $this->runtime->strip_chars($_POST['cache_submit']));
+				}
+				elseif (isset($this->runtime->externals['query']) && settings::CHECKS_ALLOWED) {
 					$this->check_url($color_track, $this->runtime->externals['query']);
 				}
 				else {
@@ -2412,8 +2329,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 								Add a <?php echo($html_safe_network); ?> URL:
 							</td>
 							<td class="cell2">
-								<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url']); ?>">
-									<input name="<?php echo($html_safe_network); ?>" type="text" />
+								<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url'].'?display='.urlencode($html_safe_network)); ?>">
+									<input name="cache_submit" type="text" />
 									<input type="submit" value="Add" />
 								</form>
 							</td>
