@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.5.2';
+	const CACHE_VERSION = '0.5.2.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -390,7 +390,6 @@ abstract class data_system {
 		$filtered = array(
 			'good'=>array(),
 			'bad'=>array(),
-			'bad_at'=>array(),
 			'expired'=>array(),
 			'duplicate'=>array()
 		);
@@ -403,10 +402,9 @@ abstract class data_system {
 				list($host, $timestamp) = explode('|', $line);
 				if (strlen($host) === 0 || strlen($timestamp) === 0) {
 					$filtered['bad'][] = $line;
-					$filtered['bad_at'][] = $host;
 				}
 				elseif ((time() - (int)$timestamp) >= ($this->expire * 3600)) {
-					$filtered['expired'][] = $line;
+					$filtered['expired'][] = $host;
 				}
 				else {
 					$filtered['good'][] = $line;
@@ -498,7 +496,7 @@ class files extends data_system {
 	protected function add_retry($retries) {
 		$file2 = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'ab');
 		flock($file2, LOCK_EX);
-		foreach (retries as $host) {
+		foreach ($retries as $host) {
 			fwrite($file2, $host.'|'.time().'|'.'Self-Add'.'|'."\r\n");
 		}
 		flock($file2, LOCK_UN);
@@ -640,7 +638,7 @@ class mysql extends data_system {
 	}
 	protected function add_retry($retries) {
 		foreach ($retries as $host) {
-			if (mysql_query('INSERT INTO retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( \''.$host.'|'.time().'|'.'Self-Add'.'|\' )'.';', $this->connection)) {
+			if (mysql_query('INSERT INTO retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( \''.$host.'|'.time().'|'.'Self-Add'.'|\' )'.';', $this->connection) === false) {
 				$this->generate_table();
 			}
 		}
