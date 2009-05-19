@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.5.3.0';
+	const CACHE_VERSION = '0.5.3.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -391,7 +391,7 @@ abstract class data_system {
 		$filtered = array(
 			'good'=>array(),
 			'bad'=>array(),
-			'expired'=>array(),
+			'expired'=>array()
 		);
 		if (!empty($data)) {
 			while (count($data) > $this->maximum) {
@@ -404,7 +404,8 @@ abstract class data_system {
 					$filtered['bad'][] = $line;
 				}
 				elseif ((time() - (int)$timestamp) >= ($this->expire * 3600)) {
-					$filtered['expired'][] = $line;
+					$filtered['bad'][] = $line;
+					$filtered['expired'][] = $host;
 				}
 				else {
 					$filtered['good'][] = $line;
@@ -415,8 +416,8 @@ abstract class data_system {
 		if (!empty($filtered['good'])) {
 			$filtered['good'] = array_unique($filtered['good'], SORT_STRING);
 		}
-		if (!empty($filtered['bad']) || !empty($filtered['expired'])) {
-			$this->remove_bad($filtered);
+		if (!empty($filtered['bad'])) {
+			$this->remove_bad(array_unique($filtered['bad'], SORT_STRING));
 		}
 		if (!empty($filtered['expired']) && (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS))) {
 			$this->add_retry(array_unique($filtered['expired'], SORT_STRING));
@@ -502,13 +503,13 @@ class files extends data_system {
 		flock($file2, LOCK_UN);
 		fclose($file2);
 	}
-	protected function remove_bad($filtered) {
+	protected function remove_bad($bad_lines) {
 		$file = fopen($this->file, 'r+b');
 		flock($file, LOCK_EX);
 		$data = $this->file($file);
 		ftruncate($file, 0);
 		foreach ($data as $line) {
-			if (!in_array($line, $filtered['bad']) && !in_array($line, $filtered['expired'])) {
+			if (!in_array($line, $bad_lines)) {
 				fwrite($file, $line."\r\n");
 			}
 		}
@@ -635,8 +636,7 @@ class mysql extends data_system {
 			}
 		}
 	}
-	protected function remove_bad($filtered) {
-		$bad_lines = array_merge($filtered['bad'], $filtered['expired']);
+	protected function remove_bad($bad_lines) {
 		foreach ($bad_lines as $line) {
 			$lines[] = 'data = \''.$this->clean($line).'\'';
 		}
@@ -746,8 +746,7 @@ class mysql_adv extends data_system {
 		}
 		$this->connection->multi_query(implode(' ', $hosts));
 	}
-	protected function remove_bad($filtered) {
-		$bad_lines = array_merge($filtered['bad'], $filtered['expired']);
+	protected function remove_bad($bad_lines) {
 		foreach ($bad_lines as $line) {
 			$lines[] = 'data = \''.$this->clean($line).'\'';
 		}
@@ -1106,14 +1105,7 @@ class update {
 		if ($port_begin = strpos($domain_url, ':')) {
 			$domain_url = substr($domain_url, 0, $port_begin);
 		}
-		$domain_parts = explode('.', $domain_url);
-		$domain_global_parts = explode('.', $this->domain_without_port);
-		if ($domain_parts[count($domain_parts) - 1] == $domain_global_parts[count($domain_global_parts) - 1] && $domain_parts[count($domain_parts) - 2] == $domain_global_parts[count($domain_global_parts) - 2]) {
-			return true;
-		}
-		else {
-			return false;
-		}
+		return ((strtolower($domain_url) == $this->domain_without_port) ? true : false);
 	}
 	private function port_obtain() {
 		if ($port_begin = strpos($this->domain, ':')) {
