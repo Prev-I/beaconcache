@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.5.3.1';
+	const CACHE_VERSION = '0.5.3.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -182,7 +182,7 @@ class settings {
 		'CANN'=>array('Cannon',false),
 		'CHTC'=>array('Cheater Cache',false),
 		'COCO'=>array('CocoGnut','http://www.alpha-programming.co.uk/software/cocognut/'),
-		'DNET'=>array('http://www.deepnetexplorer.com/',false),
+		'DNET'=>array('Deepnet Explorer','http://www.deepnetexplorer.com/'),
 		'Dianlei'=>array('Dianlei','http://www.dianlei.com/'),
 		'dianlei'=>array('Dianlei','http://www.dianlei.com/'),
 		'FLOX'=>array('Flox','http://sourceforge.net/projects/flox/'),

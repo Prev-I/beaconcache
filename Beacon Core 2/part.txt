@@ -11,7 +11,7 @@
 		'CANN'=>array('Cannon',false),
 		'CHTC'=>array('Cheater Cache',false),
 		'COCO'=>array('CocoGnut','http://www.alpha-programming.co.uk/software/cocognut/'),
-		'DNET'=>array('http://www.deepnetexplorer.com/',false),
+		'DNET'=>array('Deepnet Explorer','http://www.deepnetexplorer.com/'),
 		'Dianlei'=>array('Dianlei','http://www.dianlei.com/'),
 		'dianlei'=>array('Dianlei','http://www.dianlei.com/'),
 		'FLOX'=>array('Flox','http://sourceforge.net/projects/flox/'),
