@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.5.2.1';
+	const CACHE_VERSION = '0.5.2.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -2132,7 +2132,7 @@ class web_front {
 				<td class="cell1" id="green">Submission Passed</td>
 			</tr>
 <?php
-			$this->check_url(&$track, $url_to_add);
+			$this->check_url($track, $url_to_add);
 		}
 	}
 	private function check_url(&$track, $url_to_check) {
@@ -2498,7 +2498,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 								Add a <?php echo($html_safe_network); ?> URL:
 							</td>
 							<td class="cell2">
-								<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url'].'?display='.urlencode($html_safe_network)); ?>">
+								<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url'].'?display='.$this->query_safe($this->runtime->externals['display'])); ?>">
 									<input name="cache_submit" type="text" />
 									<input type="submit" value="Add" />
 								</form>
