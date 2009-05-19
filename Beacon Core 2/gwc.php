@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.5.2.2';
+	const CACHE_VERSION = '0.5.2.3';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -387,10 +387,13 @@ abstract class data_system {
 		(($this->runtime->runtime->gwc_variables['info'] || $this->runtime->runtime->gwc_variables['support'] || $this->runtime->runtime->gwc_variables['statfile']) ? '1' : '0'));
 	}
 	protected function filter_bad($data) {
+		$hosts = array();
 		$filtered = array(
 			'good'=>array(),
+			'good_host'=>array(),
 			'bad'=>array(),
 			'expired'=>array(),
+			'duplicate_chunk'=>array(),
 			'duplicate'=>array()
 		);
 		if (!empty($data)) {
@@ -400,6 +403,7 @@ abstract class data_system {
 			foreach ($data as $line) {
 				$host = $timestamp = '';
 				list($host, $timestamp) = explode('|', $line);
+				$hosts[] = $host;
 				if (strlen($host) === 0 || strlen($timestamp) === 0) {
 					$filtered['bad'][] = $line;
 				}
@@ -408,12 +412,22 @@ abstract class data_system {
 				}
 				else {
 					$filtered['good'][] = $line;
+					$filtered['good_host'][] = $host;
 				}
 			}
 		}
 		if (!empty($filtered['good'])) {
 			$filtered['good'] = array_unique($filtered['good'], SORT_STRING);
-			$filtered['duplicate'] = array_diff($data, $filtered['good']);
+			$filtered['good_host'] = array_unique($filtered['good_host'], SORT_STRING);
+			$filtered['duplicate_chunk'] = array_diff($hosts, $filtered['good_host']);
+		}
+		if (!empty($filtered['duplicate_chunk'])) {
+			foreach ($filtered['good'] as $good_host) {
+				list($host_found) = explode('|', $good_host);
+				if (in_array($host_found, $filtered['duplicate_chunk'])) {
+					$filtered['duplicate'][] = $good_host;
+				}
+			}
 		}
 		if (!empty($filtered['expired']) && (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS))) {
 			$this->add_retry($filtered['expired']);
