@@ -390,11 +390,8 @@ abstract class data_system {
 		$hosts = array();
 		$filtered = array(
 			'good'=>array(),
-			'good_host'=>array(),
 			'bad'=>array(),
 			'expired'=>array(),
-			'duplicate_chunk'=>array(),
-			'duplicate'=>array()
 		);
 		if (!empty($data)) {
 			while (count($data) > $this->maximum) {
@@ -403,37 +400,26 @@ abstract class data_system {
 			foreach ($data as $line) {
 				$host = $timestamp = '';
 				list($host, $timestamp) = explode('|', $line);
-				$hosts[] = $host;
-				if (strlen($host) === 0 || strlen($timestamp) === 0) {
+				if (strlen($host) === 0 || strlen($timestamp) === 0 || in_array($host, $hosts)) {
 					$filtered['bad'][] = $line;
 				}
 				elseif ((time() - (int)$timestamp) >= ($this->expire * 3600)) {
-					$filtered['expired'][] = $host;
+					$filtered['expired'][] = $line;
 				}
 				else {
 					$filtered['good'][] = $line;
-					$filtered['good_host'][] = $host;
 				}
+				$hosts[] = $host;
 			}
 		}
 		if (!empty($filtered['good'])) {
 			$filtered['good'] = array_unique($filtered['good'], SORT_STRING);
-			$filtered['good_host'] = array_unique($filtered['good_host'], SORT_STRING);
-			$filtered['duplicate_chunk'] = array_diff($hosts, $filtered['good_host']);
 		}
-		if (!empty($filtered['duplicate_chunk'])) {
-			foreach ($filtered['good'] as $good_host) {
-				list($host_found) = explode('|', $good_host);
-				if (in_array($host_found, $filtered['duplicate_chunk'])) {
-					$filtered['duplicate'][] = $good_host;
-				}
-			}
+		if (!empty($filtered['bad']) || !empty($filtered['expired'])) {
+			$this->remove_bad($filtered);
 		}
 		if (!empty($filtered['expired']) && (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS))) {
-			$this->add_retry($filtered['expired']);
-		}
-		if (!empty($filtered['bad']) || !empty($filtered['expired']) || !empty($filtered['duplicate'])) {
-			$this->remove_bad($filtered);
+			$this->add_retry(array_unique($filtered['expired'], SORT_STRING));
 		}
 		return $filtered['good'];
 	}
@@ -522,16 +508,8 @@ class files extends data_system {
 		$data = $this->file($file);
 		ftruncate($file, 0);
 		foreach ($data as $line) {
-			if (!in_array($line, $filtered['bad']) && !in_array($line, $filtered['expired']) && !in_array($line, $filtered['duplicate'])) {
+			if (!in_array($line, $filtered['bad']) && !in_array($line, $filtered['expired'])) {
 				fwrite($file, $line."\r\n");
-			}
-			elseif (in_array($line, $filtered['expired'])) {
-				foreach ($filtered['expired'] as $key=>$expired) {
-					if ($expired == $line) {
-						unset($filtered['expired'][$key]);
-						break;
-					}
-				}
 			}
 		}
 		flock($file, LOCK_UN);
@@ -658,7 +636,7 @@ class mysql extends data_system {
 		}
 	}
 	protected function remove_bad($filtered) {
-		$bad_lines = array_merge($filtered['bad'], $filtered['expired'], $filtered['duplicate']);
+		$bad_lines = array_merge($filtered['bad'], $filtered['expired']);
 		foreach ($bad_lines as $line) {
 			$lines[] = 'data = \''.$this->clean($line).'\'';
 		}
@@ -769,7 +747,7 @@ class mysql_adv extends data_system {
 		$this->connection->multi_query(implode(' ', $hosts));
 	}
 	protected function remove_bad($filtered) {
-		$bad_lines = array_merge($filtered['bad'], $filtered['expired'], $filtered['duplicate']);
+		$bad_lines = array_merge($filtered['bad'], $filtered['expired']);
 		foreach ($bad_lines as $line) {
 			$lines[] = 'data = \''.$this->clean($line).'\'';
 		}
