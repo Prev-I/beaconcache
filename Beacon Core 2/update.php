@@ -176,6 +176,7 @@ class updater {
 			$this->errors[] = 'Update site is unreachable (beacon.grantgalitz.com).';
 		}
 		if (isset($this->part)) {
+			$this->check('gwc.php');
 			$this->write('gwc.php' , $this->format_settings().$this->part);
 		}
 		else {
