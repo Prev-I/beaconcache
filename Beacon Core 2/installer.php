@@ -312,7 +312,7 @@ class installer {
 			$_POST,
 			installer::VERSION
 		);
-		$this->write('keep_for_updates.php', "<?php \$serialized = \"\n".htmlspecialchars(serialize($serialized_data))."\n\"; ?>");
+		$this->write('keep_for_updates.php', "<?php \$serialized = \"".htmlspecialchars(serialize($serialized_data))."\"; ?>");
 	}
 	public function bool_cleanse($value) {
 		$value = ($value === '') ? 'false' : 'true';
