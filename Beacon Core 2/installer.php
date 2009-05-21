@@ -260,7 +260,11 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'gnutella1'=>'gnutella',
 			'g1'=>'gnutella',
 			'g2'=>'gnutella2'
-		), 'Alternate names for the accepted networks: ')
+		), 'Alternate names for the accepted networks: '),
+		'BANNED_PONGS' => array(array(	//Ban the pong responses of specific caches.
+			'FTWebCache/3.0',
+			'bootdesu 0.2 :P'
+		), 'Block which cache names from this cache?: ')
 	);
 class installer {
 	private $dba_ops;
@@ -571,7 +575,7 @@ class installer {
 	'public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>Network)'."\n\t".
 		$this->settings_prep_double('NET_SPEC1').
 	');'."\n\t".
-	'public $BAN_GDNA_CLONES = array(	//Which vendor codes to block on GDNA clone-catch...'."\n\t".
+	'public $BAN_GDNA_CLONES = array(	//Which vendor codes to block on GDNA clone-catch?'."\n\t".
 		$this->settings_prep_single('BAN_GDNA_CLONES').
 	');'."\n\t".
 	'public $IP_EXCEPTION = array(			//Which networks shall submitted IP addresses be ignored and replaced by server-detected IP addresses?'."\n\t".
@@ -579,6 +583,9 @@ class installer {
 	');'."\n\t".
 	'public $NETWORKS_ALT = array(			//Alternate names for the implemented networks.(Alternate Network=>Network)'."\n\t".
 		$this->settings_prep_double('NETWORKS_ALT').
+	');'."\n\t".
+	'public $BANNED_PONGS = array(		//Ban the pong responses of specific caches.'."\n\t".
+		$this->settings_prep_single('BANNED_PONGS').
 	');'."\n";
 ?>
 		</table>
@@ -589,7 +596,7 @@ class installer {
 					$file = fopen('gwc.php', 'w');
 					fclose($file);
 				}
-				$data = '<?php'."\n".'class settings {'."\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\n\t"."const CACHE_VERSION = '0.5.3.2';"."\n\t"."const CACHE_VENDOR = 'BCII';"."\n\t".'/////////////////////////////////////////////BEGIN Settings'."\n\t";
+				$data = '<?php'."\n".'class settings {'."\n\t"."const CACHE_NAME = 'Beacon Cache II';"."\n\t"."const CACHE_VERSION = '0.5.4';"."\n\t"."const CACHE_VENDOR = 'BCII';"."\n\t".'/////////////////////////////////////////////BEGIN Settings'."\n\t";
 				$data .= $final_data;
 				$data .= file_get_contents('part.txt');
 				$file = fopen('gwc.php', 'r+b');

@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.5.3.2';
+	const CACHE_VERSION = '0.5.4';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -168,6 +168,10 @@ class settings {
 		'gnutella1'=>'gnutella',
 		'g1'=>'gnutella',
 		'g2'=>'gnutella2'
+	);
+	public $BANNED_PONGS = array(		//Ban the pong responses of specific caches.
+		'FTWebCache/3.0',
+		'bootdesu 0.2 :P'
 	);
 	public $VENDOR_CODE_MATCHINGS = array(	//Vendor code conversions for matching to client names and URLs.
 		//URLs are optional to add ino the conversions, just replace with a false statement before doing.
@@ -1130,6 +1134,17 @@ class update {
 			 $this->domain_without_port = $this->domain;
 		}
 	}
+	private function compare_pong($pong) {
+		if (!empty($this->info->settings->BANNED_PONGS) && strlen($pong)) {
+			foreach ($this->info->settings->BANNED_PONGS as $bad_pong) {
+				if (strtolower($bad_pong) == strtolower(substr($pong, 0, strlen($bad_pong))) && strlen($bad_pong) >= 1) {
+					$this->warnings[0] = 'Banned PONG response found.';
+					break;
+				}
+			}
+		}
+		return $pong;
+	}
 	private function test_prechecks() {
 		if (!isset($this->warnings[0])) {
 			if (!empty($this->info->settings->BANNED_URLS)) {
@@ -1173,7 +1188,7 @@ class update {
 			}
 		}
 	}
-	public function test_gwc($url, $network) {
+	private function test_gwc($url, $network) {
 		if ($this->info->env_variables['url'] != $url && $this->info->env_variables['url'] != $this->info->convert_out_of_set_chars($url)) {
 			$this->domain_compute($url);
 			$this->port_obtain();
@@ -1227,7 +1242,7 @@ class update {
 										}
 									}
 									$pong_found = true;
-									$this->info->pong = $this->info->strip_chars(substr($line, 5));
+									$this->info->pong = $this->compare_pong($this->info->strip_chars(substr($line, 5)));
 									$this->info->v1_cache = true;
 								}
 								elseif (stripos($line, 'i|pong|') !== false) {
@@ -1237,7 +1252,7 @@ class update {
 										$this->info->pong = substr($this->info->pong, 0, $end_ping);
 									}
 									if (isset($this->info->pong)) {
-										$this->info->pong = $this->info->strip_chars($this->info->pong);
+										$this->info->pong = $this->compare_pong($this->info->strip_chars($this->info->pong));
 									}
 									$this->info->v2_cache = true;
 								}
@@ -2100,20 +2115,18 @@ class web_front {
 		$update_url = new update($this->runtime, 'url');
 		if (isset($update_url->warnings[0])) {
 ?>
-			<tr>
-				<td class="table_top_cell" id="red">
-					Submission Failed
-				</td>
+			<tr class="table_top_cell">
+				<td class="red">Submission Failed</td>
 			</tr>
 			<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
-				<td class="cell1" id="yellow">Error Message: <?php echo($update_url->warnings[0]); ?></td>
+				<td>Error Message: <span class="yellow"><?php echo($update_url->warnings[0]); ?></span></td>
 			</tr>
 <?php	
 		}
 		else {
 ?>
 			<tr class="table_top_cell">
-				<td class="cell1" id="green">Submission Passed</td>
+				<td class="green">Submission Passed</td>
 			</tr>
 <?php
 			$this->check_url($track, $url_to_add);
@@ -2177,26 +2190,26 @@ class web_front {
 			</tr>
 			<tr>
 				<td>
-					<table class="sub_table">
+					<table id="cell_debug" class="sub_table">
 						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
 							<td class="cell_debug_head">V1 On Query:</td>
-							<td class="cell3"><?php echo(((bool)$v1_support) ? 'true' : 'false'); ?></td>
+							<td><?php echo(((bool)$v1_support) ? 'true' : 'false'); ?></td>
 						</tr>
 						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
 							<td class="cell_debug_head">V2 On Query:</td>
-							<td class="cell3"><?php echo(((bool)$v2_support) ? 'true' : 'false'); ?></td>
+							<td><?php echo(((bool)$v2_support) ? 'true' : 'false'); ?></td>
 						</tr>
 						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
 							<td class="cell_debug_head">Host Count:</td>
-							<td class="cell3"><?php echo((string)$host_count); ?></td>
+							<td><?php echo((string)$host_count); ?></td>
 						</tr>
 						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
 							<td class="cell_debug_head">URL Count:</td>
-							<td class="cell3"><?php echo((string)$url_count); ?></td>
+							<td><?php echo((string)$url_count); ?></td>
 						</tr>
 						<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
 							<td class="cell_debug_head">Final Grade:</td>
-							<td class="cell3" id="<?php echo((string)($grade >= 70) ? (($grade >= 80) ? 'green' : 'yellow') : 'red'); ?>"><?php echo($grade); ?></td>
+							<td class="<?php echo((string)($grade >= 70) ? (($grade >= 80) ? 'green' : 'yellow') : 'red'); ?>"><?php echo($grade); ?></td>
 						</tr>
 					</table>
 				</td>
@@ -2302,6 +2315,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
 		<title><?php echo(htmlentities(settings::CACHE_NAME.' '.settings::CACHE_VERSION)); ?></title>
 		<style type="text/css">
+			<!--
 			body {
 				background-color: #FFFFFF;
 			}
@@ -2351,6 +2365,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			}
 			.table_cell:hover, .table_cell2:hover {
 				background-color: #EDEDFF;
+			}
+			.table_cell:hover td, .table_cell2:hover td {
+				color: #4A0000;
+			}
+			.table_cell td:hover, .table_cell2 td:hover {
+				color: #990000;
 			}
 			.cell1 {
 				padding-left: 5px;
@@ -2416,22 +2436,32 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				margin-top: 40px;
 			}
 			.cell_debug_head {
-				width: 100px;
+				width: 150px;
 				padding-left: 5px;
 				padding-right: 15px;
 			}
-			#green {
+			#cell_debug tr td {
+				text-decoration: none;
+			}
+			#cell_debug tr:hover td {
+				text-decoration: underline;
+			}
+			#cell_debug tr td + td {
+				padding-right: 20px;
+			}
+			.green {
 				color: #33BB33;
 			}
-			#yellow {
+			.yellow {
 				color: #BBBB33;
 			}
-			#red {
+			.red {
 				color: #BB3333;
 			}
 			a.no_underline {
 				text-decoration: none;
 			}
+			-->
 		</style>
 	</head>
 	<body>

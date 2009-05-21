@@ -193,6 +193,9 @@ List Of The Settings:
 		- format: array (comma separated)
 			- Use this format: Alternate Network=>Network
 				- ex: 'gnutella1'=>'gnutella','g1'=>'gnutella','g'=>'gnutella2'
+	BANNED_PONGS
+		- Ban the pong responses of specific caches.
+		- format: array (comma separated)
 	VENDOR_CODE_MATCHINGS
 		- Vendor code to client name and URL matchings.
 		- format: array (comma separated)
