@@ -128,7 +128,7 @@ class updater {
 	}
 	private function check_stored() {
 		include('keep_for_updates.php');
-		$saved_data = unserialize(htmlspecialchars_decode($serialized));
+		$saved_data = unserialize(htmlspecialchars_decode($serialized, ENT_QUOTES));
 		if (count($saved_data) != 2) {
 			$this->errors[] = 'Data saved from the installer is corrupted.';
 			return;
