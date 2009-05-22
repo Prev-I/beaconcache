@@ -141,7 +141,7 @@ class updater {
 		$contents = '';
 		$installer_for_me = false;
 		if ($socket = @fsockopen('beacon.grantgalitz.com', 80, $errno, $errstr, 10)) {
-			$writing = "GET /update.php HTTP/1.0\r\n";
+			$writing = "GET /latest_upd.txt HTTP/1.0\r\n";
 			$writing .= "Host: beacon.grantgalitz.com\r\n";
 			$writing .= "User-Agent: Beacon Cache II Updater\r\n";
 			$writing .= "Connection: Close\r\n\r\n";
@@ -153,6 +153,9 @@ class updater {
 					continue;
 				}
 				elseif (strpos($line, '#!#') === 0) {
+					if (isset($this->new_version)) {
+						continue;
+					}
 					$this->new_version = substr(trim($line), 3);
 					if ($this->VERSION == $this->new_version) {
 						$this->errors[] = 'Already up-to-date (New: '.$this->new_version.' / Old: '.$this->VERSION.')';
@@ -160,7 +163,10 @@ class updater {
 				}
 				elseif (isset($this->new_version)) {
 					if (strpos($line, '#?#') === 0) {
-						if ($this->VERSION == substr(trim($line), 3)) {
+						if ($installer_for_me) {
+							continue;
+						}
+						elseif ($this->VERSION == substr(trim($line), 3)) {
 							$installer_for_me = true;
 						}
 					}
@@ -177,7 +183,7 @@ class updater {
 		else {
 			$this->errors[] = 'Update site is unreachable (beacon.grantgalitz.com).';
 		}
-		if (isset($this->part)) {
+		if (isset($this->part) && empty($this->errors)) {
 			$this->check('gwc.php');
 			$this->write('gwc.php' , $this->format_settings().$this->part);
 		}
