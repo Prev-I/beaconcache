@@ -33,7 +33,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				color: #FF8888;
 			}
 			div.updating {
-				margin-top: 15px;
+				margin-top: 25px;
 				border-style: solid;
 				border-width: 1px;
 				color: rgb(100, 100, 100);
