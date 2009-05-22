@@ -47,7 +47,8 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			div div {
 				text-align: center;
 				font-size: x-large;
-				color: rgb(255, 220, 100);
+				color: rgb(130, 130, 130);
+				text-decoration: underline;
 				margin-bottom: 10px;
 			}
 			div span {
@@ -187,7 +188,7 @@ class updater {
 			$this->check('gwc.php');
 			$this->write('gwc.php' , $this->format_settings().$this->part);
 		}
-		else {
+		elseif (!isset($this->part)) {
 			$this->errors[] = 'Update process error.';
 			$this->errors[] = '<pre>'.$contents.'</pre>';
 		}
