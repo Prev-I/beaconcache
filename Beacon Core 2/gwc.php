@@ -11,6 +11,7 @@ class settings {
 	const DBA_USERNAME = '';			//SQL server username.
 	const DBA_PASSWORD = '';			//SQL server password.
 	const DBA_NAME = 'beacon';			//SQL server database for Beacon.
+	const STATS_CLIENT_FLUSH = 5;		//Multiple of STATS_THROTTLE for which to clear the clients table.
 //////END SQL Settings
 	const CACHE_ADDRESS = '';			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).
 	const HOSTS_IN = 30;				//How many hosts to store.
@@ -615,7 +616,7 @@ class mysql extends data_system {
 					$count[0] = (int)$row_returned[0];
 				}
 				if (!empty($count)) {
-					if ($count[0] > (settings::STATS_THROTTLE * 5)) {
+					if ($count[0] > (settings::STATS_THROTTLE * ((int)settings::STATS_CLIENT_FLUSH))) {
 						$this->query('DELETE FROM '.$this->clean($this->name).';');
 					}
 				}
@@ -717,7 +718,7 @@ class mysql_adv extends data_system {
 					$count[] = $row[0];
 				}
 				if (isset($count)) {
-					if ($count[0] > (settings::STATS_THROTTLE * 5)) {
+					if ($count[0] > (settings::STATS_THROTTLE * ((int)settings::STATS_CLIENT_FLUSH))) {
 						$this->connection->query('DELETE FROM '.$this->clean($this->name).';');
 					}
 				}
