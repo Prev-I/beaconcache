@@ -564,8 +564,7 @@ class mysql extends data_system {
 		}
 	}
 	protected function clean($data) {
-		$data = mysql_real_escape_string($data);
-		return $data;
+		return mysql_real_escape_string($data);
 	}
 	protected function query($query) {
 		$link = mysql_query($query, $this->connection);
