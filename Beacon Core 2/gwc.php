@@ -153,7 +153,8 @@ class settings {
 		'KHTML'
 	);
 	public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>Network)
-		'MUTE'=>'mute'					//In order for mute support to be enabled, mute needs to be added to the $NETWORKS array and BLOCK_NO_USER_AGENT edited to false (to allow updates).
+		'MUTE'=>'mute',					//In order for mute support to be enabled, mute needs to be added to the $NETWORKS array and BLOCK_NO_USER_AGENT edited to false (to allow updates).
+		'mute'=>'mute'
 	);
 	public $BAN_GDNA_CLONES = array(	//Which vendor codes to block on GDNA clone-catch...
 		'BEAR',
