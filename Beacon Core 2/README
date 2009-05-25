@@ -63,6 +63,9 @@ List Of The Settings:
 	DBA_NAME
 		- SQL server database for Beacon.
 		- format: text
+	STATS_CLIENT_FLUSH
+		- Multiple of STATS_THROTTLE for which to clear the clients table.
+		- format: integer (number)
 	CACHE_ADDRESS
 		- If included, this address will be enforced.
 		- Makes sure that there are entries to the GWC through one address.

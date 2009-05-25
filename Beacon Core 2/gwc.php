@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.5.4';
+	const CACHE_VERSION = '0.5.5';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -611,12 +611,12 @@ class mysql extends data_system {
 		elseif ($this->runtime->ID == 'stats_client') {
 			$link = $this->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).' ORDER BY id;');
 			if ($link !== false) {
-				$count = array();
+				$count = 0;
 				if ($row_returned = mysql_fetch_row($link)) {
-					$count[0] = (int)$row_returned[0];
+					$count = (int)$row_returned[0];
 				}
-				if (!empty($count)) {
-					if ($count[0] > (settings::STATS_THROTTLE * ((int)settings::STATS_CLIENT_FLUSH))) {
+				if ($count > 0) {
+					if ($count > (settings::STATS_THROTTLE * ((int)settings::STATS_CLIENT_FLUSH))) {
 						$this->query('DELETE FROM '.$this->clean($this->name).';');
 					}
 				}
@@ -667,105 +667,86 @@ class mysql_adv extends data_system {
 	protected function clean($data) {
 		return $this->connection->real_escape_string($data);
 	}
-	protected function generate_table() {
-		echo('ERROR: '.$this->connection->error."<br />\r\n");
-		$this->connection->query('CREATE TABLE '.$this->clean($this->name).
-		' ( id INT NOT NULL AUTO_INCREMENT,
-		PRIMARY KEY( id ),
-		data TEXT( 500 ) );');
-		if ($this->connection->error) {
-			echo('ERROR: Failed to create table: '.$this->name."<br />\r\nERROR: ".$this->connection->error."<br />\r\n");
-		}
-	}
-	protected function grab() {
-		$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
-		if ($this->connection->error) {
-			$this->generate_table();
-		}
-		else {
-			while($row = $result->fetch_row()) {
-				$contents[] = $row[0];
+	protected function query($query) {
+		$result = $this->connection->query($query);
+		if ($this->connection->error !== '') {
+			if ($this->generate_table() === '') {
+				$result = $this->connection->query($query);
+			}
+			else {
+				echo('ERROR: '.$this->connection->error."<br />\r\n");
 			}
 		}
-		return ((is_array($contents)) ? array_map('trim', $contents) : array());
+		return $result;
+	}
+	protected function generate_table() {
+		$this->connection->query('CREATE TABLE '.$this->clean($this->name).' ( id INT NOT NULL AUTO_INCREMENT, PRIMARY KEY( id ), data TEXT( 500 ) );');
+		return $this->connection->error;
+	}
+	protected function grab() {
+		$result = $this->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
+		$contents = array();
+		while ($row_returned = $result->fetch_row()) {
+			$contents[] = $row_returned[0];
+		}
+		return ((!empty($contents)) ? array_map('trim', $contents) : $contents);
 	}
 	protected function update_stats() {
 		if ($this->runtime->ID == 'stats_total_requests' || $this->runtime->ID == 'stats_total_updates') {
-			$result = $this->connection->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
-			if ($this->connection->error) {
-				$this->generate_table();
-			}
-			else {
-				while($row = $result->fetch_row()) {
-					$data[] = $row[0];
-				}
+			$result = $this->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
+			$data = array();
+			while ($row_returned = $result->fetch_row()) {
+				$data[] = $row_returned[0];
 			}
 			if (empty($data)) {
-				$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \'1\' );');
-				$data[0] = 1;
+				$this->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \'1\' );');
 			}
 			else {
-				$this->connection->query('UPDATE '.$this->clean($this->name).' SET data = \''.($data[0] + 1).'\';');
+				$this->query('UPDATE '.$this->clean($this->name).' SET data = \''.($data[0] + 1).'\';');
 			}
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
-			$result = $this->connection->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).' ORDER BY id;');
-			if ($this->connection->error) {
-				$this->generate_table();
+			$result = $this->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).' ORDER BY id;');
+			$count = 0;
+			if ($row_returned = $result->fetch_row()) {
+				$count = (int)$row_returned[0];
 			}
-			else {
-				while ($row = $result->fetch_row()) {
-					$count[] = $row[0];
-				}
-				if (isset($count)) {
-					if ($count[0] > (settings::STATS_THROTTLE * ((int)settings::STATS_CLIENT_FLUSH))) {
-						$this->connection->query('DELETE FROM '.$this->clean($this->name).';');
-					}
+			if ($count > 0) {
+				if ($count > (settings::STATS_THROTTLE * ((int)settings::STATS_CLIENT_FLUSH))) {
+					$this->query('TRUNCATE TABLE '.$this->clean($this->name).';');
 				}
 			}
-			$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_client_stats()).'\' );');
+			$this->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_client_stats()).'\' );');
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
-			$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE data < '.(time() - 3600).';');
-			if (!$this->refresh) {	$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( '."'".time()."'".' )'.';');	}
+			$this->query('DELETE FROM '.$this->clean($this->name).' WHERE data < '.(time() - 3600).';');
+			if (!$this->refresh) {	$this->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.time().'\' );');	}
 		}
 	}
 	protected function add_retry($retries) {
-		$hosts = array();
 		foreach ($retries as $host) {
-			$hosts[] = 'INSERT INTO retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( \''.$this->compile_retries($host).'\' )'.';';
+			$this->query('INSERT INTO retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( \''.$this->compile_retries($host).'\' );');
 		}
-		$this->connection->multi_query(implode(' ', $hosts));
 	}
 	protected function remove_bad($bad_lines) {
+		$lines = array();
 		foreach ($bad_lines as $line) {
 			$lines[] = 'data = \''.$this->clean($line).'\'';
 		}
 		$clear_string = implode(' OR ', $lines);
-		$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE '.$clear_string.';', $this->connection);
-		if ($this->connection->error) {
-			$this->generate_table();
-		}
+		$this->query('DELETE FROM '.$this->clean($this->name).' WHERE '.$clear_string.';');
 	}
 	protected function add() {
-		$this->connection->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_saves()).'\' );');
-		if ($this->connection->error) {
-			$this->generate_table();
-		}
+		$this->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_saves()).'\' );');
 	}
 	protected function url_retry() {
-		$result = $this->connection->query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;');
-		if ($this->connection->error) {
-			$this->generate_table();
-		}
-		else {
-			if ($row = $result->fetch_row()) {
-				$this->contents[0] = $row[0];
-				$id = $row[1];
-			}
+		$result = $this->query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;');
+		if ($row_returned = $result->fetch_row()) {
+			$this->contents[0] = $row_returned[0];
+			$id = $row_returned[1];
 		}
 		if (isset($id)) {
-			$this->connection->query('DELETE FROM '.$this->clean($this->name).' WHERE id = \''.$this->clean($id).'\';');
+			$this->query('DELETE FROM '.$this->clean($this->name).' WHERE id = \''.$this->clean($id).'\';');
 		}
 	}
 	function __destruct() {
@@ -781,9 +762,9 @@ class data_manage {
 		$this->ID = $ID;
 		$this->flow = $flow;
 		$this->runtime = $runtime;
-		data_manage::decide();
+		$this->decide();
 	}
-	public function decide() {
+	private function decide() {
 		switch (strtolower(settings::STORAGE)) {
 			case 'mysql':
 				$this->data = new mysql($this);
@@ -919,6 +900,8 @@ class update {
 	private $domain_parts;
 	private $unsafe_folder;
 	private $domain_without_port;
+	private $ip_v1_found_in_cache;
+	private $ip_v2_found_in_cache;
 	function __construct($info, $type) {
 		$this->info = $info;
 		$this->success = false;
@@ -943,10 +926,10 @@ class update {
 				$this->url_retry();
 		}
 		if (isset($this->warnings[0])) {
-			update::logging();
+			$this->logging();
 		}
 	}
-	public function save($type) {
+	private function save($type) {
 		switch ($type) {
 			case 'ip':
 				$this->ip_upline = new data_manage($this->info, 'up', $type);
@@ -956,7 +939,7 @@ class update {
 				$this->url_upline = new data_manage($this->info, 'up', $type);
 		}
 	}
-	public function logging() {
+	private function logging() {
 		if (settings::LOG_UPDATE_WARNINGS) {
 			$this->info->no_net = true;
 			$this->info->gwc_variables['WARNING'] = $this->warnings[0];
@@ -964,7 +947,7 @@ class update {
 			$this->info->no_net = false;
 		}
 	}
-	public function url_retry() {
+	private function url_retry() {
 		if (settings::RETRY_URLS) {
 			$grab = new data_manage($this->info, 'down', 'retry');
 			if (isset($grab->data->contents)) {
@@ -980,7 +963,7 @@ class update {
 			}
 		}
 	}
-	public function ip_validate() {
+	private function ip_validate() {
 		if (strlen($this->info->gwc_variables['ip']) > 8) {
 			list($ipv4_no_port, $port) = explode(':', $this->info->gwc_variables['ip']);
 			if (!empty($this->info->settings->IP_EXCEPTION)) {
@@ -1035,7 +1018,7 @@ class update {
 			($this->success) ? $this->save('ip') : $this->success = true;
 		}
 	}
-	public function url_validate() {
+	private function url_validate() {
 		if (strlen($this->info->gwc_variables['url']) > 10) {
 			if (strpos($this->info->gwc_variables['url'], 'http://') === 0) {
 				if (stripos($this->info->gwc_variables['url'], 'nyud.net') === false && stripos($this->info->gwc_variables['url'], 'nyucd.net') === false) {
@@ -1492,9 +1475,8 @@ class spec2 {
 		if ($this->runtime->gwc_variables['ping'] || $this->runtime->gwc_variables['getnetworks']) {	$this->getnetworks();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
-		if ($this->runtime->gwc_variables['get']) {	$this->hosts(); $this->urls();	}
-		else {	if ($this->runtime->gwc_variables['hostfile']) {	$this->hosts();	}
-		if ($this->runtime->gwc_variables['urlfile']) {	$this->urls();	}	}
+		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
+		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 		if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
 		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
@@ -1644,8 +1626,10 @@ class spec2 {
 				echo('I|blocks-no-useragent|'.((settings::BLOCK_NO_USER_AGENT) ? '1' : '0')."\r\n");
 				echo('I|url-adds|'.((settings::WEBFRONT_URL_ADDS) ? '1' : '0')."\r\n");
 				echo('I|stats-enabled|'.((settings::ENABLE_HIT_STATS) ? '1' : '0')."\r\n");
+				echo('I|client-stats-enabled|'.((settings::ENABLE_CLIENT_STATS) ? '1|throttle|'.settings::STATS_THROTTLE.'|flush-multiple|'.settings::STATS_CLIENT_FLUSH : '0')."\r\n");
 				echo('I|gwc-advertise|'.((settings::UPDATE_SELF_TO_REMOTE) ? '1' : '0')."\r\n");
 				echo('I|fsockopen|'.((settings::FSOCKOPEN) ? '1' : '0')."\r\n");
+				echo('I|crude-gwc-grading|'.((settings::CHECKS_ALLOWED) ? '1' : '0')."\r\n");
 				break;
 		}
 	}
@@ -1710,7 +1694,7 @@ class gwc {
 			$url_decode_array = array(
 				'%21'=>'!',
 				'%2A'=>'*',
-				'%27'=>"'",
+				'%27'=>'\'',
 				'%28'=>'(',
 				'%29'=>')',
 				'%3B'=>';',
@@ -1922,7 +1906,7 @@ class gwc {
 		}
 		else {	(settings::WEB_FRONT) ? $this->web_front() : die('This is '.settings::CACHE_NAME.' '.settings::CACHE_VERSION);	}
 	}
-	public function headers() {
+	private function headers() {
 		header('Content-Type: text/plain');
 		header('X-Remote-IP: '.$this->env_variables['give_rem_ip']);
 		header('X-GWC-URL: http://'.$this->env_variables['url']);

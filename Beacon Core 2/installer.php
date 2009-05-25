@@ -103,6 +103,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'DBA_USERNAME' => '',			//SQL server username.
 		'DBA_PASSWORD' => '',			//SQL server password.
 		'DBA_NAME' => 'beacon',				//SQL server database for Beacon.
+		'STATS_CLIENT_FLUSH' => 5		//Multiple of STATS_THROTTLE for which to clear the clients table.
 //////END SQL Settings
 	);
 	$reg_ops = array(
@@ -273,7 +274,7 @@ class installer {
 	private $reg_ops;
 	private $color_track;
 	private $data;
-	const VERSION = '0.5.4';
+	const VERSION = '0.5.5';
 	function __construct($dba_ops, $reg_ops) {
 		$this->reg_ops = $reg_ops;
 		$this->dba_ops = $dba_ops;
@@ -346,9 +347,9 @@ class installer {
 					</td>
 					<td class="cell3">
 						<select name="STORAGE">
-							<option value="flat">flat-file (stable)</option>
-							<option value="mysql">mysql (stable)</option>
-							<option value="mysqli">mysqli (stable)</option>
+							<option value="flat" selected="selected">flat-file</option>
+							<option value="mysql">mysql</option>
+							<option value="mysqli">mysqli</option>
 						</select>
 					</td>
 				</tr>
@@ -399,6 +400,10 @@ class installer {
 					<td class="cell1">Database Name:</td>
 					<td class="cell3"><input type="text" name="DBA_NAME" value="<?php echo($this->dba_ops['DBA_NAME']); ?>" /></td>
 				</tr>
+				<tr class="table_cell<?php echo((!$this->color_track) ? '' : '2'); $this->color_track = (!$this->color_track) ? true : false; ?>">
+					<td class="cell1">Client Stats Flush Rate:</td>
+					<td class="cell3"><input type="text" name="STATS_CLIENT_FLUSH" value="<?php echo($this->dba_ops['STATS_CLIENT_FLUSH']); ?>" /></td>
+				</tr>
 <?php
 			}
 ?>
@@ -410,6 +415,7 @@ class installer {
 			<input type="hidden" name="DBA_USERNAME" value="<?php echo($this->dba_ops['DBA_USERNAME']); ?>" />
 			<input type="hidden" name="DBA_PASSWORD" value="<?php echo($this->dba_ops['DBA_PASSWORD']); ?>" />
 			<input type="hidden" name="DBA_NAME" value="<?php echo($this->dba_ops['DBA_NAME']); ?>" />
+			<input type="hidden" name="STATS_CLIENT_FLUSH" value="<?php echo($this->dba_ops['STATS_CLIENT_FLUSH']); ?>" />
 <?php
 			}
 ?>
@@ -438,6 +444,7 @@ class installer {
 						<input type="hidden" name="DBA_USERNAME" value="<?php echo($_POST['DBA_USERNAME']); ?>" />
 						<input type="hidden" name="DBA_PASSWORD" value="<?php echo($_POST['DBA_PASSWORD']); ?>" />
 						<input type="hidden" name="DBA_NAME" value="<?php echo($_POST['DBA_NAME']); ?>" />
+						<input type="hidden" name="STATS_CLIENT_FLUSH" value="<?php echo($_POST['STATS_CLIENT_FLUSH']); ?>" />
 					</td>
 				</tr>
 <?php
@@ -570,7 +577,8 @@ class installer {
 		'const DBA_ADDRESS = \''.$_POST['DBA_ADDRESS'].'\';				//SQL server address.'."\n\t".
 		'const DBA_USERNAME = \''.$_POST['DBA_USERNAME'].'\';			//SQL server username.'."\n\t".
 		'const DBA_PASSWORD = \''.$_POST['DBA_PASSWORD'].'\';			//SQL server password.'."\n\t".
-		'const DBA_NAME = \''.$_POST['DBA_NAME'].'\';				//SQL server database for Beacon.'."\n//////END SQL Settings\n\t".
+		'const DBA_NAME = \''.$_POST['DBA_NAME'].'\';			//SQL server database for Beacon.'."\n\t".
+		'const STATS_CLIENT_FLUSH = \''.$this->int_cleanse($_POST['STATS_CLIENT_FLUSH']).'\';		//Multiple of STATS_THROTTLE for which to clear the clients table.'."\n//////END SQL Settings\n\t".
 		'const CACHE_ADDRESS = \''.$_POST['CACHE_ADDRESS'].'\';			//If included,  this address will be enforced (If not, then multiple addresses of your cache are possible).'."\n\t".
 		'const HOSTS_IN = '.$this->int_cleanse($_POST['HOSTS_IN']).';				//How many hosts to store.'."\n\t".
 		'const HOSTS_OUT = '.$this->int_cleanse($_POST['HOSTS_OUT']).';				//How many hosts to output.'."\n\t".
