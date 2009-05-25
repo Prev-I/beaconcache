@@ -187,6 +187,7 @@ class updater {
 		if (isset($this->part) && empty($this->errors)) {
 			$this->check('gwc.php');
 			$this->write('gwc.php' , $this->format_settings().$this->part);
+			unlink('keep_for_updates.php');
 		}
 		elseif (!isset($this->part)) {
 			$this->errors[] = 'Update process error.';
