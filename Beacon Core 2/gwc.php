@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.5.5';
+	const CACHE_VERSION = '0.6.0';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -445,6 +445,12 @@ abstract class data_system {
 		}
 		$this->output = $contents;
 	}
+	abstract function grab();
+	abstract function update_stats();
+	abstract function add_retry($retries);
+	abstract function remove_bad($bad_lines);
+	abstract function add();
+	abstract function url_retry();
 }
 class files extends data_system {
 	function __construct($runtime) {
@@ -549,45 +555,16 @@ class files extends data_system {
 		fclose($file);
 	}
 }
-class mysql extends data_system {
-	public $fallback;
-	private $connection;
+abstract class mysql_routine_control extends data_system {
 	function __construct($runtime) {
-		if (($this->connection = @mysql_pconnect(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD)) === false) {
-			$this->fallback = true;
-		}
-		else {
-			if (@mysql_select_db(settings::DBA_NAME, $this->connection) !== false) {
-				parent::__construct($runtime);
-			}
-			else {
-				$this->fallback = true;
-			}
-		}
-	}
-	protected function clean($data) {
-		return mysql_real_escape_string($data);
-	}
-	protected function query($query) {
-		$link = mysql_query($query, $this->connection);
-		if ($link === false) {
-			if ($this->generate_table() !== false) {
-				$link = mysql_query($query, $this->connection);
-			}
-			else {
-				echo('ERROR: '.mysql_error().'<br />'."\r\n");
-			}
-		}
-		return $link;
-	}
-	protected function generate_table() {
-		return mysql_query('CREATE TABLE '.$this->clean($this->name).' ( id INT NOT NULL AUTO_INCREMENT, PRIMARY KEY( id ), data TEXT( 500 ) );', $this->connection);
+		//Linking contructor call of lower classes with the data_system constructor:
+		parent::__construct($runtime);
 	}
 	protected function grab() {
 		$link = $this->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
 		$contents = array();
-		if ($link !== false) {
-			while($row_returned = mysql_fetch_row($link)) {
+		if (!$this->error($link)) {
+			while($row_returned = $this->mysql_fetch_row($link)) {
 				$contents[] = $row_returned[0];
 			}
 		}
@@ -597,8 +574,8 @@ class mysql extends data_system {
 		if ($this->runtime->ID == 'stats_total_requests' || $this->runtime->ID == 'stats_total_updates') {
 			$data = array();
 			$link = $this->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
-			if ($link !== false) {
-				while($row_returned = mysql_fetch_row($link)) {
+			if (!$this->error($link)) {
+				while($row_returned = $this->mysql_fetch_row($link)) {
 					$data[] = $row_returned[0];
 				}
 			}
@@ -611,9 +588,9 @@ class mysql extends data_system {
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
 			$link = $this->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).' ORDER BY id;');
-			if ($link !== false) {
+			if (!$this->error($link)) {
 				$count = 0;
-				if ($row_returned = mysql_fetch_row($link)) {
+				if ($row_returned = $this->mysql_fetch_row($link)) {
 					$count = (int)$row_returned[0];
 				}
 				if ($count > 0) {
@@ -647,8 +624,8 @@ class mysql extends data_system {
 	}
 	protected function url_retry() {
 		$link = $this->query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;');
-		if ($link !== false) {
-			if ($row_returned = mysql_fetch_row($link)) {
+		if (!$this->error($link)) {
+			if ($row_returned = $this->mysql_fetch_row($link)) {
 				$this->contents[0] = $row_returned[0];
 				$id = $row_returned[1];
 			}
@@ -657,98 +634,78 @@ class mysql extends data_system {
 			}
 		}
 	}
+	///Below are the functions not executed by class data_system, but used instead by the child mysql handler classes:
+	protected function generate_table() {
+		return $this->direct_query('CREATE TABLE '.$this->clean($this->name).' ( id INT NOT NULL AUTO_INCREMENT, PRIMARY KEY( id ), data TEXT( 500 ) );');
+	}
+	protected function query($query) {
+		$result = $this->direct_query($query);
+		if ($this->error($result)) {
+			if (!$this->error($this->generate_table())) {
+				$result = $this->direct_query($query);
+			}
+			else {
+				echo('ERROR: '.$this->obtain_error()."<br />\r\n");
+			}
+		}
+		return $result;
+	}
 }
-class mysql_adv extends data_system {
+class mysql extends mysql_routine_control {
+	public $fallback;
+	private $connection;
+	function __construct($runtime) {
+		if (($this->connection = @mysql_pconnect(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD)) === false) {
+			$this->fallback = true;
+		}
+		else {
+			if (@mysql_select_db(settings::DBA_NAME, $this->connection) !== false) {
+				parent::__construct($runtime);
+			}
+			else {
+				$this->fallback = true;
+			}
+		}
+	}
+	///Functions are public, as they are used by the class mysql_routine_control:
+	public function clean($data) {
+		return mysql_real_escape_string($data);
+	}
+	public function mysql_fetch_row($link) {
+		return mysql_fetch_row($link);
+	}
+	public function direct_query($query) {
+		return mysql_query($query, $this->connection);
+	}
+	public function error($link) {
+		return (($link === false) ? true : false);
+	}
+	public function obtain_error() {
+		return mysql_error();
+	}
+}
+class mysql_adv extends mysql_routine_control {
 	public $fallback;
 	private $connection;
 	function __construct($runtime) {
 		$this->connection = new mysqli(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD, settings::DBA_NAME);
 		($this->connection->error || !$this->connection) ? $this->fallback = true : parent::__construct($runtime);
 	}
-	protected function clean($data) {
+	///Functions are public, as they are used by the class mysql_routine_control:
+	public function clean($data) {
 		return $this->connection->real_escape_string($data);
 	}
-	protected function query($query) {
-		$result = $this->connection->query($query);
-		if ($this->connection->error !== '') {
-			if ($this->generate_table() === '') {
-				$result = $this->connection->query($query);
-			}
-			else {
-				echo('ERROR: '.$this->connection->error."<br />\r\n");
-			}
-		}
-		return $result;
+	public function mysql_fetch_row($result) {
+		return $result->fetch_row();
 	}
-	protected function generate_table() {
-		$this->connection->query('CREATE TABLE '.$this->clean($this->name).' ( id INT NOT NULL AUTO_INCREMENT, PRIMARY KEY( id ), data TEXT( 500 ) );');
+	public function direct_query($query) {
+		return $this->connection->query($query);
+	}
+	public function error($result) {
+		return (($this->connection->error === '' || $result === false) ? true : false);
+	}
+	public function obtain_error() {
 		return $this->connection->error;
-	}
-	protected function grab() {
-		$result = $this->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
-		$contents = array();
-		while ($row_returned = $result->fetch_row()) {
-			$contents[] = $row_returned[0];
-		}
-		return ((!empty($contents)) ? array_map('trim', $contents) : $contents);
-	}
-	protected function update_stats() {
-		if ($this->runtime->ID == 'stats_total_requests' || $this->runtime->ID == 'stats_total_updates') {
-			$result = $this->query('SELECT data FROM '.$this->clean($this->name).' ORDER BY id;');
-			$data = array();
-			while ($row_returned = $result->fetch_row()) {
-				$data[] = $row_returned[0];
-			}
-			if (empty($data)) {
-				$this->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \'1\' );');
-			}
-			else {
-				$this->query('UPDATE '.$this->clean($this->name).' SET data = \''.($data[0] + 1).'\';');
-			}
-		}
-		elseif ($this->runtime->ID == 'stats_client') {
-			$result = $this->query('SELECT COUNT(data) as num_clients FROM '.$this->clean($this->name).' ORDER BY id;');
-			$count = 0;
-			if ($row_returned = $result->fetch_row()) {
-				$count = (int)$row_returned[0];
-			}
-			if ($count > 0) {
-				if ($count > (settings::STATS_THROTTLE * ((int)settings::STATS_CLIENT_FLUSH))) {
-					$this->query('TRUNCATE TABLE '.$this->clean($this->name).';');
-				}
-			}
-			$this->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_client_stats()).'\' );');
-		}
-		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
-			$this->query('DELETE FROM '.$this->clean($this->name).' WHERE data < '.(time() - 3600).';');
-			if (!$this->refresh) {	$this->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.time().'\' );');	}
-		}
-	}
-	protected function add_retry($retries) {
-		foreach ($retries as $host) {
-			$this->query('INSERT INTO retry_'.$this->runtime->runtime->gwc_variables['net'].'( data ) VALUES( \''.$this->compile_retries($host).'\' );');
-		}
-	}
-	protected function remove_bad($bad_lines) {
-		$lines = array();
-		foreach ($bad_lines as $line) {
-			$lines[] = 'data = \''.$this->clean($line).'\'';
-		}
-		$clear_string = implode(' OR ', $lines);
-		$this->query('DELETE FROM '.$this->clean($this->name).' WHERE '.$clear_string.';');
-	}
-	protected function add() {
-		$this->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_saves()).'\' );');
-	}
-	protected function url_retry() {
-		$result = $this->query('SELECT data, id FROM '.$this->clean($this->name).' ORDER BY id;');
-		if ($row_returned = $result->fetch_row()) {
-			$this->contents[0] = $row_returned[0];
-			$id = $row_returned[1];
-		}
-		if (isset($id)) {
-			$this->query('DELETE FROM '.$this->clean($this->name).' WHERE id = \''.$this->clean($id).'\';');
-		}
 	}
 	function __destruct() {
 		$this->connection->close();
@@ -777,7 +734,7 @@ class data_manage {
 				$this->data = new files($this);
 				break;
 			default:
-				echo('ERROR: Improper configuration/Invalid STORAGE value ('.htmlentities(settings::STORAGE).')'."\r\n");
+				echo('ERROR: Improper configuration/Invalid STORAGE value ( \''.htmlentities(settings::STORAGE).'\' )'."\r\n");
 		}
 		$this->data = (isset($this->data->fallback)) ? new files($this) : $this->data;
 	}
