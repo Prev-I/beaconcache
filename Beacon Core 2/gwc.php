@@ -595,7 +595,7 @@ abstract class mysql_routine_control extends data_system {
 				}
 				if ($count > 0) {
 					if ($count > (settings::STATS_THROTTLE * ((int)settings::STATS_CLIENT_FLUSH))) {
-						$this->query('DELETE FROM '.$this->clean($this->name).';');
+						$this->query('TRUNCATE TABLE '.$this->clean($this->name).';');
 					}
 				}
 			}
