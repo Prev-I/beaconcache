@@ -650,6 +650,11 @@ abstract class mysql_routine_control extends data_system {
 		}
 		return $result;
 	}
+	public abstract function clean($data);
+	public abstract function mysql_fetch_row($link);
+	public abstract function direct_query($query);
+	public abstract function error($link);
+	public abstract function obtain_error();
 }
 class mysql extends mysql_routine_control {
 	public $fallback;
