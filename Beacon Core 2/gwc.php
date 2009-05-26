@@ -445,12 +445,12 @@ abstract class data_system {
 		}
 		$this->output = $contents;
 	}
-	abstract function grab();
-	abstract function update_stats();
-	abstract function add_retry($retries);
-	abstract function remove_bad($bad_lines);
-	abstract function add();
-	abstract function url_retry();
+	protected abstract function grab();
+	protected abstract function update_stats();
+	protected abstract function add_retry($retries);
+	protected abstract function remove_bad($bad_lines);
+	protected abstract function add();
+	protected abstract function url_retry();
 }
 class files extends data_system {
 	function __construct($runtime) {
