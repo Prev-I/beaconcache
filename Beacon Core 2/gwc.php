@@ -499,7 +499,7 @@ class files extends data_system {
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$data = $this->file($file);	$data2 = '';
 			foreach ($data as $time) {
-				if ((time() - $time) <= 3600) {
+				if ((time() - $time) < 3600) {
 					$data2 .= $time."\r\n";
 				}
 			}
