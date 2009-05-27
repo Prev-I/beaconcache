@@ -493,18 +493,34 @@ class files extends data_system {
 			while (count($data) >= settings::STATS_THROTTLE) {
 				array_shift($data);
 			}
-			foreach ($data as $data_) {	$data2 .= $data_."\r\n";	}
+			$data2 = implode("\r\n", $data);
 			fwrite($file, ((!empty($data2)) ? $data2 : '').$this->compile_client_stats()."\r\n");
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
+			$outdated = false;
 			$data = $this->file($file);	$data2 = '';
-			foreach ($data as $time) {
-				if ((time() - $time) < 3600) {
-					$data2 .= $time."\r\n";
+			if (!empty($data)) {
+				foreach ($data as $time) {
+					if ((time() - ((int)$time)) < 3600) {
+						$data2 .= $time."\r\n";
+					}
+					else {
+						$outdated = true;
+					}
+				}
+				if ($outdated) {
+					ftruncate($file, 0);
+					if (!empty($data2)) {
+						fwrite($file, $data2);
+					}
 				}
 			}
-			ftruncate($file, 0);
-			fwrite($file, ((!empty($data2)) ? $data2 : '').(($this->refresh) ? '' : time()."\r\n"));
+			if (!$this->refresh) {
+				if (!$outdated) {
+					fseek($file, 0, SEEK_END);
+				}
+				fwrite($file,  time()."\r\n");
+			}
 		}
 		flock($file, LOCK_UN);
 		fclose($file);
