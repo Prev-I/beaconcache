@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.6.0';
+	const CACHE_VERSION = '0.6.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -728,7 +728,7 @@ class mysql_adv extends mysql_routine_control {
 		return $this->connection->query($query);
 	}
 	public function error($result) {
-		return (($this->connection->error === '' || $result === false) ? true : false);
+		return (($this->connection->error !== '' || $result === false) ? true : false);
 	}
 	public function obtain_error() {
 		return $this->connection->error;
