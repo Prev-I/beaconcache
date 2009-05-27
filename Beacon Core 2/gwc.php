@@ -489,12 +489,17 @@ class files extends data_system {
 		}
 		elseif ($this->runtime->ID == 'stats_client') {
 			$data = $this->file($file);	$data2 = '';
-			ftruncate($file, 0);
-			while (count($data) >= settings::STATS_THROTTLE) {
-				array_shift($data);
+			if (!empty($data) && count($data) >= settings::STATS_THROTTLE) {
+				ftruncate($file, 0);
+				while (count($data) >= settings::STATS_THROTTLE) {
+					array_shift($data);
+				}
+				fwrite($file, implode("\r\n", $data)."\r\n".$this->compile_client_stats()."\r\n");
 			}
-			$data2 = implode("\r\n", $data);
-			fwrite($file, ((!empty($data2)) ? $data2 : '').$this->compile_client_stats()."\r\n");
+			else {
+				fseek($file, 0, SEEK_END);
+				fwrite($file, $this->compile_client_stats()."\r\n");
+			}
 		}
 		elseif ($this->runtime->ID == 'stats_requests' || $this->runtime->ID == 'stats_updates') {
 			$outdated = false;
