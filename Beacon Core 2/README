@@ -136,6 +136,9 @@ List Of The Settings:
 	BLOCK_NO_USER_AGENT
 		- Shall the cache block clients with no user agent header from updating an IP?
 		- format: true / false
+	BLOCK_NO_USER_AGENT_ALL
+		- Shall the cache block clients with no user agent header completely?
+		- format: true / false
 	WEBFRONT_URL_ADDS
 		- Shall the cache accept URL adds through the web front?
 		- format: true / false
@@ -208,6 +211,11 @@ List Of The Settings:
 	BANNED_PONGS
 		- Ban the pong responses of specific caches.
 		- format: array (comma separated)
+	WHITELIST_USER_AGENT
+		- Create a whitelist to ban those who aren't on it.
+		- format: array (comma separated)
+			- Use this format: Network=>Good User-Agent
+				 - ex: 'gnutella'=>'Phex'
 	VENDOR_CODE_MATCHINGS
 		- Vendor code to client name and URL matchings.
 		- format: array (comma separated)

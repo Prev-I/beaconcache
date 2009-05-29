@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.6.1';
+	const CACHE_VERSION = '0.6.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -35,6 +35,7 @@ class settings {
 	const TIMEOUT = 20;					//Timeout for the sockets.
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
+	const BLOCK_NO_USER_AGENT_ALL = false;	//Shall the cache block clients with no user agent header completely?
 	const WEBFRONT_URL_ADDS = true;		//Shall the cache accept URL adds through the web front?
 	const ENABLE_HIT_STATS = true;		//Shall the cache keep track of per-hit (number tracking) statistics? (*Disabling it reduces the load by a lot!*)
 	const ENABLE_CLIENT_STATS = true;	//Shall the cache keep track of per-client (name tracking) statistics? (*Disabling it reduces the load by a lot!*)
@@ -154,7 +155,7 @@ class settings {
 	);
 	public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>Network)
 		'MUTE'=>'mute',					//In order for mute support to be enabled, mute needs to be added to the $NETWORKS array and BLOCK_NO_USER_AGENT edited to false (to allow updates).
-		'mute'=>'mute'
+		'mutekomm'=>'mute'
 	);
 	public $BAN_GDNA_CLONES = array(	//Which vendor codes to block on GDNA clone-catch...
 		'BEAR',
@@ -174,6 +175,8 @@ class settings {
 	public $BANNED_PONGS = array(		//Ban the pong responses of specific caches.
 		'FTWebCache/3.0',
 		'bootdesu 0.2 :P'
+	);
+	public $WHITELIST_USER_AGENT = array(	//Create a whitelist to ban those who aren't on it.
 	);
 	public $VENDOR_CODE_MATCHINGS = array(	//Vendor code conversions for matching to client names and URLs.
 		//URLs are optional to add ino the conversions, just replace with a false statement before doing.
@@ -214,7 +217,9 @@ class settings {
 		'MNAP'=>array('MyNapster','http://mynapster.sourceforge.net/'),
 		'MRPH'=>array('Morpheus','http://www.morpheus.com/'),
 		'MTLL'=>array('Mutella','http://mutella.sourceforge.net/'),
-		'MUTE'=>array('Mute-Net','http://mute-net.sourceforge.net/'),
+		'mutekomm'=>array('Kommute','http://kommute.sourceforge.net/'),
+		'MUTEkomm'=>array('Kommute','http://kommute.sourceforge.net/'),
+		'MUTE'=>array('MUTE','http://mute-net.sourceforge.net/'),
 		'NOVA'=>array('Nova P2P','http://novap2p.sourceforge.net/'),
 		'PEER'=>array('Peer Project','http://sourceforge.net/projects/peerproject/'),
 		'PGII'=>array('Pocket G2',false),
@@ -837,8 +842,18 @@ class client_check {
 					if (stripos($this->runtime->env_variables['user_agent'], $bad_user_agent) !== false) {	$this->warn[] = 'Banned User Agent';	break;	}
 				}
 			}
-			if (!empty($this->runtime->settings->BROWSER_DETECT) && $this->runtime->gwc_variables['ip'] !== false) {
-				if ($this->runtime->env_variables['user_agent'] != 'Mozilla/4.0') {
+			if (!empty($this->runtime->settings->WHITELIST_USER_AGENT)) {
+				$network_found = $whitelisted = false;
+				foreach ($this->runtime->settings->WHITELIST_USER_AGENT as $network=>$good_user_agent) {
+					if ($network == $this->runtime->gwc_variables['net']) {
+						$network_found = true;
+						if (stripos($this->runtime->env_variables['user_agent'], $good_user_agent) === 0) {	$whitelisted = true;	break;	}
+					}
+				}
+				if (!$whitelisted && $network_found) {	$this->warn[] = 'Banned by user agent whitelist';	}
+			}
+			if ($this->runtime->env_variables['user_agent'] != 'Mozilla/4.0') {
+				if (!empty($this->runtime->settings->BROWSER_DETECT) && $this->runtime->gwc_variables['ip'] !== false) {
 					foreach ($this->runtime->settings->BROWSER_DETECT as $browser_user_agent) {
 						if (stripos($this->runtime->env_variables['user_agent'], $browser_user_agent) !== false) {
 							$this->warn[] = 'Browser banned from updating an IP address';
@@ -846,18 +861,25 @@ class client_check {
 						}
 					}
 				}
-				elseif ($this->runtime->gwc_variables['client'] !== false && !empty($this->runtime->settings->BAN_GDNA_CLONES)) {
+			}
+			else {
+				if ($this->runtime->gwc_variables['client'] !== false && !empty($this->runtime->settings->BAN_GDNA_CLONES)) {
 					foreach ($this->runtime->settings->BAN_GDNA_CLONES as $banned_gdna_clone) {
-						if (stripos($this->runtime->gwc_variables['client'], $banned_gdna_clone) === 0) {
-							$this->warn[] = 'GnucDNA clone banned from updating an IP address';
+						if (stripos($this->runtime->gwc_variables['client'], $banned_gdna_clone) !== false) {
+							$this->warn[] = 'GnucDNA clone banned from the cache';
 							break;
 						}
 					}
 				}
 			}
 		}
-		elseif ($this->runtime->gwc_variables['ip'] && settings::BLOCK_NO_USER_AGENT) {
-			$this->warn[] = 'Clients with no user-agent banned from updating IP addresses';
+		else {
+			if ($this->runtime->gwc_variables['ip'] !== false && settings::BLOCK_NO_USER_AGENT) {
+				$this->warn[] = 'Clients with no user-agent banned from updating IP addresses';
+			}
+			elseif (settings::BLOCK_NO_USER_AGENT_ALL) {
+				$this->warn[] = 'Clients with no user-agent banned';
+			}
 		}
 		(isset($this->warn)) ? header('HTTP/1.1 404 Not Found') : $this->runtime = $this->runtime;
 		if ($this->warn && settings::LOG_BAN_WARNINGS) {
@@ -1365,7 +1387,6 @@ class spec1 {
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		if (!settings::ENABLE_V1) {	die('ERROR: Specification 1 disabled');	}
-		$this->runtime->network($this->runtime);
 		$this->decide();
 	}
 	private function decide() {
@@ -1448,7 +1469,6 @@ class spec2 {
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		if (!settings::ENABLE_V2) {	die('ERROR: Specification 2 disabled');	}
-		$this->runtime->network($this->runtime);
 		$this->decide();
 	}
 	private function decide() {
@@ -1670,7 +1690,7 @@ class gwc {
 			die('ERROR: Environment variables missing!');
 		}
 		$this->settings = new settings();
-		if (empty($this->settings->NETWORKS))	{	die('ERROR: Offline');	}		
+		if (empty($this->settings->NETWORKS) or (!settings::ENABLE_V1 && !settings::ENABLE_V2))	{	die('ERROR: Offline');	}		
 	}
 	public function convert_out_of_set_chars($url) {
 		if (strlen($url) >= 1) {
@@ -1884,6 +1904,7 @@ class gwc {
 				}
 			}
 			$this->headers();
+			$this->network();
 			$this->bans = new client_check($this);
 			if (isset($this->bans->warn)) {	(isset($this->warn)) ? $this->warn = array_merge($this->warn, $this->bans->warn) : $this->warn = $this->bans->warn;	}
 			($this->spec == 1) ? $this->proto_1() : $this->proto_2();
@@ -1896,6 +1917,16 @@ class gwc {
 		header('X-GWC-URL: http://'.$this->env_variables['url']);
 	}
 	private function proto_1() {
+		$this->override_default_network();
+		$handle_spec1 = new spec1($this);
+	}
+	private function proto_2() {
+		$handle_spec2 = new spec2($this);
+	}
+	private function web_front() {
+		$webfront = new web_front($this);
+	}
+	private function override_default_network() {
 		if (!empty($this->settings->NET_SPEC1)) {
 			if ($this->gwc_variables['client'] !== false) {
 				$joined_vend = $this->gwc_variables['client'];
@@ -1913,21 +1944,14 @@ class gwc {
 				else {	break;	}
 			}
 		}
-		$handle_spec1 = new spec1($this);
 	}
-	private function proto_2() {
-		$handle_spec2 = new spec2($this);
-	}
-	private function web_front() {
-		$webfront = new web_front($this);
-	}
-	public function network(&$runtime) {
-		if (!empty($runtime->settings->NETWORKS_ALT)) {
-			if (array_key_exists($runtime->gwc_variables['net'], $runtime->settings->NETWORKS_ALT)) {
-				$runtime->gwc_variables['net'] = $runtime->settings->NETWORKS_ALT[$runtime->gwc_variables['net']];
+	private function network() {
+		if (!empty($this->settings->NETWORKS_ALT)) {
+			if (array_key_exists($this->gwc_variables['net'], $this->settings->NETWORKS_ALT)) {
+				$this->gwc_variables['net'] = $this->settings->NETWORKS_ALT[$this->gwc_variables['net']];
 			}
 		}
-		if (!in_array($runtime->gwc_variables['net'], $runtime->settings->NETWORKS)) {	die('ERROR: Network not supported'."\r\n");	}
+		if (!in_array($this->gwc_variables['net'], $this->settings->NETWORKS)) {	die('ERROR: Network not supported');	}
 	}
 }
 class web_front {
