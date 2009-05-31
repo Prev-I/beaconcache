@@ -1665,7 +1665,8 @@ class gwc {
 		gwc::process_variables();
 		gwc::specification();
 	}
-	public function strip_chars($string) {
+	public function strip_chars($string, $header_group=false) {
+		$string = (string)$string;
 		$string = str_ireplace("\r", '', $string);
 		$string = str_ireplace("\n", '', $string);
 		$string = str_ireplace("\0", '', $string);
@@ -1673,6 +1674,7 @@ class gwc {
 		$string = str_ireplace("\f", '', $string);
 		$string = str_ireplace("\t", '', $string);
 		$string = str_ireplace('|', '', $string);
+		$string = (get_magic_quotes_gpc() && $header_group) ? stripslashes($string) : $string;	//If system has directive set, decode string...
 		return $string;
 	}
 	private function server_variables() {
@@ -1735,7 +1737,7 @@ class gwc {
 		if (isset($_GET)) {
 			foreach ($_GET as $key=>$value) {
 				$key = strtolower($key);
-				$this->externals[$key] = (isset($value)) ? $this->strip_chars($value) : false;
+				$this->externals[$key] = (isset($value)) ? $this->strip_chars($value, true) : false;
 			}
 		}
 	}
@@ -2473,7 +2475,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			</tr>
 <?php
 				if (isset($_POST['cache_submit']) && settings::WEBFRONT_URL_ADDS) {
-					$this->url_add($color_track, $this->runtime->strip_chars($_POST['cache_submit']));
+					$this->url_add($color_track, $this->runtime->strip_chars($_POST['cache_submit'], true));
 				}
 				elseif (isset($this->runtime->externals['query']) && settings::CHECKS_ALLOWED) {
 					$this->check_url($color_track, $this->runtime->externals['query']);
