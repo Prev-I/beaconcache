@@ -1026,46 +1026,51 @@ class update {
 	}
 	private function url_validate() {
 		if (strlen($this->info->gwc_variables['url']) > 10) {
-			if (strpos($this->info->gwc_variables['url'], 'http://') === 0) {
-				if (stripos($this->info->gwc_variables['url'], 'nyud.net') === false && stripos($this->info->gwc_variables['url'], 'nyucd.net') === false) {
-					$url_without_http = substr($this->info->gwc_variables['url'], 7);
-					$first_dot = strpos($url_without_http, '.');
-					$first_slash = strpos($url_without_http, '/');
-					if ($first_dot !== false && $first_slash !== false) {
-						if ($first_slash > 3) {
-							if ($first_dot < $first_slash) {
-								if (strpos($url_without_http, './') === false && strpos($url_without_http, '//') === false && strpos($url_without_http, '/.') === false) {
-									$last_slash = strrpos($url_without_http, '/');
-									$last_q_mark = strrpos($url_without_http, '?');
-									if ($last_q_mark === false || $last_slash > $last_q_mark) {
-										$this->test_gwc($url_without_http, $this->info->gwc_variables['net']);
+			if (strlen($this->info->gwc_variables['url']) < 256) {
+				if (strpos($this->info->gwc_variables['url'], 'http://') === 0) {
+					if (stripos($this->info->gwc_variables['url'], 'nyud.net') === false && stripos($this->info->gwc_variables['url'], 'nyucd.net') === false) {
+						$url_without_http = substr($this->info->gwc_variables['url'], 7);
+						$first_dot = strpos($url_without_http, '.');
+						$first_slash = strpos($url_without_http, '/');
+						if ($first_dot !== false && $first_slash !== false) {
+							if ($first_slash > 3) {
+								if ($first_dot < $first_slash) {
+									if (strpos($url_without_http, './') === false && strpos($url_without_http, '//') === false && strpos($url_without_http, '/.') === false) {
+										$last_slash = strrpos($url_without_http, '/');
+										$last_q_mark = strrpos($url_without_http, '?');
+										if ($last_q_mark === false || $last_slash > $last_q_mark) {
+											$this->test_gwc($url_without_http, $this->info->gwc_variables['net']);
+										}
+										else {
+											$this->warnings[0] = 'No query string in the URL allowed';
+										}
 									}
 									else {
-										$this->warnings[0] = 'No query string in the URL allowed';
+										$this->warnings[0] = 'Illegal format';
 									}
 								}
 								else {
-									$this->warnings[0] = 'Illegal format';
+									$this->warnings[0] = 'Impossible URL';
 								}
 							}
 							else {
-								$this->warnings[0] = 'Impossible URL';
+								$this->warnings[0] = 'Domain is too short';
 							}
 						}
 						else {
-							$this->warnings[0] = 'Domain is too short';
+							$this->warnings[0] = 'Missing needed URL character';
 						}
 					}
 					else {
-						$this->warnings[0] = 'Missing needed URL character';
+						$this->warnings[0] = 'nyud.net not allowed';
 					}
 				}
 				else {
-					$this->warnings[0] = 'nyud.net not allowed';
+					$this->warnings[0] = 'HTTP only';
 				}
 			}
 			else {
-				$this->warnings[0] = 'HTTP only';
+				$this->warnings[0] = 'URL too long';
 			}
 		}
 		else {
@@ -1093,7 +1098,7 @@ class update {
 			$this->domain_without_port = substr($this->domain, 0, $port_begin);
 			if (strlen($this->url_port) === 0) {
 				//This check added for PHP 5.0.X returning true on an empty string to ctype_digit().
-				$this->warnings[0] = 'Port number is zero-length.';
+				$this->warnings[0] = 'Port number is zero-length';
 			}
 			elseif (!ctype_digit($this->url_port)) {
 				$this->warnings[0] = 'Port number contains illegal characters';
@@ -1111,10 +1116,11 @@ class update {
 		}
 	}
 	private function compare_pong($pong) {
-		if (!empty($this->info->settings->BANNED_PONGS) && strlen($pong)) {
+		if (!empty($this->info->settings->BANNED_PONGS) && strlen($pong) >= 1) {
+			if (strlen($pong) > 100) {	$pong = substr($pong, 0, 100);	}
 			foreach ($this->info->settings->BANNED_PONGS as $bad_pong) {
 				if (strtolower($bad_pong) == strtolower(substr($pong, 0, strlen($bad_pong))) && strlen($bad_pong) >= 1) {
-					$this->warnings[0] = 'Banned PONG response found.';
+					$this->warnings[0] = 'Banned PONG response found';
 					break;
 				}
 			}
@@ -1187,11 +1193,12 @@ class update {
 							fwrite($socket, $writing);
 							while(!feof($socket)) {
 								$line = fgets($socket);
+								if (empty($line)) {	continue;	}
 								if (stripos($line, '<') !== false) {
 									$this->warnings[0] = 'HTML-like format detected ';
 									break;
 								}
-								elseif (stripos($line, 'ERROR: Network not supported') !== false) {
+								elseif (stripos($line, 'ERROR: Network not supported') === 0) {
 									$this->warnings[0] = 'Network not supported';
 									break;
 								}
@@ -1199,17 +1206,17 @@ class update {
 									$this->warnings[0] = 'Ping Error';
 									break;
 								}
-								elseif (stripos($line, 'I|net-not-supported') !== false) {
+								elseif (stripos($line, 'I|net-not-supported') === 0) {
 									$this->warnings[0] = 'Network not supported';
 									break;
 								}
-								elseif (strpos($line, 'PONG') !== false) {
-									if (strpos($line, 'PONG MWebCache') !== false) {
+								elseif (strpos($line, 'PONG') === 0) {
+									if (strpos($line, 'PONG MWebCache') === 0) {
 										if ($network != 'mute') {
 											$this->warnings[0] = 'Bugged Mute-Net cache detected';
 											break;
 										}
-										elseif (strpos($line, 'PONG MWebCache 0.1.1') !== false) {
+										elseif (strpos($line, 'PONG MWebCache 0.1.1') === 0) {
 											$this->warnings[0] = 'Bugged Mute-Net cache(vs. 0.1.1) detected';
 											break;
 										}
@@ -1221,7 +1228,7 @@ class update {
 									$this->info->pong = $this->compare_pong($this->info->strip_chars(substr($line, 5)));
 									$this->info->v1_cache = true;
 								}
-								elseif (stripos($line, 'i|pong|') !== false) {
+								elseif (stripos($line, 'i|pong|') === 0) {
 									$pong_found = true;
 									$this->info->pong = substr($line, 7);
 									if (($end_ping = strpos($this->info->pong, '|')) !== false) {
@@ -1246,6 +1253,7 @@ class update {
 									fwrite($socket, $writing);
 									while(!feof($socket)) {
 										$line = fgets($socket);
+										if (empty($line)) {	continue;	}
 										$v2_break_feed = explode('|', strtolower($line));
 										$content .= $line;
 										if (stripos($line, '<') === 0) {
