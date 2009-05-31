@@ -2507,29 +2507,24 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 					$this->client_stats(false);	//Execute the client table...
 					if (settings::ENABLE_HIT_STATS) {
 						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-						(!empty($stats_get->data->contents)) ? $stat4 = $stats_get->data->contents[0] : $stat4 = 0;
+						$stat_total_requests = (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
 						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-						(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
-						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-						(!empty($stats_get->data->contents)) ? $stat1 = $stats_get->data->contents[0] : $stat1 = 0;
-						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-						(!empty($stats_get->data->contents)) ? $stat6 = $stats_get->data->contents[0] : $stat6 = 0;
+						$stat_total_updates = (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
 						$stats_get = new data_manage($this, 'down', 'stats_requests');
-						(!empty($stats_get->data->contents)) ? $stat2 = count($stats_get->data->contents) : $stat2 = 0;
+						$stat_requests_rate = (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
 						$stats_get = new data_manage($this, 'down', 'stats_updates');
-						(!empty($stats_get->data->contents)) ? $stat3 = count($stats_get->data->contents) : $stat3 = 0;
-						$stat5 = $stat2 + $stat3;
+						$stat_updates_rate = (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
 ?>
 			<tr>
 				<td>
 					<table class="sub_table">
 						<tr class="bottom_rows">
-							<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
-							<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
-							<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
-							<td class="cell2">Total Updates: <?php echo($stat6); ?></td>
-							<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
-							<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
+							<td class="cell2">Total Hits: <?php echo($stat_total_requests + $stat_total_updates); ?></td>
+							<td class="cell2">Hits per hour: <?php echo($stat_requests_rate + $stat_updates_rate); ?></td>
+							<td class="cell2">Total Requests: <?php echo($stat_total_requests); ?></td>
+							<td class="cell2">Total Updates: <?php echo($stat_total_updates); ?></td>
+							<td class="cell2">Requests per hour: <?php echo($stat_requests_rate); ?></td>
+							<td class="cell2">Updates per hour: <?php echo($stat_updates_rate); ?></td>
 						</tr>
 					</table>
 				</td>
@@ -2559,22 +2554,17 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 <?php
 			
 				if (settings::ENABLE_HIT_STATS) {
-					$stat1 = 0;	$stat2 = 0;	$stat3 = 0;	$stat4 = 0;	$stat5 = 0;	$stat6 = 0;
+					$stat_total_requests = $stat_total_updates = $stat_requests_rate = $stat_updates_rate = 0;
 					foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
 						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-						(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 += 0;
+						$stat_total_requests += (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
 						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-						(!empty($stats_get->data->contents)) ? $stat4 += $stats_get->data->contents[0] : $stat4 = $stat4;
-						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-						(!empty($stats_get->data->contents)) ? $stat1 += $stats_get->data->contents[0] : $stat1 += 0;
-						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-						(!empty($stats_get->data->contents)) ? $stat6 += $stats_get->data->contents[0] : $stat6 += 0;
+						$stat_total_updates += (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
 						$stats_get = new data_manage($this, 'down', 'stats_requests');
-						(!empty($stats_get->data->contents)) ? $stat2 += count($stats_get->data->contents) : $stat2 += 0;
+						$stat_requests_rate += (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
 						$stats_get = new data_manage($this, 'down', 'stats_updates');
-						(!empty($stats_get->data->contents)) ? $stat3 += count($stats_get->data->contents) : $stat3 += 0;
+						$stat_updates_rate += (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
 					}
-					$stat5 += $stat2 + $stat3;
 ?>
 			<tr>
 				<td class="table_top_cell">
@@ -2585,12 +2575,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				<td>
 					<table class="sub_table">
 						<tr class="bottom_rows">
-							<td class="cell2">Total Hits: <?php echo($stat4); ?></td>
-							<td class="cell2">Hits per hour: <?php echo($stat5); ?></td>
-							<td class="cell2">Total Requests: <?php echo($stat1); ?></td>
-							<td class="cell2">Total Updates: <?php echo($stat6); ?></td>
-							<td class="cell2">Requests per hour: <?php echo($stat2); ?></td>
-							<td class="cell2">Updates per hour: <?php echo($stat3); ?></td>
+							<td class="cell2">Total Hits: <?php echo($stat_total_requests + $stat_total_updates); ?></td>
+							<td class="cell2">Hits per hour: <?php echo($stat_requests_rate + $stat_updates_rate); ?></td>
+							<td class="cell2">Total Requests: <?php echo($stat_total_requests); ?></td>
+							<td class="cell2">Total Updates: <?php echo($stat_total_updates); ?></td>
+							<td class="cell2">Requests per hour: <?php echo($stat_requests_rate); ?></td>
+							<td class="cell2">Updates per hour: <?php echo($stat_updates_rate); ?></td>
 						</tr>
 					</table>
 				</td>
