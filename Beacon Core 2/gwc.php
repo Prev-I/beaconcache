@@ -1651,6 +1651,140 @@ class spec2 {
 		}
 	}
 }
+class spec3 {
+	public $runtime;
+	private $xml;
+	public $execute;
+	function __construct($runtime) {
+		$this->runtime = $runtime;
+		$this->xml = new XMLWriter();
+		$this->xml->openMemory();
+		$this->xml->startDocument();
+		$this->decide();
+		$this->outputMemory();
+	}
+	private function decide() {
+		if (!settings::ENABLE_V3) {
+			$this->xml->writeElement('error', 'Specification 3 disabled');
+			return;
+		}
+		if (isset($this->runtime->warn)) {
+			$this->warn($this->runtime->warn);
+			return;
+		}
+		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
+		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
+		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
+		if ($this->runtime->gwc_variables['ping'] || $this->runtime->gwc_variables['getnetworks']) {	$this->getnetworks();	}
+		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
+		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
+		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
+		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
+		//if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
+		//if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
+		//if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
+		$update_retry = new update($this->runtime, 'retry');
+		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
+		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
+		$this->xml->writeElement('period', '3300');
+	}
+	private function ping() {
+		$this->xml->startElement('pong');
+		$this->xml->writeAttribute('name', settings::CACHE_NAME);
+		$this->xml->writeAttribute('version', settings::CACHE_VERSION);
+		$this->getnetworks();
+		$this->xml->endElement();
+	}
+	private function getnetworks() {
+		static $networks_executed = false;
+		if (!$networks_executed) {
+			foreach ($this->runtime->settings->NETWORKS as $network) {
+				$this->xml->writeElement('network', $network);
+			}
+		}
+		$networks_executed = true;
+	}
+	private function hosts() {
+		$grab = new data_manage($this->runtime, 'down', 'ip');
+		if (!empty($grab->data->output)) {
+			foreach ($grab->data->output as $ip) {
+				list($host, $time, , $cluster, $leaves, $uptime, $max_leaves, $vendor) = explode('|', $ip);
+				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
+				$time_ = time() - $time;
+				if ($time_ > (settings::EXPIRE_HOSTS * 3600)) {	continue;	}	//Time Check
+				$cluster_ = ((!empty($cluster) && $this->runtime->gwc_variables['getclusters']) ? $cluster : '');
+				$leaves_ = (((!empty($leaves) || $leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $leaves : '');
+				$vendor_ = ((!empty($vendor) && $this->runtime->gwc_variables['getvendors']) ? $vendor : '');
+				$uptime_ = ((!empty($uptime) || $uptime === '0') and $this->runtime->gwc_variables['getuptime']) ? $uptime : '';
+				$max_leaves_ = ((!empty($max_leaves) || $max_leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $max_leaves : '';
+				//Pattern used below to output the available data without 'ghost' || brackets:
+				$this->xml->startElement('host');
+				$this->xml->writeAttribute('host', $host);
+				$this->xml->writeAttribute('age', $time_);
+				if (strlen($cluster_)) {
+					$this->xml->writeElement('cluster', $cluster_);
+				}
+				if (strlen($leaves_)) {
+					$this->xml->writeElement('leaves', $leaves_);
+				}
+				if (strlen($vendor_)) {
+					$this->xml->writeElement('vendor', $vendor_);
+				}
+				if (strlen($uptime_)) {
+					$this->xml->writeElement('uptime', $uptime_);
+				}
+				if (strlen($max_leaves_)) {
+					$this->xml->writeElement('maximum', $max_leaves_);
+				}
+				$this->xml->endElement();
+			}
+		}
+	}
+	private function urls() {
+		$grab = new data_manage($this->runtime, 'down', 'url');
+		if (!empty($grab->data->output)) {
+			foreach ($grab->data->output as $url) {
+				list($host, $time) = explode('|', $url);
+				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
+				$time_ = time() - $time;
+				if ($time_ > (settings::EXPIRE_URLS * 3600)) {	continue;	}	//Time Check
+				$this->xml->writeElement('url', $host);
+				$this->xml->writeAttribute('url', $time_); 
+			}
+		}
+	}
+	private function cache_host($ip) {
+		$this->xml->startElement('update');
+		$this->xml->writeAttribute('type', 'ip');
+		$update_host = new update($this->runtime, 'ip');
+		if ($update_host->success) {
+			$this->xml->writeElement('ok', '');
+		}
+		if (isset($update_host->warnings[0])) {
+			$this->xml->writeElement('warning', $update_host->warnings[0]);
+		}
+		$this->xml->writeElement('period', settings::EXPIRE_HOSTS * 3600);
+		$this->xml->endElement();
+	}
+	private function cache_url($url) {
+		$this->xml->startElement('update');
+		$this->xml->writeAttribute('type', 'url');
+		$update_url = new update($this->runtime, 'url');
+		if ($update_url->success) {
+			$this->xml->writeElement('ok', '');
+		}
+		if (isset($update_url->warnings[0])) {
+			$this->xml->writeElement('warning', $update_url->warnings[0]);
+		}
+		$this->xml->writeElement('period', settings::EXPIRE_HOSTS * 3600);
+		$this->xml->endElement();
+	}
+	private function warn($warnings) {
+		foreach ($warnings as $warned) {
+			$this->xml->writeElement('error', $warned);
+		}
+	}
+}
 class gwc {
 	public $externals;
 	public $spec;
@@ -1882,7 +2016,7 @@ class gwc {
 			}
 			if ($this->gwc_variables['spec']) {
 				if (ctype_digit($this->gwc_variables['spec'])) {
-					$this->spec = ($this->gwc_variables['spec'] == 1 || $this->gwc_variables['spec'] == 2) ? ((int) $this->gwc_variables['spec']) : $this->spec;
+					$this->spec = ($this->gwc_variables['spec'] >= 1 || $this->gwc_variables['spec'] <= 3) ? ((int) $this->gwc_variables['spec']) : $this->spec;
 				}
 			}
 			if ($this->gwc_variables['pv']) {
@@ -1917,7 +2051,7 @@ class gwc {
 			$this->network();
 			$this->bans = new client_check($this);
 			if (isset($this->bans->warn)) {	(isset($this->warn)) ? $this->warn = array_merge($this->warn, $this->bans->warn) : $this->warn = $this->bans->warn;	}
-			($this->spec == 1) ? $this->proto_1() : $this->proto_2();
+			($this->spec == 1) ? $this->proto_1() : (($this->spec == 2) ? $this->proto_2() : $this->proto_3());
 		}
 		else {	(settings::WEB_FRONT) ? $this->web_front() : die('This is '.settings::CACHE_NAME.' '.settings::CACHE_VERSION);	}
 	}
@@ -1932,6 +2066,9 @@ class gwc {
 	}
 	private function proto_2() {
 		$handle_spec2 = new spec2($this);
+	}
+	private function proto_3() {
+		$handle_spec3 = new spec3($this);
 	}
 	private function web_front() {
 		$webfront = new web_front($this);
