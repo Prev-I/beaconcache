@@ -21,6 +21,7 @@ class settings {
 	const BANNED_URLS_IN = 100;			//How many temp. banned URLs to keep track of per network.
 	const ENABLE_V1 = true;				//Shall the cache accept GWC specification 1 requests?
 	const ENABLE_V2 = true;				//Shall the cache accept GWC specification 2 requests?
+	const ENABLE_V3 = true;				//Shall the cache accept GWC specification 3 requests?
 	const SHUFFLE_HOSTS = true;			//Shall the cache shuffle hosts on output?
 	const SHUFFLE_URLS = true;			//Shall the cache shuffle URLs on output?
 	const EXPIRE_HOSTS = 16;			//At how many hours shall a host expire?
@@ -1660,8 +1661,12 @@ class spec3 {
 		$this->xml = new XMLWriter();
 		$this->xml->openMemory();
 		$this->xml->startDocument();
+		$this->xml->setIndent(true);
+		$this->xml->startElement('gwc');
+		$this->xml->writeAttribute('network', $this->runtime->gwc_variables['net']);
 		$this->decide();
-		$this->outputMemory();
+		$this->xml->endElement();
+		echo($this->xml->outputMemory());
 	}
 	private function decide() {
 		if (!settings::ENABLE_V3) {
@@ -1680,9 +1685,9 @@ class spec3 {
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
 		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
-		//if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
-		//if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
-		//if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
+		/*if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
+		if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
+		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}*/
 		$update_retry = new update($this->runtime, 'retry');
 		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
@@ -1722,19 +1727,19 @@ class spec3 {
 				$this->xml->writeAttribute('host', $host);
 				$this->xml->writeAttribute('age', $time_);
 				if (strlen($cluster_)) {
-					$this->xml->writeElement('cluster', $cluster_);
+					$this->xml->writeAttribute('cluster', $cluster_);
 				}
 				if (strlen($leaves_)) {
-					$this->xml->writeElement('leaves', $leaves_);
+					$this->xml->writeAttribute('leaves', $leaves_);
 				}
 				if (strlen($vendor_)) {
-					$this->xml->writeElement('vendor', $vendor_);
+					$this->xml->writeAttribute('vendor', $vendor_);
 				}
 				if (strlen($uptime_)) {
-					$this->xml->writeElement('uptime', $uptime_);
+					$this->xml->writeAttribute('uptime', $uptime_);
 				}
 				if (strlen($max_leaves_)) {
-					$this->xml->writeElement('maximum', $max_leaves_);
+					$this->xml->writeAttribute('maximum', $max_leaves_);
 				}
 				$this->xml->endElement();
 			}
@@ -1748,8 +1753,10 @@ class spec3 {
 				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
 				$time_ = time() - $time;
 				if ($time_ > (settings::EXPIRE_URLS * 3600)) {	continue;	}	//Time Check
-				$this->xml->writeElement('url', $host);
-				$this->xml->writeAttribute('url', $time_); 
+				$this->xml->startElement('url');
+				$this->xml->writeAttribute('host', $host); 
+				$this->xml->writeAttribute('age', $time_); 
+				$this->xml->endElement();
 			}
 		}
 	}
