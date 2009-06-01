@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.7.0 RC1';
+	const CACHE_VERSION = '0.7.0 RC2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1776,7 +1776,10 @@ class spec_xml {
 		if (isset($update_host->warnings[0])) {
 			$this->xml->writeElement('warning', $update_host->warnings[0]);
 		}
-		$this->xml->writeElement('update-period', settings::EXPIRE_HOSTS * 3600);
+		$this->xml->startElement('period');
+		$this->xml->writeAttribute('type', 'update');
+		$this->xml->writeAttribute('limit', settings::EXPIRE_HOSTS * 3600);
+		$this->xml->endElement();
 		$this->xml->endElement();
 	}
 	private function cache_url($url) {
@@ -1791,7 +1794,7 @@ class spec_xml {
 		}
 		$this->xml->startElement('period');
 		$this->xml->writeAttribute('type', 'update');
-		$this->xml->writeAttribute('limit', settings::EXPIRE_HOSTS * 3600);
+		$this->xml->writeAttribute('limit', settings::EXPIRE_URLS * 3600);
 		$this->xml->endElement();
 		$this->xml->endElement();
 	}
