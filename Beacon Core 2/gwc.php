@@ -1691,7 +1691,10 @@ class spec3 {
 		$update_retry = new update($this->runtime, 'retry');
 		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
-		$this->xml->writeElement('access-period', '3300');
+		$this->xml->startElement('period');
+		$this->xml->writeAttribute('type', 'access');
+		$this->xml->writeAttribute('limit', '3300');
+		$this->xml->endElement();
 	}
 	private function ping() {
 		$this->xml->startElement('pong');
@@ -1726,7 +1729,8 @@ class spec3 {
 				$max_leaves_ = ((!empty($max_leaves) || $max_leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $max_leaves : '';
 				//Pattern used below to output the available data without 'ghost' || brackets:
 				$this->xml->startElement('host');
-				$this->xml->writeAttribute('host', $host);
+				$this->xml->writeAttribute('address', $host);
+				$this->xml->writeAttribute('type', 'ipv4');
 				$this->xml->writeAttribute('age', $time_);
 				if (strlen($cluster_)) {
 					$this->xml->writeAttribute('cluster', $cluster_);
@@ -1756,7 +1760,7 @@ class spec3 {
 				$time_ = time() - $time;
 				if ($time_ > (settings::EXPIRE_URLS * 3600)) {	continue;	}	//Time Check
 				$this->xml->startElement('url');
-				$this->xml->writeAttribute('host', $host); 
+				$this->xml->writeAttribute('address', $host); 
 				$this->xml->writeAttribute('age', $time_); 
 				$this->xml->endElement();
 			}
@@ -1785,7 +1789,10 @@ class spec3 {
 		if (isset($update_url->warnings[0])) {
 			$this->xml->writeElement('warning', $update_url->warnings[0]);
 		}
-		$this->xml->writeElement('update-period', settings::EXPIRE_HOSTS * 3600);
+		$this->xml->startElement('period');
+		$this->xml->writeAttribute('type', 'update');
+		$this->xml->writeAttribute('limit', settings::EXPIRE_HOSTS * 3600);
+		$this->xml->endElement();
 		$this->xml->endElement();
 	}
 	private function warn($warnings) {
