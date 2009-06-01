@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.6.2';
+	const CACHE_VERSION = '0.7.0 RC1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1652,7 +1652,7 @@ class spec2 {
 		}
 	}
 }
-class spec3 {
+class spec_xml {
 	public $runtime;
 	private $xml;
 	public $execute;
@@ -1729,7 +1729,6 @@ class spec3 {
 				$max_leaves_ = ((!empty($max_leaves) || $max_leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $max_leaves : '';
 				//Pattern used below to output the available data without 'ghost' || brackets:
 				$this->xml->startElement('host');
-				$this->xml->writeAttribute('address', $host);
 				$this->xml->writeAttribute('type', 'ipv4');
 				$this->xml->writeAttribute('age', $time_);
 				if (strlen($cluster_)) {
@@ -1747,6 +1746,7 @@ class spec3 {
 				if (strlen($max_leaves_)) {
 					$this->xml->writeAttribute('maximum', $max_leaves_);
 				}
+				$this->xml->text($host);
 				$this->xml->endElement();
 			}
 		}
@@ -1760,8 +1760,8 @@ class spec3 {
 				$time_ = time() - $time;
 				if ($time_ > (settings::EXPIRE_URLS * 3600)) {	continue;	}	//Time Check
 				$this->xml->startElement('url');
-				$this->xml->writeAttribute('address', $host); 
 				$this->xml->writeAttribute('age', $time_); 
+				$this->xml->text($host);
 				$this->xml->endElement();
 			}
 		}
@@ -1943,6 +1943,8 @@ class gwc {
 			$this->determine_exact('uptime');											//Input for uptime.
 			$this->determine_bool('getuptime');											//Output for uptime.
 			$this->determine_exact('x_max');											//Input for maximum leaf slots available.
+			//XML Output:
+			$this->determine_bool('xml');												//Request option for whether to output XML-style or not.
 		}
 	}
 	private function specification() {
@@ -2032,7 +2034,7 @@ class gwc {
 			}
 			if ($this->gwc_variables['spec']) {
 				if (ctype_digit($this->gwc_variables['spec'])) {
-					$this->spec = ($this->gwc_variables['spec'] >= 1 || $this->gwc_variables['spec'] <= 3) ? ((int) $this->gwc_variables['spec']) : $this->spec;
+					$this->spec = ($this->gwc_variables['spec'] == 1 || $this->gwc_variables['spec'] == 2) ? ((int) $this->gwc_variables['spec']) : $this->spec;
 				}
 			}
 			if ($this->gwc_variables['pv']) {
@@ -2041,6 +2043,9 @@ class gwc {
 						$this->spec = (int) $this->gwc_variables['pv'];
 					}
 				}
+			}
+			if ($this->gwc_variables['xml']) {
+				$this->spec = 3;
 			}
 			if ($this->gwc_variables['client'] !== false) {
 				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['url'] === false && $this->gwc_variables['hostfile'] == false &&
@@ -2067,7 +2072,7 @@ class gwc {
 			$this->network();
 			$this->bans = new client_check($this);
 			if (isset($this->bans->warn)) {	(isset($this->warn)) ? $this->warn = array_merge($this->warn, $this->bans->warn) : $this->warn = $this->bans->warn;	}
-			($this->spec == 1) ? $this->proto_1() : (($this->spec == 2) ? $this->proto_2() : $this->proto_3());
+			($this->spec == 1) ? $this->proto_1() : (($this->spec == 2) ? $this->proto_2() : $this->proto_xml());
 		}
 		else {	(settings::WEB_FRONT) ? $this->web_front() : die('This is '.settings::CACHE_NAME.' '.settings::CACHE_VERSION);	}
 	}
@@ -2083,8 +2088,8 @@ class gwc {
 	private function proto_2() {
 		$handle_spec2 = new spec2($this);
 	}
-	private function proto_3() {
-		$handle_spec3 = new spec3($this);
+	private function proto_xml() {
+		$handle_xml = new spec_xml($this);
 	}
 	private function web_front() {
 		$webfront = new web_front($this);
