@@ -1691,7 +1691,7 @@ class spec3 {
 		$update_retry = new update($this->runtime, 'retry');
 		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
-		$this->xml->writeElement('period', '3300');
+		$this->xml->writeElement('access-period', '3300');
 	}
 	private function ping() {
 		$this->xml->startElement('pong');
@@ -1703,9 +1703,11 @@ class spec3 {
 	private function getnetworks() {
 		static $networks_executed = false;
 		if (!$networks_executed) {
+			$this->xml->startElement('networks');
 			foreach ($this->runtime->settings->NETWORKS as $network) {
 				$this->xml->writeElement('network', $network);
 			}
+			$this->xml->endElement();
 		}
 		$networks_executed = true;
 	}
@@ -1764,26 +1766,26 @@ class spec3 {
 		$this->xml->startElement('update');
 		$this->xml->writeAttribute('type', 'ip');
 		$update_host = new update($this->runtime, 'ip');
-		if ($update_host->success) {
-			$this->xml->writeElement('ok', '');
-		}
+		$this->xml->startElement('process');
+		$this->xml->writeAttribute('status', (($update_host->success) ? 'ok' : 'bad'));
+		$this->xml->endElement();
 		if (isset($update_host->warnings[0])) {
 			$this->xml->writeElement('warning', $update_host->warnings[0]);
 		}
-		$this->xml->writeElement('period', settings::EXPIRE_HOSTS * 3600);
+		$this->xml->writeElement('update-period', settings::EXPIRE_HOSTS * 3600);
 		$this->xml->endElement();
 	}
 	private function cache_url($url) {
 		$this->xml->startElement('update');
 		$this->xml->writeAttribute('type', 'url');
 		$update_url = new update($this->runtime, 'url');
-		if ($update_url->success) {
-			$this->xml->writeElement('ok', '');
-		}
+		$this->xml->startElement('process');
+		$this->xml->writeAttribute('status', (($update_url->success) ? 'ok' : 'bad'));
+		$this->xml->endElement();
 		if (isset($update_url->warnings[0])) {
 			$this->xml->writeElement('warning', $update_url->warnings[0]);
 		}
-		$this->xml->writeElement('period', settings::EXPIRE_HOSTS * 3600);
+		$this->xml->writeElement('update-period', settings::EXPIRE_HOSTS * 3600);
 		$this->xml->endElement();
 	}
 	private function warn($warnings) {
