@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.7.0 RC2';
+	const CACHE_VERSION = '0.7.0';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1424,9 +1424,7 @@ class spec1 {
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
 				list($host, $time) = explode('|', $ip);
-				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
 				$time_ = time() - $time;
-				if ($time_ > (settings::EXPIRE_HOSTS * 3600)) {	continue;	}	//Time Check
 				echo($host."\r\n");
 			}
 		}
@@ -1437,9 +1435,7 @@ class spec1 {
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
 				list($host, $time) = explode('|', $url);
-				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
 				$time_ = time() - $time;
-				if ($time_ > (settings::EXPIRE_URLS * 3600)) {	continue;	}	//Time Check
 				echo($this->runtime->convert_out_of_set_chars($host)."\r\n");
 			}
 		}
@@ -1510,9 +1506,7 @@ class spec2 {
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
 				list($host, $time, , $cluster, $leaves, $uptime, $max_leaves, $vendor) = explode('|', $ip);
-				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
 				$time_ = time() - $time;
-				if ($time_ > (settings::EXPIRE_HOSTS * 3600)) {	continue;	}	//Time Check
 				$cluster_ = ((!empty($cluster) && $this->runtime->gwc_variables['getclusters']) ? $cluster : '');
 				$leaves_ = (((!empty($leaves) || $leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $leaves : '');
 				$vendor_ = ((!empty($vendor) && $this->runtime->gwc_variables['getvendors']) ? $vendor : '');
@@ -1565,9 +1559,7 @@ class spec2 {
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
 				list($host, $time) = explode('|', $url);
-				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
 				$time_ = time() - $time;
-				if ($time_ > (settings::EXPIRE_URLS * 3600)) {	continue;	}	//Time Check
 				echo('U|'.$this->runtime->convert_out_of_set_chars($host).'|'.$time_."\r\n");
 			}
 		}
@@ -1685,9 +1677,9 @@ class spec_xml {
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
 		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
-		/*if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
+		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 		if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
-		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}*/
+		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
 		$update_retry = new update($this->runtime, 'retry');
 		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
 		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
@@ -1719,15 +1711,12 @@ class spec_xml {
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $ip) {
 				list($host, $time, , $cluster, $leaves, $uptime, $max_leaves, $vendor) = explode('|', $ip);
-				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
 				$time_ = time() - $time;
-				if ($time_ > (settings::EXPIRE_HOSTS * 3600)) {	continue;	}	//Time Check
 				$cluster_ = ((!empty($cluster) && $this->runtime->gwc_variables['getclusters']) ? $cluster : '');
 				$leaves_ = (((!empty($leaves) || $leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $leaves : '');
 				$vendor_ = ((!empty($vendor) && $this->runtime->gwc_variables['getvendors']) ? $vendor : '');
 				$uptime_ = ((!empty($uptime) || $uptime === '0') and $this->runtime->gwc_variables['getuptime']) ? $uptime : '';
 				$max_leaves_ = ((!empty($max_leaves) || $max_leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $max_leaves : '';
-				//Pattern used below to output the available data without 'ghost' || brackets:
 				$this->xml->startElement('host');
 				$this->xml->writeAttribute('type', 'ipv4');
 				$this->xml->writeAttribute('age', $time_);
@@ -1755,12 +1744,11 @@ class spec_xml {
 		$grab = new data_manage($this->runtime, 'down', 'url');
 		if (!empty($grab->data->output)) {
 			foreach ($grab->data->output as $url) {
-				list($host, $time) = explode('|', $url);
-				if (empty($host) || empty($time)) {	continue;	}	//Data Exists Check
+				list($host, $time, ,$pong) = explode('|', $url);
 				$time_ = time() - $time;
-				if ($time_ > (settings::EXPIRE_URLS * 3600)) {	continue;	}	//Time Check
 				$this->xml->startElement('url');
 				$this->xml->writeAttribute('age', $time_); 
+				$this->xml->writeAttribute('pong', $pong);
 				$this->xml->text($host);
 				$this->xml->endElement();
 			}
@@ -1801,6 +1789,78 @@ class spec_xml {
 	private function warn($warnings) {
 		foreach ($warnings as $warned) {
 			$this->xml->writeElement('error', $warned);
+		}
+	}
+	private function stats() {
+		$this->stats = new statistics($this->runtime, 'request');
+		$this->xml->startElement('stats');
+		$temp_net_store = $this->gwc_variables['net'];
+		foreach ($this->runtime->settings->NETWORKS as $this->runtime->gwc_variables['net']) {
+			$this->stats = new statistics($this->runtime, 'request');
+			$stats_out_dump = $this->stats->output();
+			$stats = explode("\r\n", $stats_out_dump);
+			$this->out_extra('stat', array('network'=>$this->runtime->gwc_variables['net'], 'total-hits'=>$stats[0], 'hour-requests'=>$stats[1], 'hour-updates'=>$stats[2]));
+			$stats1[] = $stats[0];	$stats2[] = $stats[1];	$stats3[] = $stats[2];
+		}
+		$this->gwc_variables['net'] = $temp_net_store;
+		$this->out_extra('stat', array('combined'=>count($this->runtime->settings->NETWORKS), 'total-hits'=>array_sum($stats1), 'hour-requests'=>array_sum($stats2), 'hour-updates'=>array_sum($stats3)));
+		$this->xml->endElement();
+	}
+	private function out_extra($group, $data) {
+		$this->xml->startElement($group);
+		foreach ($data as $key=>$value) {
+			$this->xml->writeAttribute($key, $value);
+		}
+		$this->xml->endElement();
+	}
+	private function extra($type) {
+		switch ($type) {
+			case 'info':
+				$this->out_extra($type, array('name'=>settings::CACHE_NAME));
+				$this->out_extra($type, array('version'=>settings::CACHE_VERSION));
+				$this->out_extra($type, array('vendor'=>settings::CACHE_VENDOR));
+				$this->out_extra($type, array('gwc-site'=>'http://sourceforge.net/projects/beaconcache/'));
+				$this->out_extra($type, array('open-source'=>'yes'));
+				break;
+			case 'support':
+				if (is_array($this->runtime->settings->NETWORKS)) {
+					foreach ($this->runtime->settings->NETWORKS as $network) {
+						$this->out_extra($type, array('support'=>$network));
+					}
+				}
+				if (is_array($this->runtime->settings->NETWORKS_ALT)) {
+					if (!empty($this->runtime->settings->NETWORKS_ALT)) {
+						foreach ($this->runtime->settings->NETWORKS_ALT as $alt_network=>$network) {
+							$this->out_extra($type, array('alternate-net-names'=>$network, 'alt'=>$alt_network));
+						}
+					}
+				}
+				$this->out_extra($type, array('storage-type'=>settings::STORAGE));
+				$this->out_extra($type, array('hosts-in'=>settings::HOSTS_IN));
+				$this->out_extra($type, array('hosts-out'=>settings::HOSTS_OUT));
+				$this->out_extra($type, array('urls-in'=>settings::URLS_IN));
+				$this->out_extra($type, array('urls-out'=>settings::URLS_OUT));
+				$this->out_extra($type, array('banned-urls-in'=>settings::BANNED_URLS_IN));
+				$this->out_extra($type, array('shuffle-hosts'=>settings::SHUFFLE_HOSTS));
+				$this->out_extra($type, array('shuffle-urls'=>settings::SHUFFLE_URLS));
+				$this->out_extra($type, array('expire-hosts'=>settings::EXPIRE_HOSTS));
+				$this->out_extra($type, array('expire-urls'=>settings::EXPIRE_URLS));
+				$this->out_extra($type, array('expire-banned-urls'=>settings::EXPIRE_BANNED_URLS));
+				$this->out_extra($type, array('default-net'=>settings::DEFAULT_NET));
+				$this->out_extra($type, array('socket-timeout'=>settings::TIMEOUT));
+				$this->out_extra($type, array('ip-as-url'=>((settings::IP_ALT_CACHES) ? 'yes' : 'no')));
+				$this->out_extra($type, array('socket-non-80'=>((settings::NON_HTTP) ? 'yes' : 'no')));
+				$this->out_extra($type, array('retry-urls'=>((settings::RETRY_URLS) ? 'yes' : 'no')));
+				$this->out_extra($type, array('retry-bad-urls'=>((settings::RETRY_BAD_URLS) ? 'yes' : 'no')));
+				$this->out_extra($type, array('web-front'=>((settings::WEB_FRONT) ? 'yes' : 'no')));
+				$this->out_extra($type, array('blocks-no-useragent'=>((settings::BLOCK_NO_USER_AGENT) ? 'yes' : 'no')));
+				$this->out_extra($type, array('url-adds'=>((settings::WEBFRONT_URL_ADDS) ? 'yes' : 'no')));
+				$this->out_extra($type, array('stats-enabled'=>((settings::ENABLE_HIT_STATS) ? 'yes' : 'no')));
+				$this->out_extra($type, array('client-stats-enabled'=>((settings::ENABLE_CLIENT_STATS) ? 'yes' : 'no'), 'throttle'=>settings::STATS_THROTTLE, 'flush-multiple'=>settings::STATS_CLIENT_FLUSH));
+				$this->out_extra($type, array('gwc-advertise'=>((settings::UPDATE_SELF_TO_REMOTE) ? 'yes' : 'no')));
+				$this->out_extra($type, array('fsockopen'=>((settings::FSOCKOPEN) ? 'yes' : 'no')));
+				$this->out_extra($type, array('crude-gwc-grading'=>((settings::CHECKS_ALLOWED) ? 'yes' : 'no')));
+				break;
 		}
 	}
 }
