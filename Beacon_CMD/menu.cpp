@@ -1,10 +1,11 @@
+#include "main.h"
 #include "menu.h"
 
 Menu::Menu(MenuLevel StartCat)
 { 
     SetupCompleted = false;
     level = StartCat;
-    Welcome(this);
+    Welcome();
 }
 Menu::~Menu()
 { 
@@ -20,22 +21,22 @@ void Menu::HangTime(int WaitTime)
                       //Hangtime to display a message.
      } 
 }
-void Menu::Welcome(Menu *sub)
+void Menu::Welcome()
 {
      text("Welcome to Beacon Cache "VERSION"!", 0, 2);
-     HangTime(2);
-     if (sub->level != home)
+     HangTime(1);
+     if (level != home)
      {
-          ErrorQuit(this);
+          ErrorQuit();
      }
      else
      {
-         MainSwitchPanel(this);
+         MainSwitchPanel();
      }
 }
-void Menu::text(string line, int tabs, int newline)
+void Menu::text(std::string line, int tabs, int newline)
 {
-     string tab_it, new_it;
+     std::string tab_it, new_it;
      for (int start = 0; start < tabs; start++)
      {
          tab_it += "\t";
@@ -44,35 +45,34 @@ void Menu::text(string line, int tabs, int newline)
      {
          new_it += "\r\n";
      }
-     cout << tab_it + line + new_it;
+     std::cout << tab_it + line + new_it;
 }
-void Menu::MainSwitchPanel(Menu *sub)
+void Menu::MainSwitchPanel()
 {
-     if (sub->level == home)
+     if (level == home)
      {
           text("Main Menu:", 1, 1);
-          MainMenuPanel(this);
+          MainMenuPanel();
      }
-     else if (sub->level == setup)
+     else if (level == setup)
      {
           text("Setup Menu:", 1, 1);
-          MainSetupPanel(this);
+          MainSetupPanel();
      }
-     else if (sub->level == exec)
+     else if (level == exec)
      {
           text("Run Menu:", 1, 1);
-          MainExecPanel(this);
+          MainExecPanel();
      }
      else
      {
-          ErrorQuit(this);
-          
+          ErrorQuit();
      }
 }
-void Menu::MainMenuPanel(Menu *sub)
+void Menu::MainMenuPanel()
 {
      //Prompt possible entries:
-     if (sub->SetupCompleted)
+     if (SetupCompleted)
      {
          text("Run", 2, 1);
      }
@@ -80,21 +80,21 @@ void Menu::MainMenuPanel(Menu *sub)
      text("Quit", 2, 1);
      text("Command: ", 0, 0);
      while(true) {
-         InputLine(this);   //Grab input:
-         if (stricmp(sub->LastCommand.c_str(), "Quit") == 0)
+         InputLine();   //Grab input:
+         if (stricmp(LastCommand.c_str(), "quit") == 0)
          {
               break;
          }
-         else if (stricmp(sub->LastCommand.c_str(), "Setup") == 0)
+         else if (stricmp(LastCommand.c_str(), "setup") == 0)
          {
-              sub->level = setup;
-              MainSwitchPanel(this);
+              level = setup;
+              MainSwitchPanel();
               break;
          }
-         else if (stricmp(sub->LastCommand.c_str(), "Run") == 0 && sub->SetupCompleted)
+         else if (stricmp(LastCommand.c_str(), "run") == 0 && SetupCompleted)
          {
-              sub->level = exec;
-              MainSwitchPanel(this);
+              level = exec;
+              MainSwitchPanel();
               break;
          }
          else
@@ -103,28 +103,28 @@ void Menu::MainMenuPanel(Menu *sub)
          }
      }
 }
-void Menu::MainExecPanel(Menu *sub)
+void Menu::MainExecPanel()
 {
      text(INC_SECTION, 2, 1);
-     sub->level = home;
-     MainSwitchPanel(this);
+	 level = home;
+     MainSwitchPanel();
 }
-void Menu::ErrorQuit(Menu *sub)
+void Menu::ErrorQuit()
 {
      text(INVALID_MENU, 0, 1);
      text("Abort Beacon? ", 1, 0);
      while(true) {
-         InputLine(this);       //Grab input:
-         if (stricmp(sub->LastCommand.c_str(), "yes") == 0)
+         InputLine();       //Grab input:
+         if (stricmp(LastCommand.c_str(), "yes") == 0)
          {
               abort();
               break;
          }
-         else if (stricmp(sub->LastCommand.c_str(), "no") == 0)
+         else if (stricmp(LastCommand.c_str(), "no") == 0)
          {
-              sub->level = home;
+              level = home;
               text(REVERT_MENU, 0, 2); 
-              MainSwitchPanel(this);
+              MainSwitchPanel();
               break;
          }
          else
@@ -133,30 +133,124 @@ void Menu::ErrorQuit(Menu *sub)
          }
      }
 }
-void Menu::InputLine(Menu *sub)
+void Menu::InputLine()
 {
-     cin >> sub->LastCommand;
+     std::cin >> LastCommand;
+	 std::cin.sync();
 }
-/*int Menu::NumberLine()
+unsigned short int Menu::StringToNumber(std::string Input)
 {
-     string number;
-     char command;
-     do
-     {
-          command = getch();
-          if (command >= '0' && command <= '9')
-          {
-               number += command;
-          }
+	char letter;
+	std::string combined;
+	unsigned short int final_value = 0;
+	for (/* Strings shouldn't be very long...*/unsigned short int index = 0; index < Input.length(); index++)
+	{
+		letter = Input.at(index);
+		if (letter >= '0' && letter <= '9') {
+			combined += letter;
+		}
+	}
+	if (combined.length() > 0) {
+		 std::istringstream string_handle(combined);
+		 string_handle >> final_value;
+	}
+	return final_value;
+}
+void Menu::MainSetupPanel()
+{
+     text("Configure", 2, 1);
+	 if (!setup_variables.empty() && SetupCompleted)
+	 {
+		text("Show", 2, 1);
+	 }
+	 text("Back", 2, 1);
+	 text("Command: ", 0, 0);
+	 while (true) {
+		 InputLine();       //Grab input:
+         if (stricmp(LastCommand.c_str(), "back") == 0)
+         {
+              text(REVERT_MENU, 1, 2); 
+              level = home;
+              MainSwitchPanel();
+              break;
+         }
+         else if (stricmp(LastCommand.c_str(), "configure") == 0)
+         {
+			setuplevel = in;
+			SetupCompleted = UHCSetup();
+			text(SETUP_DONE, 1, 2);
+			MainSwitchPanel();
+			break;
+		 }
+		 else if (stricmp(LastCommand.c_str(), "show") == 0 && !setup_variables.empty() && SetupCompleted)
+         {
+			setuplevel = in;
+			UHCShowSetup();
+			MainSwitchPanel();
+			break;
+		 }
+         else
+         {
+               text(RETRY_INPUT, 1, 0); 
+         }
      }
-     while(command != '\r');
-     return ConvertNumber(number);
 }
-int Menu::ConvertNumber(string Input)
+bool Menu::UHCSetup()
 {
-     istringstream converter(Input);
-     int Number;
-     converter >> Number;
-     return Number;
+	 bool GoodSetup = false;
+	 unsigned short int temp_carry;
+	 while (!GoodSetup)
+	 {
+		switch (setuplevel)
+		{
+			case in:
+				text(HOSTS_IN, 3, 0);
+				break;
+			case out:
+				text(HOSTS_OUT, 3, 0);
+				break;
+			case expire:
+				text(HOSTS_EXPIRE, 3, 0);
+		}
+		InputLine();
+		if (LastCommand.length() == 0 || LastCommand.length() > 2)
+        {
+            text(INPUT_LENGTH_INVALID, 2, 1);
+			continue;
+        }
+		else
+        {
+			temp_carry = StringToNumber(LastCommand);
+			if (temp_carry == 0)
+			{
+				 text(INPUT_VALUE_INVALID, 2, 1);
+				continue;
+			}
+			else {
+				switch (setuplevel)
+				{
+					case in:
+						setup_variables["hosts_in"] = temp_carry;
+						setuplevel = out;
+						break;
+					case out:
+						setup_variables["hosts_out"] = temp_carry;
+						setuplevel = expire;
+						break;
+					case expire:
+						setup_variables["hosts_expire"] = temp_carry;
+						GoodSetup = true;
+				}
+			}
+		}
+	 }
+	 return GoodSetup;
 }
-*/
+void Menu::UHCShowSetup() {
+	text(HOSTS_IN, 3, 0);
+	text(NumberToString<unsigned short int>(setup_variables["hosts_in"]), 0, 1);
+	text(HOSTS_OUT, 3, 0);
+	text(NumberToString<unsigned short int>(setup_variables["hosts_out"]), 0, 1);
+	text(HOSTS_EXPIRE, 3, 0);
+	text(NumberToString<unsigned short int>(setup_variables["hosts_expire"]), 0, 1);
+}

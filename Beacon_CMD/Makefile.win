@@ -5,11 +5,11 @@ CPP  = g++.exe
 CC   = gcc.exe
 WINDRES = windres.exe
 RES  = 
-OBJ  = main.o menu.o MenuSetup.o $(RES)
-LINKOBJ  = main.o menu.o MenuSetup.o $(RES)
-LIBS =  -L"C:/Dev-Cpp/lib"  
+OBJ  = main.o menu.o file_system.o $(RES)
+LINKOBJ  = main.o menu.o file_system.o $(RES)
+LIBS =  -L"C:/Dev-Cpp/lib" -L"C:/Boost/lib" -L"C:/Program Files/Microsoft DirectX SDK (February 2007)/Lib"  
 INCS =  -I"C:/Dev-Cpp/include" 
-CXXINCS =  -I"C:/Dev-Cpp/lib/gcc/mingw32/3.4.2/include"  -I"C:/Dev-Cpp/include/c++/3.4.2/backward"  -I"C:/Dev-Cpp/include/c++/3.4.2/mingw32"  -I"C:/Dev-Cpp/include/c++/3.4.2"  -I"C:/Dev-Cpp/include" 
+CXXINCS =  -I"C:/Dev-Cpp/lib/gcc/mingw32/3.4.2/include"  -I"C:/Dev-Cpp/include/c++/3.4.2/backward"  -I"C:/Dev-Cpp/include/c++/3.4.2/mingw32"  -I"C:/Dev-Cpp/include/c++/3.4.2"  -I"C:/Dev-Cpp/include"  -I"C:/Boost/include"  -I"C:/Program Files/Microsoft SDKs/Windows/v6.0/Include"  -I"C:/Program Files/Microsoft SDKs/Windows/v6.0/Include/gl"  -I"C:/Boost/include/boost-1_33_1" 
 BIN  = BeaconCache.exe
 CXXFLAGS = $(CXXINCS)  
 CFLAGS = $(INCS)  
@@ -32,5 +32,5 @@ main.o: main.cpp
 menu.o: menu.cpp
 	$(CPP) -c menu.cpp -o menu.o $(CXXFLAGS)
 
-MenuSetup.o: MenuSetup.cpp
-	$(CPP) -c MenuSetup.cpp -o MenuSetup.o $(CXXFLAGS)
+file_system.o: file_system.cpp
+	$(CPP) -c file_system.cpp -o file_system.o $(CXXFLAGS)
