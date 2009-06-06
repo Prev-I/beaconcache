@@ -106,6 +106,7 @@ void Menu::MainMenuPanel()
 void Menu::MainExecPanel()
 {
      text(INC_SECTION, 2, 1);
+	 text(REVERT_MENU, 2, 2);
 	 level = home;
      MainSwitchPanel();
 }
