@@ -2552,6 +2552,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			<!--
 			body {
 				background-color: #FFFFFF;
+				font-family: Palatino Linotype, Book Antiqua, Palatino, serif, sans-serif, Arial, Helvetica;
 			}
 			#title, .table_net_cell, .table_top_cell, .no_list, #unknown_parameter, #back_to_main, #support_info, #network_tabs {
 				text-align: center;
