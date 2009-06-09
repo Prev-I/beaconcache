@@ -2266,11 +2266,21 @@ class web_front {
 					<table class="sub_table">
 <?php
 		if (!empty($grab->data->contents)) {
+?>
+						<tr class="bottom_rows">
+							<td class="cell1">Address:</td>
+							<td class="cell2">Client:</td>
+							<td class="cell3">Age (<abbr title="Hours:Minutes:Seconds">h:m:s</abbr>):</td>
+						</tr>
+<?php
 			foreach ($grab->data->contents as $ip) {
 				$ip = trim($ip);
-				$client = '';	$host = '';	$timestamp = 0;	$leaves = '';
+				$client = '';	$host = '';	$timestamp = 0;	$leaves = ''; $extras = array();
 				list($host, $timestamp, $client, /*$cluster*/, $leaves, $uptime, $max_leaves) = explode('|', $ip);
-				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" class="table_address" target="_blank">'.$host.'</a>'.((!empty($uptime) || $uptime === '0') ? ' (Uptime: '.$this->convert_age(time() - ((int)$uptime)).') ' : '').((!empty($leaves) || $leaves === '0') ? ' ('.$leaves.' leaves'.((!empty($max_leaves) || $max_leaves === '0') ? ((!empty($leaves) || $leaves === '0') ? ' / ' : '').$max_leaves.' max. slots' : '').') ' : '').'</td><td class="cell2">Client: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				if (!empty($uptime) || $uptime === '0') {	$extras[] = '<abbr title="uptime">u</abbr>:'.$this->convert_age(time() - ((int)$uptime));	}
+				if (!empty($leaves) || $leaves === '0') {	$extras[] = '<abbr title="current leaves">l</abbr>:'.$leaves;	}
+				if (!empty($max_leaves) || $max_leaves === '0') {	$extras[] = '<abbr title="maximum leaves">m</abbr>:'.$max_leaves;	}
+				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" class="table_address" target="_blank">'.$host.'</a>'.((!empty($extras)) ? ' ( '.implode(', ', $extras).' )' : '').'</td><td class="cell2">'.$this->convert_name($client).'</td><td class="cell3">'.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -2302,13 +2312,21 @@ class web_front {
 					<table class="sub_table">
 <?php
 		if (!empty($grab->data->contents)) {
+?>
+						<tr class="bottom_rows">
+							<td class="cell1">Address:</td>
+							<td class="cell2">Cache:</td>
+							<td class="cell2">Submission By:</td>
+							<td class="cell3">Age (<abbr title="Hours:Minutes:Seconds">h:m:s</abbr>):</td>
+						</tr>
+<?php
 			foreach ($grab->data->contents as $url) {
 				$url = trim($url);
 				$client = '';	$$host_unsafe = '';	$timestamp = 0;
 				list($host_unsafe, $timestamp, $client, $pong) = explode('|', $url);
 				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 40) ? $pong = substr($pong, 0, 40) : $pong = $pong;
 				$host = $this->runtime->convert_out_of_set_chars($host_unsafe);
-				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address no_underline" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a>'.((settings::CHECKS_ALLOWED) ? ' <a href="http://'.htmlentities($this->runtime->env_variables['url']).'?display='.$this->query_safe($this->gwc_variables['net']).'&amp;query='.$this->query_safe($host_unsafe).'" class="table_address no_underline" target="_blank">*</a> ' : '').'</td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address no_underline" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a>'.((settings::CHECKS_ALLOWED) ? ' <a href="http://'.htmlentities($this->runtime->env_variables['url']).'?display='.$this->query_safe($this->gwc_variables['net']).'&amp;query='.$this->query_safe($host_unsafe).'" class="table_address no_underline" target="_blank">*</a>' : '').'</td><td class="cell2">'.$this->convert_pong($pong).'</td><td class="cell2">'.$this->convert_name($client).'</td><td class="cell3">'.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				$track = (!$track) ? true :  false;
 			}
 		}
@@ -2329,7 +2347,7 @@ class web_front {
 				<td class="red">Submission Failed</td>
 			</tr>
 			<tr class="table_cell<?php echo(((!$track) ? '' : '2')); $track = (!$track) ? true : false; ?>">
-				<td>Error Message: <span class="yellow"><?php echo($update_url->warnings[0]); ?></span></td>
+				<td class="cell2">Error Message: <span class="yellow"><?php echo($update_url->warnings[0]); ?></span></td>
 			</tr>
 <?php	
 		}
@@ -2386,8 +2404,14 @@ class web_front {
 			<tr>
 				<td>
 					<table class="sub_table">
+						<tr class="bottom_rows">
+							<td class="cell1">Address:</td>
+							<td class="cell2">Cache:</td>
+							<td class="cell2">Submission By:</td>
+							<td class="cell3">Age (<abbr title="Hours:Minutes:Seconds">h:m:s</abbr>):</td>
+						</tr>
 <?php
-					echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address no_underline" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">Cache: '.$this->convert_pong($pong).'</td><td class="cell2">Submission By: '.$this->convert_name($client).'</td><td class="cell3">Age: '.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+					echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address no_underline" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">'.$this->convert_pong($pong).'</td><td class="cell2">'.$this->convert_name($client).'</td><td class="cell3">'.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 					$track = (!$track) ? true :  false;
 ?>
 					</table>
@@ -2557,7 +2581,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				border-color: #000000;
 				border-width: medium;
 				border-style: solid;
-				max-width: 90%;
+				/*Set width can be too small on some systems.*/
 				min-width: 80%;
 			}
 			.table_net_cell	{
@@ -2670,6 +2694,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			}
 			a.no_underline {
 				text-decoration: none;
+			}
+			abbr[title="current leaves"], abbr[title="uptime"] , abbr[title="maximum leaves"] {
+				font-weight: bold;
 			}
 			-->
 		</style>
