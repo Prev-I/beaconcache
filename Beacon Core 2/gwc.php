@@ -1692,8 +1692,8 @@ class spec_xml {
 		$this->xml->startElement('pong');
 		$this->xml->writeAttribute('name', settings::CACHE_NAME);
 		$this->xml->writeAttribute('version', settings::CACHE_VERSION);
-		$this->getnetworks();
 		$this->xml->endElement();
+		$this->getnetworks();
 	}
 	private function getnetworks() {
 		static $networks_executed = false;
@@ -1709,6 +1709,7 @@ class spec_xml {
 	private function hosts() {
 		$grab = new data_manage($this->runtime, 'down', 'ip');
 		if (!empty($grab->data->output)) {
+			$this->xml->startElement('hosts');
 			foreach ($grab->data->output as $ip) {
 				list($host, $time, , $cluster, $leaves, $uptime, $max_leaves, $vendor) = explode('|', $ip);
 				$time_ = time() - $time;
@@ -1738,11 +1739,13 @@ class spec_xml {
 				$this->xml->text($host);
 				$this->xml->endElement();
 			}
+			$this->xml->endElement();
 		}
 	}
 	private function urls() {
 		$grab = new data_manage($this->runtime, 'down', 'url');
 		if (!empty($grab->data->output)) {
+			$this->xml->startElement('urls');
 			foreach ($grab->data->output as $url) {
 				list($host, $time, ,$pong) = explode('|', $url);
 				$time_ = time() - $time;
@@ -1752,6 +1755,7 @@ class spec_xml {
 				$this->xml->text($host);
 				$this->xml->endElement();
 			}
+			$this->xml->endElement();
 		}
 	}
 	private function cache_host($ip) {
@@ -1814,6 +1818,8 @@ class spec_xml {
 		$this->xml->endElement();
 	}
 	private function extra($type) {
+		$this->xml->startElement('extra');
+		$this->xml->writeAttribute('category', $type);
 		switch ($type) {
 			case 'info':
 				$this->out_extra($type, array('name'=>settings::CACHE_NAME));
@@ -1862,6 +1868,7 @@ class spec_xml {
 				$this->out_extra($type, array('crude-gwc-grading'=>((settings::CHECKS_ALLOWED) ? 'yes' : 'no')));
 				break;
 		}
+		$this->xml->endElement();
 	}
 }
 class gwc {
