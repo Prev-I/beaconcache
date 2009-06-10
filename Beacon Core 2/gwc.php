@@ -2461,7 +2461,7 @@ class web_front {
 			</tr>
 <?php
 	}
-	private function client_stats($carry_network=false) {
+	private function client_stats(&$color_track, $carry_network=false) {
 		if (settings::ENABLE_CLIENT_STATS) {
 			$count_grand_total_ = $count_grand_total = 0;	$this->no_net = (bool) $carry_network;
 			$stats_cli = new data_manage($this, 'down', 'stats_client');
@@ -2552,7 +2552,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			<!--
 			body {
 				background-color: #FFFFFF;
-				font-family: Palatino Linotype, Book Antiqua, Palatino, serif, sans-serif, Arial, Helvetica;
+				font-family: Times New Roman, Palatino Linotype, Book Antiqua, Palatino, serif, sans-serif, Arial, Helvetica;
+				text-wrap: none;
+				word-wrap: none;
 			}
 			#title, .table_net_cell, .table_top_cell, .no_list, #unknown_parameter, #back_to_main, #support_info, #network_tabs {
 				text-align: center;
@@ -2761,7 +2763,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			</tr>
 <?php
 					}
-					$this->client_stats(false);	//Execute the client table...
+					$this->client_stats($color_track, false);	//Execute the client table...
 					if (settings::ENABLE_HIT_STATS) {
 						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
 						$stat_total_requests = (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
@@ -2844,7 +2846,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			</tr>
 <?php
 				}
-				$this->client_stats(true);	//Execute the client table...
+				$this->client_stats($color_track, true);	//Execute the client table...
 ?>
 		</table>
 <?php	
