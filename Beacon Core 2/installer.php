@@ -10,6 +10,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			<!--
 			body {
 				background-color: #FFFFFF;
+				font-family: Times New Roman, Palatino Linotype, Book Antiqua, Palatino, serif, sans-serif, Arial, Helvetica;
 			}
 			#title, .table_top_cell, #bottom_input_submit {
 				text-align: center;
@@ -115,6 +116,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'BANNED_URLS_IN' => array(100, 'How many temp. banned URLs to keep track of per network: '),			//How many temp. banned URLs to keep track of per network.
 		'ENABLE_V1' => array(true, 'Shall the cache accept GWC specification 1 requests?: '),				//Shall the cache accept GWC specification 1 requests?
 		'ENABLE_V2' => array(true, 'Shall the cache accept GWC specification 2 requests?: '),				//Shall the cache accept GWC specification 2 requests?
+		'ENABLE_V3' => array(true, 'Shall the cache accept GWC XML requests?: '),				//Shall the cache accept GWC XML requests?
 		'SHUFFLE_HOSTS' => array(true, 'Shall the cache shuffle hosts on output?: '),			//Shall the cache shuffle hosts on output?
 		'SHUFFLE_URLS' => array(true, 'Shall the cache shuffle URLs on output?: '),			//Shall the cache shuffle URLs on output?
 		'EXPIRE_HOSTS' => array(16, 'At how many hours shall a host expire?: '),			//At how many hours shall a host expire?
@@ -268,7 +270,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'BANNED_PONGS' => array(array(	//Ban the pong responses of specific caches.
 			'FTWebCache/3.0',
 			'bootdesu 0.2 :P'
-		), 'Block which cache names from this cache?: ')
+		), 'Block which cache names from this cache?: '),
+		'WHITELIST_USER_AGENT' => array(array(
+		), 'Accept only which clients for a specified network? (Experts only!)(Will only enable for specified networks.)')
 	);
 class installer {
 	private $dba_ops;
@@ -588,6 +592,7 @@ class installer {
 		'const BANNED_URLS_IN = '.$this->int_cleanse($_POST['BANNED_URLS_IN']).';			//How many temp. banned URLs to keep track of per network.'."\n\t".
 		'const ENABLE_V1 = '.$this->bool_cleanse($_POST['ENABLE_V1']).';				//Shall the cache accept GWC specification 1 requests?'."\n\t".
 		'const ENABLE_V2 = '.$this->bool_cleanse($_POST['ENABLE_V2']).';				//Shall the cache accept GWC specification 2 requests?'."\n\t".
+		'const ENABLE_V3 = '.$this->bool_cleanse($_POST['ENABLE_V3']).';				//Shall the cache accept GWC XML requests?'."\n\t".
 		'const SHUFFLE_HOSTS = '.$this->bool_cleanse($_POST['SHUFFLE_HOSTS']).';			//Shall the cache shuffle hosts on output?'."\n\t".
 		'const SHUFFLE_URLS = '.$this->bool_cleanse($_POST['SHUFFLE_URLS']).';			//Shall the cache shuffle URLs on output?'."\n\t".
 		'const EXPIRE_HOSTS = '.$this->int_cleanse($_POST['EXPIRE_HOSTS']).';			//At how many hours shall a host expire?'."\n\t".
@@ -647,6 +652,9 @@ class installer {
 		');'."\n\t".
 		'public $BANNED_PONGS = array(		//Ban the pong responses of specific caches.'."\n\t".
 			$this->settings_prep_single('BANNED_PONGS').
+		');'."\n\t".
+		'public $WHITELIST_USER_AGENT = array(	//Create a whitelist to ban those who aren\'t on it. (Network=>Good User-Agent)'."\n\t".
+			$this->settings_prep_double('WHITELIST_USER_AGENT').
 		');'."\n");
 	}
 }

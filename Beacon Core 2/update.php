@@ -10,6 +10,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			<!--
 			body {
 				background-color: #FFFFFF;
+				font-family: Times New Roman, Palatino Linotype, Book Antiqua, Palatino, serif, sans-serif, Arial, Helvetica;
 			}
 			#title {
 				text-align: center;
@@ -120,7 +121,7 @@ class updater {
 		}
 	}
 	private function write($filename, $data) {
-		$file = fopen($filename, 'r+b');
+		$file = fopen($this->check($filename), 'r+b');
 		flock($file, LOCK_EX);
 		ftruncate($file, 0);
 		fwrite($file, $data);
@@ -137,6 +138,13 @@ class updater {
 		$_POST = $saved_data[0];
 		$this->VERSION = $saved_data[1];
 		$this->checkout();
+	}
+	private function do_settings_save() {
+		$serialized_data = array(
+			$_POST,
+			$this->new_version
+		);
+		$this->write('keep_for_updates.php', '<?php $serialized = \''.htmlspecialchars(serialize($serialized_data), ENT_QUOTES).'\'; ?>');
 	}
 	private function checkout() {
 		$contents = '';
@@ -185,9 +193,8 @@ class updater {
 			$this->errors[] = 'Update site is unreachable (beacon.grantgalitz.com).';
 		}
 		if (isset($this->part) && empty($this->errors)) {
-			$this->check('gwc.php');
 			$this->write('gwc.php' , $this->format_settings().$this->part);
-			unlink('keep_for_updates.php');
+			$this->do_settings_save();
 		}
 		elseif (!isset($this->part)) {
 			$this->errors[] = 'Update process error.';
@@ -211,6 +218,7 @@ class updater {
 		'const BANNED_URLS_IN = '.$this->int_cleanse($_POST['BANNED_URLS_IN']).';			//How many temp. banned URLs to keep track of per network.'."\n\t".
 		'const ENABLE_V1 = '.$this->bool_cleanse($_POST['ENABLE_V1']).';				//Shall the cache accept GWC specification 1 requests?'."\n\t".
 		'const ENABLE_V2 = '.$this->bool_cleanse($_POST['ENABLE_V2']).';				//Shall the cache accept GWC specification 2 requests?'."\n\t".
+		'const ENABLE_V3 = '.$this->bool_cleanse($_POST['ENABLE_V3']).';				//Shall the cache accept GWC XML requests?'."\n\t".
 		'const SHUFFLE_HOSTS = '.$this->bool_cleanse($_POST['SHUFFLE_HOSTS']).';			//Shall the cache shuffle hosts on output?'."\n\t".
 		'const SHUFFLE_URLS = '.$this->bool_cleanse($_POST['SHUFFLE_URLS']).';			//Shall the cache shuffle URLs on output?'."\n\t".
 		'const EXPIRE_HOSTS = '.$this->int_cleanse($_POST['EXPIRE_HOSTS']).';			//At how many hours shall a host expire?'."\n\t".
@@ -270,6 +278,9 @@ class updater {
 		');'."\n\t".
 		'public $BANNED_PONGS = array(		//Ban the pong responses of specific caches.'."\n\t".
 			$this->settings_prep_single('BANNED_PONGS').
+		');'."\n\t".
+		'public $WHITELIST_USER_AGENT = array(	//Create a whitelist to ban those who aren\'t on it. (Network=>Good User-Agent)'."\n\t".
+			$this->settings_prep_double('WHITELIST_USER_AGENT').
 		');'."\n");
 	}
 }

@@ -21,7 +21,7 @@ class settings {
 	const BANNED_URLS_IN = 100;			//How many temp. banned URLs to keep track of per network.
 	const ENABLE_V1 = true;				//Shall the cache accept GWC specification 1 requests?
 	const ENABLE_V2 = true;				//Shall the cache accept GWC specification 2 requests?
-	const ENABLE_V3 = true;				//Shall the cache accept GWC specification 3 requests?
+	const ENABLE_V3 = true;				//Shall the cache accept GWC XML requests?
 	const SHUFFLE_HOSTS = true;			//Shall the cache shuffle hosts on output?
 	const SHUFFLE_URLS = true;			//Shall the cache shuffle URLs on output?
 	const EXPIRE_HOSTS = 16;			//At how many hours shall a host expire?
@@ -177,7 +177,7 @@ class settings {
 		'FTWebCache/3.0',
 		'bootdesu 0.2 :P'
 	);
-	public $WHITELIST_USER_AGENT = array(	//Create a whitelist to ban those who aren't on it.
+	public $WHITELIST_USER_AGENT = array(	//Create a whitelist to ban those who aren't on it. (Network=>Good User-Agent)
 	);
 	public $VENDOR_CODE_MATCHINGS = array(	//Vendor code conversions for matching to client names and URLs.
 		//URLs are optional to add ino the conversions, just replace with a false statement before doing.
@@ -2560,8 +2560,6 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			body {
 				background-color: #FFFFFF;
 				font-family: Times New Roman, Palatino Linotype, Book Antiqua, Palatino, serif, sans-serif, Arial, Helvetica;
-				text-wrap: none;
-				word-wrap: none;
 			}
 			#title, .table_net_cell, .table_top_cell, .no_list, #unknown_parameter, #back_to_main, #support_info, #network_tabs {
 				text-align: center;

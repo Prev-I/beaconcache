@@ -109,6 +109,9 @@ List Of The Settings:
 	ENABLE_V2
 		- Shall the cache accept GWC specification 2 requests?
 		- format: true / false
+	ENABLE_V3
+		- Shall the cache accept GWC XML requests?
+		- format: true / false
 	DEFAULT_NET
 		- The defaulting network of this cache.
 			- The network of specification 1.
