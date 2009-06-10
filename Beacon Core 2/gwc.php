@@ -429,13 +429,13 @@ abstract class data_system {
 			}
 		}
 		if (!empty($filtered['good'])) {
-			$filtered['good'] = array_unique($filtered['good'], SORT_STRING);
+			$filtered['good'] = array_unique($filtered['good']);
 		}
 		if (!empty($filtered['bad'])) {
-			$this->remove_bad(array_unique($filtered['bad'], SORT_STRING));
+			$this->remove_bad(array_unique($filtered['bad']));
 		}
 		if (!empty($filtered['expired']) && (($this->runtime->ID == 'url' && settings::RETRY_URLS) or ($this->runtime->ID == 'bad_url' && settings::RETRY_BAD_URLS))) {
-			$this->add_retry(array_unique($filtered['expired'], SORT_STRING));
+			$this->add_retry(array_unique($filtered['expired']));
 		}
 		return $filtered['good'];
 	}
@@ -2778,12 +2778,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				<td>
 					<table class="sub_table">
 						<tr class="bottom_rows">
-							<td class="cell2">Total Hits: <?php echo($stat_total_requests + $stat_total_updates); ?></td>
+							<td class="cell1">Total Hits: <?php echo($stat_total_requests + $stat_total_updates); ?></td>
 							<td class="cell2">Hits per hour: <?php echo($stat_requests_rate + $stat_updates_rate); ?></td>
 							<td class="cell2">Total Requests: <?php echo($stat_total_requests); ?></td>
 							<td class="cell2">Total Updates: <?php echo($stat_total_updates); ?></td>
 							<td class="cell2">Requests per hour: <?php echo($stat_requests_rate); ?></td>
-							<td class="cell2">Updates per hour: <?php echo($stat_updates_rate); ?></td>
+							<td class="cell3">Updates per hour: <?php echo($stat_updates_rate); ?></td>
 						</tr>
 					</table>
 				</td>
@@ -2834,12 +2834,12 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				<td>
 					<table class="sub_table">
 						<tr class="bottom_rows">
-							<td class="cell2">Total Hits: <?php echo($stat_total_requests + $stat_total_updates); ?></td>
+							<td class="cell1">Total Hits: <?php echo($stat_total_requests + $stat_total_updates); ?></td>
 							<td class="cell2">Hits per hour: <?php echo($stat_requests_rate + $stat_updates_rate); ?></td>
 							<td class="cell2">Total Requests: <?php echo($stat_total_requests); ?></td>
 							<td class="cell2">Total Updates: <?php echo($stat_total_updates); ?></td>
 							<td class="cell2">Requests per hour: <?php echo($stat_requests_rate); ?></td>
-							<td class="cell2">Updates per hour: <?php echo($stat_updates_rate); ?></td>
+							<td class="cell3">Updates per hour: <?php echo($stat_updates_rate); ?></td>
 						</tr>
 					</table>
 				</td>
