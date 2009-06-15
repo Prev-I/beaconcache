@@ -283,7 +283,7 @@ class installer {
 	private $reg_ops;
 	private $color_track;
 	private $data;
-	const VERSION = '0.7.0';
+	const VERSION = '0.7.0.1';
 	function __construct($dba_ops, $reg_ops) {
 		$this->reg_ops = $reg_ops;
 		$this->dba_ops = $dba_ops;
