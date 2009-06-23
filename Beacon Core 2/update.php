@@ -119,6 +119,7 @@ class updater {
 			$file = fopen($filename, 'w');
 			fclose($file);
 		}
+		return $filename;
 	}
 	private function write($filename, $data) {
 		$file = fopen($this->check($filename), 'r+b');
