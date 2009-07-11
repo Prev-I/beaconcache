@@ -298,14 +298,19 @@ class files extends data_system {
 	}
 	protected function grab() {
 		$file = fopen($this->file, 'rb');
+		$this->file_handle_check($file);
 		flock($file, LOCK_SH);
 		$contents = $this->file($file);
 		flock($file, LOCK_UN);
 		fclose($file);
 		return $contents;
 	}
+	protected function file_handle_check($file) {
+		if ($file === false) {	throw new Exception('Failed to open file '.$this->file);	}
+	}
 	protected function update_stats() {
 		$file = fopen($this->file, 'r+b');
+		$this->file_handle_check($file);
 		flock($file, LOCK_EX);
 		if ($this->runtime->ID == 'stats_total_requests' || $this->runtime->ID == 'stats_total_updates') {
 			$data = $this->file($file);
@@ -356,16 +361,18 @@ class files extends data_system {
 		fclose($file);
 	}
 	protected function add_retry($retries) {
-		$file2 = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'ab');
-		flock($file2, LOCK_EX);
+		$file = fopen(settings::FOLDER.'/retry_'.$this->runtime->runtime->gwc_variables['net'].'.dat', 'ab');
+		$this->file_handle_check($file);
+		flock($file, LOCK_EX);
 		foreach ($retries as $host) {
-			fwrite($file2, $this->compile_retries($host)."\r\n");
+			fwrite($file, $this->compile_retries($host)."\r\n");
 		}
-		flock($file2, LOCK_UN);
-		fclose($file2);
+		flock($file, LOCK_UN);
+		fclose($file);
 	}
 	protected function remove_bad($bad_lines) {
 		$file = fopen($this->file, 'r+b');
+		$this->file_handle_check($file);
 		flock($file, LOCK_EX);
 		$data = $this->file($file);
 		ftruncate($file, 0);
@@ -379,6 +386,7 @@ class files extends data_system {
 	}
 	protected function add() {
 		$file = fopen($this->file, 'ab');
+		$this->file_handle_check($file);
 		flock($file, LOCK_EX);
 		fwrite($file, $this->compile_saves()."\r\n");
 		flock($file, LOCK_UN);
@@ -386,6 +394,7 @@ class files extends data_system {
 	}
 	protected function url_retry() {
 		$file = fopen($this->file, 'r+b');
+		$this->file_handle_check($file);
 		flock($file, LOCK_EX);
 		$this->contents = $this->file($file);
 		if (!empty($this->contents)) {
@@ -402,6 +411,7 @@ class files extends data_system {
 	}
 }
 abstract class mysql_routine_control extends data_system {
+	protected static $connection = false;
 	function __construct($runtime) {
 		//Linking contructor call of lower classes with the data_system constructor:
 		parent::__construct($runtime);
@@ -462,8 +472,7 @@ abstract class mysql_routine_control extends data_system {
 		foreach ($bad_lines as $line) {
 			$lines[] = 'data = \''.$this->clean($line).'\'';
 		}
-		$clear_string = implode(' OR ', $lines);
-		$this->query('DELETE FROM '.$this->clean($this->name).' WHERE '.$clear_string.';');
+		$this->query('DELETE FROM '.$this->clean($this->name).' WHERE '.implode(' OR ', $lines).';');
 	}
 	protected function add() {
 		$this->query('INSERT INTO '.$this->clean($this->name).'( data ) VALUES( \''.$this->clean($this->compile_saves()).'\' );');
@@ -491,7 +500,7 @@ abstract class mysql_routine_control extends data_system {
 				$result = $this->direct_query($query);
 			}
 			else {
-				echo('ERROR: '.$this->obtain_error()."<br />\r\n");
+				throw new Exception($this->obtain_error());
 			}
 		}
 		return $result;
@@ -504,13 +513,15 @@ abstract class mysql_routine_control extends data_system {
 }
 class mysql extends mysql_routine_control {
 	public $fallback;
-	private $connection;
 	function __construct($runtime) {
-		if (($this->connection = @mysql_pconnect(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD)) === false) {
+		if (self::$connection !== false) {
+			parent::__construct($runtime);
+		}
+		else if ((self::$connection = @mysql_pconnect(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD)) === false) {
 			$this->fallback = true;
 		}
 		else {
-			if (@mysql_select_db(settings::DBA_NAME, $this->connection) !== false) {
+			if (@mysql_select_db(settings::DBA_NAME, self::$connection) !== false) {
 				parent::__construct($runtime);
 			}
 			else {
@@ -526,7 +537,7 @@ class mysql extends mysql_routine_control {
 		return mysql_fetch_row($link);
 	}
 	public function direct_query($query) {
-		return mysql_query($query, $this->connection);
+		return mysql_query($query, self::$connection);
 	}
 	public function error($link) {
 		return (($link === false) ? true : false);
@@ -537,29 +548,30 @@ class mysql extends mysql_routine_control {
 }
 class mysql_adv extends mysql_routine_control {
 	public $fallback;
-	private $connection;
 	function __construct($runtime) {
-		$this->connection = new mysqli(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD, settings::DBA_NAME);
-		($this->connection->error || !$this->connection) ? $this->fallback = true : parent::__construct($runtime);
+		//Persistent connections are ignored in mysqli still, so static connection variable should return false.
+		self::$connection = (self::$connection) ? self::$connection : new mysqli(settings::DBA_ADDRESS, settings::DBA_USERNAME, settings::DBA_PASSWORD, settings::DBA_NAME);
+		(self::$connection->error || !self::$connection) ? $this->fallback = true : parent::__construct($runtime);
 	}
 	///Functions are public, as they are used by the class mysql_routine_control:
 	public function clean($data) {
-		return $this->connection->real_escape_string($data);
+		return self::$connection->real_escape_string($data);
 	}
 	public function mysql_fetch_row($result) {
 		return $result->fetch_row();
 	}
 	public function direct_query($query) {
-		return $this->connection->query($query);
+		return self::$connection->query($query);
 	}
 	public function error($result) {
-		return (($this->connection->error !== '' || $result === false) ? true : false);
+		return ((self::$connection->error !== '' || $result === false) ? true : false);
 	}
 	public function obtain_error() {
-		return $this->connection->error;
+		return self::$connection->error;
 	}
 	function __destruct() {
-		$this->connection->close();
+		//Connection in mysqliNOT persistent, so must close.
+		self::$connection->close();
 	}
 }
 class data_manage {
@@ -728,6 +740,7 @@ class update {
 	private $domain_without_port;
 	private $ip_v1_found_in_cache;
 	private $ip_v2_found_in_cache;
+	private $response_data;
 	function __construct($info, $type) {
 		$this->info = $info;
 		$this->success = false;
@@ -990,6 +1003,46 @@ class update {
 			}
 		}
 	}
+	private function obtain_socket_out($query='', $read_stream=true) {
+		$this->response_data = array();
+		$begin_time = time();
+		$socket = @fsockopen($this->domain, $this->url_port, $errno, $errstr, settings::TIMEOUT);
+		if ($socket) {
+			$writing = 'GET '.$this->folder.$query.' HTTP/1.0'."\r\n";
+			$writing .= 'Host: '.$this->domain."\r\n";
+			$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
+			$writing .= 'Connection: Close'."\r\n\r\n";
+			fwrite($socket, $writing);
+			stream_set_blocking($socket, 0);
+			stream_set_timeout($socket, settings::TIMEOUT - time() + $begin_time);
+			if ($read_stream) {
+				return $this->obtain_and_sort($socket);
+			}
+			fclose($socket);
+		}
+		return false;
+	}
+	private function check_for_timeout($socket) {
+		$info = stream_get_meta_data($socket);
+		return $info['timed_out'];
+	}
+	private function obtain_and_sort($socket) {
+		$data = '';
+		while (!feof($socket) && !$this->check_for_timeout($socket)) {
+			if (false !== ($incoming = fgetc($socket))) {
+				$data .= $incoming;
+			}
+		}
+		fclose($socket);
+		if (!empty($data)) {
+			if (false !== ($offset = strpos($data, "\r\n\r\n"))) {
+				$data = substr($data, $offset + 4);
+				$this->response_data = explode("\r\n", $data);
+				return true;
+			}
+		}
+		return false;
+	}
 	private function test_gwc($url, $network) {
 		if ($this->info->env_variables['url'] != $url && $this->info->env_variables['url'] != $this->info->convert_out_of_set_chars($url)) {
 			$this->domain_compute($url);
@@ -1004,15 +1057,8 @@ class update {
 						$query_get = '&get=1&hostfile=1';
 						$query_update_url = '&update=1&url='.urlencode('http://'.$this->info->env_variables['url']);
 						$pong_found = false;	$mute_cache = false;
-						$socket = @fsockopen($this->domain, $this->url_port, $errno, $errstr, settings::TIMEOUT);
-						if ($socket) {
-							$writing = 'GET '.$this->folder.$query_base.$query_net.$query_ping." HTTP/1.0\r\n";
-							$writing .= 'Host: '.$this->domain."\r\n";
-							$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
-							$writing .= 'Connection: Close'."\r\n\r\n";
-							fwrite($socket, $writing);
-							while(!feof($socket)) {
-								$line = fgets($socket);
+						if ($this->obtain_socket_out($query_base.$query_net.$query_ping)) {
+							foreach ($this->response_data as $line) {
 								if (empty($line)) {	continue;	}
 								if (stripos($line, '<') !== false) {
 									$this->warnings[0] = 'HTML-like format detected ';
@@ -1060,19 +1106,11 @@ class update {
 									$this->info->v2_cache = true;
 								}
 							}
-							fclose($socket);
 							($pong_found || isset($this->warnings[0])) ? $pong_found = false : $this->warnings[0] = 'No PONG found';
 							if (!isset($this->warnings[0])) {
-								$socket = @fsockopen($this->domain, $this->url_port, $errno, $errstr, settings::TIMEOUT);
-								if ($socket) {
+								if ($this->obtain_socket_out($query_base.$query_net.$query_get)) {
 									$content = '';
-									$writing = 'GET '.$this->folder.$query_base.$query_net.$query_get." HTTP/1.0\r\n";
-									$writing .= 'Host: '.$this->domain."\r\n";
-									$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
-									$writing .= 'Connection: Close'."\r\n\r\n";
-									fwrite($socket, $writing);
-									while(!feof($socket)) {
-										$line = fgets($socket);
+									foreach ($this->response_data as $line) {
 										if (empty($line)) {	continue;	}
 										$v2_break_feed = explode('|', strtolower($line));
 										$content .= $line;
@@ -1129,7 +1167,6 @@ class update {
 											}
 										}
 									}
-									fclose($socket);
 									$http_pos = stripos($content, 'http://');
 									if (!isset($this->warnings[0])) {
 										$new_content = ($http_pos === false) ? $content : substr($content, 0, $http_pos);
@@ -1169,15 +1206,7 @@ class update {
 										}
 										if (!isset($this->warnings[0])) {
 											if (settings::UPDATE_SELF_TO_REMOTE) {
-												$socket = @fsockopen($this->domain, $this->url_port, $errno, $errstr, settings::TIMEOUT);
-												if ($socket) {
-													$writing = 'GET '.$this->folder.$query_base.$query_net.$query_update_url." HTTP/1.0\r\n";
-													$writing .= 'Host: '.$this->domain."\r\n";
-													$writing .= 'User-Agent: '.settings::CACHE_NAME.' '.settings::CACHE_VERSION.' ('.settings::CACHE_VENDOR.')'."\r\n";
-													$writing .= 'Connection: Close'."\r\n\r\n";
-													fwrite($socket, $writing);
-													fclose($socket);
-												}
+												$this->obtain_socket_out($query_base.$query_net.$query_update_url, false);
 											}
 											$this->save('url');
 											$this->success = true;
@@ -1214,10 +1243,15 @@ class spec1 {
 	public $execute;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
-		if (!settings::ENABLE_V1) {	die('ERROR: Specification 1 disabled');	}
-		$this->decide();
+		try {
+			$this->decide();
+		}
+		catch (Exception $error) {
+			die('ERROR: '.$error->getMessage()."\r\n");
+		}
 	}
 	private function decide() {
+		if (!settings::ENABLE_V1) {	throw new Exception('Specification 1 disabled');	}
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
@@ -1292,10 +1326,15 @@ class spec2 {
 	public $execute;
 	function __construct($runtime) {
 		$this->runtime = $runtime;
-		if (!settings::ENABLE_V2) {	die('ERROR: Specification 2 disabled');	}
-		$this->decide();
+		try {
+			$this->decide();
+		}
+		catch (Exception $error) {
+			die('I|ERROR|'.$error->getMessage()."\r\n");
+		}
 	}
 	private function decide() {
+		if (!settings::ENABLE_V2) {	throw new Exception('Specification 2 disabled');	}
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
 		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
@@ -1475,13 +1514,18 @@ class spec_xml {
 		$this->xml->setIndent(true);
 		$this->xml->startElement('gwc');
 		$this->xml->writeAttribute('network', $this->runtime->gwc_variables['net']);
-		$this->decide();
+		try {
+			$this->decide();
+		}
+		catch (Exception $error) {
+			$this->xml->writeElement('error', $error->getMessage());
+		}
 		$this->xml->endElement();
 		echo($this->xml->outputMemory());
 	}
 	private function decide() {
 		if (!settings::ENABLE_V3) {
-			$this->xml->writeElement('error', 'Specification 3 disabled');
+			throw new Exception('Specification 3 disabled');
 			return;
 		}
 		if (isset($this->runtime->warn)) {
@@ -2036,7 +2080,7 @@ class web_front {
 						if ($known_client == substr($client , 0, strlen($known_client))) {
 							list($name, $url) = $details;
 							$client = str_replace($known_client, $name.' ', $client);
-							if ($url !== false) {	$client = '<a href="'.$url.'" class="table_address" target="_blank">'.$client.'</a>';	}
+							if ($url !== false) {	$client = '<a href="'.$url.'" class="table_address">'.$client.'</a>';	}
 							$matched = true; break;
 						}
 					}
@@ -2071,7 +2115,7 @@ class web_front {
 			foreach ($known_pongs as $known_pong=>$url) {
 				if (strlen($pong) >= strlen($known_pong)) {
 					if ($known_pong == substr($pong , 0, strlen($known_pong))) {
-						$pong = '<a href="'.$url.'" class="table_address" target="_blank">'.$pong.'</a>';
+						$pong = '<a href="'.$url.'" class="table_address">'.$pong.'</a>';
 						break;
 					}
 				}
@@ -2106,7 +2150,7 @@ class web_front {
 				if (!empty($uptime) || $uptime === '0') {	$extras[] = '<abbr title="uptime">u</abbr>:'.$this->convert_age(time() - ((int)$uptime));	}
 				if (!empty($leaves) || $leaves === '0') {	$extras[] = '<abbr title="current leaves">l</abbr>:'.$leaves;	}
 				if (!empty($max_leaves) || $max_leaves === '0') {	$extras[] = '<abbr title="maximum leaves">m</abbr>:'.$max_leaves;	}
-				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" class="table_address" target="_blank">'.$host.'</a>'.((!empty($extras)) ? ' ( '.implode(', ', $extras).' )' : '').'</td><td class="cell2">'.$this->convert_name($client).'</td><td class="cell3">'.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1"><a href="'.$this->gwc_variables['net'].':host:'.$host.'" class="table_address">'.$host.'</a>'.((!empty($extras)) ? ' ( '.implode(', ', $extras).' )' : '').'</td><td class="cell2">'.$this->convert_name($client).'</td><td class="cell3">'.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				(!$track) ? $track = true : $track = false;
 			}
 		}
@@ -2152,7 +2196,7 @@ class web_front {
 				list($host_unsafe, $timestamp, $client, $pong) = explode('|', $url);
 				(empty($pong)) ? $pong = '[Unknown]' : (strlen($pong) > 40) ? $pong = substr($pong, 0, 40) : $pong = $pong;
 				$host = $this->runtime->convert_out_of_set_chars($host_unsafe);
-				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address no_underline" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a>'.((settings::CHECKS_ALLOWED) ? ' <a href="http://'.htmlentities($this->runtime->env_variables['url']).'?display='.$this->query_safe($this->gwc_variables['net']).'&amp;query='.$this->query_safe($host_unsafe).'" class="table_address no_underline" target="_blank">*</a>' : '').'</td><td class="cell2">'.$this->convert_pong($pong).'</td><td class="cell2">'.$this->convert_name($client).'</td><td class="cell3">'.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+				echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address no_underline">+</a> ' : '').'<a href="'.$host.'" class="table_address">'.$this->shorten_url($host).'</a>'.((settings::CHECKS_ALLOWED) ? ' <a href="http://'.htmlentities($this->runtime->env_variables['url']).'?display='.$this->query_safe($this->gwc_variables['net']).'&amp;query='.$this->query_safe($host_unsafe).'" class="table_address no_underline">*</a>' : '').'</td><td class="cell2">'.$this->convert_pong($pong).'</td><td class="cell2">'.$this->convert_name($client).'</td><td class="cell3">'.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 				$track = (!$track) ? true :  false;
 			}
 		}
@@ -2237,7 +2281,7 @@ class web_front {
 							<td class="cell3">Age (<abbr title="Hours:Minutes:Seconds">h:m:s</abbr>):</td>
 						</tr>
 <?php
-					echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address no_underline" target="_blank">+</a> ' : '').'<a href="'.$host.'" class="table_address" target="_blank">'.$this->shorten_url($host).'</a></td><td class="cell2">'.$this->convert_pong($pong).'</td><td class="cell2">'.$this->convert_name($client).'</td><td class="cell3">'.$this->convert_age($timestamp).'</td></tr>'."\r\n");
+					echo("\t\t\t\t\t\t".'<tr class="table_cell'.((!$track) ? '' : '2').'"><td class="cell1">'.((settings::ADD_URL_TO_SHAREAZA) ? '<a href="shareaza:gwc:'.$host.'" class="table_address no_underline">+</a> ' : '').'<a href="'.$host.'" class="table_address">'.$this->shorten_url($host).'</a></td><td class="cell2">'.$this->convert_pong($pong).'</td><td class="cell2">'.$this->convert_name($client).'</td><td class="cell3">'.$this->convert_age($timestamp).'</td></tr>'."\r\n");
 					$track = (!$track) ? true :  false;
 ?>
 					</table>
@@ -2363,12 +2407,17 @@ class web_front {
 	private function query_safe($input) {
 		return (htmlentities(urlencode($input)));
 	}
+	private function error_table_row($error) {
+?>
+			<tr class="error_message_block">
+				<td><?php echo($error->getMessage()); ?></td>
+			</tr>
+<?php
+	}
 	private function display() {
 		$this->settings = new settings();
 ?>
-<!DOCTYPE html
-PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
 		<meta name="robots" content="noindex,nofollow,noarchive" />
@@ -2380,7 +2429,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				background-color: #FFFFFF;
 				font-family: Times New Roman, Palatino Linotype, Book Antiqua, Palatino, serif, sans-serif, Arial, Helvetica;
 			}
-			#title, .table_net_cell, .table_top_cell, .no_list, #unknown_parameter, #back_to_main, #support_info, #network_tabs {
+			#title, .table_net_cell, .table_top_cell, .no_list, #unknown_parameter, #back_to_main, #support_info, #network_tabs, .error_message_block td {
 				text-align: center;
 			}
 			.table_cell, .table_cell2, .bottom_rows {
@@ -2413,7 +2462,6 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			}
 			.table_net_cell	{
 				background-color: #BABABA;
-				font-weight: bold;
 			}
 			.table_top_cell	{
 				background-color: #CCCCCC;
@@ -2522,8 +2570,16 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			a.no_underline {
 				text-decoration: none;
 			}
-			abbr[title="current leaves"], abbr[title="uptime"] , abbr[title="maximum leaves"] {
+			abbr[title="current leaves"], abbr[title="uptime"] , abbr[title="maximum leaves"], .error_message_block td, .table_net_cell, #unknown_parameter {
 				font-weight: bold;
+			}
+			.error_message_block td {
+				background-color: #CC0000;
+				color: #000000;
+			}
+			.error_message_block td:hover {
+				background-color: #DD6666;
+				color: #703000;
 			}
 			-->
 		</style>
@@ -2532,7 +2588,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		<table id="title">
 			<tr>
 				<td>
-					<a href="http://sourceforge.net/projects/beaconcache/" class="title_text" target="_blank"><?php echo(htmlentities(settings::CACHE_NAME.' '.settings::CACHE_VERSION)); ?></a>
+					<a href="http://sourceforge.net/projects/beaconcache/" class="title_text"><?php echo(htmlentities(settings::CACHE_NAME.' '.settings::CACHE_VERSION)); ?></a>
 				</td>
 			</tr>
 		</table>
@@ -2558,14 +2614,34 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			</tr>
 <?php
 				if (isset($_POST['cache_submit']) && settings::WEBFRONT_URL_ADDS) {
-					$this->url_add($color_track, $this->runtime->strip_chars($_POST['cache_submit'], true));
+					try {
+						$this->url_add($color_track, $this->runtime->strip_chars($_POST['cache_submit'], true));
+					}
+					catch (Exception $error) {
+						$this->error_table_row($error);
+					}
 				}
 				elseif (isset($this->runtime->externals['query']) && settings::CHECKS_ALLOWED) {
-					$this->check_url($color_track, $this->runtime->externals['query']);
+					try {
+						$this->check_url($color_track, $this->runtime->externals['query']);
+					}
+					catch (Exception $error) {
+						$this->error_table_row($error);
+					}
 				}
 				else {
-					$this->grab_hosts($color_track);	//Execute the hosts output.
-					$this->grab_urls($color_track);		//Execute the URLs output.
+					try {
+						$this->grab_hosts($color_track);	//Execute the hosts output.
+					}
+					catch (Exception $error) {
+						$this->error_table_row($error);
+					}
+					try {
+						$this->grab_urls($color_track);		//Execute the URLs output.
+					}
+					catch (Exception $error) {
+						$this->error_table_row($error);
+					}
 					if (settings::WEBFRONT_URL_ADDS) {
 ?>
 			<tr>
@@ -2577,8 +2653,10 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 							</td>
 							<td class="cell2">
 								<form method="post" action="<?php echo('http://'.$this->runtime->env_variables['url'].'?display='.$this->query_safe($this->runtime->externals['display'])); ?>">
-									<input name="cache_submit" type="text" />
-									<input type="submit" value="Add" />
+									<div>
+										<input name="cache_submit" type="text" />
+										<input type="submit" value="Add" />
+									</div>
 								</form>
 							</td>
 						</tr>
@@ -2587,16 +2665,22 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			</tr>
 <?php
 					}
-					$this->client_stats($color_track, false);	//Execute the client table...
-					if (settings::ENABLE_HIT_STATS) {
-						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-						$stat_total_requests = (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
-						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-						$stat_total_updates = (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
-						$stats_get = new data_manage($this, 'down', 'stats_requests');
-						$stat_requests_rate = (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
-						$stats_get = new data_manage($this, 'down', 'stats_updates');
-						$stat_updates_rate = (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
+					try {
+						$this->client_stats($color_track, false);	//Execute the client table....
+					}
+					catch (Exception $error) {
+						$this->error_table_row($error);
+					}
+					try {
+						if (settings::ENABLE_HIT_STATS) {
+							$stats_get = new data_manage($this, 'down', 'stats_total_requests');
+							$stat_total_requests = (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
+							$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+							$stat_total_updates = (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
+							$stats_get = new data_manage($this, 'down', 'stats_requests');
+							$stat_requests_rate = (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
+							$stats_get = new data_manage($this, 'down', 'stats_updates');
+							$stat_updates_rate = (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
 ?>
 			<tr>
 				<td>
@@ -2613,17 +2697,24 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</td>
 			</tr>
 <?php
+						}
+					}
+					catch (Exception $error) {
+						$this->error_table_row($error);
 					}
 				}
 ?>
 		</table>
 		<div id="back_to_main">[ <a href="<?php echo('http://'.$this->runtime->env_variables['url']); ?>" class="table_address">Main</a> ]</div>
 <?php
-				$update_retry = new update($this->runtime, 'retry');
+				try {
+					$update_retry = new update($this->runtime, 'retry');
+				}
+				catch (Exception $error) {}
 			}
 			else {
 ?>
-		<div id="unknown_parameter"><b>Unknown parameter given.</b></div>
+		<div id="unknown_parameter">Unknown parameter given.</div>
 <?php
 			}
 		}
@@ -2635,19 +2726,19 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 ?>
 		<table class="data_table">
 <?php
-			
-				if (settings::ENABLE_HIT_STATS) {
-					$stat_total_requests = $stat_total_updates = $stat_requests_rate = $stat_updates_rate = 0;
-					foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
-						$stats_get = new data_manage($this, 'down', 'stats_total_requests');
-						$stat_total_requests += (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
-						$stats_get = new data_manage($this, 'down', 'stats_total_updates');
-						$stat_total_updates += (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
-						$stats_get = new data_manage($this, 'down', 'stats_requests');
-						$stat_requests_rate += (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
-						$stats_get = new data_manage($this, 'down', 'stats_updates');
-						$stat_updates_rate += (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
-					}
+				try {
+					if (settings::ENABLE_HIT_STATS) {
+						$stat_total_requests = $stat_total_updates = $stat_requests_rate = $stat_updates_rate = 0;
+						foreach ($this->settings->NETWORKS as $this->gwc_variables['net']) {
+							$stats_get = new data_manage($this, 'down', 'stats_total_requests');
+							$stat_total_requests += (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
+							$stats_get = new data_manage($this, 'down', 'stats_total_updates');
+							$stat_total_updates += (int)((!empty($stats_get->data->contents)) ? $stats_get->data->contents[0] : 0);
+							$stats_get = new data_manage($this, 'down', 'stats_requests');
+							$stat_requests_rate += (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
+							$stats_get = new data_manage($this, 'down', 'stats_updates');
+							$stat_updates_rate += (int)((!empty($stats_get->data->contents)) ? count($stats_get->data->contents) : 0);
+						}
 ?>
 			<tr>
 				<td class="table_top_cell">
@@ -2669,8 +2760,17 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 				</td>
 			</tr>
 <?php
+					}
 				}
-				$this->client_stats($color_track, true);	//Execute the client table...
+				catch (Exception $error) {
+					$this->error_table_row($error);
+				}
+				try {
+					$this->client_stats($color_track, true);	//Execute the client table...
+				}
+				catch (Exception $error) {
+					$this->error_table_row($error);
+				}
 ?>
 		</table>
 <?php	

@@ -1,7 +1,7 @@
 --------------------------------------
 Beacon Cache (Core 2)
 --------------------------------------
-Needs PHP 5.2.9 and up.
+Tested with PHP 5.2.9.
 --------------------------------------
 How to Install / Configure Automatically:
 	- Open installer.php in your web browser.
