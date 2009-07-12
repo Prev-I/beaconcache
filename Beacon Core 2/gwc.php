@@ -1231,7 +1231,8 @@ class update {
 		if (!empty($data)) {
 			if (false !== ($offset = strpos($data, "\r\n\r\n"))) {
 				$data = substr($data, $offset + 4);
-				$this->response_data = explode("\r\n", $data);
+				$this->response_data = explode("\n", $data);
+				$this->response_data = array_map('rtrim', $this->response_data);
 				return true;
 			}
 		}
@@ -1256,6 +1257,7 @@ class update {
 								if (isset($this->warnings[0])) {	break;	}
 								if (empty($line)) {	continue;	}
 								$v2_break_feed = explode('|', strtolower($line));
+								$v2_break_feed_i = explode('|', $line);
 								if (count($v2_break_feed) >= 2) {
 									$this->info->v2_cache = true;
 									switch ($v2_break_feed[0]) {
@@ -1270,7 +1272,7 @@ class update {
 													break;
 												case 'pong':
 													if (count($v2_break_feed) >= 3) {
-														$this->info->pong = $this->compare_pong($this->info->strip_chars($v2_break_feed[2]));
+														$this->info->pong = $this->compare_pong($this->info->strip_chars($v2_break_feed_i[2]));
 														if (count($v2_break_feed) >= 4) {
 															$networks_supported = explode('-', $v2_break_feed[3]);
 															foreach ($networks_supported as $network_supported) {
