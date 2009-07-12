@@ -1161,7 +1161,7 @@ class update {
 				}
 			}
 		}
-		if (ip2long($domain) && !settings::IP_ALT_CACHES) {
+		if (ip2long($this->domain_without_port) && !settings::IP_ALT_CACHES) {
 			$this->warnings[0] = 'IP addresses not accepted';
 		}
 		if (!isset($this->warnings[0])) {
@@ -1274,7 +1274,7 @@ class update {
 														if (count($v2_break_feed) >= 4) {
 															$networks_supported = explode('-', $v2_break_feed[3]);
 															foreach ($networks_supported as $network_supported) {
-																if ($network == strtolower($networks_supported)) {	break 2;	}
+																if ($network == strtolower($network_supported)) {	break 2;	}
 															}
 															$this->warnings[0] = 'Network not supported';
 														}
@@ -1282,6 +1282,7 @@ class update {
 													else {
 														$this->warnings[0] = 'Pong is incomplete';
 													}
+													break;
 												case 'networks':
 													if (count($v2_break_feed) >= 3) {
 														$index = 2;
@@ -1294,11 +1295,12 @@ class update {
 													else {
 														$this->warnings[0] = 'Incomplete informational tag';
 													}
+													break;
 												case 'nets':
 													if (count($v2_break_feed) >= 3) {
 														$networks_supported = explode('-', $v2_break_feed[2]);
 														foreach ($networks_supported as $network_supported) {
-															if ($network == strtolower($networks_supported)) {	break 2;	}
+															if ($network == strtolower($network_supported)) {	break 2;	}
 														}
 														$this->warnings[0] = 'Network not supported';
 													}
@@ -1330,7 +1332,7 @@ class update {
 											$this->info->v1_cache = true;		
 									}
 									if (stripos($line, '<') !== false) {
-										$this->warnings[0] = 'HTML-like format detected ';
+										$this->warnings[0] = 'HTML-like format detected';
 									}
 									elseif (stripos($line, 'ERROR: Network not supported') === 0) {
 										$this->warnings[0] = 'Network not supported';
@@ -1352,7 +1354,7 @@ class update {
 										}
 										$this->info->pong = $this->compare_pong($this->info->strip_chars(substr($line, 5)));
 									}
-									elseif (stripos($line, 'WARNING' === 0) {
+									elseif (stripos($line, 'WARNING' === 0)) {
 										$this->warnings[0] = 'Warning message found';
 									}
 									else {
@@ -1444,7 +1446,7 @@ class update {
 													$this->info->host_count++;
 												}
 											}
-											elseif (stripos($line, 'WARNING' === 0) {
+											elseif (stripos($line, 'WARNING' === 0)) {
 												$this->warnings[0] = 'Warning message found';
 											}
 											else {
