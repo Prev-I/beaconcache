@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.7.1';
+	const CACHE_VERSION = '0.7.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -920,11 +920,15 @@ class update {
 	private $url_port;
 	private $domain;
 	private $folder;
-	private $domain_parts;
 	private $unsafe_folder;
 	private $domain_without_port;
 	private $ip_v1_found_in_cache;
 	private $ip_v2_found_in_cache;
+	private $url_v1_found_in_cache;
+	private $url_v2_found_in_cache;
+	private $v2_h_block_found;
+	private $v2_u_block_found;
+	private $v2_i_block_found;
 	private $response_data;
 	function __construct($info, $type) {
 		$this->info = $info;
@@ -939,6 +943,11 @@ class update {
 		$this->url_port = 80;
 		$this->ip_v1_found_in_cache = false;
 		$this->ip_v2_found_in_cache = false;
+		$this->url_v1_found_in_cache = false;
+		$this->url_v2_found_in_cache = false;
+		$this->v2_h_block_found = false;
+		$this->v2_u_block_found = false;
+		$this->v2_i_block_found = false;
 		switch ($type) {
 			case 'ip':
 				$this->ip_validate();
@@ -1098,7 +1107,6 @@ class update {
 	private function domain_compute($url) {
 		$domain_length = strpos($url, '/');
 		$this->domain = strtolower(substr($url, 0, $domain_length));
-		$this->domain_parts = explode('.', $this->domain);
 		$this->unsafe_folder = substr($url, $domain_length);
 		$this->folder = $this->info->convert_out_of_set_chars($this->unsafe_folder);	//To encode out-of-set chars...
 		$this->info->gwc_variables['url'] = 'http://'.$this->domain.$this->unsafe_folder;
@@ -1204,6 +1212,7 @@ class update {
 				return $this->obtain_and_sort($socket);
 			}
 			fclose($socket);
+			return true;
 		}
 		return false;
 	}
@@ -1236,158 +1245,233 @@ class update {
 				$this->test_prechecks();
 				if (!isset($this->warnings[0]) && !$this->already_submitted) {
 					if (settings::FSOCKOPEN && function_exists('fsockopen')) {
-						$query_base = '?client=TEST&version='.$this->info->convert_out_of_set_chars(settings::CACHE_VENDOR.' '.settings::CACHE_VERSION).'&cache=1';
+						$query_base = '?client=TEST&version='.$this->info->convert_out_of_set_chars(settings::CACHE_VENDOR.' '.settings::CACHE_VERSION).'&getnetworks=1&cache=1';
 						$query_net = '&net='.urlencode($network);
 						$query_ping = '&ping=1';
 						$query_get = '&get=1&hostfile=1';
 						$query_update_url = '&update=1&url='.urlencode('http://'.$this->info->env_variables['url']);
-						$pong_found = false;	$mute_cache = false;
+						$mute_cache = false;
 						if ($this->obtain_socket_out($query_base.$query_net.$query_ping)) {
 							foreach ($this->response_data as $line) {
+								if (isset($this->warnings[0])) {	break;	}
 								if (empty($line)) {	continue;	}
-								if (stripos($line, '<') !== false) {
-									$this->warnings[0] = 'HTML-like format detected ';
-									break;
-								}
-								elseif (stripos($line, 'ERROR: Network not supported') === 0) {
-									$this->warnings[0] = 'Network not supported';
-									break;
-								}
-								elseif (stripos($line, 'ERROR') !== false) {
-									$this->warnings[0] = 'Ping Error';
-									break;
-								}
-								elseif (stripos($line, 'I|net-not-supported') === 0) {
-									$this->warnings[0] = 'Network not supported';
-									break;
-								}
-								elseif (strpos($line, 'PONG') === 0) {
-									if (strpos($line, 'PONG MWebCache') === 0) {
-										if ($network != 'mute') {
-											$this->warnings[0] = 'Bugged Mute-Net cache detected';
-											break;
-										}
-										elseif (strpos($line, 'PONG MWebCache 0.1.1') === 0) {
-											$this->warnings[0] = 'Bugged Mute-Net cache(vs. 0.1.1) detected';
-											break;
-										}
-										else {
-											$mute_cache = true;
-										}
-									}
-									$pong_found = true;
-									$this->info->pong = $this->compare_pong($this->info->strip_chars(substr($line, 5)));
-									$this->info->v1_cache = true;
-								}
-								elseif (stripos($line, 'i|pong|') === 0) {
-									$pong_found = true;
-									$this->info->pong = substr($line, 7);
-									if (($end_ping = strpos($this->info->pong, '|')) !== false) {
-										$this->info->pong = substr($this->info->pong, 0, $end_ping);
-									}
-									if (isset($this->info->pong)) {
-										$this->info->pong = $this->compare_pong($this->info->strip_chars($this->info->pong));
-									}
+								$v2_break_feed = explode('|', strtolower($line));
+								if (count($v2_break_feed) >= 2) {
 									$this->info->v2_cache = true;
+									switch ($v2_break_feed[0]) {
+										case 'i':
+											$this->v2_i_block_found = true;
+											switch ($v2_break_feed[1]) {
+												case 'error':
+													$this->warnings[0] = 'Query Error';
+													break;
+												case 'net-not-supported':
+													$this->warnings[0] = 'Network not supported';
+													break;
+												case 'pong':
+													if (count($v2_break_feed) >= 3) {
+														$this->info->pong = $this->compare_pong($this->info->strip_chars($v2_break_feed[2]));
+														if (count($v2_break_feed) >= 4) {
+															$networks_supported = explode('-', $v2_break_feed[3]);
+															foreach ($networks_supported as $network_supported) {
+																if ($network == strtolower($networks_supported)) {	break 2;	}
+															}
+															$this->warnings[0] = 'Network not supported';
+														}
+													}
+													else {
+														$this->warnings[0] = 'Pong is incomplete';
+													}
+												case 'networks':
+													if (count($v2_break_feed) >= 3) {
+														$index = 2;
+														while (isset($v2_break_feed[$index])) {
+															if ($network == strtolower($v2_break_feed[$index])) {	break 2;	}
+															$index++;
+														}
+														$this->warnings[0] = 'Network not supported';
+													}
+													else {
+														$this->warnings[0] = 'Incomplete informational tag';
+													}
+												case 'nets':
+													if (count($v2_break_feed) >= 3) {
+														$networks_supported = explode('-', $v2_break_feed[2]);
+														foreach ($networks_supported as $network_supported) {
+															if ($network == strtolower($networks_supported)) {	break 2;	}
+														}
+														$this->warnings[0] = 'Network not supported';
+													}
+													else {
+														$this->warnings[0] = 'Incomplete informational tag';
+													}
+											}
+											break;
+										case 'u':
+										case 'h':
+											$this->warnings[0] = 'Non-requested data found';
+											break;
+										case '<':	//Easy way to detect an HTML doc.
+											$this->warnings[0] = 'HTML-like format detected';
+									}
+								}
+								else {
+									switch ($v2_break_feed[0]) {
+										case 'u':
+										case 'h':
+										case 'i':
+										case 'd':	//Used by jon atkin's cache... (debug)
+										case 'ukhl':	//Reserved
+										case 'uhc':	//Reserved
+											$this->info->v2_cache = true;
+											$this->warnings[0] = 'Incomplete data tag found';
+											break;
+										default:
+											$this->info->v1_cache = true;		
+									}
+									if (stripos($line, '<') !== false) {
+										$this->warnings[0] = 'HTML-like format detected ';
+									}
+									elseif (stripos($line, 'ERROR: Network not supported') === 0) {
+										$this->warnings[0] = 'Network not supported';
+									}
+									elseif (stripos($line, 'ERROR') !== false) {
+										$this->warnings[0] = 'Ping Error';
+									}
+									elseif (strpos($line, 'PONG') === 0) {
+										if (strpos($line, 'PONG MWebCache') === 0) {
+											if ($network != 'mute') {
+												$this->warnings[0] = 'Bugged Mute-Net cache detected';
+											}
+											elseif (strpos($line, 'PONG MWebCache 0.1.1') === 0) {
+												$this->warnings[0] = 'Bugged Mute-Net cache(vs. 0.1.1) detected';
+											}
+											else {
+												$mute_cache = true;
+											}
+										}
+										$this->info->pong = $this->compare_pong($this->info->strip_chars(substr($line, 5)));
+									}
+									elseif (stripos($line, 'WARNING' === 0) {
+										$this->warnings[0] = 'Warning message found';
+									}
+									else {
+										$this->warnings[0] = 'Invalid data';
+									}
 								}
 							}
-							($pong_found || isset($this->warnings[0])) ? $pong_found = false : $this->warnings[0] = 'No PONG found';
-							if (!isset($this->warnings[0])) {
+							if ($this->info->pong === '' && !isset($this->warnings[0])) { 
+								$this->warnings[0] = 'No PONG found';
+							}
+							elseif (!isset($this->warnings[0])) {
 								if ($this->obtain_socket_out($query_base.$query_net.$query_get)) {
-									$content = '';
 									foreach ($this->response_data as $line) {
+										if (isset($this->warnings[0])) {	break;	}
 										if (empty($line)) {	continue;	}
 										$v2_break_feed = explode('|', strtolower($line));
-										$content .= $line;
-										if (stripos($line, '<') === 0) {
-											$this->warnings[0] = 'HTML-like format detected ';
-											break;
-										}
-										elseif (stripos($line, 'ERROR: Network not supported') === 0) {
-											$this->warnings[0] = 'Network not supported';
-											break;
-										}
-										elseif (stripos($line, 'ERROR') === 0 || stripos($line, 'I|ERROR') === 0) {
-											$this->warnings[0] = 'Query Error';
-											break;
-										}
-										elseif (stripos($line, 'I|net-not-supported') === 0) {
-											$this->warnings[0] = 'Network not supported';
-											break;
-										}
-										elseif (strpos($line, 'PONG') === 0 || stripos($line, 'i|pong|') === 0) {
-											$this->warnings[0] = 'PONG found on no ping';
-											break;
-										}
-										
-										elseif (stripos($line, 'http://') === 0) {
-											$this->info->v1_cache = true;
-											$this->info->url_count++;
-										}
-										elseif ($v2_break_feed[0] == 'u' && count($v2_break_feed) >= 2) {
+										if (count($v2_break_feed) >= 2) {
 											$this->info->v2_cache = true;
-											if (stripos($v2_break_feed[1], 'http://') === 0) {
+											switch ($v2_break_feed[0]) {
+												case 'u':
+													$this->v2_u_block_found = true;
+													if (stripos($v2_break_feed[1], 'http://') === 0) {
+														$this->url_v2_found_in_cache = true;
+														$this->info->url_count++;
+													}
+													break;
+												case 'h':
+													$this->v2_h_block_found = true;
+													if (!empty($v2_break_feed[1]) && strpos($v2_break_feed[1], ':') !== false) {
+														list($ip_to_check, $port_to_check) = explode(':', $v2_break_feed[1]);
+														if (ip2long($ip_to_check) != $ip_to_check && ip2long($ip_to_check) !== false && ctype_digit(rtrim($port_to_check))) {
+															$this->ip_v2_found_in_cache = true;
+															$this->info->host_count++;
+														}
+													}
+													break;
+												case 'i':
+													$this->v2_i_block_found = true;
+													switch ($v2_break_feed[1]) {
+														case 'error':
+															$this->warnings[0] = 'Query Error';
+															break;
+														case 'net-not-supported':
+															$this->warnings[0] = 'Network not supported';
+															break;
+														case 'pong':
+															$this->warnings[0] = 'PONG found on no ping';
+													}
+													break;
+												case '<':	//Easy way to detect an HTML doc.
+													$this->warnings[0] = 'HTML-like format detected';
+											}
+										}
+										else {
+											switch ($v2_break_feed[0]) {
+												case 'u':
+												case 'h':
+												case 'i':
+												case 'd':	//Used by jon atkin's cache... (debug)
+												case 'ukhl':	//Reserved
+												case 'uhc':	//Reserved
+													$this->info->v2_cache = true;
+													$this->warnings[0] = 'Incomplete data tag found';
+													break 2;
+												default:
+													$this->info->v1_cache = true;
+													
+											}
+											if (stripos($line, 'ERROR: Network not supported') === 0) {
+												$this->warnings[0] = 'Network not supported';
+											}
+											elseif (stripos($line, 'ERROR') === 0) {
+												$this->warnings[0] = 'Query Error';
+											}
+											elseif (strpos($line, 'PONG') === 0) {
+												$this->warnings[0] = 'PONG found on no ping';
+											}
+											elseif (stripos($line, 'http://') === 0) {
 												$this->info->url_count++;
+												$this->url_v1_found_in_cache = true;
 											}
-										}
-										elseif ($v2_break_feed[0] == 'h' && count($v2_break_feed) >= 2) {
-											$this->info->v2_cache = true;
-											if (!empty($v2_break_feed[1]) && strpos($v2_break_feed[1], ':') !== false) {
-												list($ip_to_check, $port_to_check) = explode(':', $v2_break_feed[1]);
-												if (ip2long($ip_to_check) != $ip_to_check && ip2long($ip_to_check) !== false && ctype_digit(rtrim($port_to_check))) {
-													$this->ip_v2_found_in_cache = true;
-													$this->info->host_count++;
-												}
+											elseif (stripos($line, '<') !== false) {
+												$this->warnings[0] = 'HTML-like format detected';
 											}
-										}
-										elseif ($v2_break_feed[0] != 'i' && count($v2_break_feed) == 1) {
-											if (substr_count($line, '.') == 3 && strpos($line, ':') !== false) {
+											elseif (substr_count($line, '.') == 3 && strpos($line, ':') !== false) {
 												list($ip_to_check, $port_to_check) = explode(':', $line);
 												if (ip2long($ip_to_check) != $ip_to_check && ip2long($ip_to_check) !== false && ctype_digit(rtrim($port_to_check))) {
-													$this->info->v1_cache = true;
 													$this->ip_v1_found_in_cache = true;
 													$this->info->host_count++;
 												}
-												
+											}
+											elseif (stripos($line, 'WARNING' === 0) {
+												$this->warnings[0] = 'Warning message found';
+											}
+											else {
+												$this->warnings[0] = 'Invalid data';
 											}
 										}
 									}
-									$http_pos = stripos($content, 'http://');
 									if (!isset($this->warnings[0])) {
-										$new_content = ($http_pos === false) ? $content : substr($content, 0, $http_pos);
-										if (stripos($new_content, '<') !== false) {
-											$this->warnings[0] = 'HTML-like format detected ';
-										}
-										elseif (stripos($new_content, 'ERROR: Network not supported') !== false) {
-											$this->warnings[0] = 'Network not supported';
-										}
-										elseif (stripos($new_content, 'ERROR') !== false) {
-											$this->warnings[0] = 'Query Error';
-										}
-										elseif (stripos($new_content, 'I|net-not-supported') !== false) {
-											$this->warnings[0] = 'Network not supported';
-										}
-									}
-									if (!isset($this->warnings[0])) {
-										if (stripos($content, 'h|') === false && stripos($content, 'u|') === false && stripos($content, 'i|') === false) {
+										if (!$this->info->v2_cache) {
 											if ($network != 'gnutella' && $network != 'mute') {
 												$this->warnings[0] = 'No GWC-type(v2) output detected';
 											}
 											elseif ($network == 'mute' && !$mute_cache) {
 												$this->warnings[0] = 'URL is not a MUTE cache';
 											}
-											elseif ($http_pos !== false) {
+											elseif ($this->url_v1_found_in_cache) {
 												$this->warnings[0] = 'Invalid GWC-type(v1) output detected';
 											}
-											elseif (!$this->ip_v1_found_in_cache && $http_pos === false) {
+											elseif (!$this->ip_v1_found_in_cache) {
 												$this->warnings[0] = 'No GWC-type(v1) output detected';
 											}
 										}
-										elseif (stripos($content, 'h||') !== false || stripos($content, 'u||') !== false) {
-											$this->warnings[0] = 'Invalid GWC-type(v2) output detected';
-										}
-										elseif (!$this->ip_v2_found_in_cache && stripos($content, 'h|') !== false) {
+										elseif (!$this->ip_v2_found_in_cache && $this->v2_h_block_found) {
 											$this->warnings[0] = 'Invalid GWC-type(v2) IP output detected';
+										}
+										elseif (!$this->url_v2_found_in_cache && $this->v2_u_block_found) {
+											$this->warnings[0] = 'Invalid GWC-type(v2) URL output detected';
 										}
 										if (!isset($this->warnings[0])) {
 											if (settings::UPDATE_SELF_TO_REMOTE) {
