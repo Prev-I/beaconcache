@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.7.2';
+	const CACHE_VERSION = '0.7.3';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -755,7 +755,7 @@ class mysql_adv extends mysql_routine_control {
 		return self::$connection->error;
 	}
 	function __destruct() {
-		//Connection in mysqliNOT persistent, so must close.
+		//Connection in mysqli NOT persistent, so must close.
 		self::$connection->close();
 	}
 }
@@ -782,7 +782,7 @@ class data_manage {
 				$this->data = new files($this);
 				break;
 			default:
-				echo('ERROR: Improper configuration/Invalid STORAGE value ( \''.htmlentities(settings::STORAGE).'\' )'."\r\n");
+				throw new Exception('Improper configuration/Invalid STORAGE value ( \''.settings::STORAGE.'\' )');
 		}
 		$this->data = (isset($this->data->fallback)) ? new files($this) : $this->data;
 	}
@@ -1526,8 +1526,6 @@ class spec1 {
 	private function decide() {
 		if (!settings::ENABLE_V1) {	throw new Exception('Specification 1 disabled');	}
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
-		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
-		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['getnetworks']) {	$this->getnetworks();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
@@ -1535,9 +1533,7 @@ class spec1 {
 		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
-		$update_retry = new update($this->runtime, 'retry');
-		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
-		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
+		$this->runtime->resolve_services();
 	}
 	private function ping() {
 		echo('PONG '.settings::CACHE_NAME.' '.settings::CACHE_VERSION."\r\n");
@@ -1609,8 +1605,6 @@ class spec2 {
 	private function decide() {
 		if (!settings::ENABLE_V2) {	throw new Exception('Specification 2 disabled');	}
 		if (isset($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
-		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
-		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ping'] || $this->runtime->gwc_variables['getnetworks']) {	$this->getnetworks();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
@@ -1620,9 +1614,7 @@ class spec2 {
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 		if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
 		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
-		$update_retry = new update($this->runtime, 'retry');
-		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
-		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
+		$this->runtime->resolve_services();
 		echo('I|access|period|3300'."\r\n");
 	}
 	private function ping() {
@@ -1718,14 +1710,14 @@ class spec2 {
 				echo('I|vendor|'.settings::CACHE_VENDOR."\r\n");
 				echo('I|gwc-site|http://sourceforge.net/projects/beaconcache/'."\r\n");
 				echo('I|open-source|1'."\r\n");
-				$temp_net_store = $this->gwc_variables['net'];
+				$temp_net_store = $this->runtime->gwc_variables['net'];
 				foreach ($this->runtime->settings->NETWORKS as $this->runtime->gwc_variables['net']) {
 					$this->stats = new statistics($this->runtime, 'request');
 					$stats_out_dump = $this->stats->output();
 					echo('I|stats|'.$this->runtime->gwc_variables['net'].'|'.implode('|', explode("\r\n", $stats_out_dump))."\r\n");
 					list($stats1[], $stats2[], $stats3[]) = explode("\r\n", $stats_out_dump);
 				}
-				$this->gwc_variables['net'] = $temp_net_store;
+				$this->runtime->gwc_variables['net'] = $temp_net_store;
 				echo('I|combined-stats|'.array_sum($stats1).'|'.array_sum($stats2).'|'.array_sum($stats3)."|\r\n");
 				break;
 			case 'support':
@@ -1805,8 +1797,6 @@ class spec_xml {
 			$this->warn($this->runtime->warn);
 			return;
 		}
-		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['url'] !== false) {	$this->stats = new statistics($this->runtime, 'update');	$this->stats->update();	}
-		else {	$this->stats = new statistics($this->runtime, 'request');	$this->stats->update();	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ping'] || $this->runtime->gwc_variables['getnetworks']) {	$this->getnetworks();	}
 		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
@@ -1816,9 +1806,7 @@ class spec_xml {
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
 		if ($this->runtime->gwc_variables['info']) {	$this->extra('info');	}
 		if ($this->runtime->gwc_variables['support']) {	$this->extra('support');	}
-		$update_retry = new update($this->runtime, 'retry');
-		$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
-		$this->runtime->no_net = true;	$this->stats = new statistics($this->runtime, 'client');	$this->stats->update();
+		$this->runtime->resolve_services();
 		$this->xml->startElement('period');
 		$this->xml->writeAttribute('type', 'access');
 		$this->xml->writeAttribute('limit', '3300');
@@ -1934,7 +1922,7 @@ class spec_xml {
 	private function stats() {
 		$this->stats = new statistics($this->runtime, 'request');
 		$this->xml->startElement('stats');
-		$temp_net_store = $this->gwc_variables['net'];
+		$temp_net_store = $this->runtime->gwc_variables['net'];
 		foreach ($this->runtime->settings->NETWORKS as $this->runtime->gwc_variables['net']) {
 			$this->stats = new statistics($this->runtime, 'request');
 			$stats_out_dump = $this->stats->output();
@@ -1942,7 +1930,7 @@ class spec_xml {
 			$this->out_extra('stat', array('network'=>$this->runtime->gwc_variables['net'], 'total-hits'=>$stats[0], 'hour-requests'=>$stats[1], 'hour-updates'=>$stats[2]));
 			$stats1[] = $stats[0];	$stats2[] = $stats[1];	$stats3[] = $stats[2];
 		}
-		$this->gwc_variables['net'] = $temp_net_store;
+		$this->runtime->gwc_variables['net'] = $temp_net_store;
 		$this->out_extra('stat', array('combined'=>count($this->runtime->settings->NETWORKS), 'total-hits'=>array_sum($stats1), 'hour-requests'=>array_sum($stats2), 'hour-updates'=>array_sum($stats3)));
 		$this->xml->endElement();
 	}
@@ -2327,6 +2315,17 @@ class gwc {
 		}
 		if (!in_array($this->gwc_variables['net'], $this->settings->NETWORKS)) {	die('ERROR: Network not supported');	}
 	}
+	public function resolve_services() {
+		//Run retry list and update stats...
+		$this->stats = new statistics($this, ($this->gwc_variables['ip'] !== false || $this->gwc_variables['url'] !== false) ? 'update' : 'request');
+		$this->stats->update();
+		$update_retry = new update($this, 'retry');
+		$this->stats = new statistics($this, 'client');
+		$this->stats->update();
+		$this->no_net = true;
+		$this->stats = new statistics($this, 'client');
+		$this->stats->update();
+	}
 }
 class web_front {
 	public $settings;
@@ -2683,7 +2682,7 @@ class web_front {
 	private function error_table_row($error) {
 ?>
 			<tr class="error_message_block">
-				<td><?php echo($error->getMessage()); ?></td>
+				<td><?php echo(htmlentities($error->getMessage())); ?></td>
 			</tr>
 <?php
 	}
