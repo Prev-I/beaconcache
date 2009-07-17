@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.7.3';
+	const CACHE_VERSION = '0.7.3.1';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -239,6 +239,8 @@ class settings {
 		'RZCC'=>array('ShareazaPlus','http://shareazaplus.sourceforge.net/'),
 		'Self-Add'=>array('Cache Retry System',false),
 		'Sharetastic'=>array('Sharetastic','http://goforsharing.com/index.php/home-mainmenu-1/sharetastic-mainmenu-126'),
+		'SHLN-DEV'=>array('Sharelin','http://sharelin.sourceforge.net/'),
+		'SHLN'=>array('Sharelin','http://sharelin.sourceforge.net/'),
 		'SKLL'=>array('Skulls','http://sourceforge.net/projects/skulls/'),
 		'SNOW'=>array('Frostwire','http://www.frostwire.com/'),
 		'SWAP'=>array('Swapper','http://www.revolutionarystuff.com/swapper/'),
