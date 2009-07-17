@@ -1173,7 +1173,7 @@ class update {
 										}
 										$this->info->pong = $this->compare_pong($this->info->strip_chars(substr($line, 5)));
 									}
-									elseif (stripos($line, 'WARNING' === 0)) {
+									elseif (stripos($line, 'WARNING') === 0) {
 										$this->warnings[0] = 'Warning message found';
 									}
 									else {
@@ -1265,7 +1265,7 @@ class update {
 													$this->info->host_count++;
 												}
 											}
-											elseif (stripos($line, 'WARNING' === 0)) {
+											elseif (stripos($line, 'WARNING') === 0) {
 												$this->warnings[0] = 'Warning message found';
 											}
 											else {

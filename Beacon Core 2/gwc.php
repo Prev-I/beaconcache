@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.7.3.1';
+	const CACHE_VERSION = '0.7.3.2';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -1358,7 +1358,7 @@ class update {
 										}
 										$this->info->pong = $this->compare_pong($this->info->strip_chars(substr($line, 5)));
 									}
-									elseif (stripos($line, 'WARNING' === 0)) {
+									elseif (stripos($line, 'WARNING') === 0) {
 										$this->warnings[0] = 'Warning message found';
 									}
 									else {
@@ -1450,7 +1450,7 @@ class update {
 													$this->info->host_count++;
 												}
 											}
-											elseif (stripos($line, 'WARNING' === 0)) {
+											elseif (stripos($line, 'WARNING') === 0) {
 												$this->warnings[0] = 'Warning message found';
 											}
 											else {

@@ -170,7 +170,6 @@ class updater {
 					if ($this->VERSION == $this->new_version) {
 						$installer_for_me = true;
 						$this->errors[] = 'Already up-to-date (New: '.$this->new_version.' / Old: '.$this->VERSION.')';
-						break;
 					}
 				}
 				elseif (isset($this->new_version)) {
