@@ -2719,14 +2719,14 @@ class web_front {
 <?php
 	}
 	private function display() {
-		header('Content-Type: application/xhtml+xml');	//Seems that we must manually declare document as XHTML, otherwise some browsers will treat output as html.
+		header('Content-Type: application/xhtml+xml; charset=utf-8');	//Seems that we must manually declare document as XHTML, otherwise some browsers will treat output as html.
 ?>
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 	<head>
 		<meta name="robots" content="noindex,nofollow,noarchive" />
-		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 		<title><?php echo(htmlentities(settings::CACHE_NAME.' '.settings::CACHE_VERSION)); ?></title>
 		<style type="text/css">
 <?php
@@ -2764,7 +2764,6 @@ class web_front {
 				border-color: #000000;
 				border-width: medium;
 				border-style: solid;
-				/*Set width can be too small on some systems.*/
 				min-width: 80%;
 			}
 			.table_net_cell	{
