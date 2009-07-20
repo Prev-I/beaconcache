@@ -2635,14 +2635,9 @@ class web_front {
 					return;
 				}
 			}
-			echo("\t\t\t\t\t\t".'<tr class="no_list"><td>URL '.htmlentities($url_to_check).' not found.</td></tr>'."\r\n");
+			echo("\t\t\t".'<tr class="no_list"><td>URL '.htmlentities($url_to_check).' not found.</td></tr>'."\r\n");
 		}
-		else {	echo("\t\t\t\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->network).' URLs stored.</td></tr>'."\r\n");	}
-?>
-					</table>
-				</td>
-			</tr>
-<?php
+		else {	echo("\t\t\t".'<tr class="no_list"><td>No '.htmlentities($this->network).' URLs stored.</td></tr>'."\r\n");	}
 	}
 	private function client_stats(&$color_track, $network='') {
 		if (settings::ENABLE_CLIENT_STATS) {
