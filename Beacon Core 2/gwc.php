@@ -33,7 +33,7 @@ class settings {
 	const NON_HTTP = true;				//Can this cache connect on ports other than port 80 for sockets?
 	const RETRY_URLS = true;			//Can the cache retry expired URLs?
 	const RETRY_BAD_URLS = false;		//Can the cache retry expired bad URLs?
-	const TIMEOUT = 20;					//Timeout for the sockets.
+	const TIMEOUT = 10;					//Timeout for the sockets.
 	const WEB_FRONT = true;				//Shall a web front be displayed?
 	const BLOCK_NO_USER_AGENT = true;	//Shall the cache block clients with no user agent header from updating an IP?
 	const BLOCK_NO_USER_AGENT_ALL = false;	//Shall the cache block clients with no user agent header completely?
@@ -145,7 +145,9 @@ class settings {
 		'K-Lite Pro',
 		'Fastload.TV',
 		'Gnutella Turbo',
-		'Trilix'
+		'Trilix',
+		'Morpheus Games',
+		'Morpheus Premium'
 	);
 	public $BROWSER_DETECT = array(		//Browser detection for IP banning configured here.
 		'opera',
@@ -156,7 +158,9 @@ class settings {
 		'infopath',
 		'mozilla',
 		'Safari',
-		'KHTML'
+		'KHTML',
+		'webkit',
+		'chrome'
 	);
 	public $NET_SPEC1 = array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>Network)
 		'MUTE'=>'mute',					//In order for mute support to be enabled, mute needs to be added to the $NETWORKS array and BLOCK_NO_USER_AGENT edited to false (to allow updates).
@@ -215,6 +219,7 @@ class settings {
 		'JGWC'=>array('Jums Web Cache','http://www1.mager.org/GWebCache/'),
 		'JTEL'=>array('JTella','http://jtella.sourceforge.net/'),
 		'KIWI'=>array('Kiwi Alpha','http://www.kiwialpha.com/'),
+		'KUPE'=>array('Kupe',false),
 		'LIME'=>array('LimeWire','http://limewire.com/'),
 		'MESH'=>array('iMesh','http://en.wikipedia.org/wiki/IMesh'),
 		'MLDK'=>array('MLDonkey','http://mldonkey.sourceforge.net/Main_Page'),
@@ -1168,12 +1173,14 @@ class update {
 		}
 	}
 	private function compare_pong($pong) {
-		if (!empty($this->info->settings->BANNED_PONGS) && strlen($pong) >= 1) {
+		if (strlen($pong) >= 1) {
 			if (strlen($pong) > 100) {	$pong = substr($pong, 0, 100);	}
-			foreach ($this->info->settings->BANNED_PONGS as $bad_pong) {
-				if (strtolower($bad_pong) == strtolower(substr($pong, 0, strlen($bad_pong))) && strlen($bad_pong) >= 1) {
-					$this->warnings[0] = 'Banned PONG response found';
-					break;
+			if (!empty($this->info->settings->BANNED_PONGS)) {
+				foreach ($this->info->settings->BANNED_PONGS as $bad_pong) {
+					if (strtolower($bad_pong) == strtolower(substr($pong, 0, strlen($bad_pong))) && strlen($bad_pong) >= 1) {
+						$this->warnings[0] = 'Banned PONG response found';
+						break;
+					}
 				}
 			}
 		}
@@ -1976,8 +1983,7 @@ class spec_xml {
 		$this->xml->endElement();
 	}
 	private function extra($type) {
-		$this->xml->startElement('extra');
-		$this->xml->writeAttribute('category', $type);
+		$this->xml->startElement(($type == 'info') ? 'infos' : 'supports');
 		switch ($type) {
 			case 'info':
 				$this->out_extra($type, array('name'=>settings::CACHE_NAME));
@@ -2173,7 +2179,7 @@ class gwc {
 			$this->determine_exact('x_max');											//Input for maximum leaf slots available.
 			//XML Output:
 			$this->determine_bool('xml');												//Request option for whether to output XML-style or not.
-			$this->determine_exact('ipv6');
+			$this->determine_exact('ipv6');												//IP update in IPv6 format ('ip' param can still be passed with it for IPv4 alternate).
 		}
 	}
 	private function specification() {
@@ -2193,6 +2199,9 @@ class gwc {
 			}
 			elseif (strlen($this->gwc_variables['client']) > 20) {
 				$this->warn[] = 'Improper Client Name';
+			}
+			if ($this->gwc_variables['version'] !== false && strlen($this->gwc_variables['version']) > 16) {
+				$this->warn[] = 'Improper Version Length';
 			}
 			if ($this->gwc_variables['bfile']) {
 				$this->gwc_variables['hostfile'] = true;
@@ -2242,16 +2251,25 @@ class gwc {
 			elseif ($this->gwc_variables['getuptime']) {
 				$this->spec = 2;
 			}
+			if ($this->gwc_variables['ipv6'] !== false) {
+				$this->spec = 2;
+				if ($this->gwc_variables['ip'] === false) {
+					$this->warn[] = 'IPv6 not yet supported';	//As update class only has ipv4 processing...
+				}
+			}
 			if ($this->gwc_variables['update'] || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['uptime'] !== false || $this->gwc_variables['x_max'] !== false) {
 				$this->spec = 2;
 				if ($this->gwc_variables['x_leaves'] !== false) {
-					(ctype_digit($this->gwc_variables['x_leaves'])) ? ((strlen($this->gwc_variables['x_leaves']) > 5) ? $this->gwc_variables['x_leaves'] = false : $this->gwc_variables['x_leaves'] = $this->gwc_variables['x_leaves']) : $this->warn[] = 'Bad leaf count';
+					(ctype_digit($this->gwc_variables['x_leaves'])) ? ((((int)$this->gwc_variables['x_leaves']) < 2048) ? $this->gwc_variables['x_leaves'] = false : $this->gwc_variables['x_leaves'] = $this->gwc_variables['x_leaves']) : $this->warn[] = 'Bad leaf count';
 				}
 				if ($this->gwc_variables['x_max'] !== false) {
-					(ctype_digit($this->gwc_variables['x_max'])) ? ((strlen($this->gwc_variables['x_max']) > 5) ? $this->gwc_variables['x_max'] = false : $this->gwc_variables['x_max'] = $this->gwc_variables['x_max']) : $this->warn[] = 'Bad maximum leaf slots count';
+					(ctype_digit($this->gwc_variables['x_max'])) ? ((((int)$this->gwc_variables['x_max']) < 2048) ? $this->gwc_variables['x_max'] = false : $this->gwc_variables['x_max'] = $this->gwc_variables['x_max']) : $this->warn[] = 'Bad maximum leaf slots count';
 				}
 				if ($this->gwc_variables['uptime'] !== false) {
-					(ctype_digit($this->gwc_variables['uptime'])) ? ((strlen($this->gwc_variables['uptime']) > 8) ? $this->gwc_variables['uptime'] = false : $this->gwc_variables['uptime'] = $this->gwc_variables['uptime']) : $this->warn[] = 'Bad uptime count';
+					(ctype_digit($this->gwc_variables['uptime'])) ? ((((int)$this->gwc_variables['uptime']) < 31536000) ? $this->gwc_variables['uptime'] = false : $this->gwc_variables['uptime'] = $this->gwc_variables['uptime']) : $this->warn[] = 'Bad uptime count';
+				}
+				if ($this->gwc_variables['cluster'] !== false) {
+					$this->gwc_variables['cluster'] = (strlen($this->gwc_variables['cluster']) > 256) ? false : $this->gwc_variables['cluster'];
 				}
 				if ($this->gwc_variables['ip'] === false) {
 					if ($this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['uptime'] !== false || $this->gwc_variables['x_max'] !== false) {
@@ -2373,7 +2391,12 @@ class web_front {
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		$this->runtime->env_variables['url'] = $this->runtime->convert_out_of_set_chars($this->runtime->env_variables['url']);
-		web_front::display();
+		if (($TYPE = $this->check_xhtml_support()) >= 1) {
+			$this->display(($TYPE > 1) ? true: false);
+		}
+		else {
+			$this->no_support();
+		}
 	}
 	private function convert_age($timestamp) {
 		$timestamp_diff = ((time() - (int)$timestamp) > 0) ? (time() - (int)$timestamp) : 0;
@@ -2718,12 +2741,54 @@ class web_front {
 			</tr>
 <?php
 	}
-	private function display() {
-		header('Content-Type: application/xhtml+xml; charset=utf-8');	//Seems that we must manually declare document as XHTML, otherwise some browsers will treat output as html.
+	private function no_support() {
+?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+	<head>
+		<meta name="robots" content="noindex,nofollow,noarchive" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title><?php echo(htmlentities(settings::CACHE_NAME.' '.settings::CACHE_VERSION)); ?></title>
+	</head>
+	<body>
+		<center><font color="#FF0000"><h2>Please Upgrade Browse:</h2></font></center>
+		<hr width="100%">
+		<br>
+		<p style="margin-left: 20px; margin-right: 20px">If you are receiving this message, then your browser does not support XHTML.</p>
+		<hr>
+		<br>
+		<p><b><font color="#FF0000">ERROR: </font></b>HTTP headers signaling support for xml and/or xhtml were not sent by your browser.<br>
+		<code><b><font color="#0000FF">Browser: </font></b><i><?php echo(htmlentities($this->env_variables['user_agent'])); ?></code></i></p>
+	</body>
+</html>
+<?php
+	}
+	private function check_xhtml_support() {
+		if (isset($_SERVER['HTTP_ACCEPT'])) {
+			//Seems that we must manually declare document as XHTML, otherwise some browsers will treat output as html.
+			if (stripos($_SERVER['HTTP_ACCEPT'], 'application/xhtml+xml') !== false) {
+				header('Content-Type: application/xhtml+xml; charset=utf-8');
+				return 1;
+			}
+			elseif (stripos($_SERVER['HTTP_ACCEPT'], 'application/xml') !== false) {
+				header('Content-Type: application/xml; charset=utf-8');
+				return 2;
+			}
+		}
+		return 0;
+	}
+	private function display($IE_workaround=false) {
 ?>
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<?php
+		if ($IE_workaround) {
+?>
+<?xml-stylesheet type="text/xsl" href="IEFix.xsl"?>
+<?php
+		}
+?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US">
 	<head>
 		<meta name="robots" content="noindex,nofollow,noarchive" />
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />

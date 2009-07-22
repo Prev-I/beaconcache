@@ -128,7 +128,7 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 		'NON_HTTP' => array(true, 'Can this cache connect on ports other than port 80 for sockets?: '),				//Can this cache connect on ports other than port 80 for sockets?
 		'RETRY_URLS' => array(true, 'Can the cache retry expired URLs?: '),			//Can the cache retry expired URLs?
 		'RETRY_BAD_URLS' => array(false, 'Can the cache retry expired bad URLs?: '),		//Can the cache retry expired bad URLs?
-		'TIMEOUT' => array(20, 'Timeout for the sockets: '),					//Timeout for the sockets.
+		'TIMEOUT' => array(10, 'Timeout for the sockets: '),					//Timeout for the sockets.
 		'WEB_FRONT' => array(true, 'Shall a web front be displayed?: '),				//Shall a web front be displayed?
 		'BLOCK_NO_USER_AGENT' => array(true, 'Shall the cache block clients with no user agent header from updating an IP?: '),	//Shall the cache block clients with no user agent header from updating an IP?
 		'WEBFRONT_URL_ADDS' => array(true, 'Shall the cache accept URL adds through the web front?: '),		//Shall the cache accept URL adds through the web front?
@@ -239,7 +239,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'K-Lite Pro',
 			'Fastload.TV',
 			'Gnutella Turbo',
-			'Trilix'
+			'Trilix',
+			'Morpheus Games',
+			'Morpheus Premium'
 		), 'User-Agent bans: '),
 		'BROWSER_DETECT' => array(array(		//Browser detection for IP banning configured here.
 			'opera',
@@ -250,7 +252,9 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
 			'infopath',
 			'mozilla',
 			'Safari',
-			'KHTML'
+			'KHTML',
+			'webkit',
+			'chrome'
 		), 'Browser detection for IP banning: '),
 		'NET_SPEC1' => array(array(			//Isolate certain spec1 clients to prevent network leakage. (Client+Version=>>Network)
 			'MUTE'=>'mute',					//In order for mute support to be enabled, mute needs to be added to the $NETWORKS array and BLOCK_NO_USER_AGENT edited to false (to allow updates).
@@ -283,7 +287,7 @@ class installer {
 	private $reg_ops;
 	private $color_track;
 	private $data;
-	const VERSION = '0.7.3.2';
+	const VERSION = '0.7.4';
 	function __construct($dba_ops, $reg_ops) {
 		$this->reg_ops = $reg_ops;
 		$this->dba_ops = $dba_ops;
