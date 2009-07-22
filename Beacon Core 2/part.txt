@@ -2557,19 +2557,19 @@ class web_front {
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
 <html>
 	<head>
-		<meta name="robots" content="noindex,nofollow,noarchive" />
-		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-		<title><?php echo(htmlentities(settings::CACHE_NAME.' '.settings::CACHE_VERSION)); ?></title>
+		<meta name="robots" content="noindex,nofollow,noarchive">
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title><?php echo(htmlentities('ERROR | '.settings::CACHE_NAME.' '.settings::CACHE_VERSION)); ?></title>
 	</head>
-	<body>
-		<center><font color="#FF0000"><h2>Please Upgrade Browse:</h2></font></center>
+	<body bgcolor="#CDCDCD">
+		<center><font color="#FF0000"><h2>Please Upgrade Browser:</h2></font></center>
 		<hr width="100%">
 		<br>
 		<p style="margin-left: 20px; margin-right: 20px">If you are receiving this message, then your browser does not support XHTML.</p>
 		<hr>
 		<br>
 		<p><b><font color="#FF0000">ERROR: </font></b>HTTP headers signaling support for xml and/or xhtml were not sent by your browser.<br>
-		<code><b><font color="#0000FF">Browser: </font></b><i><?php echo(htmlentities($this->env_variables['user_agent'])); ?></code></i></p>
+		<code><b><font color="#0000FF">Browser: </font></b><i><?php echo(htmlentities($this->runtime->env_variables['user_agent'])); ?></code></i></p>
 	</body>
 </html>
 <?php
