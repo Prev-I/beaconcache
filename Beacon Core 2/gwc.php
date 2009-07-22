@@ -2391,8 +2391,8 @@ class web_front {
 	function __construct($runtime) {
 		$this->runtime = $runtime;
 		$this->runtime->env_variables['url'] = $this->runtime->convert_out_of_set_chars($this->runtime->env_variables['url']);
-		if (($TYPE = $this->check_xhtml_support()) >= 1) {
-			$this->display(($TYPE > 1) ? true: false);
+		if ($this->check_xhtml_support()) {
+			$this->display();
 		}
 		else {
 			$this->no_support();
@@ -2768,25 +2768,14 @@ class web_front {
 			//Seems that we must manually declare document as XHTML, otherwise some browsers will treat output as html.
 			if (stripos($_SERVER['HTTP_ACCEPT'], 'application/xhtml+xml') !== false) {
 				header('Content-Type: application/xhtml+xml; charset=utf-8');
-				return 1;
-			}
-			elseif (stripos($_SERVER['HTTP_ACCEPT'], 'application/xml') !== false) {
-				header('Content-Type: application/xml; charset=utf-8');
-				return 2;
+				return true;
 			}
 		}
-		return 0;
+		return false;
 	}
-	private function display($IE_workaround=false) {
+	private function display() {
 ?>
 <?xml version="1.0" encoding="UTF-8"?>
-<?php
-		if ($IE_workaround) {
-?>
-<?xml-stylesheet type="text/xsl" href="IEFix.xsl"?>
-<?php
-		}
-?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US">
 	<head>
