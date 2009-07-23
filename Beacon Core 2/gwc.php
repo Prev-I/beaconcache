@@ -2742,6 +2742,14 @@ class web_front {
 <?php
 	}
 	private function no_support() {
+		if (isset($_COOKIE['xhtml_override'])) {
+			$this->display();
+		}
+		elseif (isset($this->runtime->externals['override_proceed'])) {
+			setcookie('xhtml_override', '1', time() + 3600, $_SERVER['PHP_SELF'], $this->env_variables['server_name'], false);
+			$this->display(true);
+		}
+		else {
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
 <html>
@@ -2751,17 +2759,19 @@ class web_front {
 		<title><?php echo(htmlentities('ERROR | '.settings::CACHE_NAME.' '.settings::CACHE_VERSION)); ?></title>
 	</head>
 	<body bgcolor="#CDCDCD">
-		<center><font color="#FF0000"><h2>Please Upgrade Browser:</h2></font></center>
-		<hr width="100%">
-		<br>
-		<p style="margin-left: 20px; margin-right: 20px">If you are receiving this message, then your browser does not support XHTML.</p>
+		<center><h2><font color="#FF0000">Please Upgrade Browser:</font></h2></center>
 		<hr>
 		<br>
-		<p><b><font color="#FF0000">ERROR: </font></b>HTTP headers signaling support for xml and/or xhtml were not sent by your browser.<br>
-		<code><b><font color="#0000FF">Browser: </font></b><i><?php echo(htmlentities($this->runtime->env_variables['user_agent'])); ?></code></i></p>
+		<center><em>If you are receiving this message, then your browser does not support XHTML.</em></center>
+		<center><em>Click <a href="http://<?php echo(htmlentities($this->runtime->env_variables['url'])); ?>?override_proceed=1" alt="Proceed">here</a> to still proceed.</em></center>
+		<br>
+		<hr>
+		<p><b><font color="#FF0000">ERROR: </font></b>The HTTP Accept header signaling support for XHTML was not sent by your browser.<br>
+		<b><font color="#0000FF">Browser: </font></b><code><i><?php echo(htmlentities($this->runtime->env_variables['user_agent'])); ?></i></code></p>
 	</body>
 </html>
 <?php
+		}
 	}
 	private function check_xhtml_support() {
 		if (isset($_SERVER['HTTP_ACCEPT'])) {
@@ -2773,7 +2783,7 @@ class web_front {
 		}
 		return false;
 	}
-	private function display() {
+	private function display($override=false) {
 ?>
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
@@ -2785,10 +2795,10 @@ class web_front {
 		<style type="text/css">
 <?php
 		//For proper XML, even the CSS must have xml entities escaped.
-		echo(htmlentities(
+		$CSS = 
 '			body {
 				background-color: #FFFFFF;
-				font-family: Times New Roman, Palatino Linotype, Book Antiqua, Palatino, serif, sans-serif, Arial, Helvetica;
+				font-family: "Times New Roman", "Palatino Linotype", "Book Antiqua", Palatino, serif, sans-serif, Arial, Helvetica;
 			}
 			#title, .table_net_cell, .table_top_cell, .no_list, #unknown_parameter, #back_to_main, #support_info, #network_tabs, .error_message_block td {
 				text-align: center;
@@ -2822,6 +2832,7 @@ class web_front {
 			}
 			.table_net_cell	{
 				background-color: #BABABA;
+				font-size: large;
 			}
 			.table_top_cell	{
 				background-color: #CCCCCC;
@@ -2941,7 +2952,9 @@ class web_front {
 				background-color: #DD6666;
 				color: #703000;
 			}
-'));?>
+';
+echo((isset($_COOKIE['xhtml_override']) || $override) ? "\t\t\t<!--\r\n".$CSS."\t\t\t-->\r\n" : htmlentities($CSS));
+?>
 		</style>
 	</head>
 	<body>
