@@ -2763,7 +2763,7 @@ class web_front {
 		<hr>
 		<br>
 		<center><em>If you are receiving this message, then your browser does not support XHTML.</em></center>
-		<center><em>Click <a href="http://<?php echo(htmlentities($this->runtime->env_variables['url'])); ?>?override_proceed=1" alt="Proceed">here</a> to still proceed.</em></center>
+		<center><em>Click <a href="http://<?php echo(htmlentities($this->runtime->env_variables['url'])); ?>?override_proceed=1">here</a> to still proceed.</em></center>
 		<br>
 		<hr>
 		<p><b><font color="#FF0000">ERROR: </font></b>The HTTP Accept header signaling support for XHTML was not sent by your browser.<br>
