@@ -407,7 +407,7 @@ abstract class data_system {
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : ((isset($this->runtime->runtime->url_count)) ? $this->runtime->runtime->url_count : '0')).'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : ((isset($this->runtime->runtime->v1_cache)) ? (int)$this->runtime->runtime->v1_cache : '0')).'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['vendor_only'] !== false) ? $this->runtime->runtime->gwc_variables['vendor_only'] : '') : ((isset($this->runtime->runtime->v2_cache)) ? (int)$this->runtime->runtime->v2_cache : '0')).'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->ipv6) ? '6' : '4') : '').'|');
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->ipv6) ? '6' : '4') : ((strlen($this->runtime->runtime->url_ip)) ? $this->runtime->runtime->url_ip : '')).'|');
 	}
 	protected function compile_client_stats() {
 		return ($this->runtime->runtime->gwc_variables['client'].
@@ -463,6 +463,13 @@ abstract class data_system {
 		$contents = $this->contents = array_reverse($this->filter_bad($this->grab()));
 		if (!empty($contents)) {
 			($shuffle) ? shuffle($contents) : $contents = $contents;
+			foreach ($contents as $key=>$value) {
+				if (!$this->runtime->runtime->gwc_variables['getv6'] && $this->runtime->ID == 'ip') {	//Filter out IPv6 addresses when not requested...
+					if ($value[0] == '[') {
+						unset($contents[$key]);
+					}
+				}
+			}
 			if (count($contents) > $number_out) {
 				while (count($contents) > $number_out) {
 					array_shift($contents);
@@ -871,7 +878,7 @@ class client_check {
 				}
 			}
 		}
-		if ($this->runtime->gwc_variables['ip'] !== false) {
+		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['ipv6'] !== false) {
 			if (!empty($this->runtime->settings->VENDOR_CODE_IP_UPDATE_BAN) && $this->runtime->gwc_variables['client'] !== false) {
 				$client_vendor_update = ($this->runtime->gwc_variables['version'] !== false) ? $this->runtime->gwc_variables['client'].$this->runtime->gwc_variables['version'] : $this->runtime->gwc_variables['client'];
 				foreach ($this->runtime->settings->VENDOR_CODE_IP_UPDATE_BAN as $bad_update_vendor) {
@@ -895,7 +902,7 @@ class client_check {
 			}
 			if (!empty($this->runtime->settings->WHITELIST_USER_AGENT)) {
 				$network_found = $whitelisted = false;
-				foreach ($this->runtime->settings->WHITELIST_USER_AGENT as $good_user_agent=>$network) {
+				foreach ($this->runtime->settings->WHITELIST_USER_AGENT as $network=>$good_user_agent) {
 					if ($network == $this->runtime->gwc_variables['net']) {
 						$network_found = true;
 						if (stripos($this->runtime->env_variables['user_agent'], $good_user_agent) === 0) {
@@ -909,7 +916,7 @@ class client_check {
 				}
 			}
 			if ($this->runtime->env_variables['user_agent'] != 'Mozilla/4.0') {
-				if (!empty($this->runtime->settings->BROWSER_DETECT) && $this->runtime->gwc_variables['ip'] !== false) {
+				if (!empty($this->runtime->settings->BROWSER_DETECT) && ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['ipv6'] !== false)) {
 					foreach ($this->runtime->settings->BROWSER_DETECT as $browser_user_agent) {
 						if (stripos($this->runtime->env_variables['user_agent'], $browser_user_agent) !== false) {
 							$warnings[] = 'Browser banned from updating an IP address';
@@ -930,7 +937,7 @@ class client_check {
 			}
 		}
 		else {
-			if ($this->runtime->gwc_variables['ip'] !== false && settings::BLOCK_NO_USER_AGENT) {
+			if (($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['ipv6'] !== false) && settings::BLOCK_NO_USER_AGENT) {
 				$warnings[] = 'Clients with no user-agent banned from updating IP addresses';
 			}
 			elseif (settings::BLOCK_NO_USER_AGENT_ALL) {
@@ -965,10 +972,11 @@ class update {
 	private $v2_i_block_found;
 	private $response_data;
 	function __construct($info, $type, $network='') {
+		$this->info = $info;
 		$this->info->ip = '';
 		$this->info->final_ip = '';
 		$this->info->ipv6 = false;
-		$this->info = $info;
+		$this->info->url_ip = '';
 		$this->success = false;
 		$this->warnings = array();
 		$this->info->host_count = 0;
@@ -1035,7 +1043,7 @@ class update {
 	private function ipv6_check($ip) {
 		if (strlen($ip) > 18) {
 			if ((($units = substr_count($ip, ':')) > 2) && $ip[0] == '[' && substr_count($ip, ']') == 1) {
-				$this->info->ip = substr($ip, 1, strpos($ip, ']') - 1);
+				$this->info->ip = substr(strtolower($ip), 1, strpos($ip, ']') - 1);	//I likw lower-case hexidecimal digits...
 				$this->info->port = substr($ip, strrpos($ip, ':') + 1);
 				$ipv6 = explode(':', $this->info->ip);
 				if (count($ipv6) == $units) {
@@ -1049,7 +1057,7 @@ class update {
 								}
 							}
 							else {
-								if ($zero_skip) {
+								if ($zero_skip || $units == 8) {
 									$this->warnings[] = 'IP contains illegal format';
 								}
 								$zero_skip = true;
@@ -1133,26 +1141,21 @@ class update {
 	}
 	private function ip_validate() {
 		if (settings::EXPIRE_HOSTS > 0) {
-			if ($this->ipv4_check($this->info->env_variables['client_ip'].':1')) {
-				if ($this->info->gwc_variables['ip'] !== false) {
-					$this->success = $this->ipv4_check($this->info->gwc_variables['ip']);
-				}
-				else {
-					throw new Exception('Cannot check remote IP');
-				}
+			if ($this->info->gwc_variables['ip'] !== false && $this->ipv4_check($this->info->env_variables['client_ip'].':1')) {
+				$this->success = $this->ipv4_check($this->info->gwc_variables['ip']);
 			}
-			elseif ($this->ipv6_check('['.$this->info->env_variables['client_ip'].']:1')) {
-				if ($this->info->gwc_variables['ipv6'] !== false) {
-					$this->info->ipv6 = true;
-					$this->success = $this->ipv6_check($this->info->gwc_variables['ipv6']);
-				}
-				else {
-					throw new Exception('Cannot check remote IP');
-				}
+			elseif ($this->info->gwc_variables['ipv6'] !== false && $this->ipv6_check('['.$this->info->env_variables['client_ip'].']:1')) {
+				$this->info->ipv6 = true;
+				$this->success = $this->ipv6_check($this->info->gwc_variables['ipv6']);
 			}
 			else {
-				//Should never come to this...
-				throw new Exception('Cannot check remote IP');
+				throw new Exception('IP version incompatible');
+			}
+			if ($this->success) {
+				if (inet_pton($this->info->env_variables['client_ip']) !== inet_pton($this->info->ip)) {
+					$this->success = false;
+					$this->warnings[] = 'IP is not self';
+				}
 			}
 			if ($this->success) {
 				//Check to see if overwriting of given IP is needed...
@@ -1168,9 +1171,9 @@ class update {
 				if (isset($grab->data->contents)) {
 					if (!empty($grab->data->contents)) {
 						foreach ($grab->data->contents as $listing) {
-							list($ip_selected) = explode('|', $listing);
-							list($ip_selected_no_port) = explode(':', $ip_selected);
-							if ($this->info->ip == $ip_selected_no_port) {
+							list($ip_selected,,,,,,,,$ip_type) = explode('|', $listing);
+							$ip_selected_no_port = ($ip_type != 6) ? substr($ip_selected, 0, strpos($ip_selected, ':')) : substr($ip_selected, 1, strrpos($ip_selected, ']') - 1);
+							if (inet_pton($this->info->ip) === inet_pton($ip_selected_no_port)) {
 								$this->success = false;
 								$this->warnings[] = 'Already Submitted';
 								break;
@@ -1203,39 +1206,39 @@ class update {
 											$this->test_gwc($url_without_http);
 										}
 										else {
-											$this->warnings[0] = 'No query string in the URL allowed';
+											$this->warnings[] = 'No query string in the URL allowed';
 										}
 									}
 									else {
-										$this->warnings[0] = 'Illegal format';
+										$this->warnings[] = 'Illegal format';
 									}
 								}
 								else {
-									$this->warnings[0] = 'Impossible URL';
+									$this->warnings[] = 'Impossible URL';
 								}
 							}
 							else {
-								$this->warnings[0] = 'Domain is too short';
+								$this->warnings[] = 'Domain is too short';
 							}
 						}
 						else {
-							$this->warnings[0] = 'Missing needed URL character';
+							$this->warnings[] = 'Missing needed URL character';
 						}
 					}
 					else {
-						$this->warnings[0] = 'nyud.net not allowed';
+						$this->warnings[] = 'nyud.net not allowed';
 					}
 				}
 				else {
-					$this->warnings[0] = 'HTTP only';
+					$this->warnings[] = 'HTTP only';
 				}
 			}
 			else {
-				$this->warnings[0] = 'URL too long';
+				$this->warnings[] = 'URL too long';
 			}
 		}
 		else {
-			$this->warnings[0] = 'URL too short';
+			$this->warnings[] = 'URL too short';
 		}
 	}
 	private function domain_compute($url) {
@@ -1258,16 +1261,16 @@ class update {
 			$this->domain_without_port = substr($this->domain, 0, $port_begin);
 			if (strlen($this->url_port) === 0) {
 				//This check added for PHP 5.0.X returning true on an empty string to ctype_digit().
-				$this->warnings[0] = 'Port number is zero-length';
+				$this->warnings[] = 'Port number is zero-length';
 			}
 			elseif (!ctype_digit($this->url_port)) {
-				$this->warnings[0] = 'Port number contains illegal characters';
+				$this->warnings[] = 'Port number contains illegal characters';
 			}
 			elseif (((int)$this->url_port) == 80) {
 				$this->info->gwc_variables['url'] = 'http://'.$this->domain_without_port.$this->unsafe_folder;
 			}
 			if ($this->url_port != 80 && !settings::NON_HTTP && settings::FSOCKOPEN && function_exists('fsockopen')) {
-				$this->warnings[0] = 'Port of URL is out of reach for this cache';
+				$this->warnings[] = 'Port of URL is out of reach for this cache';
 			}
 			$this->url_port = (int)$this->url_port;
 		}
@@ -1281,7 +1284,7 @@ class update {
 			if (!empty($this->info->settings->BANNED_PONGS)) {
 				foreach ($this->info->settings->BANNED_PONGS as $bad_pong) {
 					if (strtolower($bad_pong) == strtolower(substr($pong, 0, strlen($bad_pong))) && strlen($bad_pong) >= 1) {
-						$this->warnings[0] = 'Banned PONG response found';
+						$this->warnings[] = 'Banned PONG response found';
 						break;
 					}
 				}
@@ -1293,12 +1296,12 @@ class update {
 		if (empty($this->warnings)) {
 			if (!empty($this->info->settings->BANNED_URLS)) {
 				if (in_array($this->info->gwc_variables['url'], $this->info->settings->BANNED_URLS)) {
-					$this->warnings[0] = 'Permanently banned URL';
+					$this->warnings[] = 'Permanently banned URL';
 				}
 			}
 		}
 		if (ip2long($this->domain_without_port) && !settings::IP_ALT_CACHES) {
-			$this->warnings[0] = 'IP addresses not accepted';
+			$this->warnings[] = 'IP addresses not accepted';
 		}
 		if (empty($this->warnings)) {
 			$grab = new data_manage($this->info, 'down', 'bad_url', $this->network);
@@ -1307,7 +1310,7 @@ class update {
 					foreach ($grab->data->contents as $listing) {
 						list($bracketless_url) = explode('|', $listing);
 						if (strtolower($this->info->gwc_variables['url']) == strtolower($bracketless_url)) {
-							$this->warnings[0] = 'Temporarily banned URL';
+							$this->warnings[] = 'Temporarily banned URL';
 							$this->success = false;
 							break;
 						}
@@ -1316,14 +1319,15 @@ class update {
 			}
 		}
 		if (empty($this->warnings)) {
+			$this->info->url_ip = gethostbyname($this->domain_without_port);
 			$grab = new data_manage($this->info, 'down', 'url', $this->network);
 			if (isset($grab->data->contents)) {
 				if (!empty($grab->data->contents)) {
 					foreach ($grab->data->contents as $listing) {
-						list($bracketless_url) = explode('|', $listing);
-						if ($this->compare_domains(substr($bracketless_url, 7))) {
+						list($bracketless_url,,,,,,,,$server_ip) = explode('|', $listing);
+						if ($this->compare_domains(substr($bracketless_url, 7)) || $this->info->url_ip == $server_ip) {
 							$this->already_submitted = true;
-							$this->warnings[0] = 'Already Submitted';
+							$this->warnings[] = 'Already Submitted';
 							$this->success = true;
 							break;
 						}
@@ -1401,10 +1405,10 @@ class update {
 											$this->v2_i_block_found = true;
 											switch ($v2_break_feed[1]) {
 												case 'error':
-													$this->warnings[0] = 'Query Error';
+													$this->warnings[] = 'Query Error';
 													break;
 												case 'net-not-supported':
-													$this->warnings[0] = 'Network not supported';
+													$this->warnings[] = 'Network not supported';
 													break;
 												case 'pong':
 													if (count($v2_break_feed) >= 3) {
@@ -1414,11 +1418,11 @@ class update {
 															foreach ($networks_supported as $network_supported) {
 																if ($this->network == strtolower($network_supported)) {	break 2;	}
 															}
-															$this->warnings[0] = 'Network not supported';
+															$this->warnings[] = 'Network not supported';
 														}
 													}
 													else {
-														$this->warnings[0] = 'Pong is incomplete';
+														$this->warnings[] = 'Pong is incomplete';
 													}
 													break;
 												case 'networks':
@@ -1428,10 +1432,10 @@ class update {
 															if ($this->network == strtolower($v2_break_feed[$index])) {	break 2;	}
 															$index++;
 														}
-														$this->warnings[0] = 'Network not supported';
+														$this->warnings[] = 'Network not supported';
 													}
 													else {
-														$this->warnings[0] = 'Incomplete informational tag';
+														$this->warnings[] = 'Incomplete informational tag';
 													}
 													break;
 												case 'nets':
@@ -1440,19 +1444,19 @@ class update {
 														foreach ($networks_supported as $network_supported) {
 															if ($this->network == strtolower($network_supported)) {	break 2;	}
 														}
-														$this->warnings[0] = 'Network not supported';
+														$this->warnings[] = 'Network not supported';
 													}
 													else {
-														$this->warnings[0] = 'Incomplete informational tag';
+														$this->warnings[] = 'Incomplete informational tag';
 													}
 											}
 											break;
 										case 'u':
 										case 'h':
-											$this->warnings[0] = 'Non-requested data found';
+											$this->warnings[] = 'Non-requested data found';
 											break;
 										case '<':	//Easy way to detect an HTML doc.
-											$this->warnings[0] = 'HTML-like format detected';
+											$this->warnings[] = 'HTML-like format detected';
 									}
 								}
 								else {
@@ -1464,27 +1468,27 @@ class update {
 										case 'ukhl':	//Reserved
 										case 'uhc':	//Reserved
 											$this->info->v2_cache = true;
-											$this->warnings[0] = 'Incomplete data tag found';
+											$this->warnings[] = 'Incomplete data tag found';
 											break;
 										default:
 											$this->info->v1_cache = true;		
 									}
 									if (stripos($line, '<') !== false) {
-										$this->warnings[0] = 'HTML-like format detected';
+										$this->warnings[] = 'HTML-like format detected';
 									}
 									elseif (stripos($line, 'ERROR: Network not supported') === 0) {
-										$this->warnings[0] = 'Network not supported';
+										$this->warnings[] = 'Network not supported';
 									}
 									elseif (stripos($line, 'ERROR') !== false) {
-										$this->warnings[0] = 'Ping Error';
+										$this->warnings[] = 'Ping Error';
 									}
 									elseif (strpos($line, 'PONG') === 0) {
 										if (strpos($line, 'PONG MWebCache') === 0) {
 											if ($this->network != 'mute') {
-												$this->warnings[0] = 'Bugged Mute-Net cache detected';
+												$this->warnings[] = 'Bugged Mute-Net cache detected';
 											}
 											elseif (strpos($line, 'PONG MWebCache 0.1.1') === 0) {
-												$this->warnings[0] = 'Bugged Mute-Net cache(vs. 0.1.1) detected';
+												$this->warnings[] = 'Bugged Mute-Net cache(vs. 0.1.1) detected';
 											}
 											else {
 												$mute_cache = true;
@@ -1493,15 +1497,15 @@ class update {
 										$this->info->pong = $this->compare_pong($this->info->strip_chars(substr($line, 5)));
 									}
 									elseif (stripos($line, 'WARNING') === 0) {
-										$this->warnings[0] = 'Warning message found';
+										$this->warnings[] = 'Warning message found';
 									}
 									else {
-										$this->warnings[0] = 'Invalid data';
+										$this->warnings[] = 'Invalid data';
 									}
 								}
 							}
 							if ($this->info->pong === '' && empty($this->warnings)) { 
-								$this->warnings[0] = 'No PONG found';
+								$this->warnings[] = 'No PONG found';
 							}
 							elseif (empty($this->warnings)) {
 								if ($this->obtain_socket_out($query_base.$query_net.$query_get)) {
@@ -1522,10 +1526,12 @@ class update {
 												case 'h':
 													$this->v2_h_block_found = true;
 													if (!empty($v2_break_feed[1]) && strpos($v2_break_feed[1], ':') !== false) {
-														list($ip_to_check, $port_to_check) = explode(':', $v2_break_feed[1]);
-														if (ip2long($ip_to_check) != $ip_to_check && ip2long($ip_to_check) !== false && ctype_digit(rtrim($port_to_check))) {
+														if ($this->ipv4_check($v2_break_feed[1]) || $this->ipv6_check($v2_break_feed[1])) {
 															$this->ip_v2_found_in_cache = true;
 															$this->info->host_count++;
+														}
+														else {
+															$this->warnings[] = 'Invalid IP found';
 														}
 													}
 													break;
@@ -1533,17 +1539,17 @@ class update {
 													$this->v2_i_block_found = true;
 													switch ($v2_break_feed[1]) {
 														case 'error':
-															$this->warnings[0] = 'Query Error';
+															$this->warnings[] = 'Query Error';
 															break;
 														case 'net-not-supported':
-															$this->warnings[0] = 'Network not supported';
+															$this->warnings[] = 'Network not supported';
 															break;
 														case 'pong':
-															$this->warnings[0] = 'PONG found on no ping';
+															$this->warnings[] = 'PONG found on no ping';
 													}
 													break;
 												case '<':	//Easy way to detect an HTML doc.
-													$this->warnings[0] = 'HTML-like format detected';
+													$this->warnings[] = 'HTML-like format detected';
 											}
 										}
 										else {
@@ -1555,63 +1561,74 @@ class update {
 												case 'ukhl':	//Reserved
 												case 'uhc':	//Reserved
 													$this->info->v2_cache = true;
-													$this->warnings[0] = 'Incomplete data tag found';
+													$this->warnings[] = 'Incomplete data tag found';
 													break 2;
 												default:
 													$this->info->v1_cache = true;
 													
 											}
 											if (stripos($line, 'ERROR: Network not supported') === 0) {
-												$this->warnings[0] = 'Network not supported';
+												$this->warnings[] = 'Network not supported';
 											}
 											elseif (stripos($line, 'ERROR') === 0) {
-												$this->warnings[0] = 'Query Error';
+												$this->warnings[] = 'Query Error';
 											}
 											elseif (strpos($line, 'PONG') === 0) {
-												$this->warnings[0] = 'PONG found on no ping';
+												$this->warnings[] = 'PONG found on no ping';
 											}
 											elseif (stripos($line, 'http://') === 0) {
 												$this->info->url_count++;
 												$this->url_v1_found_in_cache = true;
 											}
 											elseif (stripos($line, '<') !== false) {
-												$this->warnings[0] = 'HTML-like format detected';
+												$this->warnings[] = 'HTML-like format detected';
 											}
-											elseif (substr_count($line, '.') == 3 && strpos($line, ':') !== false) {
-												list($ip_to_check, $port_to_check) = explode(':', $line);
-												if (ip2long($ip_to_check) != $ip_to_check && ip2long($ip_to_check) !== false && ctype_digit(rtrim($port_to_check))) {
+											elseif ($line[0] == '[') {
+												if ($this->ipv6_check($line)) {
 													$this->ip_v1_found_in_cache = true;
 													$this->info->host_count++;
 												}
+												else {
+													$this->warnings[] = 'Invalid IP found';
+												}
+											}
+											elseif (substr_count($line, '.') == 3 && strpos($line, ':') !== false) {
+												if ($this->ipv4_check($line)) {
+													$this->ip_v1_found_in_cache = true;
+													$this->info->host_count++;
+												}
+												else {
+													$this->warnings[] = 'Invalid IP found';
+												}
 											}
 											elseif (stripos($line, 'WARNING') === 0) {
-												$this->warnings[0] = 'Warning message found';
+												$this->warnings[] = 'Warning message found';
 											}
 											else {
-												$this->warnings[0] = 'Invalid data';
+												$this->warnings[] = 'Invalid data';
 											}
 										}
 									}
 									if (empty($this->warnings)) {
 										if (!$this->info->v2_cache) {
 											if ($this->network != 'gnutella' && $this->network != 'mute') {
-												$this->warnings[0] = 'No GWC-type(v2) output detected';
+												$this->warnings[] = 'No GWC-type(v2) output detected';
 											}
 											elseif ($this->network == 'mute' && !$mute_cache) {
-												$this->warnings[0] = 'URL is not a MUTE cache';
+												$this->warnings[] = 'URL is not a MUTE cache';
 											}
 											elseif ($this->url_v1_found_in_cache) {
-												$this->warnings[0] = 'Invalid GWC-type(v1) output detected';
+												$this->warnings[] = 'Invalid GWC-type(v1) output detected';
 											}
 											elseif (!$this->ip_v1_found_in_cache) {
-												$this->warnings[0] = 'No GWC-type(v1) output detected';
+												$this->warnings[] = 'No GWC-type(v1) output detected';
 											}
 										}
 										elseif (!$this->ip_v2_found_in_cache && $this->v2_h_block_found) {
-											$this->warnings[0] = 'Invalid GWC-type(v2) IP output detected';
+											$this->warnings[] = 'Invalid GWC-type(v2) IP output detected';
 										}
 										elseif (!$this->url_v2_found_in_cache && $this->v2_u_block_found) {
-											$this->warnings[0] = 'Invalid GWC-type(v2) URL output detected';
+											$this->warnings[] = 'Invalid GWC-type(v2) URL output detected';
 										}
 										if (empty($this->warnings)) {
 											if (settings::UPDATE_SELF_TO_REMOTE) {
@@ -1623,12 +1640,12 @@ class update {
 									}
 								}
 								else {
-									$this->warnings[0] = 'Failed to connect';
+									$this->warnings[] = 'Failed to connect';
 								}
 							}
 						}
 						else {
-							$this->warnings[0] = 'Failed to connect';
+							$this->warnings[] = 'Failed to connect';
 						}
 						if (!empty($this->warnings) && !$this->success) {
 							$this->info->gwc_variables['bad_url'] = $this->info->gwc_variables['url'];
@@ -1643,7 +1660,7 @@ class update {
 			}
 		}
 		else {
-			$this->warnings[0] = 'URL is of this script';
+			$this->warnings[] = 'URL is of this script';
 		}
 	}
 }
@@ -1664,7 +1681,7 @@ class spec1 {
 		if (!empty($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['getnetworks']) {	$this->getnetworks();	}
-		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host();	}
+		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['ipv6'] !== false) {	$this->cache_host();	}
 		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
 		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
@@ -1707,7 +1724,7 @@ class spec1 {
 		$update_host = new update($this->runtime, 'ip', $this->runtime->gwc_variables['net']);
 		echo("OK\r\n");
 		$this->execute['ok'] = true;
-		if (isset($update_host->warnings[0])) {
+		if (!empty($update_host->warnings)) {
 			$this->warn($update_host->warnings);
 		}
 	}
@@ -1716,7 +1733,7 @@ class spec1 {
 		if (isset($this->execute['ok']) == false) {
 			echo("OK\r\n");
 		}
-		if (isset($update_url->warnings[0])) {
+		if (!empty($update_url->warnings)) {
 			$this->warn($update_url->warnings);
 		}
 	}
@@ -1743,8 +1760,8 @@ class spec2 {
 		if (!empty($this->runtime->warn)) {	die($this->warn($this->runtime->warn));	}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ping'] || $this->runtime->gwc_variables['getnetworks']) {	$this->getnetworks();	}
-		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
-		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
+		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['ipv6'] !== false) {	$this->cache_host();	}
+		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
 		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
@@ -1824,14 +1841,14 @@ class spec2 {
 		}
 		else {	echo('I|NO-URL'."\r\n".'U|http://'.$this->runtime->convert_out_of_set_chars($this->runtime->env_variables['url'])."\r\n");	}
 	}
-	private function cache_host($ip) {
+	private function cache_host() {
 		$update_host = new update($this->runtime, 'ip', $this->runtime->gwc_variables['net']);
-		echo('I|update|OK'.(($update_host->success) ? ((isset($update_host->warnings[0])) ? '|HOST|WARNING|'.$update_host->warnings[0] : '|HOST|GOOD') : '|HOST|WARNING|BAD|'.$update_host->warnings[0])."\r\n");
+		echo('I|update|OK'.(($update_host->success) ? ((!empty($update_host->warnings)) ? '|HOST|WARNING|'.$this->runtime->strip_chars(implode('; ', $update_host->warnings)) : '|HOST|GOOD') : '|HOST|WARNING|BAD|'.$this->runtime->strip_chars(implode('; ', $update_host->warnings)))."\r\n");
 		echo('I|update|period|'.(settings::EXPIRE_HOSTS * 3600)."\r\n");	$this->execute['update'] = true;
 	}
-	private function cache_url($url) {
+	private function cache_url() {
 		$update_url = new update($this->runtime, 'url', $this->runtime->gwc_variables['net']);
-		echo('I|update|OK'.(($update_url->success) ? ((isset($update_url->warnings[0])) ? '|URL|WARNING|'.$update_url->warnings[0] : '|URL|GOOD') : '|URL|WARNING|BAD|'.$update_url->warnings[0])."\r\n");
+		echo('I|update|OK'.(($update_url->success) ? ((!empty($update_url->warnings)) ? '|URL|WARNING|'.$this->runtime->strip_chars(implode('; ', $update_url->warnings)) : '|URL|GOOD') : '|URL|WARNING|BAD|'.$this->runtime->strip_chars(implode('; ', $update_url->warnings)))."\r\n");
 		if ($this->execute['update'] == false) {	echo('I|update|period|'.(settings::EXPIRE_HOSTS * 3600)."\r\n");	}
 	}
 	private function stats() {
@@ -1940,8 +1957,8 @@ class spec_xml {
 		}
 		if ($this->runtime->gwc_variables['ping']) {	$this->ping();	}
 		if ($this->runtime->gwc_variables['ping'] || $this->runtime->gwc_variables['getnetworks']) {	$this->getnetworks();	}
-		if ($this->runtime->gwc_variables['ip'] !== false) {	$this->cache_host($this->runtime->gwc_variables['ip']);	}
-		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url($this->runtime->gwc_variables['url']);	}
+		if ($this->runtime->gwc_variables['ip'] !== false || $this->runtime->gwc_variables['ipv6'] !== false) {	$this->cache_host();	}
+		if ($this->runtime->gwc_variables['url'] !== false) {	$this->cache_url();	}
 		if ($this->runtime->gwc_variables['hostfile'] || $this->runtime->gwc_variables['get']) {	$this->hosts();	}
 		if ($this->runtime->gwc_variables['urlfile'] || $this->runtime->gwc_variables['get']) {	$this->urls();	}
 		if ($this->runtime->gwc_variables['statfile']) {	$this->stats();	}
@@ -2023,7 +2040,7 @@ class spec_xml {
 			$this->xml->endElement();
 		}
 	}
-	private function cache_host($ip) {
+	private function cache_host() {
 		$this->xml->startElement('update');
 		$this->xml->writeAttribute('type', 'ip');
 		$update_host = new update($this->runtime, 'ip', $this->runtime->gwc_variables['net']);
@@ -2039,7 +2056,7 @@ class spec_xml {
 		$this->xml->endElement();
 		$this->xml->endElement();
 	}
-	private function cache_url($url) {
+	private function cache_url() {
 		$this->xml->startElement('update');
 		$this->xml->writeAttribute('type', 'url');
 		$update_url = new update($this->runtime, 'url', $this->runtime->gwc_variables['net']);
@@ -2154,6 +2171,7 @@ class gwc {
 	public $final_ip;
 	public $ip;
 	public $ipv6;
+	public $url_ip;
 	private $banning;
 	private $gwc_connect;
 	function __construct() {
@@ -2286,6 +2304,7 @@ class gwc {
 			//XML Output:
 			$this->determine_bool('xml');												//Request option for whether to output XML-style or not.
 			$this->determine_exact('ipv6');												//IP update in IPv6 format ('ip' param can still be passed with it for IPv4 alternate).
+			$this->determine_bool('getv6');											//Allowing IPv6 addresses in requests.
 		}
 	}
 	private function specification() {
@@ -3260,3 +3279,4 @@ echo((isset($_COOKIE['xhtml_override']) || $override) ? "\t\t\t<!--\r\n".$CSS."\
 }
 $main = new gwc();
 ?>
+
