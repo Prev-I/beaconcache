@@ -1,7 +1,7 @@
 <?php
 class settings {
 	const CACHE_NAME = 'Beacon Cache II';
-	const CACHE_VERSION = '0.7.4';
+	const CACHE_VERSION = '0.8.0';
 	const CACHE_VENDOR = 'BCII';
 /////////////////////////////////////////////BEGIN Settings
 	const STORAGE = 'flat';				//Storage system type - either 'mysql', ''mysqli', or 'flat' (flat is just regular .dat files). 
@@ -399,19 +399,20 @@ abstract class data_system {
 		fclose($file);
 	}
 	protected function compile_saves() {
-		return ($this->runtime->runtime->gwc_variables[$this->runtime->ID].'|'.
+		return ((($this->runtime->ID == 'ip') ? $this->runtime->runtime->final_ip : $this->runtime->runtime->gwc_variables[$this->runtime->ID]).'|'.
 		time().'|'.
 		$this->runtime->runtime->gwc_variables['client'].(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['cluster'] !== false) ? $this->runtime->runtime->gwc_variables['cluster'] : '') : ((isset($this->runtime->runtime->pong)) ? $this->runtime->runtime->pong : '')).'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_leaves'] !== false) ? $this->runtime->runtime->gwc_variables['x_leaves'] : '') : ((isset($this->runtime->runtime->host_count)) ? $this->runtime->runtime->host_count : '0')).'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['uptime'] !== false) ? $this->runtime->runtime->gwc_variables['uptime'] : '') : ((isset($this->runtime->runtime->url_count)) ? $this->runtime->runtime->url_count : '0')).'|'.
 		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['x_max'] !== false) ? $this->runtime->runtime->gwc_variables['x_max'] : '') : ((isset($this->runtime->runtime->v1_cache)) ? (int)$this->runtime->runtime->v1_cache : '0')).'|'.
-		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['vendor_only'] !== false) ? $this->runtime->runtime->gwc_variables['vendor_only'] : '') : ((isset($this->runtime->runtime->v2_cache)) ? (int)$this->runtime->runtime->v2_cache : '0')).'|');
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->gwc_variables['vendor_only'] !== false) ? $this->runtime->runtime->gwc_variables['vendor_only'] : '') : ((isset($this->runtime->runtime->v2_cache)) ? (int)$this->runtime->runtime->v2_cache : '0')).'|'.
+		(($this->runtime->ID == 'ip') ? (($this->runtime->runtime->ipv6) ? '6' : '4') : '').'|');
 	}
 	protected function compile_client_stats() {
 		return ($this->runtime->runtime->gwc_variables['client'].
 		(($this->runtime->runtime->gwc_variables['version'] !== false) ? $this->runtime->runtime->gwc_variables['version'] : '').'|'.
-		(($this->runtime->runtime->gwc_variables['ip'] !== false) ? '1' : '0').'|'.
+		(($this->runtime->runtime->gwc_variables['ip'] !== false || $this->runtime->runtime->gwc_variables['ipv6'] !== false) ? '1' : '0').'|'.
 		(($this->runtime->runtime->gwc_variables['url'] !== false) ? '1' : '0').'|'.
 		(($this->runtime->runtime->gwc_variables['ping']) ? '1' : '0').'|'.
 		(($this->runtime->runtime->gwc_variables['get'] || $this->runtime->runtime->gwc_variables['hostfile'] || $this->runtime->runtime->gwc_variables['urlfile']) ? '1' : '0').'|'.
@@ -964,6 +965,9 @@ class update {
 	private $v2_i_block_found;
 	private $response_data;
 	function __construct($info, $type, $network='') {
+		$this->info->ip = '';
+		$this->info->final_ip = '';
+		$this->info->ipv6 = false;
 		$this->info = $info;
 		$this->success = false;
 		$this->warnings = array();
@@ -999,9 +1003,10 @@ class update {
 	private function save($type) {
 		switch ($type) {
 			case 'ip':
+			case 'ipv6':
 			case 'bad_url':
 			case 'url':
-				$this->url_upline = new data_manage($this->info, 'up', $type, $this->network);
+				$upline = new data_manage($this->info, 'up', $type, $this->network);
 				break;
 			default:
 				throw new Exception('Bad ID ( \''.$type.'\' )');
@@ -1027,59 +1032,157 @@ class update {
 			}
 		}
 	}
-	private function ip_validate() {
-		if (strlen($this->info->gwc_variables['ip']) > 8) {
-			list($ipv4_no_port, $port) = explode(':', $this->info->gwc_variables['ip']);
-			if (!empty($this->info->settings->IP_EXCEPTION)) {
-				if (in_array($this->network, $this->info->settings->IP_EXCEPTION)) {
-					$this->info->gwc_variables['ip'] = $this->info->env_variables['client_ip'].':'.$port; $ipv4_no_port = $this->info->env_variables['client_ip'];
+	private function ipv6_check($ip) {
+		if (strlen($ip) > 18) {
+			if ((($units = substr_count($ip, ':')) > 2) && $ip[0] == '[' && substr_count($ip, ']') == 1) {
+				$this->info->ip = substr($ip, 1, strpos($ip, ']') - 1);
+				$this->info->port = substr($ip, strrpos($ip, ':') + 1);
+				$ipv6 = explode(':', $this->info->ip);
+				if (count($ipv6) == $units) {
+					$zero_skip = false;
+					foreach ($ipv6 as $ipv6_segment) {
+						if (strlen($ipv6_segment) <= 4) {
+							if (strlen($ipv6_segment) >= 1) {
+								if (ereg('[^[:xdigit:]]', $ipv6_segment)) {
+									$this->warnings[] = 'IP is not hexadecimal';
+									break;
+								}
+							}
+							else {
+								if ($zero_skip) {
+									$this->warnings[] = 'IP contains illegal format';
+								}
+								$zero_skip = true;
+							}
+						}
+						else {
+							$this->warnings[] = 'IP numerical segment too large';
+							 break;
+						}
+					}
+					$this->port_check();
+				}
+				else {
+					$this->warnings[] = 'IP segment count wrong';
 				}
 			}
-			$ipv4 = explode('.', $ipv4_no_port);
-			if (count($ipv4) == 4) {
-				foreach ($ipv4 as $ipv4_segment) {
-					if (strlen($ipv4_segment) >= 1 && strlen($ipv4_segment) <= 3) {
-						if (ctype_digit($ipv4_segment)) {
-							if ($ipv4_segment > 255) {
-								$this->warnings[0] = 'IP numerical segment out-of-bounds';
+			else {
+				$this->warnings[] = 'IP contains illegal format';
+			}
+		}
+		else {
+			$this->warnings[] = 'IP too short';
+		}
+		return (empty($this->warnings)) ? true : false;
+	}
+	private function ipv4_check($ip) {
+		if (strlen($ip) > 8) {
+			if (substr_count($ip, ':') === 1) {
+				list($this->info->ip, $this->info->port) = explode(':', $ip);
+				$ipv4 = explode('.', $this->info->ip);
+				if (count($ipv4) == 4) {
+					foreach ($ipv4 as $ipv4_segment) {
+						if (strlen($ipv4_segment) >= 1 && strlen($ipv4_segment) <= 3) {
+							if (ctype_digit($ipv4_segment)) {
+								if ($ipv4_segment > 255) {
+									$this->warnings[] = 'IP numerical segment out-of-bounds';
+									break;
+								}
+							}
+							else {
+								$this->warnings[] = 'IP numerical segment contains illegal format';
 								break;
 							}
 						}
 						else {
-							$this->warnings[0] = 'IP numerical segment contains illegal format';
-							break;
+							$this->warnings[] = 'IP numerical segment too large';
+							 break;
 						}
 					}
-					else {
-						$this->warnings[0] = 'IP numerical segment too large';
-						 break;
-					}
+					$this->port_check();
 				}
-				(empty($this->warnings)) ? ((strlen($port) >= 1 && strlen($port) <= 5) ? ((ctype_digit($port)) ? (($port >= 1 && $port <= 65535) ? (($ipv4_no_port == $this->info->env_variables['client_ip']) ? $this->success = true :  $this->warnings[0] = 'IP number does not match the IP of the client') : $this->warnings[0] = 'Port number out of bounds') : $this->warnings[0] = 'Port number contains illegal characters') : $this->warnings[0] = 'Illegal length of the port number') : $this->warnings[0] = $this->warnings[0];
+				else {
+					$this->warnings[] = 'IP segment count wrong';
+				}
 			}
 			else {
-				$this->warnings[0] = 'IP segment count wrong';
+				$this->warnings[] = 'IP contains illegal format';
 			}
 		}
 		else {
-			$this->warnings[0] = 'IP too short';
+			$this->warnings[] = 'IP too short';
 		}
-		if ($this->success && settings::EXPIRE_HOSTS > 0) {
-			$grab = new data_manage($this->info, 'down', 'ip', $this->network);
-			if (isset($grab->data->contents)) {
-				if (!empty($grab->data->contents)) {
-					foreach ($grab->data->contents as $listing) {
-						list($ip_selected) = explode('|', $listing);
-						list($ip_selected_no_port) = explode(':', $ip_selected);
-						if ($ipv4_no_port == $ip_selected_no_port) {
-							$this->success = false;
-							$this->warnings[0] = 'Already Submitted';
-							break;
+		return (empty($this->warnings)) ? true : false;
+	}
+	private function port_check() {
+		if (empty($this->warnings)) {
+			if (strlen($this->info->port) >= 1 && strlen($this->info->port) <= 5) {
+				if (ctype_digit($this->info->port)) {
+					if ($this->info->port < 1 || $this->info->port > 65535) {
+						$this->warnings[] = 'Port number out of bounds';
+					}
+				}
+				else {
+					$this->warnings[] = 'Port number contains illegal characters';
+				}
+			}
+			else {
+				$this->warnings[] = 'Illegal length of the port number';
+			}
+		}
+	}
+	private function ip_validate() {
+		if (settings::EXPIRE_HOSTS > 0) {
+			if ($this->ipv4_check($this->info->env_variables['client_ip'].':1')) {
+				if ($this->info->gwc_variables['ip'] !== false) {
+					$this->success = $this->ipv4_check($this->info->gwc_variables['ip']);
+				}
+				else {
+					throw new Exception('Cannot check remote IP');
+				}
+			}
+			elseif ($this->ipv6_check('['.$this->info->env_variables['client_ip'].']:1')) {
+				if ($this->info->gwc_variables['ipv6'] !== false) {
+					$this->info->ipv6 = true;
+					$this->success = $this->ipv6_check($this->info->gwc_variables['ipv6']);
+				}
+				else {
+					throw new Exception('Cannot check remote IP');
+				}
+			}
+			else {
+				//Should never come to this...
+				throw new Exception('Cannot check remote IP');
+			}
+			if ($this->success) {
+				//Check to see if overwriting of given IP is needed...
+				if (!empty($this->info->settings->IP_EXCEPTION)) {
+					if (in_array($this->network, $this->info->settings->IP_EXCEPTION)) {
+						$this->info->ip = $this->info->env_variables['client_ip'];
+					}
+				}
+				//Merge IP back into one...
+				$this->info->final_ip = (($this->info->ipv6) ? '['.$this->info->ip.']' : $this->info->ip).':'.$this->info->port;
+				//Check if already in cache...
+				$grab = new data_manage($this->info, 'down', 'ip', $this->network);
+				if (isset($grab->data->contents)) {
+					if (!empty($grab->data->contents)) {
+						foreach ($grab->data->contents as $listing) {
+							list($ip_selected) = explode('|', $listing);
+							list($ip_selected_no_port) = explode(':', $ip_selected);
+							if ($this->info->ip == $ip_selected_no_port) {
+								$this->success = false;
+								$this->warnings[] = 'Already Submitted';
+								break;
+							}
 						}
 					}
 				}
+				($this->success) ? $this->save('ip') : $this->success = true;
 			}
-			($this->success) ? $this->save('ip') : $this->success = true;
+		}
+		else {
+			throw new Exception('Cache settings error');	//Give ERROR, as this setting is critical.
 		}
 	}
 	private function url_validate() {
@@ -2048,6 +2151,9 @@ class gwc {
 	public $url_count;
 	public $v1_cache;
 	public $v2_cache;
+	public $final_ip;
+	public $ip;
+	public $ipv6;
 	private $banning;
 	private $gwc_connect;
 	function __construct() {
@@ -2253,9 +2359,9 @@ class gwc {
 			}
 			if ($this->gwc_variables['ipv6'] !== false) {
 				$this->spec = 2;
-				if ($this->gwc_variables['ip'] === false) {
+				/*if ($this->gwc_variables['ip'] === false) {
 					$this->warn[] = 'IPv6 not yet supported';	//As update class only has ipv4 processing...
-				}
+				}*/
 			}
 			if ($this->gwc_variables['update'] || $this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['uptime'] !== false || $this->gwc_variables['x_max'] !== false) {
 				$this->spec = 2;
@@ -2271,7 +2377,7 @@ class gwc {
 				if ($this->gwc_variables['cluster'] !== false) {
 					$this->gwc_variables['cluster'] = (strlen($this->gwc_variables['cluster']) > 256) ? false : $this->gwc_variables['cluster'];
 				}
-				if ($this->gwc_variables['ip'] === false) {
+				if ($this->gwc_variables['ip'] === false && $this->gwc_variables['ipv6'] === false) {
 					if ($this->gwc_variables['cluster'] !== false || $this->gwc_variables['x_leaves'] !== false || $this->gwc_variables['uptime'] !== false || $this->gwc_variables['x_max'] !== false) {
 						$this->warn[] = 'Improper IP Update';
 					}
@@ -2291,9 +2397,6 @@ class gwc {
 						$this->spec = (int) $this->gwc_variables['pv'];
 					}
 				}
-			}
-			if ($this->gwc_variables['ipv6'] !== false && $this->gwc_variables['ip'] === false) {
-				$this->warn[] = 'IP type declared without IP';
 			}
 			if ($this->gwc_variables['xml']) {
 				$this->spec = 3;
@@ -2828,7 +2931,7 @@ class web_front {
 				border-color: #000000;
 				border-width: medium;
 				border-style: solid;
-				min-width: 80%;
+				'.((strpos($this->runtime->env_variables['user_agent'], 'AppleWebKit') !== false) ? '' : 'min-').'width: 80%;
 			}
 			.table_net_cell	{
 				background-color: #BABABA;
