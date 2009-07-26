@@ -3279,4 +3279,3 @@ echo((isset($_COOKIE['xhtml_override']) || $override) ? "\t\t\t<!--\r\n".$CSS."\
 }
 $main = new gwc();
 ?>
-
