@@ -185,7 +185,7 @@ class settings {
 		'FTWebCache/3.0',
 		'bootdesu 0.2 :P'
 	);
-	public $WHITELIST_USER_AGENT = array(	//Create a whitelist to ban those who aren't on it. (Network=>Good User-Agent)
+	public $WHITELIST_USER_AGENT = array(	//Create a whitelist to ban those who aren't on it. (Good User-Agent=>Network)
 	);
 	public $VENDOR_CODE_MATCHINGS = array(	//Vendor code conversions for matching to client names and URLs.
 		//URLs are optional to add ino the conversions, just replace with a false statement before doing.
@@ -895,7 +895,7 @@ class client_check {
 			}
 			if (!empty($this->runtime->settings->WHITELIST_USER_AGENT)) {
 				$network_found = $whitelisted = false;
-				foreach ($this->runtime->settings->WHITELIST_USER_AGENT as $network=>$good_user_agent) {
+				foreach ($this->runtime->settings->WHITELIST_USER_AGENT as $good_user_agent=>$network) {
 					if ($network == $this->runtime->gwc_variables['net']) {
 						$network_found = true;
 						if (stripos($this->runtime->env_variables['user_agent'], $good_user_agent) === 0) {

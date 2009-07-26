@@ -663,7 +663,7 @@ class installer {
 		'public $BANNED_PONGS = array(		//Ban the pong responses of specific caches.'."\n\t".
 			$this->settings_prep_single('BANNED_PONGS').
 		');'."\n\t".
-		'public $WHITELIST_USER_AGENT = array(	//Create a whitelist to ban those who aren\'t on it. (Network=>Good User-Agent)'."\n\t".
+		'public $WHITELIST_USER_AGENT = array(	//Create a whitelist to ban those who aren\'t on it. (Good User-Agent=>Network)'."\n\t".
 			$this->settings_prep_double('WHITELIST_USER_AGENT').
 		');'."\n");
 	}
