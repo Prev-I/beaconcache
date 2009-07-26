@@ -713,7 +713,7 @@ class client_check {
 			}
 			if (!empty($this->runtime->settings->WHITELIST_USER_AGENT)) {
 				$network_found = $whitelisted = false;
-				foreach ($this->runtime->settings->WHITELIST_USER_AGENT as $network=>$good_user_agent) {
+				foreach ($this->runtime->settings->WHITELIST_USER_AGENT as $good_user_agent=>$network) {
 					if ($network == $this->runtime->gwc_variables['net']) {
 						$network_found = true;
 						if (stripos($this->runtime->env_variables['user_agent'], $good_user_agent) === 0) {
@@ -854,7 +854,7 @@ class update {
 	private function ipv6_check($ip) {
 		if (strlen($ip) > 18) {
 			if ((($units = substr_count($ip, ':')) > 2) && $ip[0] == '[' && substr_count($ip, ']') == 1) {
-				$this->info->ip = substr(strtolower($ip), 1, strpos($ip, ']') - 1);	//I likw lower-case hexidecimal digits...
+				$this->info->ip = substr(strtolower($ip), 1, strpos($ip, ']') - 1);	//I like lower-case hexidecimal digits...
 				$this->info->port = substr($ip, strrpos($ip, ':') + 1);
 				$ipv6 = explode(':', $this->info->ip);
 				if (count($ipv6) == $units) {
