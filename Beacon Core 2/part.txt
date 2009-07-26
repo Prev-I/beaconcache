@@ -1787,7 +1787,7 @@ class spec_xml {
 		if (!empty($grab->data->output)) {
 			$this->xml->startElement('hosts');
 			foreach ($grab->data->output as $ip) {
-				list($host, $time, , $cluster, $leaves, $uptime, $max_leaves, $vendor) = explode('|', $ip);
+				list($host, $time, , $cluster, $leaves, $uptime, $max_leaves, $vendor, $ip_version) = explode('|', $ip);
 				$time_ = time() - $time;
 				$cluster_ = ((!empty($cluster) && $this->runtime->gwc_variables['getclusters']) ? $cluster : '');
 				$leaves_ = (((!empty($leaves) || $leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $leaves : '');
@@ -1795,7 +1795,7 @@ class spec_xml {
 				$uptime_ = ((!empty($uptime) || $uptime === '0') and $this->runtime->gwc_variables['getuptime']) ? $uptime : '';
 				$max_leaves_ = ((!empty($max_leaves) || $max_leaves === '0') and $this->runtime->gwc_variables['getleaves']) ? $max_leaves : '';
 				$this->xml->startElement('host');
-				$this->xml->writeAttribute('type', 'ipv4');
+				$this->xml->writeAttribute('type', 'ipv'.$ip_version);
 				$this->xml->writeAttribute('age', $time_);
 				if (strlen($cluster_)) {
 					$this->xml->writeAttribute('cluster', $cluster_);
