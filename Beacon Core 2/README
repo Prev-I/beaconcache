@@ -2,6 +2,8 @@
 Beacon Cache (Core 2)
 --------------------------------------
 Tested with PHP 5.2.9.
+Recommended to run with the short tag '<?' configuration off.
+PHP 5.2+ is highly recommended.
 --------------------------------------
 How to Install / Configure Automatically:
 	- Open installer.php in your web browser.
